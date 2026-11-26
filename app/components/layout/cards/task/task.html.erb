@@ -1,11 +1,11 @@
 <%= link_to helpers.url_for(task), id: id, class: class_names(classes, 'd-block text-decoration-none') do %>
-  <%= render Layout::CardComponent.new do |card| %>
+  <%= render Layout::CardComponent.new(classes: 'h-100 d-flex flex-column') do |card| %>
     <%= card.with_image(
           src: cdn_link_url(task.t_attached_or_default(:image, placeholder: 'placeholder300x200.png')),
           rounded: :top,
           classes: 'border-top border-start border-end'
         ) %>
-    <%= card.with_feature_card(theme: task_theme, size: :xs, classes: 'rounded-bottom-xl') do |feature| %>
+    <%= card.with_feature_card(theme: task_theme, size: :xs, classes: 'rounded-bottom-xl flex-grow-1') do |feature| %>
       <%= feature.with_header(title: task.name) %>
       <%= feature.with_description { task.summary } if show_summary? %>
       <%= feature.with_tag(t('nav.points', count: task.score),

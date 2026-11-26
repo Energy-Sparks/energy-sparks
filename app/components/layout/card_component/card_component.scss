@@ -8,3 +8,11 @@
     }
   }
 }
+
+.layout-cards-task {
+  @include media-breakpoint-up(md) {
+    .card-img-top {
+      height: 10vw;
+    }
+  }
+}
