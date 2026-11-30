@@ -55,6 +55,21 @@ RSpec.shared_context 'with a stubbed SolarEdge site details request' do
   end
 end
 
+RSpec.shared_context 'with a failed SolarEdge site details request' do
+  let(:status) { 400 }
+
+  before do
+    stub_request(:get, "#{DataFeeds::SolarEdge::Api::API_BASE}/sites/#{site_id}")
+      .to_return(
+        status:,
+        headers: {
+          'Content-Type' => 'application/json'
+        },
+        body: {}.to_json
+      )
+  end
+end
+
 RSpec.shared_context 'with a stubbed SolarEdge inventory request' do
   before do
     stub_request(:get, "#{DataFeeds::SolarEdge::Api::API_BASE}/sites/#{site_id}/" \

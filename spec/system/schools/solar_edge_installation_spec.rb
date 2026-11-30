@@ -103,13 +103,27 @@ RSpec.describe 'Solar edge installation management', :solar_edge_installations d
         context 'when refreshing', :js do
           let!(:installation) { create(:solar_edge_installation, :pending_status, school:) }
 
-          include_context 'with a stubbed SolarEdge site details request'
-          include_context 'with a stubbed SolarEdge inventory request'
+          context 'with successful refresh' do
+            include_context 'with a stubbed SolarEdge site details request'
+            include_context 'with a stubbed SolarEdge inventory request'
 
-          before { find("#solar-edge-#{installation.id}-refresh").click }
+            before { find("#solar-edge-#{installation.id}-refresh").click }
 
-          it 'refreshes the metadata' do
-            expect(page).to have_text('ACTIVE')
+            it 'refreshes the metadata' do
+              expect(page).to have_text('SolarEdge API feed was refreshed successfully')
+              expect(page).to have_text('ACTIVE')
+            end
+          end
+
+          context 'with failed refresh' do
+            include_context 'with a failed SolarEdge site details request'
+
+            before { find("#solar-edge-#{installation.id}-refresh").click }
+
+            it 'shows an error message' do
+              expect(page).to have_text('SolarEdge API feed failed to refresh')
+              expect(page).to have_text('PENDING')
+            end
           end
         end
 

@@ -10,8 +10,10 @@ module Solar
 
     def update_information
       @installation.update!(information: fetch_information)
+      true
     rescue StandardError => e
       Rollbar.error(e, job: :solar_download, school: @installation.school.slug)
+      false
     end
 
     def check
