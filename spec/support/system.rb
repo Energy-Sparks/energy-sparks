@@ -32,7 +32,7 @@ RSpec.configure do |config|
     #   we do not want max either, so this is a good compromise
 
     options = Selenium::WebDriver::Chrome::Options.new
-    opts.browser_version = '157'
+    options.browser_version = '157'
     options.add_argument('headless=new')
     options.add_argument('no-sandbox')
     options.add_argument('disable-gpu')
