@@ -42,14 +42,14 @@ en:
         action:
           description: Practical changes to buildings, systems and operations.
           results_found:
-            one: 1 action found
-            other: "%{count} actions found"
+            one: 1 school action found
+            other: "%{count} school actions found"
           title: School actions
         activity:
           description: For students to learn, and take action.
           results_found:
-            one: 1 activity found
-            other: "%{count} activities found"
+            one: 1 educational activity found
+            other: "%{count} educational activities found"
           title: Educational activities
       title: Find an activity or action
     new:
