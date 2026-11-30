@@ -40,50 +40,41 @@ module Layout
         task.is_a?(ActivityType)
       end
 
-      def activities_index?
-        Flipper.enabled?(:activities_index, current_user)
-      end
-
       def show_summary? = @show_summary
 
       def primary_tags
-        return [[task.category.name, t('common.category')]] unless activity_type?
-
-        if activities_index?
-          subject_areas.map { |subject_area| [subject_area.name, subject_area_tooltip] }
-        else
-          subjects.map { |subject| [t(subject.i18n_key), t('activity_types.subjects')] }
-        end
+        @primary_tags ||= if activity_type?
+                            subject_areas.map { |area| [area.name, subject_area_tooltip] }
+                          else
+                            [[task.category.name, t('common.category')]]
+                          end
       end
 
       def secondary_tags
-        return [] unless activity_type?
-
-        if activities_index?
-          learning_stage_tag_labels
-        else
-          key_stage_tag_labels.map { |label| [label, t('activity_types.key_stages')] }
-        end
+        @secondary_tags ||= activity_type? ? learning_stage_tag_labels : []
       end
 
       private
 
-      def learning_stages = task.learning_stages.for_country(country).by_position
-      def key_stages = task.key_stages.by_name
-      def subject_areas = task.subject_areas.for_country(country).by_name
-      def subjects = task.subjects.by_name
+      def learning_stages
+        @learning_stages ||= task.learning_stages
+                                 .select { |stage| stage.country == country.to_s }
+                                 .sort_by { |stage| [stage.position, stage.name] }
+      end
+
+      def subject_areas
+        @subject_areas ||= task.subject_areas
+                               .select { |area| area.country == country.to_s }
+                               .sort_by(&:name)
+      end
 
       def learning_stage_tag_labels
         learning_stages.map { |stage| [stage.abbreviation, stage.name] }
       end
 
-      def key_stage_tag_labels
-        key_stages
-          .sort_by { |key_stage| key_stage.name[/\d+/].to_i }
-          .map { |key_stage| t(key_stage.i18n_key) }
+      def durations
+        @durations ||= task.durations.sort_by(&:name)
       end
-
-      def durations = task.durations.by_name
 
       def subject_area_tooltip = t("activity_types.subject_area_label.#{country}")
 

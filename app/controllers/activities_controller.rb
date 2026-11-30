@@ -19,13 +19,23 @@ class ActivitiesController < ApplicationController
 
   def sorted_tasks
     tasks = @task_type == 'action' ? InterventionType.active_and_not_custom : ActivityType.active_and_not_custom
+    tasks = tasks.includes(*task_includes)
 
     case @sort
     when 'name_desc' then tasks.order(name: :desc)
     when 'score_desc' then tasks.order(score: :desc).order(name: :asc)
     when 'score_asc' then tasks.order(score: :asc).order(name: :asc)
-    else tasks.i18n.order(name: :asc)
+    else tasks.to_a.sort_by { |task| task.name.downcase }
     end
+  end
+
+  def task_includes
+    if @task_type == 'action'
+      return [{ image_en_attachment: :blob, image_cy_attachment: :blob }, :intervention_type_group]
+    end
+
+    [{ image_en_attachment: :blob, image_cy_attachment: :blob },
+     :subject_areas, :learning_stages, :durations]
   end
 
   def enable_feature

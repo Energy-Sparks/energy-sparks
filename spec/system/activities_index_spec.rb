@@ -43,4 +43,12 @@ describe 'activities index' do
       end
     end
   end
+
+  context 'without the activities index feature', without_feature: :activities_index do
+    it 'redirects to the home page' do
+      visit activities_path
+
+      expect(page).to have_current_path(root_path)
+    end
+  end
 end
