@@ -537,6 +537,8 @@ GEM
       logger
       openssl (>= 3.2.0)
     netrc (0.11.0)
+    newrelic_rpm (10.9.1)
+      logger
     nio4r (2.7.5)
     nkf (0.3.0)
     nokogiri (1.19.7)
@@ -987,6 +989,7 @@ DEPENDENCIES
   momentjs-rails
   mustache (~> 1.1)
   net-sftp
+  newrelic_rpm
   oj
   overcommit
   pagy
