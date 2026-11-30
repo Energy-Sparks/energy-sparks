@@ -17,8 +17,8 @@
   <%= render Layout::GridComponent.new(cols: 2, classes: 'pb-3', cell_classes: 'mb-3 mb-lg-0') do |grid| %>
     <% grid.with_cell do %>
       <%= render Forms::FilterButton.new(
-            title: 'Educational activities',
-            description: 'For students to learn, and take action.',
+            title: t('activities.index.task_types.activity.title'),
+            description: t('activities.index.task_types.activity.description'),
             icon: 'book-open',
             url: activities_path(task_type: 'activity', sort: @sort),
             selected: @task_type == 'activity'
@@ -27,8 +27,8 @@
 
     <% grid.with_cell do %>
       <%= render Forms::FilterButton.new(
-            title: 'School actions',
-            description: 'Practical changes to buildings, systems and operations.',
+            title: t('activities.index.task_types.action.title'),
+            description: t('activities.index.task_types.action.description'),
             icon: 'school',
             url: activities_path(task_type: 'action', sort: @sort),
             selected: @task_type == 'action'
@@ -38,7 +38,7 @@
 
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <p class="h5 mb-0">
-      <%= t("activities.index.results_found.#{@task_type}", count: @tasks.size) %>
+      <%= t("activities.index.task_types.#{@task_type}.results_found", count: @tasks.size) %>
     </p>
 
     <%= form_with url: activities_path,

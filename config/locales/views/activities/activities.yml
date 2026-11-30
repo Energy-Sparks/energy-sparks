@@ -38,13 +38,19 @@ en:
       choose_type: What are you looking for?
       intro_html: Choose from <strong>%{activities}</strong> educational activities and <strong>%{actions}</strong> school actions to save energy, save money, tackle climate change and earn points for your school
       page_title: Activities and actions
-      results_found:
+      task_types:
         action:
-          one: 1 action found
-          other: "%{count} actions found"
+          description: Practical changes to buildings, systems and operations.
+          results_found:
+            one: 1 action found
+            other: "%{count} actions found"
+          title: School actions
         activity:
-          one: 1 activity found
-          other: "%{count} activities found"
+          description: For students to learn, and take action.
+          results_found:
+            one: 1 activity found
+            other: "%{count} activities found"
+          title: Educational activities
       title: Find an activity or action
     new:
       page_title: Record activity
