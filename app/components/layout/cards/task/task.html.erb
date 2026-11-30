@@ -49,7 +49,7 @@
       <% end %>
 
       <%= render Elements::TooltipComponent.new(
-            t("tasks.points.#{task.public_type}", count: task.score),
+            t("tasks.points.tooltip.#{task.public_type}", count: task.score),
             classes: 'text-muted f8 d-flex align-items-center gap-2 ms-auto'
           ) do %>
           <%= render Elements::IconComponent.new(name: 'pen-to-square', size: 'f8') %>

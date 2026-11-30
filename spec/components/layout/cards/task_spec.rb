@@ -36,7 +36,7 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
     end
 
     it 'shows the points' do
-      expect(page).to have_css("[title='#{I18n.t("tasks.points.#{task.public_type}", count: task.score)}']",
+      expect(page).to have_css("[title='#{I18n.t("tasks.points.tooltip.#{task.public_type}", count: task.score)}']",
                                text: I18n.t('nav.points', count: task.score))
     end
   end
@@ -56,7 +56,7 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
     end
 
     it 'shows the points tooltip' do
-      expect(page).to have_css("[title='#{I18n.t('tasks.points.activity', count: task.score)}']")
+      expect(page).to have_css("[title='#{I18n.t('tasks.points.tooltip.activity', count: task.score)}']")
     end
 
     it 'shows the duration' do
@@ -172,7 +172,7 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
     end
 
     it 'shows the points tooltip' do
-      expect(page).to have_css("[title='#{I18n.t('tasks.points.action', count: task.score)}']")
+      expect(page).to have_css("[title='#{I18n.t('tasks.points.tooltip.action', count: task.score)}']")
     end
 
     it 'shows the category' do

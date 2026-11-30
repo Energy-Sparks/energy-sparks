@@ -47,7 +47,7 @@ module Layout
       def show_summary? = @show_summary
 
       def primary_tags
-        return [[task.category.name, t('tasks.category')]] unless activity_type?
+        return [[task.category.name, t('common.category')]] unless activity_type?
 
         if activities_index?
           subject_areas.map { |subject_area| [subject_area.name, subject_area_tooltip] }
