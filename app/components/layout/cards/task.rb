@@ -6,7 +6,7 @@ module Layout
       COUNTRIES = Enums::Country::ENUM_COUNTRY.keys.freeze
       private_constant :COUNTRIES
 
-      attr_reader :task, :country, :recommendation_reason
+      attr_reader :task, :country, :recommended
 
       renders_one :image, lambda { |**kwargs|
         Elements::ImageComponent.new(
@@ -21,12 +21,12 @@ module Layout
       renders_one :summary, lambda { |**kwargs|
         Elements::TagComponent.new(:div, **merge_classes('pt-2 pb-4 small', kwargs))
       }
-      def initialize(task:, country: :england, show_summary: false, recommendation_reason: nil, **_kwargs)
+      def initialize(task:, country: :england, show_summary: false, recommended: false, **_kwargs)
         super
         @task = task
         @country = country.to_s.downcase.to_sym
         @show_summary = show_summary
-        @recommendation_reason = recommendation_reason&.to_sym
+        @recommended = recommended
         validate_inclusion country: @country, in: COUNTRIES
       end
 

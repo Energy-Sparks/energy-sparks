@@ -6,12 +6,11 @@
     <div class="ratio ratio-16x9">
       <%= image %>
     </div>
-    <% if recommendation_reason.present? %>
-      <div class="position-absolute top-0 start-0 m-2">
+    <% if recommended %>
+      <div class="position-absolute top-0 start-0 m-2 z-1">
         <%= render Elements::BadgeComponent.new(
               t('tasks.recommended'),
-              classes: 'bg-white text-dark border shadow-sm',
-              tooltip: t("schools.recommendations.#{recommendation_reason}.description")
+              classes: 'bg-white text-dark border shadow-sm'
             ) %>
       </div>
     <% end %>

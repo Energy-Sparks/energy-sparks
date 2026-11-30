@@ -82,16 +82,13 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
     end
   end
 
-  %i[energy_usage recent_activity].each do |reason|
-    context "when recommended based on #{reason}" do
-      let(:params) { super().merge(recommendation_reason: reason) }
+  context 'when recommended' do
+    let(:params) { super().merge(recommended: true) }
 
-      before { render_inline(component) }
+    before { render_inline(component) }
 
-      it 'shows a recommended badge with the reason in the tooltip' do
-        expect(page).to have_css('.image .badge', text: I18n.t('tasks.recommended'))
-        expect(page).to have_css("[title='#{I18n.t("schools.recommendations.#{reason}.description")}']")
-      end
+    it 'shows a recommended badge' do
+      expect(page).to have_css('.image .badge', text: I18n.t('tasks.recommended'))
     end
   end
 
@@ -179,7 +176,7 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
     end
 
     it 'shows the category' do
-      expect(page).to have_css('.badge.top', text: task_category.name)
+      expect(page).to have_css('.badge.primary', text: task_category.name)
     end
 
     it 'does not render activity classifications' do
