@@ -2,6 +2,9 @@
 en:
   activity_types:
     duration: Duration
+    duration_tooltip: How long this activity is likely to take
+    duration_tooltip_multiple: 'The time this activity takes can vary: %{durations}'
+    duration_various: Various
     errors:
       invalid_fuel_type:
         one: 'invalid fuel type: '

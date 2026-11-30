@@ -13,9 +13,25 @@ class ActivitiesController < ApplicationController
     @task_type = params[:task_type] == 'action' ? 'action' : 'activity'
     @sort = SORTS.include?(params[:sort]) ? params[:sort] : 'name_asc'
     @tasks = sorted_tasks
+    @recommendation_reasons = recommendation_reasons
   end
 
   private
+
+  def recommendation_reasons
+    return {} unless current_user_school
+
+    recommendations = recommendation_class.new(current_user_school)
+    recent = recommendations.based_on_recent_activity
+    energy = recommendations.based_on_energy_use
+
+    recent.to_h { |task| [task.id, :recent_activity] }
+          .merge(energy.to_h { |task| [task.id, :energy_usage] })
+  end
+
+  def recommendation_class
+    @task_type == 'action' ? Recommendations::Actions : Recommendations::Activities
+  end
 
   def sorted_tasks
     tasks = @task_type == 'action' ? InterventionType.active_and_not_custom : ActivityType.active_and_not_custom

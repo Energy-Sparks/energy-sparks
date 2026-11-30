@@ -35,8 +35,9 @@ en:
       when_did_you_complete_this_activity: When did you complete this activity?
     index:
       activities_and_actions: Activities and actions
-      description: Find classroom activities, resources and practical actions to help your school save energy, reduce emissions and take climate action
-      description_action_html: Use the links below to explore <strong>%{activities}</strong> freely available activities and <strong>%{actions}</strong> practical actions
+      choose_type: What are you looking for?
+      intro_html: Choose from <strong>%{activities}</strong> educational activities and <strong>%{actions}</strong> school actions to save energy, save money, tackle climate change and earn points for your school
+      page_title: Activities and actions
       results_found:
         action:
           one: 1 action found
@@ -44,7 +45,7 @@ en:
         activity:
           one: 1 activity found
           other: "%{count} activities found"
-      title: Explore energy saving activities and actions
+      title: Find an activity or action
     new:
       page_title: Record activity
       record_a_new_activity: Record a new energy saving activity for your school

@@ -1,0 +1,18 @@
+<%= link_to url, class: classes do %>
+  <div class="card-body d-flex align-items-start gap-3">
+    <%= render Elements::IconComponent.new(name: icon, size: 'f1',
+                                           classes: class_names(selected? ? 'text-success' : 'text-muted',
+                                                                'align-self-center')) %>
+
+    <div class="flex-grow-1">
+      <h3 class="h5 mb-1"><%= title %></h3>
+      <p class="text-muted mb-0"><%= description %></p>
+    </div>
+
+    <%= render Elements::IconComponent.new(name: selected? ? 'circle-check' : 'circle',
+                                           icon_set: selected? ? 'fas' : 'far',
+                                           size: 'f5',
+                                           classes: class_names(selected? ? 'text-success' : 'text-muted',
+                                                                'align-self-center')) %>
+  </div>
+<% end %>

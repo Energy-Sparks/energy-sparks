@@ -31,16 +31,13 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
       expect(page).to have_text(task.name)
     end
 
-    it 'shows the task image' do
-      expect(page).to have_css('img.card-img-top')
-    end
-
     it 'does not show the summary by default' do
       expect(page).to have_no_text(task.summary)
     end
 
     it 'shows the points' do
-      expect(page).to have_css('.badge', text: I18n.t('nav.points', count: task.score))
+      expect(page).to have_css("[title='#{I18n.t("tasks.points.#{task.public_type}", count: task.score)}']",
+                               text: I18n.t('nav.points', count: task.score))
     end
   end
 
@@ -52,23 +49,49 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
       let(:expected_id) { 'custom-id' }
     end
 
-    it_behaves_like 'a layout component' do
-      let(:expected_theme) { :accent }
-    end
-
     it_behaves_like 'a task card with shared behavior'
 
     it 'links the activity type' do
-      expect(page).to have_css("a[href='#{activity_type_path(task)}'] .card")
+      expect(page).to have_css("a.card[href='#{activity_type_path(task)}']")
     end
 
     it 'shows the points tooltip' do
-      expect(page).to have_css("[title='#{I18n.t('tasks.points.activity')}']")
+      expect(page).to have_css("[title='#{I18n.t('tasks.points.activity', count: task.score)}']")
     end
 
     it 'shows the duration' do
-      expect(page).to have_css('.badge', text: duration.name)
-      expect(page).to have_css("[title='#{I18n.t('activity_types.duration')}']")
+      expect(page).to have_css("[title='#{I18n.t('activity_types.duration_tooltip')}']", text: duration.name)
+      expect(page).to have_css('.fa-clock')
+    end
+  end
+
+  context 'with multiple durations', with_feature: :activities_index do
+    let(:second_duration) { create(:label, label_type: :duration, name: '1-2 hrs') }
+    let(:task) do
+      create(:activity_type, durations: [duration, second_duration])
+    end
+
+    before { render_inline(component) }
+
+    it 'lists the options in the tooltip' do
+      tooltip = I18n.t('activity_types.duration_tooltip_multiple',
+                       durations: task.durations.by_name.map(&:name).to_sentence)
+
+      expect(page).to have_css("[title='#{tooltip}']",
+                               text: I18n.t('activity_types.duration_various'))
+    end
+  end
+
+  %i[energy_usage recent_activity].each do |reason|
+    context "when recommended based on #{reason}" do
+      let(:params) { super().merge(recommendation_reason: reason) }
+
+      before { render_inline(component) }
+
+      it 'shows a recommended badge with the reason in the tooltip' do
+        expect(page).to have_css('.image .badge', text: I18n.t('tasks.recommended'))
+        expect(page).to have_css("[title='#{I18n.t("schools.recommendations.#{reason}.description")}']")
+      end
     end
   end
 
@@ -88,6 +111,24 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
     it 'does not show old classifications' do
       expect(page).to have_no_css('.badge', text: key_stage.name)
       expect(page).to have_no_css('.badge', text: old_subject.name)
+    end
+  end
+
+  context 'with learning stages out of alphabetical order', with_feature: :activities_index do
+    let(:country) { :scotland }
+    let(:learning_stages) do
+      [
+        create(:learning_stage, name: 'Third Level', abbreviation: 'Third', country: country, position: 3),
+        create(:learning_stage, name: 'First Level', abbreviation: 'First', country: country, position: 1),
+        create(:learning_stage, name: 'Second Level', abbreviation: 'Second', country: country, position: 2)
+      ]
+    end
+    let(:task) { create(:activity_type, learning_stages: learning_stages) }
+
+    before { render_inline(component) }
+
+    it 'sorts the stage badges by position' do
+      expect(page.all('.badge.stage').map(&:text)).to eq(%w[First Second Third])
     end
   end
 
@@ -124,20 +165,21 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
   context 'with an action', with_feature: :activities_index do
     before { render_inline(component) }
 
-    let(:task) { create(:intervention_type, score: 30) }
-
-    it_behaves_like 'a layout component' do
-      let(:expected_theme) { :light }
-    end
+    let(:task_category) { create(:intervention_type_group, name: 'Heating') }
+    let(:task) { create(:intervention_type, score: 30, intervention_type_group: task_category) }
 
     it_behaves_like 'a task card with shared behavior'
 
     it 'links to the intervention type' do
-      expect(page).to have_css("a[href='#{intervention_type_path(task)}'] .card")
+      expect(page).to have_css("a.card[href='#{intervention_type_path(task)}']")
     end
 
     it 'shows the points tooltip' do
-      expect(page).to have_css("[title='#{I18n.t('tasks.points.action')}']")
+      expect(page).to have_css("[title='#{I18n.t('tasks.points.action', count: task.score)}']")
+    end
+
+    it 'shows the category' do
+      expect(page).to have_css('.badge.top', text: task_category.name)
     end
 
     it 'does not render activity classifications' do
