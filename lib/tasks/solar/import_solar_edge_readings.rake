@@ -22,7 +22,7 @@ namespace :solar do
         begin
           installation.refresh_api_tokens!
         rescue StandardError => e
-          EnergySparks.log(e, { installation: installation.id, job: :import_solar_edge_readings })
+          EnergySparks::Log.exception(e, { installation: installation.id, job: :import_solar_edge_readings })
         end
       end
     end
