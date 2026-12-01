@@ -798,7 +798,7 @@ GEM
     rubyntlm (0.6.8)
       base64
     rubyvis (0.7.0)
-    rubyzip (3.7.0)
+    rubyzip (3.7.1)
     sanitize (7.0.0)
       crass (~> 1.0.2)
       nokogiri (>= 1.16.8)
@@ -819,7 +819,7 @@ GEM
     scout_apm (7.0.0)
       parser
     securerandom (0.4.1)
-    selenium-webdriver (4.53.0)
+    selenium-webdriver (4.54.0)
       base64 (~> 0.2)
       logger (~> 1.4)
       rubyzip (>= 1.2.2, < 4.0)
