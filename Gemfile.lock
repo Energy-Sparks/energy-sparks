@@ -287,7 +287,8 @@ GEM
       rest-client (~> 2.0)
     excon (1.7.0)
       logger
-    execjs (2.10.1)
+    execjs (2.10.2)
+      json (>= 2)
     extendmatrix (0.4)
     factory_bot (6.5.5)
       activesupport (>= 6.1.0)
@@ -865,7 +866,7 @@ GEM
     terminal-notifier-guard (1.7.0)
     terminal-table (4.0.0)
       unicode-display_width (>= 1.1.1, < 4)
-    terser (1.2.8)
+    terser (1.2.9)
       execjs (>= 0.3.0, < 3)
     test-prof (1.6.4)
       logger
