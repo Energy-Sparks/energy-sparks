@@ -908,7 +908,7 @@ GEM
     websocket-driver (0.8.2)
       base64
       websocket-extensions (>= 0.1.0)
-    websocket-extensions (0.1.5)
+    websocket-extensions (0.2.0)
     wisper (3.0.0)
     wisper-rspec (1.1.0)
     write_xlsx (1.15.1)
