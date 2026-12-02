@@ -68,18 +68,24 @@ describe Ability do
   end
 
   shared_examples 'they cannot manage other schools, groups and users' do
+    let(:other_school) { create(:school) }
+
     it 'cannot manage school admin from another school' do
-      expect(subject).not_to be_able_to(:manage, create(:school_admin, school: create(:school)))
+      expect(subject).not_to be_able_to(:manage, create(:school_admin, school: other_school))
     end
 
-    it { is_expected.not_to be_able_to(:manage, create(:school_target, school: create(:school))) }
-    it { is_expected.not_to be_able_to(:manage, Activity.new(school: create(:school))) }
-    it { is_expected.not_to be_able_to(:download_school_data, create(:school)) }
-    it { is_expected.not_to be_able_to(:show_management_dash, create(:school)) }
-    it { is_expected.not_to be_able_to(:read_restricted_analysis, create(:school)) }
+    it { is_expected.not_to be_able_to(:manage, create(:school_target, school: other_school)) }
+
+    it_behaves_like 'they cannot record activities and actions' do
+      let(:recordable_school) { other_school }
+    end
+
+    it { is_expected.not_to be_able_to(:download_school_data, other_school) }
+    it { is_expected.not_to be_able_to(:show_management_dash, other_school) }
+    it { is_expected.not_to be_able_to(:read_restricted_analysis, other_school) }
     it { is_expected.not_to be_able_to(:download_school_data, create(:school, school_group: school.school_group)) }
     it { is_expected.not_to be_able_to(:show_management_dash, create(:school_group)) }
-    it { is_expected.not_to be_able_to(:start, create(:transport_survey, school: create(:school))) }
+    it { is_expected.not_to be_able_to(:start, create(:transport_survey, school: other_school)) }
   end
 
   shared_examples 'they can manage correct types of tariffs' do |school_tariffs: false, group_tariffs: false, site_tariffs: false|
@@ -106,6 +112,16 @@ describe Ability do
     it 'cannot manage site wide tariffs', unless: site_tariffs do
       expect(subject).not_to be_able_to(:manage, SiteSettings.current.energy_tariffs.build)
     end
+  end
+
+  shared_examples 'they can record activities and actions' do
+    it { is_expected.to be_able_to(:manage, Activity.new(school: recordable_school)) }
+    it { is_expected.to be_able_to(:manage, Observation.new(school: recordable_school)) }
+  end
+
+  shared_examples 'they cannot record activities and actions' do
+    it { is_expected.not_to be_able_to(:manage, Activity.new(school: recordable_school)) }
+    it { is_expected.not_to be_able_to(:manage, Observation.new(school: recordable_school)) }
   end
 
   shared_examples 'their access to school dashboards is limited by data sharing settings' do |group_admin: false, group_manager: false|
@@ -318,8 +334,8 @@ describe Ability do
 
         it_behaves_like 'they can access the school dashboard and data'
 
-        it 'allows activities to be recorded and managed' do
-          expect(ability).to be_able_to(:manage, Activity.new(school: school))
+        it_behaves_like 'they can record activities and actions' do
+          let(:recordable_school) { school }
         end
 
         it 'allows transport surveys to be started' do
@@ -344,6 +360,27 @@ describe Ability do
 
         it 'allows them to create targets' do
           expect(ability).to be_able_to(:manage, create(:school_target, school: school))
+        end
+
+        context 'when user has cluster schools' do
+          let(:cluster_school) { create(:school) }
+          let(:user) { create(:school_admin, school: school, cluster_schools: [cluster_school]) }
+
+          it_behaves_like 'they can record activities and actions' do
+            let(:recordable_school) { school }
+          end
+
+          it_behaves_like 'they can record activities and actions' do
+            let(:recordable_school) { cluster_school }
+          end
+
+          context 'when cluster school is not visible' do
+            let(:cluster_school) { create(:school, visible: false) }
+
+            it_behaves_like 'they cannot record activities and actions' do
+              let(:recordable_school) { cluster_school }
+            end
+          end
         end
 
         it_behaves_like 'they can manage correct types of tariffs', school_tariffs: true

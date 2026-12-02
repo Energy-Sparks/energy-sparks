@@ -215,6 +215,43 @@ describe User do
     end
   end
 
+  describe '#school_admin_schools' do
+    context 'with cluster schools' do
+      let(:school)         { create(:school) }
+      let(:cluster_school) { create(:school) }
+      let(:user)           { create(:school_admin, school:, cluster_schools: [cluster_school]) }
+
+      it 'returns the school and its cluster schools' do
+        expect(user.school_admin_schools).to contain_exactly(school, cluster_school)
+      end
+
+      context 'when the cluster includes the school already' do
+        let(:user) { create(:school_admin, school:, cluster_schools: [school, cluster_school]) }
+
+        it 'returns each school once' do
+          expect(user.school_admin_schools.to_a).to contain_exactly(school, cluster_school)
+        end
+      end
+
+      context 'when a cluster school is not visible' do
+        let(:cluster_school) { create(:school, visible: false) }
+
+        it 'returns only the visible schools' do
+          expect(user.school_admin_schools).to contain_exactly(school)
+        end
+      end
+    end
+
+    context 'without cluster schools' do
+      let(:school) { create(:school) }
+      let(:user)   { create(:school_admin, school:) }
+
+      it 'returns the school' do
+        expect(user.school_admin_schools).to contain_exactly(school)
+      end
+    end
+  end
+
   describe '#schools' do
     context 'for user without school' do
       let(:user) { create(:user) }
@@ -230,6 +267,24 @@ describe User do
 
       it 'returns schools' do
         expect(user.schools).to contain_exactly(school)
+      end
+    end
+
+    context 'for school admin with cluster schools' do
+      let(:school)          { create(:school) }
+      let(:cluster_school)  { create(:school) }
+      let(:user)            { create(:school_admin, school:, cluster_schools: [cluster_school]) }
+
+      it 'returns the school and its cluster schools' do
+        expect(user.schools).to contain_exactly(school, cluster_school)
+      end
+
+      context 'when a cluster school is not visible' do
+        let(:cluster_school) { create(:school, visible: false) }
+
+        it 'returns only the visible schools' do
+          expect(user.schools).to contain_exactly(school)
+        end
       end
     end
 
