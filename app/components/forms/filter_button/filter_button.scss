@@ -1,0 +1,13 @@
+.forms-filter-button {
+  transition: border-color .15s ease-in-out, background-color .15s ease-in-out;
+
+  &:hover,
+  &:focus {
+    border-color: $teal-dark;
+    background-color: $teal-pale;
+  }
+
+  &.selected {
+    background-color: $teal-pale;
+  }
+}

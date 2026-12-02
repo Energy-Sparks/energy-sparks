@@ -1,0 +1,16 @@
+.layout-cards-task {
+  .badge {
+    font-size: $f9;
+    @extend .fw-normal;
+    padding: 4px 10px;
+  }
+
+  &.task-activity .badge.primary {
+    background-color: $yellow-light;
+    border-color: $yellow-light;
+  }
+  &.task-action .badge.primary {
+    background-color: $blue-light;
+    border-color: $blue-medium;
+  }
+}
