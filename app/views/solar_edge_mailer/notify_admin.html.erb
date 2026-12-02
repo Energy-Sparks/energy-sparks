@@ -16,7 +16,7 @@
     The SolarEdge site is called "<%= @installation.site_name %>"
   </p>
 <% end %>
-<% if @installation.site_postcode.present? && @installation.site_postcode != @installation.school.postcode %>
+<% if @installation.postcode_mismatch? %>
   <div class="s-3"></div>
   <p>
     The SolarEdge site postcode is <%= @installation.site_postcode %>.

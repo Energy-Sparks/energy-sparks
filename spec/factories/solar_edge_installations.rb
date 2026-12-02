@@ -12,7 +12,14 @@ FactoryBot.define do
 
     information do
       {
-        'site_details' => { 'activationStatus' => 'ACTIVE', 'firstTelemetryTime' => '2023-01-01T13:10:04Z' },
+        'site_details' => {
+          'activationStatus' => 'ACTIVE',
+          'name' => 'Site Name',
+          'location' => {
+            'zip' => 'ABC 123'
+          },
+          'firstTelemetryTime' => '2023-01-01T13:10:04Z'
+        },
         'inventory' => [
           { 'type' => 'METER', 'active' => true, 'meterType' => 'FeedIn', 'name' => 'Export Meter',
             'serialNumber' => '12345' },

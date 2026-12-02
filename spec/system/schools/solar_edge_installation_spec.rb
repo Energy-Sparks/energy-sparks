@@ -184,6 +184,11 @@ RSpec.describe 'Solar edge installation management', :solar_edge_installations d
           expect(page).to have_text(installation.site_owner_email)
         end
 
+        it 'shows site name and postcode' do
+          expect(page).to have_text(installation.site_name)
+          expect(page).to have_text(installation.site_postcode)
+        end
+
         it 'shows cached data' do
           expect(page).to have_text('site_detail')
           expect(page).to have_text(installation.first_telemetry_time)

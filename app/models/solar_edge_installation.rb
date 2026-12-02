@@ -104,6 +104,12 @@ class SolarEdgeInstallation < ApplicationRecord
     information.dig('site_details', 'location', 'zip')
   end
 
+  def postcode_mismatch?
+    return false unless site_postcode
+
+    site_postcode != school.postcode
+  end
+
   def cached_meter_metadata(meter_type)
     return nil if information.blank? || information['inventory'].blank?
 
