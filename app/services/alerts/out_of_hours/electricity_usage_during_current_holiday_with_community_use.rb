@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
 module Alerts
-  module Electricity
-    class UsageDuringCurrentHolidayWithCommunityUse < AlertElectricityUsageDuringCurrentHoliday
-      include Alerts::UsageDuringCurrentHolidayWithCommunityUse
+  module OutOfHours
+    class ElectricityUsageDuringCurrentHolidayWithCommunityUse < AlertElectricityUsageDuringCurrentHoliday
+      include UsageDuringCurrentHolidayWithCommunityUse
 
       def i18n_prefix
         "analytics.#{AlertElectricityUsageDuringCurrentHoliday.name.underscore}"

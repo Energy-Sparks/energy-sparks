@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
 module Alerts
-  module StorageHeater
-    class HeatingOnDuringHolidayWithCommunityUse < AlertStorageHeaterHeatingOnDuringHoliday
-      include Alerts::UsageDuringCurrentHolidayWithCommunityUse
+  module OutOfHours
+    class StorageHeaterHeatingOnDuringHolidayWithCommunityUse < AlertStorageHeaterHeatingOnDuringHoliday
+      include UsageDuringCurrentHolidayWithCommunityUse
     end
   end
 end

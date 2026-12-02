@@ -1,4 +1,4 @@
-class AlertGasHeatingHotWaterOnDuringHoliday < Alerts::UsageDuringCurrentHolidayBase
+class AlertGasHeatingHotWaterOnDuringHoliday < Alerts::OutOfHours::UsageDuringCurrentHolidayBase
   def initialize(school)
     super(school, :gas)
   end

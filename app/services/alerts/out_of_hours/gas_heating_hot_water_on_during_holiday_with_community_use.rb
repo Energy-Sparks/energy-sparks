@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
 module Alerts
-  module Gas
-    class HeatingHotWaterOnDuringHolidayWithCommunityUse < AlertGasHeatingHotWaterOnDuringHoliday
-      include Alerts::UsageDuringCurrentHolidayWithCommunityUse
+  module OutOfHours
+    class GasHeatingHotWaterOnDuringHolidayWithCommunityUse < AlertGasHeatingHotWaterOnDuringHoliday
+      include UsageDuringCurrentHolidayWithCommunityUse
     end
   end
 end
