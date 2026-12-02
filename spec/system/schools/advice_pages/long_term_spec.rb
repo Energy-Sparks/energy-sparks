@@ -248,14 +248,14 @@ shared_examples 'a long term advice page' do
               let(:school) { create_school(number_of_pupils: 1000) }
               let(:well_managed_figures) do
                 if fuel_type == :electricity
-                  ['229,000', '37,300', '£22,900', '-£5,430']
+                  ['229,000', '37,300', '£22,900', '-']
                 else
                   ['123,000', '22,500', '£12,300', '£5,160']
                 end
               end
               let(:exemplar_figures) do
                 if fuel_type == :electricity
-                  ['195,000', '31,800', '£19,500', '-£2,030']
+                  ['195,000', '31,800', '£19,500', '-']
                 else
                   ['105,000', '19,200', '£10,500', '£6,980']
                 end

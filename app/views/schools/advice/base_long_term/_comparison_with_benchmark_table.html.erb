@@ -18,7 +18,7 @@
         <td class="text-end"><%= format_unit(usage.kwh, :kwh) %></td>
         <td class="text-end"><%= format_unit(usage.co2, :co2) %></td>
         <td class="text-end"><%= format_unit(usage.£, :£) %></td>
-        <td class="text-end"><%= savings.nil? ? '-' : format_unit(savings.£, :£) %></td>
+        <td class="text-end"><%= savings&.£&.positive? ? format_unit(savings.£, :£) : '-' %></td>
       </tr>
     <% end %>
   </tbody>
