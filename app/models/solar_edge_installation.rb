@@ -163,7 +163,7 @@ class SolarEdgeInstallation < ApplicationRecord
 
   # We expire tokens early to account for clock skew and request timing.
   def access_token_expired?
-    access_token_expires_at.nil? || 25.seconds.from_now.utc >= access_token_expires_at
+    access_token_expires_at.nil? || 60.seconds.from_now.utc >= access_token_expires_at
   end
 
   def site_api!
