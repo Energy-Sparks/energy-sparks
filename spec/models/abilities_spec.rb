@@ -57,7 +57,7 @@ describe Ability do
     it { is_expected.to be_able_to(:show_management_dash, school) }
   end
 
-  shared_examples 'a user who can manage users for their school' do
+  shared_examples 'a user that can manage users for their school' do
     it 'can manage another school admin for this school' do
       expect(subject).to be_able_to(:manage, create(:school_admin, school: school))
     end
@@ -67,7 +67,7 @@ describe Ability do
     end
   end
 
-  shared_examples 'they cannot manage other schools, groups and users' do
+  shared_examples 'a user that cannot manage other schools, groups and users' do
     let(:other_school) { create(:school) }
 
     it 'cannot manage school admin from another school' do
@@ -76,10 +76,9 @@ describe Ability do
 
     it { is_expected.not_to be_able_to(:manage, create(:school_target, school: other_school)) }
 
-    it_behaves_like 'they cannot record activities and actions' do
+    it_behaves_like 'a user that cannot record activities and actions' do
       let(:recordable_school) { other_school }
     end
-
     it { is_expected.not_to be_able_to(:download_school_data, other_school) }
     it { is_expected.not_to be_able_to(:show_management_dash, other_school) }
     it { is_expected.not_to be_able_to(:read_restricted_analysis, other_school) }
@@ -88,7 +87,7 @@ describe Ability do
     it { is_expected.not_to be_able_to(:start, create(:transport_survey, school: other_school)) }
   end
 
-  shared_examples 'they can manage correct types of tariffs' do |school_tariffs: false, group_tariffs: false, site_tariffs: false|
+  shared_examples 'a user that can manage correct types of tariffs' do |school_tariffs: false, group_tariffs: false, site_tariffs: false|
     it 'can manage school tariffs', if: school_tariffs do
       expect(subject).to be_able_to(:manage, school.energy_tariffs.build)
     end
@@ -114,12 +113,12 @@ describe Ability do
     end
   end
 
-  shared_examples 'they can record activities and actions' do
+  shared_examples 'a user that can record activities and actions' do
     it { is_expected.to be_able_to(:manage, Activity.new(school: recordable_school)) }
     it { is_expected.to be_able_to(:manage, Observation.new(school: recordable_school)) }
   end
 
-  shared_examples 'they cannot record activities and actions' do
+  shared_examples 'a user that cannot record activities and actions' do
     it { is_expected.not_to be_able_to(:manage, Activity.new(school: recordable_school)) }
     it { is_expected.not_to be_able_to(:manage, Observation.new(school: recordable_school)) }
   end
@@ -255,7 +254,7 @@ describe Ability do
 
         it { is_expected.to be_able_to(:show, create(:school_target)) }
 
-        it_behaves_like 'they can manage correct types of tariffs', school_tariffs: false, group_tariffs: false, site_tariffs: false do
+        it_behaves_like 'a user that can manage correct types of tariffs', school_tariffs: false, group_tariffs: false, site_tariffs: false do
           let(:school) { create(:school, :with_school_group) }
         end
       end
@@ -290,7 +289,7 @@ describe Ability do
         end
       end
 
-      it_behaves_like 'they can manage correct types of tariffs', school_tariffs: true, group_tariffs: true, site_tariffs: true do
+      it_behaves_like 'a user that can manage correct types of tariffs', school_tariffs: true, group_tariffs: true, site_tariffs: true do
         let(:school) { create(:school, :with_school_group) }
       end
     end
@@ -302,8 +301,7 @@ describe Ability do
       shared_examples 'a user with common school user permissions' do
         it_behaves_like 'a user with permissions common to all'
         it_behaves_like 'a user without super user permissions'
-
-        it_behaves_like 'they cannot manage other schools, groups and users'
+        it_behaves_like 'a user that cannot manage other schools, groups and users'
 
         context 'with their school group' do
           it 'they can view the group' do
@@ -334,7 +332,7 @@ describe Ability do
 
         it_behaves_like 'they can access the school dashboard and data'
 
-        it_behaves_like 'they can record activities and actions' do
+        it_behaves_like 'a user that can record activities and actions' do
           let(:recordable_school) { school }
         end
 
@@ -366,24 +364,24 @@ describe Ability do
           let(:cluster_school) { create(:school) }
           let(:user) { create(:school_admin, school: school, cluster_schools: [cluster_school]) }
 
-          it_behaves_like 'they can record activities and actions' do
+          it_behaves_like 'a user that can record activities and actions' do
             let(:recordable_school) { school }
           end
 
-          it_behaves_like 'they can record activities and actions' do
+          it_behaves_like 'a user that can record activities and actions' do
             let(:recordable_school) { cluster_school }
           end
 
           context 'when cluster school is not visible' do
             let(:cluster_school) { create(:school, visible: false) }
 
-            it_behaves_like 'they cannot record activities and actions' do
+            it_behaves_like 'a user that cannot record activities and actions' do
               let(:recordable_school) { cluster_school }
             end
           end
         end
 
-        it_behaves_like 'they can manage correct types of tariffs', school_tariffs: true
+        it_behaves_like 'a user that can manage correct types of tariffs', school_tariffs: true
       end
 
       context 'when user is a staff user' do
@@ -395,7 +393,7 @@ describe Ability do
           expect(ability).to be_able_to(:manage, create(:school_target, school: school))
         end
 
-        it_behaves_like 'they can manage correct types of tariffs', school_tariffs: false
+        it_behaves_like 'a user that can manage correct types of tariffs', school_tariffs: false
       end
 
       context 'when user is a pupil' do
@@ -407,7 +405,7 @@ describe Ability do
           expect(ability).not_to be_able_to(:manage, create(:school_target, school: school))
         end
 
-        it_behaves_like 'they can manage correct types of tariffs', school_tariffs: false
+        it_behaves_like 'a user that can manage correct types of tariffs', school_tariffs: false
 
         context 'when school does not have public data sharing' do
           let(:school) { create(:school, school_group: school_group, data_sharing: :within_group) }
@@ -428,7 +426,7 @@ describe Ability do
           expect(ability).not_to be_able_to(:manage, create(:school_target, school: school))
         end
 
-        it_behaves_like 'they can manage correct types of tariffs', school_tariffs: false
+        it_behaves_like 'a user that can manage correct types of tariffs', school_tariffs: false
 
         context 'when school does not have public data sharing' do
           let(:school) { create(:school, school_group: school_group, data_sharing: :within_group) }
@@ -519,7 +517,7 @@ describe Ability do
           it { is_expected.to be_able_to(:view_secr_report, school_group) }
           it { is_expected.to be_able_to(:view_digital_signage, school_group) }
 
-          it_behaves_like 'they can manage correct types of tariffs', school_tariffs: true, group_tariffs: true, site_tariffs: false do
+          it_behaves_like 'a user that can manage correct types of tariffs', school_tariffs: true, group_tariffs: true, site_tariffs: false do
             let(:school) { create(:school, school_group: school_group) }
           end
         end
@@ -609,7 +607,7 @@ describe Ability do
             it { expect(ability).not_to be_able_to(:manage, Activity.new(school: create(:school, :with_project))) }
           end
 
-          it_behaves_like 'they can manage correct types of tariffs', school_tariffs: false, group_tariffs: false, site_tariffs: false do
+          it_behaves_like 'a user that can manage correct types of tariffs', school_tariffs: false, group_tariffs: false, site_tariffs: false do
             let(:school) { create(:school, school_group: school_group) }
           end
 
