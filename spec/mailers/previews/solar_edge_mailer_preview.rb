@@ -7,6 +7,6 @@ class SolarEdgeMailerPreview < ActionMailer::Preview
   end
 
   def notify_admin
-    SolarEdgeMailer.notify_admin(SolarEdgeInstallation.all.sample)
+    SolarEdgeMailer.notify_admin(SolarEdgeInstallation.consented.active.sample)
   end
 end

@@ -152,6 +152,50 @@ describe 'viewing and recording action' do
     it_behaves_like 'a group user recording actions'
   end
 
+  context 'as a school admin with cluster schools' do
+    let!(:other_school) { create_active_school(scoreboard:, template_calendar: calendar) }
+    let(:school_admin) { create(:school_admin, school:, cluster_schools: [other_school]) }
+
+    before do
+      sign_in(school_admin)
+      visit intervention_type_path(intervention_type)
+    end
+
+    context 'viewing an action' do
+      it 'shows prompt to select a school' do
+        expect(page).to have_text("Complete this action on behalf of a school to score #{intervention_type.score} points!")
+        expect(page).to have_button('Record this action')
+      end
+
+      context 'when a selecting a school' do
+        before do
+          select other_school.name, from: :school_id
+          click_on 'Record this action'
+        end
+
+        it 'redirects to the new action recording page for the selected school' do
+          expect(page).to have_text('Record an energy saving action for your school')
+          expect(page).to have_text(other_school.name)
+        end
+      end
+    end
+
+    context 'when recording an action' do
+      before do
+        select other_school.name, from: :school_id
+        click_on 'Record this action'
+        fill_in :observation_at, with: Time.zone.today.strftime('%d/%m/%Y')
+        fill_in_trix with: 'description'
+      end
+
+      it 'records the action for the selected cluster school' do
+        expect { click_on 'Record action' }.to change(other_school.observations, :count).by(1)
+        expect(page).to have_text('Congratulations!')
+        expect(other_school.observations.first.created_by).to eq(school_admin)
+      end
+    end
+  end
+
   context 'as an admin' do
     let(:admin)       { create(:admin) }
     let!(:school_1)   { create(:school) }
