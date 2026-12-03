@@ -17,8 +17,12 @@ namespace :users do
 
         emails.reverse! if reverse
         email, new_email = emails.map(&:downcase)
-        updated = User.find_by(email:)&.update!(email: new_email)
-        changes[email] = new_email if updated
+        user = User.find_by(email:)
+        next unless user
+
+        user.update!(email: new_email)
+        user.contacts.find_each { |contact| contact.update!(email_address: new_email) }
+        changes[email] = new_email
       end
     end
     pp changes
