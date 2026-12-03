@@ -22,6 +22,19 @@
     </thead>
     <tbody>
       <tr>
+        <td>Site name</td>
+        <td><%= installation.site_name %></td>
+      </tr>
+      <tr>
+        <td>Site postcode</td>
+        <td class="<%= class_names('text-danger': installation.postcode_mismatch?) %>">
+          <%= installation.site_postcode %>
+          <% if installation.postcode_mismatch? %>
+          (School postcode: <%= installation.school.postcode %>)
+          <% end %>
+        </td>
+      </tr>
+      <tr>
         <td>Site owner</td>
         <td><%= installation.site_owner_name %> (<%= installation.site_owner_email %>)</td>
       </tr>

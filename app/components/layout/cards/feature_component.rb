@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module Layout
   module Cards
     class FeatureComponent < LayoutComponent

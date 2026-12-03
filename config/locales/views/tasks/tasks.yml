@@ -59,10 +59,18 @@ en:
     points:
       action: Points for this action
       activity: Points for this activity
+      tooltip:
+        action:
+          one: If you record this action, your school will earn 1 point
+          other: If you record this action, your school will earn %{count} points
+        activity:
+          one: If you record this activity, your school will earn 1 point
+          other: If you record this activity, your school will earn %{count} points
     previous_records:
       completed_most_recently_on: most recently on
       completed_on: 'on'
       previously_completed: "%{label} previously completed"
+    recommended: Recommended
     related_programmes: Related programmes
     score:
       action: Score for this action

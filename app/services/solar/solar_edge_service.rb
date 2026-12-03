@@ -29,8 +29,11 @@ module Solar
       return if @installation.setup_complete?
       return unless @installation.can_complete_setup?
 
+      start_date = @installation.earliest_available_data
       Solar::SolarEdgeLoaderJob.perform_later(installation: @installation,
-                                              notify_email: @installation.notify_email)
+                                              notify_email: @installation.notify_email,
+                                              start_date:,
+                                              end_date: start_date + 7.days)
     end
 
     private

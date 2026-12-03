@@ -92,6 +92,24 @@ class SolarEdgeInstallation < ApplicationRecord
     consent_granted_at.present?
   end
 
+  def site_name
+    return nil if information.blank?
+
+    information.dig('site_details', 'name')
+  end
+
+  def site_postcode
+    return nil if information.blank?
+
+    information.dig('site_details', 'location', 'zip')
+  end
+
+  def postcode_mismatch?
+    return false unless site_postcode
+
+    site_postcode != school.postcode
+  end
+
   def cached_meter_metadata(meter_type)
     return nil if information.blank? || information['inventory'].blank?
 
@@ -120,6 +138,15 @@ class SolarEdgeInstallation < ApplicationRecord
     return nil unless time
 
     DateTime.parse(time)
+  end
+
+  # SolarEdge store a maximum of one years of 15-min granularity data.
+  # So use a max of a years worth of data, or earliest date available
+  def earliest_available_data
+    [
+      first_telemetry_time&.to_date,
+      1.year.ago.to_date + 1.day
+    ].compact.max
   end
 
   # Always attempt to load solar_pv data if the local meter is active, otherwise only

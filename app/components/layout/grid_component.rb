@@ -13,6 +13,7 @@ module Layout
       type(:feature_card, Cards::FeatureComponent),
       type(:testimonial_card, Cards::TestimonialComponent),
       type(:statement_card, Cards::StatementComponent),
+      type(:task_card, Cards::Task),
       type(:card, CardComponent),
       type(:header, Elements::HeaderComponent),
       cell: { renders: ->(**kwargs, &block) { cell(**kwargs) { capture(&block) } }, as: :cell }
