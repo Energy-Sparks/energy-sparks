@@ -191,6 +191,20 @@ shared_examples 'a long term advice page' do
         end
       end
 
+      shared_examples 'it contains the benchmark comparison table' do
+        it_behaves_like 'it contains the expected data table', sortable: false do
+          let(:table_id) { '#long-term-benchmark-comparison-table' }
+          let(:expected_header) do
+            [['', 'Annual usage (kWh)', 'Annual co2 (kg/CO2)', 'Annual cost (£)', 'Estimated saving (£)']]
+          end
+          let(:expected_rows) do
+            [['Your school', '175,000', fuel_type == :electricity ? '28,500' : '31,900', '£17,500', '-'],
+             ['Well managed', *well_managed_figures],
+             ['Exemplar', *exemplar_figures]]
+          end
+        end
+      end
+
       shared_examples 'the analysis tab' do |recent:, comparison:, high:, longterm_chart:, limited_data_charts:|
         def expect_content(should_have, content)
           should_have ? (expect(page).to have_text(content)) : (expect(page).to have_no_text(content))
