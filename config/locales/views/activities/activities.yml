@@ -36,6 +36,11 @@ en:
     index:
       activities_and_actions: Activities and actions
       choose_type: What are you looking for?
+      country:
+        england: England
+        scotland: Scotland
+        title: Our school is in…
+        wales: Wales
       intro_html: Choose from <strong>%{activities}</strong> educational activities and <strong>%{actions}</strong> school actions to save energy, save money, tackle climate change and earn points for your school
       page_title: Activities and actions
       task_types:

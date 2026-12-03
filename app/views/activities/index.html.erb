@@ -4,7 +4,7 @@
 <%= content_for :header do %>
   <div class="pb-2">
     <h1 class="mb-1"><%= t('activities.index.title') %></h1>
-    <p class="text-muted mb-0">
+    <p class="mb-0">
       <%= t('activities.index.intro_html',
             activities: ActivityType.active_and_not_custom.count,
             actions: InterventionType.active_and_not_custom.count) %>.
@@ -12,7 +12,7 @@
   </div>
 <% end %>
 
-  <h2 class="h4 my-2"><%= t('activities.index.choose_type') %></h2>
+  <h4 class="my-2"><%= t('activities.index.choose_type') %></h4>
 
   <%= render Layout::GridComponent.new(cols: 2, classes: 'pb-3', cell_classes: 'mb-3 mb-lg-0') do |grid| %>
     <% grid.with_cell do %>
@@ -20,7 +20,7 @@
             title: t('activities.index.task_types.activity.title'),
             description: t('activities.index.task_types.activity.description'),
             icon: 'book-open',
-            url: activities_path(task_type: 'activity', sort: @sort),
+            url: activities_filter_path(task_type: 'activity'),
             selected: @task_type == 'activity'
           ) %>
     <% end %>
@@ -30,9 +30,27 @@
             title: t('activities.index.task_types.action.title'),
             description: t('activities.index.task_types.action.description'),
             icon: 'school',
-            url: activities_path(task_type: 'action', sort: @sort),
+            url: activities_filter_path(task_type: 'action'),
             selected: @task_type == 'action'
           ) %>
+    <% end %>
+  <% end %>
+
+  <% if @task_type == 'activity' %>
+    <h4 class="my-2"><%= t('activities.index.country.title') %></h4>
+
+    <%= render Layout::GridComponent.new(cols: 3, classes: 'pb-3', cell_classes: 'mb-3 mb-lg-0') do |grid| %>
+      <% ActivitiesController::COUNTRIES.each do |country| %>
+        <% grid.with_cell do %>
+          <%= render Forms::FilterButton.new(
+                title: t("activities.index.country.#{country}"),
+                description: '',
+                icon_text: country_flag(country),
+                url: activities_filter_path(country:),
+                selected: @country == country
+              ) %>
+        <% end %>
+      <% end %>
     <% end %>
   <% end %>
 
@@ -48,6 +66,7 @@
                   local: true,
                   class: 'd-flex align-items-center gap-2' do |form| %>
       <%= form.hidden_field :task_type, value: @task_type %>
+      <%= form.hidden_field :country, value: @country %>
       <%= form.label :sort, 'Sort by', class: 'form-label mb-0 text-nowrap' %>
       <%= form.select :sort,
                       options_for_select([['A–Z', 'name_asc'], ['Z–A', 'name_desc'],
@@ -67,6 +86,6 @@
         component_classes: 'h-100'
       ) do |grid| %>
     <% @tasks.each do |task| %>
-      <%= grid.with_task_card(task: task, show_summary: false) %>
+      <%= grid.with_task_card(task: task, country: @country, show_summary: false) %>
     <% end %>
   <% end %>

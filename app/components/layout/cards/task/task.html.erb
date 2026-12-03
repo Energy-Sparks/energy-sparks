@@ -20,16 +20,15 @@
   <%= tag.div(class: 'card-body bg-light rounded-bottom-3 flex-grow-1 d-flex flex-column') do %>
     <% if primary_tags.any? || secondary_tags.any? %>
       <div class="d-flex flex-wrap gap-1 pb-1">
-        <% primary_tags.each do |label, tooltip| %>
-          <%= render Elements::BadgeComponent.new(label, classes: 'primary', tooltip: tooltip) %>
+        <% primary_tags.each do |label| %>
+          <%= render Elements::BadgeComponent.new(label, classes: 'primary') %>
         <% end %>
         <%# may render these somewhere else later (or differenty), so keeping seperate %>
         <%# also considering displaying them as a range e.g. KS1 - KS4 to reduce clutter %>
-        <% secondary_tags.each do |label, tooltip| %>
+        <% secondary_tags.each do |label| %>
           <%= render Elements::BadgeComponent.new(
                 label,
-                classes: 'stage bg-white border text-dark',
-                tooltip: tooltip
+                classes: 'stage bg-white border text-dark'
               ) %>
         <% end %>
       </div>

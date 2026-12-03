@@ -167,6 +167,16 @@ module ApplicationHelper
     content_tag(:i, nil, **kwargs)
   end
 
+  # Font Awesome has no England, Wales or Scotland flags, so use emoji for the
+  # country filters
+  def country_flag(country)
+    {
+      'england' => '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
+      'scotland' => '🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+      'wales' => '🏴󠁧󠁢󠁷󠁬󠁳󠁿'
+    }[country.to_s]
+  end
+
   def fa_icon(icon_type, **)
     icon('fas', icon_type, **)
   end

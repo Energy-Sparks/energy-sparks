@@ -31,6 +31,12 @@ cy:
       record_activity: Cofnodi gweithgaredd
       update_activity: Diweddaru gweithgaredd
       when_did_you_complete_this_activity: Pryd wnaethoch chi gwblhau'r gweithgaredd hwn?
+    index:
+      country:
+        england: Lloegr
+        scotland: Yr Alban
+        title: Mae ein hysgol yn…
+        wales: Cymru
     new:
       page_title: Cofnodi gweithgaredd
       record_a_new_activity: Cofnodi gweithgaredd arbed ynni newydd ar gyfer eich ysgol

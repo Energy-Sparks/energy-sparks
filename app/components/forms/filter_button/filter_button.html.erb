@@ -1,8 +1,12 @@
 <%= link_to url, class: classes do %>
   <div class="card-body d-flex align-items-start gap-3">
-    <%= render Elements::IconComponent.new(name: icon, size: 'f1',
-                                           classes: class_names(selected? ? 'text-success' : 'text-muted',
-                                                                'align-self-center')) %>
+    <% if icon_text %>
+      <span class="forms-filter-button-icon-text" aria-hidden="true"><%= icon_text %></span>
+    <% else %>
+      <%= render Elements::IconComponent.new(name: icon, size: 'f1',
+                                             classes: class_names(selected? ? 'text-success' : 'text-muted',
+                                                                  'align-self-center')) %>
+    <% end %>
 
     <div class="flex-grow-1">
       <h3 class="h5 mb-1"><%= title %></h3>

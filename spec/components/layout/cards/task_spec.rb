@@ -93,12 +93,10 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
 
     it 'shows the learning stage' do
       expect(page).to have_css('.badge', text: learning_stage.abbreviation)
-      expect(page).to have_css("[title='#{learning_stage.name}']")
     end
 
     it 'shows the subject area' do
       expect(page).to have_css('.badge', text: subject_area.name)
-      expect(page).to have_css("[title='#{I18n.t('activity_types.subject_area_label.england')}']")
     end
   end
 
@@ -176,14 +174,6 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
 
     it 'shows the learning stage abbreviation' do
       expect(page).to have_css('.badge', text: learning_stage.abbreviation)
-    end
-
-    it 'has the learning stage tooltip' do
-      expect(page).to have_css("[title='#{learning_stage.name}']")
-    end
-
-    it 'has the curriculum area tooltip' do
-      expect(page).to have_css("[title='Curriculum area']")
     end
 
     it 'does not show learning stages for other countries' do

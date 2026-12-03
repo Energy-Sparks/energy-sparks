@@ -44,9 +44,9 @@ module Layout
 
       def primary_tags
         @primary_tags ||= if activity_type?
-                            subject_areas.map { |area| [area.name, subject_area_tooltip] }
+                            subject_areas.map(&:name)
                           else
-                            [[task.category.name, t('common.category')]]
+                            [task.category.name]
                           end
       end
 
@@ -69,14 +69,12 @@ module Layout
       end
 
       def learning_stage_tag_labels
-        learning_stages.map { |stage| [stage.abbreviation, stage.name] }
+        learning_stages.map(&:abbreviation)
       end
 
       def durations
         @durations ||= task.durations.sort_by(&:name)
       end
-
-      def subject_area_tooltip = t("activity_types.subject_area_label.#{country}")
 
       def duration_label = durations.one? ? durations.first.name : t('activity_types.duration_various')
 

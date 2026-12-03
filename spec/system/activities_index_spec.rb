@@ -17,8 +17,8 @@ describe 'activities index' do
     end
 
     it 'shows the task type filters' do
-      expect(page).to have_link(href: activities_path(task_type: 'activity', sort: 'name_asc'))
-      expect(page).to have_link(href: activities_path(task_type: 'action', sort: 'name_asc'))
+      expect(page).to have_link(href: activities_path(task_type: 'activity', sort: 'name_asc', country: 'england'))
+      expect(page).to have_link(href: activities_path(task_type: 'action', sort: 'name_asc', country: 'england'))
       expect(page).to have_text('Educational activities')
       expect(page).to have_text('School actions')
     end

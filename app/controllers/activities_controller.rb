@@ -2,6 +2,7 @@
 
 class ActivitiesController < ApplicationController
   SORTS = %w[name_asc name_desc score_desc score_asc].freeze
+  COUNTRIES = Enums::Country::ENUM_COUNTRY.keys.map(&:to_s).freeze
 
   before_action :enable_bootstrap5
   before_action :enable_feature
@@ -12,10 +13,28 @@ class ActivitiesController < ApplicationController
   def index
     @task_type = params[:task_type] == 'action' ? 'action' : 'activity'
     @sort = SORTS.include?(params[:sort]) ? params[:sort] : 'name_asc'
+    @country = selected_country
     @tasks = sorted_tasks
   end
 
   private
+
+  def selected_country
+    candidates = [
+      params[:country],
+      current_user_school&.country,
+      current_user_default_school_group&.default_country,
+      ('wales' if I18n.locale == :cy)
+    ]
+    candidates.map(&:to_s).find { |country| COUNTRIES.include?(country) } || 'england'
+  end
+
+  # Keeps task type, sort and country in the URL so a filter choice is not lost
+  # when switching between activities and actions.
+  def activities_filter_path(**overrides)
+    activities_path(task_type: @task_type, sort: @sort, country: @country, **overrides)
+  end
+  helper_method :activities_filter_path
 
   def sorted_tasks
     tasks = @task_type == 'action' ? InterventionType.active_and_not_custom : ActivityType.active_and_not_custom

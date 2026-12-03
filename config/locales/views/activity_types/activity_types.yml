@@ -22,8 +22,4 @@ en:
         other: "%{count} results found"
         zero: No results found
       title: Find pupil activities
-    subject_area_label:
-      england: Subject
-      scotland: Curriculum area
-      wales: Area of Learning and Experience
     subjects: Subjects

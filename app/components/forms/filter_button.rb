@@ -2,13 +2,14 @@
 
 module Forms
   class FilterButton < ApplicationComponent
-    attr_reader :title, :description, :icon, :url
+    attr_reader :title, :description, :icon, :icon_text, :url
 
-    def initialize(title:, description:, icon:, url:, selected: false, **_kwargs) # rubocop:disable Metrics/ParameterLists
+    def initialize(title:, description:, url:, icon: nil, icon_text: nil, selected: false, **_kwargs) # rubocop:disable Metrics/ParameterLists
       super
       @title = title
       @description = description
       @icon = icon
+      @icon_text = icon_text
       @url = url
       @selected = selected
 

@@ -11,3 +11,13 @@
     background-color: $teal-pale;
   }
 }
+
+.forms-filter-button-icon-text {
+  // Match the box Font Awesome gives its icon (48px glyph, 1.125em wide,
+  // line-height 1, centred in the flex row) so the flag occupies the same slot
+  display: inline-block;
+  align-self: center;
+  width: 1.125em;
+  font-size: $f1;
+  line-height: 1;
+}
