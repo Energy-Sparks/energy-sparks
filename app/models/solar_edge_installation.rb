@@ -92,6 +92,24 @@ class SolarEdgeInstallation < ApplicationRecord
     consent_granted_at.present?
   end
 
+  def site_name
+    return nil if information.blank?
+
+    information.dig('site_details', 'name')
+  end
+
+  def site_postcode
+    return nil if information.blank?
+
+    information.dig('site_details', 'location', 'zip')
+  end
+
+  def postcode_mismatch?
+    return false unless site_postcode
+
+    site_postcode != school.postcode
+  end
+
   def cached_meter_metadata(meter_type)
     return nil if information.blank? || information['inventory'].blank?
 
