@@ -22,6 +22,9 @@ module Schools
     end
 
     def new
+      @activity = @school.activities.new
+      authorize! :create, @activity
+
       return if params[:activity_type_id].blank?
 
       @activity.activity_type = ActivityType.find(params.expect(:activity_type_id))
@@ -31,6 +34,9 @@ module Schools
     def edit; end
 
     def create
+      @activity = @school.activities.new(activity_params)
+      authorize! :create, @activity
+
       if Tasks::Recorder.new(@activity, current_user).process
         redirect_to completed_school_activity_path(@school, @activity)
       else
