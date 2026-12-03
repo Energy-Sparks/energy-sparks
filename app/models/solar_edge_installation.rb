@@ -122,6 +122,15 @@ class SolarEdgeInstallation < ApplicationRecord
     DateTime.parse(time)
   end
 
+  # SolarEdge store a maximum of one years of 15-min granularity data.
+  # So use a max of a years worth of data, or earliest date available
+  def earliest_available_data
+    [
+      first_telemetry_time&.to_date,
+      1.year.ago.to_date + 1.day
+    ].compact.max
+  end
+
   # Always attempt to load solar_pv data if the local meter is active, otherwise only
   # load the import/export meters if the meters are active in both SolarEdge and in
   # EnergySparks

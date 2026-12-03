@@ -105,7 +105,12 @@ describe Solar::SolarEdgeService do
 
       it 'schedules loading job' do
         service.setup_meters
-        expect(Solar::SolarEdgeLoaderJob).to have_been_enqueued
+        expect(Solar::SolarEdgeLoaderJob).to have_been_enqueued.with(
+          installation:,
+          notify_email: 'operations@energysparks.uk',
+          start_date: installation.earliest_available_data,
+          end_date: installation.earliest_available_data + 7.days
+        )
       end
     end
   end
