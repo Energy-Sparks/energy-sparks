@@ -1,14 +1,11 @@
 <% cache_unless current_user&.admin?, I18n.locale, expires_in: 1.hour do %>
-  <% content_for :page_title, t('team.background.title') %>
-
+  <% content_for :page_title, t('team.our_team.title') %>
+  <% content_for :header do %>
+    <%= render Layout::Cards::PageHeaderComponent.new(title: t('team.our_team.title'),
+                                                      subtitle: t('team.background.content')) %>
+  <% end %>
   <div class="application container">
-
-    <h1 id="background"><%= t('team.background.title') %></h1>
-    <p><%= t('team.background.content') %>.</p>
-
-    <h1 id="team"><%= t('team.our_team.title') %></h1>
     <h2><%= t('team.our_team.staff') %></h2>
-
     <% @staff.each do |team_member| %>
       <%= render 'team_member', team_member: team_member %>
     <% end %>
