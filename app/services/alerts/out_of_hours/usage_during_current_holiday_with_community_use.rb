@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module Alerts
+module Alerts::OutOfHours # rubocop:todo Style/ClassAndModuleChildren -- avoid indentation change so shows as move
   module UsageDuringCurrentHolidayWithCommunityUse
     TEMPLATE_VARIABLES = UsageDuringCurrentHolidayBase::TEMPLATE_VARIABLES.merge(
       community_usage_to_date_kwh: {
