@@ -21,7 +21,6 @@ namespace :users do
         next unless user
 
         user.update!(email: new_email)
-        user.contacts.find_each { |contact| contact.update!(email_address: new_email) }
         changes[email] = new_email
       end
     end
