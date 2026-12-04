@@ -915,6 +915,7 @@ describe User do
           member = ActiveSupport::OrderedOptions.new
           member.email = email
           member.status = 'subscribed'
+          allow(double).to receive(:update_contact).and_return(member)
         end
 
         it 'updates mailchimp' do
