@@ -11,7 +11,7 @@
   </div>
   <div class="row">
     <div class="col-md-12 pb-6">
-      <%= t('support_us.content_html', school_count: School.active.count) %>
+      <%= t('support_us.content_html', school_count: number_with_delimiter(School.active.count)) %>
       <p><%= link_to t('support_us.our_existing_funders_and_partners'), funders_path %></p>
       <div class="row bg-light-blue p-5 justify-content-center">
         <div class="testimonial col-10">
