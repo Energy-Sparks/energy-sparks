@@ -374,6 +374,9 @@ class Ability
 
     common_school_admin_permissions(user, school_scope, related_school_scope)
 
+    # Allow them to record activities and actions for their school and any school in their cluster
+    can :manage, [Activity, Observation], school_id: user.school_admin_schools.ids
+
     # Calendars and CalendarEvents aren't associated with schools or groups, so check whether linked to the
     # school
     can %i[show update], Calendar, id: user.school.try(:calendar_id)

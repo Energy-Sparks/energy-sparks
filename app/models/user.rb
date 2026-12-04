@@ -232,6 +232,11 @@ class User < ApplicationRecord
     cluster_schools.visible.by_name.excluding(school)
   end
 
+  def school_admin_schools
+    # cluster_schools doesn't always include the user's school
+    School.visible.where(id: cluster_schools.ids | [school_id])
+  end
+
   def add_cluster_school(school)
     cluster_schools << school unless cluster_schools.include?(school)
     touch_mailchimp_timestamp!
@@ -266,6 +271,8 @@ class User < ApplicationRecord
       school_group.assigned_schools.active.by_name.accessible_by(current_ability, permission)
     elsif school_group
       school_group.assigned_schools.visible.by_name
+    elsif school_admin? && school_admin_schools.any?
+      school_admin_schools.by_name
     else
       [school].compact
     end
