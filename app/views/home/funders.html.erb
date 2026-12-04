@@ -1,8 +1,10 @@
 <% cache_unless current_user&.admin?, I18n.locale, expires_in: 1.hour do %>
   <% content_for :page_title, t('funders.title') %>
+  <% content_for :header do %>
+    <%= render Layout::Cards::PageHeaderComponent.new(title: t('funders.title')) %>
+  <% end %>
 
   <div class="application container">
-    <h1><%= t('funders.title') %></h1>
     <p><%= t('funders.intro_html', school_count: number_with_delimiter(@school_count)) %></p>
 
     <div class="row align-items-center">
