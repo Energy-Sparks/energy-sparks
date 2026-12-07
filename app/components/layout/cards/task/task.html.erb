@@ -1,0 +1,62 @@
+<%# i18n-tasks-use t('tasks.points.tooltip.action') %>
+<%# i18n-tasks-use t('tasks.points.tooltip.activity') %>
+<%= link_to helpers.url_for(task),
+            id: id,
+            class: class_names(classes, 'card border-0 h-100 d-flex flex-column text-decoration-none',
+                               'rounded-3 overflow-hidden', "task-#{task.public_type}") do %>
+  <div class="image position-relative">
+    <div class="ratio ratio-16x9">
+      <%= image %>
+    </div>
+    <% if recommended %>
+      <div class="position-absolute top-0 start-0 m-2 z-1">
+        <%= render Elements::BadgeComponent.new(
+              t('tasks.recommended'),
+              classes: 'bg-white text-dark border shadow-sm'
+            ) %>
+      </div>
+    <% end %>
+  </div>
+  <%= tag.div(class: 'card-body bg-light rounded-bottom-3 flex-grow-1 d-flex flex-column') do %>
+    <% if primary_tags.any? || secondary_tags.any? %>
+      <div class="d-flex flex-wrap gap-1 pb-1">
+        <% primary_tags.each do |label, tooltip| %>
+          <%= render Elements::BadgeComponent.new(label, classes: 'primary', tooltip: tooltip) %>
+        <% end %>
+        <%# may render these somewhere else later (or differenty), so keeping seperate %>
+        <%# also considering displaying them as a range e.g. KS1 - KS4 to reduce clutter %>
+        <% secondary_tags.each do |label, tooltip| %>
+          <%= render Elements::BadgeComponent.new(
+                label,
+                classes: 'stage bg-white border text-dark',
+                tooltip: tooltip
+              ) %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <%= header %>
+    <%= summary if summary %>
+
+    <div class="footer <%= activity_type? ? 'border-warning-subtle' : 'border-info-subtle' %>
+                d-flex justify-content-between align-items-center gap-2 border-top pt-3 mt-auto">
+      <% if activity_type? && durations.any? %>
+        <%= render Elements::TooltipComponent.new(
+              duration_tooltip,
+              classes: 'text-muted f8 d-flex align-items-center gap-2'
+            ) do %>
+          <%= render Elements::IconComponent.new(name: 'clock', icon_set: 'far', size: 'f8') %>
+          <%= duration_label %>
+        <% end %>
+      <% end %>
+
+      <%= render Elements::TooltipComponent.new(
+            t("tasks.points.tooltip.#{task.public_type}", count: task.score),
+            classes: 'text-muted f8 d-flex align-items-center gap-2 ms-auto'
+          ) do %>
+          <%= render Elements::IconComponent.new(name: 'pen-to-square', size: 'f8') %>
+          <%= t('nav.points', count: task.score) %>
+        <% end %>
+    </div>
+  <% end %>
+<% end %>

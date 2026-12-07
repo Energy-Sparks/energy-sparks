@@ -2,7 +2,7 @@
 
 source 'https://rubygems.org'
 
-ruby '~> 3.4.8'
+ruby '~> 3.4.13'
 
 gem 'rails', '~> 8.1.4'
 
@@ -79,6 +79,7 @@ gem 'bootstrap', '~> 5.3'
 gem 'cocoon' # nested forms
 gem 'simple_form'
 gem 'sortablejs-rails'
+gem 'tom-select-rails', '~> 2.5'
 gem 'view_component'
 
 # JS Templating
@@ -115,7 +116,7 @@ gem 'roo', git: 'https://github.com/Energy-Sparks/roo.git', branch: 'bug-fix-bra
 gem 'roo-xls'
 
 # Feature flags
-gem 'flipper-active_record', '~> 1.4'
+gem 'flipper-active_record', '~> 1.5'
 gem 'flipper-active_support_cache_store'
 gem 'flipper-ui', '~> 1.4'
 
