@@ -94,6 +94,7 @@ cy:
     feature:
       description: Mae'r dudalen hon yn rhestru ein holl sesiynau hyfforddi sydd i ddod. Dilynwch y dolenni i’n tudalen Eventbrite i archebu eich tocynnau.
       title: Hyfforddiant
+    free: Am ddim
     intro: Mae'r dudalen hon yn rhestru ein holl sesiynau hyfforddi sydd i ddod. Dilynwch y dolenni i’n tudalen Eventbrite i archebu eich tocynnau.
     no_events:
       description: Mae digwyddiadau newydd yn cael eu hychwanegu'n rheolaidd, felly gwiriwch eto cyn bo hir

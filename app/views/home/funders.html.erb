@@ -3,7 +3,7 @@
 
   <div class="application container">
     <h1><%= t('funders.title') %></h1>
-    <p><%= t('funders.intro_html', school_count: @school_count) %></p>
+    <p><%= t('funders.intro_html', school_count: number_with_delimiter(@school_count)) %></p>
 
     <div class="row align-items-center">
       <% @partners.each do |partner| %>

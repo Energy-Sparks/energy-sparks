@@ -95,6 +95,7 @@ en:
     feature:
       description: This page lists all of our upcoming training sessions. Follow the links to our Eventbrite page to book your tickets.
       title: Training
+    free: Free
     intro: This page lists all of our upcoming training sessions. Follow the links to our Eventbrite page to book your tickets.
     no_events:
       description: New events are added regularly, so please check again soon
