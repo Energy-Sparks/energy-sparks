@@ -12,19 +12,19 @@
       <tbody>
         <tr>
           <td><%= t('school_statistics.onboarding') %></td>
-          <td class="text-right"><%= report.onboarding_status[:onboarding] %></td>
+          <td class="text-right"><%= number_with_delimiter(report.onboarding_status[:onboarding]) %></td>
         </tr>
         <tr>
           <td><%= t('school_statistics.active') %></td>
-          <td class="text-right"><%= report.onboarding_status[:active] %></td>
+          <td class="text-right"><%= number_with_delimiter(report.onboarding_status[:active]) %></td>
         </tr>
         <tr>
           <td><%= t('school_statistics.active_and_enabled') %></td>
-          <td class="text-right"><%= report.onboarding_status[:active_and_enabled] %></td>
+          <td class="text-right"><%= number_with_delimiter(report.onboarding_status[:active_and_enabled]) %></td>
         </tr>
         <tr>
           <td><strong><%= t('school_statistics.total') %></strong></td>
-          <td class="text-right"><%= report.onboarding_status[:total] %></td>
+          <td class="text-right"><%= number_with_delimiter(report.onboarding_status[:total]) %></td>
         </tr>
       </tbody>
     </table>

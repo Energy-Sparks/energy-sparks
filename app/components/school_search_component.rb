@@ -116,7 +116,7 @@ class SchoolSearchComponent < ApplicationComponent
   end
 
   def schools_count
-    @schools.count
+    number_with_delimiter(@schools.count)
   end
 
   private
