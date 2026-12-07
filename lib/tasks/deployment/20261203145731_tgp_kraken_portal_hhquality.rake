@@ -27,8 +27,7 @@ namespace :after_party do # rubocop:disable Metrics/BlockLength
         header_example: (['Organisation Name', 'Account Number', 'MPxN', 'Date', 'Unit', 'Reading Direction',
                           'Total Consumption'] + reading_fields.zip(reading_status_fields).flatten).join(','),
         reading_fields: reading_fields,
-        reading_status_fields: reading_status_fields,
-        estimate_flags: %w[E]
+        reading_status_fields: reading_status_fields
       )
     # Update task as completed.  If you remove the line below, the task will
     # run with every deploy (or every time you call after_party:run).
