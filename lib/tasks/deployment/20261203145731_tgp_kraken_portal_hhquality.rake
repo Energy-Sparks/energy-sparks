@@ -14,6 +14,7 @@ namespace :after_party do # rubocop:disable Metrics/BlockLength
       '18:00 - 18:30', '18:30 - 19:00', '19:00 - 19:30', '19:30 - 20:00', '20:00 - 20:30', '20:30 - 21:00',
       '21:00 - 21:30', '21:30 - 22:00', '22:00 - 22:30', '22:30 - 23:00', '23:00 - 23:30', '23:30 - 00:00'
     ]
+    reading_status_fields = reading_fields.map { |field| "QualityInd_#{field}" }
     AmrDataFeedConfig
       .find_or_initialize_by(identifier: 'tgp-kraken-portal-hhquality')
       .update!(
@@ -24,9 +25,10 @@ namespace :after_party do # rubocop:disable Metrics/BlockLength
         reading_date_field: 'Date',
         date_format: '%d/%m/%Y',
         header_example: (['Organisation Name', 'Account Number', 'MPxN', 'Date', 'Unit', 'Reading Direction',
-                          'Total Consumption'] + reading_fields.flat_map { |field| [field, "QualityInd_#{field}"] })
-                        .join(','),
-        reading_fields: reading_fields
+                          'Total Consumption'] + reading_fields.zip(reading_status_fields).flatten).join(','),
+        reading_fields: reading_fields,
+        reading_status_fields: reading_status_fields,
+        estimate_flags: %w[E]
       )
     # Update task as completed.  If you remove the line below, the task will
     # run with every deploy (or every time you call after_party:run).
