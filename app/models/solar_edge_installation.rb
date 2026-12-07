@@ -46,6 +46,8 @@ class SolarEdgeInstallation < ApplicationRecord
   validates :site_owner_email, allow_blank: true, format: { with: URI::MailTo::EMAIL_REGEXP }
 
   scope :active, -> { where(active: true) }
+  scope :consented, -> { where.not(consent_granted_at: nil) }
+  scope :for_active_schools, -> { joins(:school).merge(School.active) }
 
   SOLAR_EDGE_METER_TYPE_MAP = {
     'Production' => :solar_pv,
@@ -90,6 +92,24 @@ class SolarEdgeInstallation < ApplicationRecord
     consent_granted_at.present?
   end
 
+  def site_name
+    return nil if information.blank?
+
+    information.dig('site_details', 'name')
+  end
+
+  def site_postcode
+    return nil if information.blank?
+
+    information.dig('site_details', 'location', 'zip')
+  end
+
+  def postcode_mismatch?
+    return false unless site_postcode
+
+    site_postcode != school.postcode
+  end
+
   def cached_meter_metadata(meter_type)
     return nil if information.blank? || information['inventory'].blank?
 
@@ -120,6 +140,15 @@ class SolarEdgeInstallation < ApplicationRecord
     DateTime.parse(time)
   end
 
+  # SolarEdge store a maximum of one years of 15-min granularity data.
+  # So use a max of a years worth of data, or earliest date available
+  def earliest_available_data
+    [
+      first_telemetry_time&.to_date,
+      1.year.ago.to_date + 1.day
+    ].compact.max
+  end
+
   # Always attempt to load solar_pv data if the local meter is active, otherwise only
   # load the import/export meters if the meters are active in both SolarEdge and in
   # EnergySparks
@@ -134,7 +163,7 @@ class SolarEdgeInstallation < ApplicationRecord
 
   # We expire tokens early to account for clock skew and request timing.
   def access_token_expired?
-    access_token_expires_at.nil? || 5.seconds.from_now.utc >= access_token_expires_at
+    access_token_expires_at.nil? || 60.seconds.from_now.utc >= access_token_expires_at
   end
 
   def site_api!
@@ -162,6 +191,13 @@ class SolarEdgeInstallation < ApplicationRecord
         raise
       end
     end
+  end
+
+  def credit_estimate
+    return 0 unless active && consented?
+    return 2 unless monitoring_active?
+
+    2 + (2 * meters.active.count)
   end
 
   private

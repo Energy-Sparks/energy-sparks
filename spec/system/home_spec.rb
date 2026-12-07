@@ -19,7 +19,7 @@ RSpec.describe 'home' do
         visit root_path
       end
 
-      it 'renders all the components' do
+      it 'renders all the components', :aggregate_failures do
         expect(page).to have_css('#hero')
         expect(page).to have_css('#stats-header')
         expect(page).to have_css('#stats')
@@ -183,7 +183,7 @@ RSpec.describe 'home' do
       end
     end
 
-    it 'renders all the components' do
+    it 'renders all the components', :aggregate_failures do
       expect(page).to have_css('#hero')
       expect(page).to have_css('#features')
       expect(page).to have_css('#looking-for-info')
@@ -206,7 +206,9 @@ RSpec.describe 'home' do
   describe 'Training page' do
     context without_feature: :new_training_page do
       let(:sold_out) { OpenStruct.new(date: DateTime.tomorrow, name: 'Event 1', url: 'http://hello', sold_out?: true) }
-      let(:spaces_available) { OpenStruct.new(date: DateTime.now + 10.days, name: 'Event 2', url: 'http://hello2', sold_out?: false) }
+      let(:spaces_available) do
+        OpenStruct.new(date: DateTime.now + 10.days, name: 'Event 2', url: 'http://hello2', sold_out?: false)
+      end
       let(:list_events) { double('list_events') }
 
       before do
@@ -260,21 +262,26 @@ RSpec.describe 'home' do
         it { expect(page).to have_text('Training') }
 
         it {
-          expect(page).to have_text('This page lists all of our upcoming training sessions. Follow the links to our Eventbrite page to book your tickets.')
+          expect(page).to have_text('This page lists all of our upcoming training sessions. Follow the links to our ' \
+                                    'Eventbrite page to book your tickets.')
         }
 
-        it 'has available event' do
+        it 'has available event', :aggregate_failures do
           expect(available).to have_css("img[src*='https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F113596237%2F481005514167%2F1%2Foriginal.20201005-092822?h=200&w=450&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C161%2C1086%2C543&s=1279466ca350155300d6b315d128f3d9']")
           expect(available).to have_text('Energy Sparks induction session')
-          expect(available).to have_text('An online induction to help you get started reducing energy consumption with Energy Sparks.')
+          expect(available).to have_text('An online induction to help you get started reducing energy consumption ' \
+                                         'with Energy Sparks.')
+          expect(available).to have_text('Free')
           expect(available).to have_text('Spaces available')
           expect(available).to have_link('Sign up', href: 'https://www.eventbrite.co.uk/e/energy-sparks-induction-session-tickets-138294742297')
         end
 
-        it 'has sold out event' do
+        it 'has sold out event', :aggregate_failures do
           expect(sold_out).to have_css("img[src*='https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F113596237%2F481005514167%2F1%2Foriginal.20201005-092822?h=200&w=450&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C161%2C1086%2C543&s=1279466ca350155300d6b315d128f3d9']")
           expect(sold_out).to have_text('Another Energy Sparks induction session')
-          expect(sold_out).to have_text('Another online induction to help you get started reducing energy consumption with Energy Sparks.')
+          expect(sold_out).to have_text('Another online induction to help you get started reducing energy ' \
+                                        'consumption with Energy Sparks.')
+          expect(sold_out).to have_no_text('Free')
           expect(sold_out).to have_text('Sold out')
           expect(sold_out).to have_link('More information', href: 'https://www.eventbrite.co.uk/e/energy-sparks-induction-session-tickets-141010286563')
         end
@@ -302,7 +309,7 @@ RSpec.describe 'home' do
     end
 
     context with_feature: :new_newsletters_page do
-      let(:user) {}
+      let(:user) { nil }
 
       before do
         create(:newsletter)
@@ -354,7 +361,7 @@ RSpec.describe 'home' do
     it { expect(page).to have_text('School Statistics') }
   end
 
-  context 'school admin user' do
+  context 'when school admin user' do
     let(:school)       { create(:school, :with_school_group, name: 'Oldfield Park Infants') }
     let(:school_admin) { create(:school_admin, school: school) }
 

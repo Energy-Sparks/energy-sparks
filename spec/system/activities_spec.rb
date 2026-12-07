@@ -3,15 +3,13 @@
 require 'rails_helper'
 
 describe 'viewing and recording activities' do
+  subject! { Subject.create(name: 'Science and Technology') }
+
   let!(:activity_category) { create(:activity_category) }
   let!(:audit) {}
-
-  let!(:subject)  { Subject.create(name: 'Science and Technology') }
-  let!(:ks1)      { KeyStage.create(name: 'KS1') }
-
+  let!(:ks1) { KeyStage.create(name: 'KS1') }
   let(:activity_data_driven)    { true }
   let(:school_data_enabled)     { true }
-
   let(:activity_type_name) { 'Exciting activity' }
   let(:activity_description) { "It's An #{activity_type_name}" }
   let!(:activity_type) do
@@ -19,7 +17,6 @@ describe 'viewing and recording activities' do
                            key_stages: [ks1], subjects: [subject], data_driven: activity_data_driven, score: 25)
   end
   let!(:programme) {}
-
   let(:calendar) { create(:calendar, :with_previous_and_next_academic_years) }
   let!(:scoreboard) { create(:scoreboard, academic_year_calendar: calendar) }
   let(:school) { create_active_school(data_enabled: school_data_enabled, scoreboard:, template_calendar: calendar) }
@@ -460,6 +457,50 @@ describe 'viewing and recording activities' do
     let!(:other_school) { create(:school, :with_school_group, :with_project, group: group_user.school_group) }
 
     it_behaves_like 'a group user recording activities'
+  end
+
+  context 'as a school admin with cluster schools' do
+    let!(:other_school) { create_active_school(scoreboard:, template_calendar: calendar) }
+    let(:school_admin) { create(:school_admin, school:, cluster_schools: [other_school]) }
+
+    before do
+      sign_in(school_admin)
+      visit activity_type_path(activity_type)
+    end
+
+    context 'viewing an activity type' do
+      it 'shows prompt to select a school' do
+        expect(page).to have_text("Complete this activity on behalf of a school to score #{activity_type.score} points!")
+        expect(page).to have_button('Record this activity')
+      end
+
+      context 'when selecting a school' do
+        before do
+          select other_school.name, from: :school_id
+          click_on 'Record this activity'
+        end
+
+        it 'redirects to the new activity recording page for the selected school' do
+          expect(page).to have_text('Record a new energy saving activity for your school')
+          expect(page).to have_text(other_school.name)
+        end
+      end
+    end
+
+    context 'when recording an activity' do
+      before do
+        select other_school.name, from: :school_id
+        click_on 'Record this activity'
+        fill_in :activity_happened_on, with: Time.zone.today.strftime('%d/%m/%Y')
+        fill_in_trix with: 'description'
+      end
+
+      it 'records the activity for the selected cluster school' do
+        expect { click_on 'Record activity' }.to change(other_school.activities, :count).by(1)
+        expect(page).to have_text('Congratulations!')
+        expect(other_school.activities.most_recent.first.created_by).to eq(school_admin)
+      end
+    end
   end
 
   context 'as an admin' do
