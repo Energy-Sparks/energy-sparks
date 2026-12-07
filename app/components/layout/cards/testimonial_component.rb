@@ -11,7 +11,8 @@ module Layout
         Elements::TagComponent.new(:q, **merge_classes('', kwargs))
       end
       renders_one :name, ->(**kwargs) do
-        Elements::TagComponent.new(:span, **merge_classes('text-complement font-weight-bold', kwargs))
+        # font-weight-bold can be removed when BS5 is fully implemented as fw-bold is the equivalent BS5 class
+        Elements::TagComponent.new(:span, **merge_classes('text-complement font-weight-bold fw-bold', kwargs))
       end
       renders_one :role, ->(**kwargs) do
         Elements::TagComponent.new(:span, **merge_classes('text-complement', kwargs))
@@ -22,7 +23,8 @@ module Layout
       renders_one :case_study, ->(case_study = nil) do
         if case_study
           Elements::ButtonComponent.new(t('components.testimonial.read_case_study'),
-            case_study_download_path(case_study), style: :primary, classes: 'mb-1 mr-2')
+            # mr-2 can be removed when BS5 is fully implemented as me-2 is the equivalent BS5 class
+            case_study_download_path(case_study), style: :primary, classes: 'mb-1 mr-2 me-2')
         end
       end
 
