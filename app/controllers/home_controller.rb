@@ -9,6 +9,7 @@ class HomeController < ApplicationController
   before_action :set_blog_service, only: [:index, :show]
   before_action :set_impact_statement, only: [:index, :show]
   before_action :enable_bootstrap5, only: %i[contact funders support_us team]
+  layout 'basic', only: %i[contact funders team]
 
   def index
   end

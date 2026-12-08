@@ -6,13 +6,6 @@
         <%= render 'shared/page/flash' %>
       </section>
     <% end %>
-    <% if content_for?(:header) %>
-      <div class="container-fluid <%= @audience || :adult %> mb-4 py-2">
-        <div class="container">
-          <%= yield :header %>
-        </div>
-      </div>
-    <% end %>
     <%= yield %>
   </div>
 <% end %>
