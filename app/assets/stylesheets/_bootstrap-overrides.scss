@@ -29,6 +29,10 @@ $carousel-control-next-icon-bg: url("data:image/svg+xml,<svg xmlns='http://www.w
 $form-check-input-checked-bg-color: darken($teal-dark, 5%); // darkened slightly to match input accent color (base.scss)
 $table-bg: unset;
 $table-color: unset;
+$table-cell-padding-y: .75rem;
+$table-cell-padding-x: .75rem;
+$table-cell-padding-y-sm: .3rem;
+$table-cell-padding-x-sm: .3rem;
 
 // To match our BS4 badges. Leave out for now. Prefer new BS5 settings
 // $badge-padding-y: .25em; // BS5 default is .35em

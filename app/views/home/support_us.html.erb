@@ -1,28 +1,28 @@
 <% content_for :page_title, t('support_us.title') %>
+<div class="container-fluid adult mb-5 py-5">
+  <%= render Layout::GridComponent.new(
+        id: 'hero', cols: 2, classes: 'container', feature: true, cell_classes: 'my-auto'
+      ) do |grid| %>
+    <% grid.with_feature_card(size: :xl) do |feature| %>
+      <%= feature.with_header title: t('support_us.title') %>
+      <%= feature.with_description { t('support_us.subtitle') } %>
+    <% end %>
+    <%= grid.with_image src: 'support-us/support_us_1.jpg' %>
+  <% end %>
+</div>
 
 <div class="application container">
-  <div class="row">
-    <div>
-      <h1><%= t('support_us.title') %></h1>
-      <%= render 'two_column_image_deck',
-                 column_one: 'support-us/support_us_1.jpg',
-                 column_two: 'support-us/support_us_2.jpg' %>
-    </div>
-  </div>
   <div class="row">
     <div class="col-md-12 pb-6">
       <%= t('support_us.content_html', school_count: number_with_delimiter(School.active.count)) %>
       <p><%= link_to t('support_us.our_existing_funders_and_partners'), funders_path %></p>
-      <div class="row bg-light-blue p-5 justify-content-center">
-        <div class="testimonial col-10">
-          <blockquote class="quotes"><%= sanitize t('support_us.quote.text') %></blockquote>
-          <figcaption class="quote-by">
-            <strong><%= 'Dan McCallum' %></strong>
-            <p class="very-small"><%= t('support_us.quote.title') %></p>
-            <p class="very-small"><%= t('support_us.quote.location') %></p>
-          </figcaption>
-        </div>
-      </div>
+      <%= render Layout::Cards::TestimonialComponent.new(classes: 'p-4 rounded-xl mt-2 mb-2', theme: :light) do |card| %>
+        <%= card.with_image src: 'support-us/support_us_2.jpg' %>
+        <%= card.with_quote { t('support_us.quote.text') } %>
+        <%= card.with_name { 'Dan McCallum' } %>
+        <%= card.with_role { t('support_us.quote.title') } %>
+        <%= card.with_organisation { t('support_us.quote.location') } %>
+      <% end %>
     </div>
   </div>
 </div>
