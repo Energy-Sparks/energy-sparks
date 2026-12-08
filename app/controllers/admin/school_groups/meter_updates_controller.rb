@@ -22,7 +22,7 @@ module Admin
       end
 
       def bulk_update_meter_supplier
-        bulk_update('supplier', group_field: nil)
+        bulk_update('supplier')
       end
 
       def bulk_update_meter_admin_meter_status
@@ -35,7 +35,7 @@ module Admin
       def bulk_update(field, meter_field: "#{field}_id",
                       group_field: "default_#{field}_#{params[:meter_update_fuel_type]}_id")
         meters = @school_group.meters.where(meter_type: meter_types)
-        value = meter_update_params[meter_field]&.to_i
+        value = meter_update_params[meter_field].presence&.to_i
         count = meters.update_all(meter_field => value)
         @school_group.update(group_field => value) if group_field
         redirect_to(admin_school_group_meter_updates_path(@school_group),
