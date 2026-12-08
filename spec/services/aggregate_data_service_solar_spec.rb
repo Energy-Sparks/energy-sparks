@@ -72,6 +72,13 @@ describe AggregateDataServiceSolar do
         expect(processed_meters.first.meter_type).to eq(:electricity)
       end
 
+      it 'aligns the sub meter date ranges' do
+        sub_meters.each_value do |meter|
+          expect(meter.amr_data.start_date).to eq(electricity_meter.amr_data.start_date)
+          expect(meter.amr_data.end_date).to eq(electricity_meter.amr_data.end_date)
+        end
+      end
+
       it 'configures the electricity and production meters as sub meters' do
         sub_meters = processed_meters.first.sub_meters
         expect(sub_meters[:mains_consume]).to eq(electricity_meter)
@@ -82,6 +89,24 @@ describe AggregateDataServiceSolar do
         sub_meters = processed_meters.first.sub_meters
         expect(sub_meters[:self_consume]).not_to be_nil
         expect(sub_meters[:export].amr_data.values.map(&:one_day_kwh)).to eq(Array.new(8, 0))
+      end
+
+      context 'with lagging generation data' do
+        let(:solar_production_meter) do
+          amr_data = build(:amr_data,
+                           :with_date_range,
+                           start_date: Date.new(2025, 5, 21),
+                           end_date: Date.new(2025, 5, 23),
+                           kwh_data_x48: Array.new(48, 1))
+          build(:meter, meter_collection:, type: :solar_pv, amr_data:)
+        end
+
+        it 'aligns the sub meter date ranges, without extending the generation data' do
+          sub_meters.each_value do |meter|
+            expect(meter.amr_data.start_date).to eq(electricity_meter.amr_data.start_date)
+            expect(meter.amr_data.end_date).to eq(Date.new(2025, 5, 23))
+          end
+        end
       end
     end
 
@@ -105,8 +130,33 @@ describe AggregateDataServiceSolar do
         expect(sub_meters[:export]).to eq(solar_export_meter)
       end
 
+      it 'aligns the sub meter date ranges' do
+        sub_meters.each_value do |meter|
+          expect(meter.amr_data.start_date).to eq(electricity_meter.amr_data.start_date)
+          expect(meter.amr_data.end_date).to eq(electricity_meter.amr_data.end_date)
+        end
+      end
+
       it 'creates a new self consumption meter' do
         expect(sub_meters[:self_consume]).not_to be_nil
+      end
+
+      context 'with lagging generation data' do
+        let(:solar_production_meter) do
+          amr_data = build(:amr_data,
+                           :with_date_range,
+                           start_date: Date.new(2025, 5, 21),
+                           end_date: Date.new(2025, 5, 23),
+                           kwh_data_x48: Array.new(48, 4))
+          build(:meter, meter_collection:, type: :solar_pv, amr_data:)
+        end
+
+        it 'aligns the sub meter date ranges, without extending the generation data' do
+          sub_meters.each_value do |meter|
+            expect(meter.amr_data.start_date).to eq(electricity_meter.amr_data.start_date)
+            expect(meter.amr_data.end_date).to eq(Date.new(2025, 5, 23))
+          end
+        end
       end
 
       context 'with faulty zero production' do
