@@ -118,7 +118,7 @@ gem 'roo-xls'
 # Feature flags
 gem 'flipper-active_record', '~> 1.5'
 gem 'flipper-active_support_cache_store'
-gem 'flipper-ui', '~> 1.4'
+gem 'flipper-ui', '~> 1.5'
 
 group :development, :test do
   gem 'better_html'
