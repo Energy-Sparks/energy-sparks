@@ -1,10 +1,9 @@
 <% content_for :page_title, t('jobs.title') %>
-<div class="mb-4">
-  <% content_for :header do %>
-    <%= render Layout::Cards::PageHeaderComponent.new(title: t('jobs.title')) %>
-  <% end %>
-</div>
+<% content_for :header do %>
+  <%= render Layout::Cards::PageHeaderComponent.new(title: t('jobs.title')) %>
+<% end %>
 
+<div class="application container">
 <% if @jobs.any? %>
   <p><%= t('jobs.content_1') %>.</p>
   <p><%= t('jobs.content_2_html') %></p>
@@ -43,3 +42,4 @@
 <% else %>
   <p><%= t('jobs.none_available') %>.</p>
 <% end %>
+</div>
