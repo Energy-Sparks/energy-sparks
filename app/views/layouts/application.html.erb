@@ -3,7 +3,7 @@
 <%# Please no further sub layers after this though to keep things simple %>
 <%= content_for(:page) do %>
   <% if content_for?(:header) %>
-    <div class="container-fluid <%= @audience || :adult %> mb-4 pb-2">
+    <div class="container-fluid <%= @audience || :adult %> pb-2">
       <div class="container">
         <%= render 'shared/page/breadcrumbs_and_flash' %>
         <%= yield :header %>
