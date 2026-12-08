@@ -4,21 +4,19 @@
     <%= render Layout::Cards::PageHeaderComponent.new(title: t('funders.title')) %>
   <% end %>
 
-  <div class="application container">
-    <p><%= t('funders.intro_html', school_count: number_with_delimiter(@school_count)) %></p>
+  <p><%= t('funders.intro_html', school_count: number_with_delimiter(@school_count)) %></p>
 
-    <div class="row align-items-center">
-      <% @partners.each do |partner| %>
-        <div class="col-md-4 col-lg-3">
-          <div class="card border-0">
-            <div class="card-body">
-              <a href="<%= partner.url || '#' %>">
-                <%= image_tag partner.image, class: 'card-img-top' %>
-              </a>
-            </div>
+  <div class="row align-items-center">
+    <% @partners.each do |partner| %>
+      <div class="col-md-4 col-lg-3">
+        <div class="card border-0">
+          <div class="card-body">
+            <a href="<%= partner.url || '#' %>">
+              <%= image_tag partner.image, class: 'card-img-top' %>
+            </a>
           </div>
         </div>
-      <% end %>
-    </div>
+      </div>
+    <% end %>
   </div>
 <% end %>

@@ -4,20 +4,20 @@
     <%= render Layout::Cards::PageHeaderComponent.new(title: t('team.our_team.title'),
                                                       subtitle: t('team.background.content')) %>
   <% end %>
-  <div class="application container">
-    <h2><%= t('team.our_team.staff') %></h2>
-    <% @staff.each do |team_member| %>
-      <%= render 'team_member', team_member: team_member %>
-    <% end %>
 
-    <h2><%= t('team.our_team.consultants') %></h2>
-    <% @consultants.each do |team_member| %>
-      <%= render 'team_member', team_member: team_member %>
-    <% end %>
+  <h2><%= t('team.our_team.staff') %></h2>
+  <% @staff.each do |team_member| %>
+    <%= render 'team_member', team_member: team_member %>
+  <% end %>
 
-    <h2><%= t('team.our_team.trustees') %></h2>
-    <% @trustees.each do |team_member| %>
-      <%= render 'team_member', team_member: team_member %>
-    <% end %>
-  </div>
+  <h2><%= t('team.our_team.consultants') %></h2>
+  <% @consultants.each do |team_member| %>
+    <%= render 'team_member', team_member: team_member %>
+  <% end %>
+
+  <h2><%= t('team.our_team.trustees') %></h2>
+  <% @trustees.each do |team_member| %>
+    <%= render 'team_member', team_member: team_member %>
+  <% end %>
+
 <% end %>
