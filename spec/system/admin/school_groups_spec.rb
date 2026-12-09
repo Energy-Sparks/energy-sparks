@@ -211,6 +211,5 @@ RSpec.describe 'Managing school groups', :include_application_helper, :school_gr
         end
       end
     end
-
   end
 end

@@ -119,7 +119,7 @@
 
 <script nonce="<%= request.content_security_policy_nonce %>">
   const defaults = <%= raw(json_escape(meter_defaults(school, 'meter_data_source_id', 'meter_procurement_route_id',
-                                                     'meter_admin_meter_statuses_id', 'meter_supplier_id').to_json)) %>
+                                                      'meter_admin_meter_statuses_id', 'meter_supplier_id').to_json)) %>
   $("input[type='radio'][name='meter[meter_type]']").change(function () {
     defaults[$("input[type='radio'][name='meter[meter_type]']:checked").val()].forEach((item) => {
       document.getElementById(item.id).value = item.value

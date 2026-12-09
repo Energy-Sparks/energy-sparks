@@ -48,7 +48,6 @@ RSpec.shared_examples_for 'the show meter page' do |admin:|
   end
 end
 
-
 RSpec.shared_examples_for 'it has listed meters' do |staff: true, admin: false|
   let!(:setup_data) { meter }
 
@@ -211,7 +210,6 @@ describe 'meter management', :include_application_helper, :meters do
       end
 
       it_behaves_like 'it has listed meters', staff: false, admin: true
-
     end
 
     [true, false].each do |active|

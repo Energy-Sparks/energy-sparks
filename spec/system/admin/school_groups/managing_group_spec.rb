@@ -505,7 +505,6 @@ RSpec.describe 'Managing a school group', :include_application_helper, :school_g
       let(:school) { create(:school, :with_project, :with_school_group, group: school_group) }
     end
 
-
     describe 'Active schools tab' do
       context 'when there are active schools' do
         let!(:project_school) do
@@ -657,7 +656,6 @@ RSpec.describe 'Managing a school group', :include_application_helper, :school_g
     it_behaves_like 'a deletable group' do
       let(:school) { create(:school, :with_diocese, :with_school_group, group: school_group) }
     end
-
 
     describe 'Active schools tab' do
       context 'when there are active schools' do
@@ -837,7 +835,6 @@ RSpec.describe 'Managing a school group', :include_application_helper, :school_g
     it_behaves_like 'a deletable group' do
       let(:school) { create(:school, school_group: school_group) }
     end
-
 
     describe 'Active schools tab' do
       context 'when there are active schools' do
