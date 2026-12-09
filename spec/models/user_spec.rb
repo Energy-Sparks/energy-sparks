@@ -750,6 +750,31 @@ describe User do
     end
   end
 
+  describe 'after_save update_contacts' do
+    let(:user) { create(:school_admin) }
+
+    it 'updates all linked contacts when the user changes' do
+      contacts = create_list(:contact, 2, :with_name, user:, email_address: user.email)
+      staff_role = create(:staff_role, :teacher)
+
+      user.update!(name: 'Updated name', email: 'updated@example.com', staff_role:)
+
+      expect(contacts.map(&:reload)).to all(have_attributes(name: 'Updated name', email_address: 'updated@example.com',
+                                                            staff_role:))
+    end
+
+    it 'rolls back the user and all contacts when a contact is invalid' do
+      first = create(:contact, :with_name, user:, email_address: user.email)
+      second = create(:contact, :with_name, user:, school: user.school, email_address: user.email)
+      create(:contact, :with_name, school: user.school, email_address: 'taken@example.com')
+      original_email = user.email
+
+      expect { user.update!(email: 'taken@example.com') }.to raise_error(ActiveRecord::RecordInvalid)
+      expect(user.reload.email).to eq(original_email)
+      expect([first, second].map { |contact| contact.reload.email_address }).to eq([original_email] * 2)
+    end
+  end
+
   describe '.mailchimp_update_required' do
     context 'when mailchimp status is unknown' do
       let(:user) { create(:school_admin, school: create(:school, :with_school_group)) }

@@ -68,7 +68,7 @@ class User < ApplicationRecord
   before_save :enforce_role_associations, if: :role_changed?
   after_destroy :reset_mailchimp_contact
 
-  after_save :update_contact
+  after_save :update_contacts
   # Email is primary key in Mailchimp, trigger immediate update if its is changed, otherwise
   # subsequent updates will fail
   after_commit :update_email_in_mailchimp, if: :email_previously_changed?
@@ -440,11 +440,12 @@ class User < ApplicationRecord
     confirmed? ? super : false
   end
 
-  def update_contact
-    return unless (contact = contact_for_school)
-
-    contact.populate_from_user(self)
-    contact.save
+  def update_contacts
+    # Use a fresh relation without loading or relying on the cached collection.
+    contacts.where(user_id: id).find_each do |contact|
+      contact.populate_from_user(self)
+      contact.save!
+    end
   end
 
   def pupil_password_unique
