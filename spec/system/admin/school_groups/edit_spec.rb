@@ -46,8 +46,8 @@ describe 'Editing school groups', :school_groups do
     let(:school_group) { create(:school_group, **school_group_attributes) }
     let(:new_attributes) do
       school_group_attributes(calendar_title: 'New calendar').merge(
-        name: 'New Name', description: 'new description', group_type: :local_authority, public: false,
-        default_country: :wales, default_chart_preference: 'usage', default_issues_admin_user: admin
+        name: 'New Name', description: 'new description', group_type: 'local_authority', public: false,
+        default_country: 'wales', default_chart_preference: 'usage', default_issues_admin_user: admin
       )
     end
 
@@ -136,7 +136,6 @@ describe 'Editing school groups', :school_groups do
         select new_attributes.fetch("default_supplier_#{fuel}").name, from: "Default supplier for #{label}"
       end
       click_on 'Update School group'
-
       expect(school_group.reload).to have_attributes(new_attributes)
       expect(meter.reload.supplier).to eq(original_supplier)
     end
