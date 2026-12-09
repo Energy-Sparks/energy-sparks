@@ -4,14 +4,14 @@ require 'rails_helper'
 
 shared_examples 'a long term advice page' do
   let(:reading_start_date) { 1.year.ago }
-  def create_school
+  def create_school(number_of_pupils: 1)
     school = create(:school,
                     :with_school_group,
                     :with_fuel_configuration,
                     :with_meter_dates,
                     fuel_type:,
                     reading_start_date:,
-                    number_of_pupils: 1)
+                    number_of_pupils:)
     create(:energy_tariff, :with_flat_price, tariff_holder: school, meter_type: fuel_type,
                                              start_date: nil, end_date: nil)
     create(:"#{fuel_type}_meter_with_validated_reading_dates",
@@ -19,6 +19,7 @@ shared_examples 'a long term advice page' do
     yield school if block_given?
     school
   end
+
   let(:school) { create_school }
   let(:key) { :"#{fuel_type}_long_term" }
 
@@ -49,25 +50,43 @@ shared_examples 'a long term advice page' do
 
   it_behaves_like 'it responds to HEAD requests' do
     let(:advice_page) { AdvicePage.find_by(key:) }
+    let(:school) { create(:school, :with_school_group) }
   end
 
   context 'when a school admin' do
+    let(:advice_path) { polymorphic_path([school, :advice, fuel_type, :long_term]) }
+
     before do
       travel_to(Date.new(2024, 12, 1))
       sign_in(create(:school_admin, school:))
-      visit polymorphic_path([school, :advice, fuel_type, :long_term])
+      visit advice_path
     end
 
     context 'with the default tab' do
       it_behaves_like 'a long term advice page tab', tab: 'Insights'
+
+      it 'navigates between the advice tabs' do
+        ['Analysis', 'Learn More', 'Insights'].each do |tab|
+          click_on tab
+          expect(page).to have_link(tab, class: 'active')
+        end
+      end
     end
 
     def manual_readings_prompt_text
       "We don't have enough data to show a complete year."
     end
 
+    def expect_insights_sections
+      sections = [manual_readings_prompt_text,
+                  'Tracking long term trends',
+                  I18n.t("advice_pages.#{fuel_type}_long_term.insights.current_usage.title"),
+                  I18n.t("advice_pages.#{fuel_type}_long_term.insights.comparison.title")]
+      sections.each { |text| expect(page).to have_text(text) }
+    end
+
     context "when on the 'Insights' tab" do
-      before { click_on 'Insights' }
+      let(:advice_path) { polymorphic_path([:insights, school, :advice, fuel_type, :long_term]) }
 
       context 'with 30 days of meter data' do
         let(:reading_start_date) { 30.days.ago }
@@ -84,11 +103,14 @@ shared_examples 'a long term advice page' do
 
         it_behaves_like 'a long term advice page tab', tab: 'Insights'
 
-        it 'includes expected sections' do
-          expect(page).to have_text(manual_readings_prompt_text)
-          expect(page).to have_text('Tracking long term trends')
-          expect(page).to have_text(I18n.t("advice_pages.#{fuel_type}_long_term.insights.current_usage.title"))
-          expect(page).to have_text(I18n.t("advice_pages.#{fuel_type}_long_term.insights.comparison.title"))
+        it 'includes expected sections and data, without the comparison' do
+          expect_insights_sections
+          if fuel_type == :gas
+            expect(page).to have_text('123,000kWh of gas')
+          else
+            expect(page).to have_text('229kWh of electricity')
+          end
+          expect(page).to have_no_css("##{fuel_type}-comparison")
         end
 
         it_behaves_like 'it contains the expected data table', sortable: false, aligned: 2 do
@@ -101,18 +123,6 @@ shared_examples 'a long term advice page' do
              ['Last full month', '01 Nov 2024 - 30 Nov 2024', '14,400', fuel_type == :gas ? '2,630' : '2,350', '£1,440',
               '-']]
           end
-        end
-
-        it 'includes expected data' do
-          if fuel_type == :gas
-            expect(page).to have_text('123,000kWh of gas')
-          else
-            expect(page).to have_text('229kWh of electricity')
-          end
-        end
-
-        it 'excludes the comparison' do
-          expect(page).to have_no_css("##{fuel_type}-comparison")
         end
 
         context 'with manual readings' do
@@ -131,11 +141,14 @@ shared_examples 'a long term advice page' do
       context 'with more than a years meter data' do
         it_behaves_like 'a long term advice page tab', tab: 'Insights'
 
-        it 'includes expected sections' do
-          expect(page).to have_text(manual_readings_prompt_text)
-          expect(page).to have_text('Tracking long term trends')
-          expect(page).to have_text(I18n.t("advice_pages.#{fuel_type}_long_term.insights.current_usage.title"))
-          expect(page).to have_text(I18n.t("advice_pages.#{fuel_type}_long_term.insights.comparison.title"))
+        it 'includes expected sections, data and comparison' do
+          expect_insights_sections
+          expect(page).to have_text("Exemplar\n<#{{ gas: '105,000', electricity: '195' }[fuel_type]} kWh")
+          expect(page).to have_text("Well managed\n<#{{ gas: '123,000', electricity: '229' }[fuel_type]} kWh")
+          expect(page).to have_css("##{fuel_type}-comparison")
+          benchmark = fuel_type == :gas ? :annual_heating_costs_per_floor_area : :annual_electricity_costs_per_pupil
+          expect(page).to have_link('compare with other schools in your group',
+                                    href: compare_path(benchmark:, school_group_ids: [school.school_group.id]))
         end
 
         it_behaves_like 'it contains the expected data table', sortable: false, aligned: 2 do
@@ -150,18 +163,6 @@ shared_examples 'a long term advice page' do
               '-']]
           end
         end
-
-        it 'includes expected data' do
-          expect(page).to have_text("Exemplar\n<#{{ gas: '105,000', electricity: '195' }[fuel_type]} kWh")
-          expect(page).to have_text("Well managed\n<#{{ gas: '123,000', electricity: '229' }[fuel_type]} kWh")
-        end
-
-        it 'includes the comparison' do
-          expect(page).to have_css("##{fuel_type}-comparison")
-          benchmark = fuel_type == :gas ? :annual_heating_costs_per_floor_area : :annual_electricity_costs_per_pupil
-          expect(page).to have_link('compare with other schools in your group',
-                                    href: compare_path(benchmark:, school_group_ids: [school.school_group.id]))
-        end
       end
 
       context 'with more than two years of meter data' do
@@ -174,32 +175,51 @@ shared_examples 'a long term advice page' do
     end
 
     context "when on the 'Analysis' tab" do
-      before { click_on 'Analysis' }
+      let(:advice_path) { polymorphic_path([:analysis, school, :advice, fuel_type, :long_term]) }
+
+      shared_examples 'it contains the benchmark comparison table' do
+        it_behaves_like 'it contains the expected data table', sortable: false do
+          let(:table_id) { '#long-term-benchmark-comparison-table' }
+          let(:expected_header) do
+            [['', 'Annual usage (kWh)', 'Annual co2 (kg/CO2)', 'Annual cost (£)', 'Estimated saving (£)']]
+          end
+          let(:expected_rows) do
+            [['Your school', '175,000', fuel_type == :electricity ? '28,500' : '31,900', '£17,500', '-'],
+             ['Well managed', *well_managed_figures],
+             ['Exemplar', *exemplar_figures]]
+          end
+        end
+      end
+
+      shared_examples 'it contains the benchmark comparison table' do
+        it_behaves_like 'it contains the expected data table', sortable: false do
+          let(:table_id) { '#long-term-benchmark-comparison-table' }
+          let(:expected_header) do
+            [['', 'Annual usage (kWh)', 'Annual co2 (kg/CO2)', 'Annual cost (£)', 'Estimated saving (£)']]
+          end
+          let(:expected_rows) do
+            [['Your school', '175,000', fuel_type == :electricity ? '28,500' : '31,900', '£17,500', '-'],
+             ['Well managed', *well_managed_figures],
+             ['Exemplar', *exemplar_figures]]
+          end
+        end
+      end
 
       shared_examples 'the analysis tab' do |recent:, comparison:, high:, longterm_chart:, limited_data_charts:|
         def expect_content(should_have, content)
           should_have ? (expect(page).to have_text(content)) : (expect(page).to have_no_text(content))
         end
 
-        it 'includes expected sections' do
-          expect_content(recent, I18n.t("advice_pages.#{fuel_type}_long_term.analysis.recent_trend.title"))
-          expect_content(comparison, I18n.t("advice_pages.#{fuel_type}_long_term.analysis.comparison.title"))
-          expect(page).to have_no_text(I18n.t("advice_pages.#{fuel_type}_long_term.analysis.meter_breakdown.title"))
-        end
-
-        it 'displays the manual reading prompt correctly' do
-          expect_content(!longterm_chart, manual_readings_prompt_text)
-        end
-
-        it "doesn't say usage is high" do
-          expect_content(high, I18n.t("advice_pages.#{fuel_type}_long_term.analysis.comparison.assessment.high.title"))
-        end
-
         def expect_css(should_have, content)
           should_have ? (expect(page).to have_css(content)) : (expect(page).to have_no_css(content))
         end
 
-        it 'includes expected charts' do
+        it 'shows the expected analysis and charts' do
+          expect_content(recent, I18n.t("advice_pages.#{fuel_type}_long_term.analysis.recent_trend.title"))
+          expect_content(comparison, I18n.t("advice_pages.#{fuel_type}_long_term.analysis.comparison.title"))
+          expect(page).to have_no_text(I18n.t("advice_pages.#{fuel_type}_long_term.analysis.meter_breakdown.title"))
+          expect_content(!longterm_chart, manual_readings_prompt_text)
+          expect_content(high, I18n.t("advice_pages.#{fuel_type}_long_term.analysis.comparison.assessment.high.title"))
           expect_content(limited_data_charts, I18n.t("advice_pages.#{fuel_type}_out_of_hours.analysis.holiday_usage." \
                                                      "management_dashboard_group_by_week_#{fuel_type}.title"))
           expect_css(limited_data_charts, "#chart_wrapper_management_dashboard_group_by_week_#{fuel_type}")
@@ -209,6 +229,45 @@ shared_examples 'a long term advice page' do
           expect_css(!limited_data_charts, "#chart_wrapper_group_by_week_#{fuel_type}_unlimited")
           expect_css(!limited_data_charts, "#chart_wrapper_#{fuel_type}_by_month_acyear_0_1")
           expect_css(longterm_chart, "#chart_wrapper_#{fuel_type}_longterm_trend_academic_year")
+        end
+
+        unless limited_data_charts
+          it_behaves_like 'it contains the benchmark comparison table' do
+            let(:well_managed_figures) do
+              if fuel_type == :electricity
+                ['229', '37.3', '£22.90', '£17,400']
+              else
+                ['123,000', '22,500', '£12,300', '£5,160']
+              end
+            end
+            let(:exemplar_figures) do
+              if fuel_type == :electricity
+                ['195', '31.8', '£19.50', '£17,500']
+              else
+                ['105,000', '19,200', '£10,500', '£6,980']
+              end
+            end
+          end
+
+          context 'with negative savings' do
+            it_behaves_like 'it contains the benchmark comparison table' do
+              let(:school) { create_school(number_of_pupils: 1000) }
+              let(:well_managed_figures) do
+                if fuel_type == :electricity
+                  ['229,000', '37,300', '£22,900', '-']
+                else
+                  ['123,000', '22,500', '£12,300', '£5,160']
+                end
+              end
+              let(:exemplar_figures) do
+                if fuel_type == :electricity
+                  ['195,000', '31,800', '£19,500', '-']
+                else
+                  ['105,000', '19,200', '£10,500', '£6,980']
+                end
+              end
+            end
+          end
         end
       end
 
@@ -376,14 +435,14 @@ shared_examples 'a long term advice page' do
     end
 
     context "when on the 'Learn More' tab" do
-      before { click_on 'Learn More' }
+      let(:advice_path) { polymorphic_path([:learn_more, school, :advice, fuel_type, :long_term]) }
 
       it_behaves_like 'a long term advice page tab', tab: 'Learn More'
     end
   end
 end
 
-RSpec.describe 'long term advice page', :aggregate_failures do
+describe 'long term advice page', :aggregate_failures do
   describe 'electricity' do
     let(:fuel_type) { :electricity }
 

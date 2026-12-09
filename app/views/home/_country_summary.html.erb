@@ -15,14 +15,14 @@
           <tr>
             <% country = School.countries.key(row['country']) %>
             <td><%= I18n.t("school_statistics.#{country}") %></td>
-            <td class="text-right"><%= row['school_count'] %></td>
-            <td class="text-right"><%= row['pupil_count'] %></td>
+            <td class="text-right"><%= number_with_delimiter(row['school_count']) %></td>
+            <td class="text-right"><%= number_with_delimiter(row['pupil_count']) %></td>
           </tr>
         <% end %>
         <tr>
           <td><strong><%= t('school_statistics.total') %></strong></td>
-          <td class="text-right"><%= School.visible.count %></td>
-          <td class="text-right"><%= School.visible.sum(:number_of_pupils) %></td>
+          <td class="text-right"><%= number_with_delimiter(School.visible.count) %></td>
+          <td class="text-right"><%= number_with_delimiter(School.visible.sum(:number_of_pupils)) %></td>
         </tr>
       </tbody>
     </table>
