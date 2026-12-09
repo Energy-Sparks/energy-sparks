@@ -35,7 +35,7 @@ class DashboardInsightsComponent < ApplicationComponent
 
   # display the alert column if the the school is data enabled and we have any content for that column
   def displaying_alerts?
-    data_enabled? && (alerts.any? || any_targets? || manual_readings_required?)
+    data_enabled? && (alerts.any? || any_targets?)
   end
 
   def any_targets?
