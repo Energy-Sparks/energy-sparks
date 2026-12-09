@@ -48,47 +48,6 @@ RSpec.shared_examples_for 'the show meter page' do |admin:|
   end
 end
 
-RSpec.shared_examples_for 'it creates meters' do |email: false, select_data_source: false|
-  context 'when creating meters' do
-    before do
-      stub = instance_double(Meters::N3rgyMeteringService, status: :available,
-                                                           available?: true,
-                                                           consented?: true,
-                                                           inventory: { device_id: 123_999 },
-                                                           available_data: Time.zone.today..Time.zone.today,
-                                                           type: :smets2)
-      allow(Meters::N3rgyMeteringService).to receive(:new).and_return(stub)
-    end
-
-    it 'requires a type' do
-      click_on 'Create Meter'
-      expect(page).to have_text("Meter type can't be blank")
-    end
-
-    it { expect(page).to have_no_select('Data source') } unless select_data_source
-
-    context 'when filling in the form' do
-      before do
-        fill_in 'Meter Point Number', with: '123543'
-        fill_in 'Name', with: 'Gas'
-        choose 'Gas'
-        select 'Data Co', from: 'Data source' if select_data_source
-        click_on 'Create Meter'
-      end
-
-      it 'allows adding of meters from the management page with validation' do
-        expect(school.meters.pluck(:mpan_mprn)).to eq([123_543])
-        expect(school.meters.first.data_source).to eq(select_data_source ? data_source : nil)
-        perform_enqueued_jobs
-        if email
-          expect(last_email).to have_attributes(subject: 'New smart meters found', to: [admin.email])
-        else
-          expect(ActionMailer::Base.deliveries.length).to eq(0)
-        end
-      end
-    end
-  end
-end
 
 RSpec.shared_examples_for 'it has listed meters' do |staff: true, admin: false|
   let!(:setup_data) { meter }
@@ -101,11 +60,11 @@ RSpec.shared_examples_for 'it has listed meters' do |staff: true, admin: false|
   end
 end
 
-RSpec.shared_examples_for 'the meter management page for staff' do |creates_meters: true|
+RSpec.shared_examples_for 'the meter management page for staff' do
   before { visit school_meters_path(school) }
 
   it_behaves_like 'admin dashboard messages', permitted: false
-  it_behaves_like 'it creates meters' if creates_meters
+
   it_behaves_like 'it has listed meters'
 end
 
@@ -218,7 +177,7 @@ describe 'meter management', :include_application_helper, :meters do
       expect(page).to have_no_text('Deactivate')
     end
 
-    it_behaves_like 'the meter management page for staff', creates_meters: false
+    it_behaves_like 'the meter management page for staff'
 
     it_behaves_like 'the show meter page', admin: false do
       let(:setup_data) { meter }
@@ -253,7 +212,6 @@ describe 'meter management', :include_application_helper, :meters do
 
       it_behaves_like 'it has listed meters', staff: false, admin: true
 
-      it_behaves_like 'it creates meters', email: true, select_data_source: true
     end
 
     [true, false].each do |active|

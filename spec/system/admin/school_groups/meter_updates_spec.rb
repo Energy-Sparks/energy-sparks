@@ -25,7 +25,7 @@ describe 'bulk updating meter fields' do
   fields = {
     data_source: { label_method: :name, group_field: :default_data_source },
     procurement_route: { label_method: :organisation_name, group_field: :default_procurement_route },
-    supplier: { label_method: :name },
+    supplier: { label_method: :name, group_field: :default_supplier },
     admin_meter_status: { label_method: :label, group_field: :admin_meter_status }
   }
 
@@ -63,6 +63,8 @@ describe 'bulk updating meter fields' do
         expect(meters[:electricity].first.reload.public_send(field)).to be_nil
         expect(meters[:electricity].last.reload.public_send(field)).to eq(value)
         expect(school.school_group.reload.public_send("#{group_field}_electricity")).to be_nil if group_field
+        expect(school.school_group.default_supplier_electricity_id).to be_nil if field == :supplier
+        expect(meters[:electricity].first.supplier_id).to be_nil if field == :supplier
       end
 
       it 'includes exported solar pv meters in solar pv updates' do

@@ -86,7 +86,7 @@ RSpec.describe 'Adding a new school group', :include_application_helper, :school
             procurement_route: create(:procurement_route), supplier: create(:supplier) }
         end
       end
-      let(:group) { SchoolGroup.find_by!(name: 'BANES') }
+      let(:group) { SchoolGroup.find_by!(name: 'A Group') }
 
       before do
         calendar
@@ -94,8 +94,8 @@ RSpec.describe 'Adding a new school group', :include_application_helper, :school
         meter_defaults
         visit new_admin_school_group_path
 
-        fill_in 'Name', with: 'BANES'
-        fill_in 'Description', with: 'Bath & North East Somerset'
+        fill_in 'Name', with: 'A Group'
+        fill_in 'Description', with: 'a description'
         select 'Local authority', from: 'Group type'
         uncheck 'Public'
         select calendar.title, from: 'Default Template Calendar'
@@ -117,7 +117,7 @@ RSpec.describe 'Adding a new school group', :include_application_helper, :school
 
       it 'saves all the submitted group fields', :aggregate_failures do
         expect(group).to have_attributes(
-          description: 'Bath & North East Somerset', group_type: 'local_authority', public: false,
+          description: 'a description', group_type: 'local_authority', public: false,
           default_template_calendar: calendar, default_scoreboard: scoreboard,
           default_dark_sky_area: dark_sky_weather_area, default_weather_station: weather_station,
           default_issues_admin_user: admin, default_country: 'wales', default_chart_preference: 'usage',
