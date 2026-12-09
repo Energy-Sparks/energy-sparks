@@ -685,6 +685,7 @@ Rails.application.routes.draw do
           get :expired
           get :expiring
           get :future
+          get :lapsing
           get :over_licensed
           get :overlapping
           get :pending_invoicing
