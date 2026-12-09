@@ -43,9 +43,4 @@ class DashboardInsightsComponent < ApplicationComponent
      @target&.gas_monthly_consumption,
      @target&.storage_heater_monthly_consumption].any?
   end
-
-  def manual_readings_required?
-    @manual_readings_required ||=
-      Schools::ManualReadingsService.new(school).school_configuration_indicates_readings_required?
-  end
 end
