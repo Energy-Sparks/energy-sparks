@@ -1,3 +1,34 @@
 cy:
   enrol:
+    book_a_call:
+    enrol_mat:
     enrol_now: Cofrestru nawr
+    enrol_our_school: Cofrestru ein hysgol
+    enrol_group:
+    enrol_group_description_html:
+    feature_card_1:
+      description:
+      link_text:
+    feature_card_2:
+      title:
+      description:
+      link_one_text:
+      link_two_text:
+    start_enrolment:
+    step_1_mat:
+    step_1_mat_description_html:
+    step_1_single_school:
+    step_1_single_school_description_html:
+    step_2:
+    step_2_mat_description_html:
+    step_2_single_school_description_html:
+    step_3:
+    step_3_mat_description_html:
+    step_3_single_school_description_html:
+    step_4_mat:
+    step_4_mat_description_html:
+    step_4_single_school:
+    step_4_single_school_description_html:
+    subtitle:
+    title:
+    what_to_expect:

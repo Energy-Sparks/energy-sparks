@@ -1,4 +1,51 @@
 ---
 en:
   enrol:
+    book_a_call: Book a call
+    enrol_mat: Enrol our Multi-Academy Trust
     enrol_now: Enrol now
+    enrol_our_school: Enrol our school
+    enrol_group: Enrol other school groups
+    enrol_group_description_html: |-
+      <p>For Local Authorities, Dioceses or other school groups, please email us on <a href="mailto:%{email}" target="_blank">%{email}</a> or <a href="%{link}" target="_blank">book a call</a>, and we can discuss the best way to get started.</p>
+    feature_card_1:
+      description: For those wishing to enrol a single school
+      link_text: Get started
+    feature_card_2:
+      title: Enrol our group of schools
+      description: For Multi-Academy Trusts, Local Authorities, Dioceses, and other groups wishing to enrol more than one school
+      link_one_text: Get started with Multi-Academy Trusts
+      link_two_text: Get started with other school groups
+    start_enrolment: Start enrolment
+    step_1_mat: 1. Complete the MAT enrolment form
+    step_1_mat_description_html: |-
+      <p>Complete our <a href="%{link}" target="_blank">online enrolment form</a>. You'll need to provide details of your schools' energy suppliers and purchasing arrangements.</p>
+    step_1_single_school: 1. Complete the enrolment form
+    step_1_single_school_description_html: |-
+      <p>Your headteacher, school business manager, bursar or other senior member of staff should complete our <a href="%{link}" target="_blank">online enrolment form</a>.</p> 
+      <p>You'll need to provide details of your school's energy suppliers and purchasing arrangements, and nominate an Energy Sparks champion (a member of staff who will lead on Energy Sparks at your school). </p> 
+    step_2: 2. Give us permission to access your energy data
+    step_2_mat_description_html: |-
+      <p>We'll send you a Letter of Authority to sign, giving us permission to request your schools' energy data from your suppliers. At this stage, you will also need to share the <a href="%{link}" target="_blank">meter numbers</a> for your schools.</p>
+    step_2_single_school_description_html: |-
+      <p>We'll send you a Letter of Authority to sign, giving us permission to request your school's energy data from your suppliers. At this stage, you will need to share the <a href="%{link}" target="_blank">meter numbers</a> for your school.</p>
+    step_3: 3. We'll obtain your energy data
+    step_3_mat_description_html: |-
+      <p>We can normally obtain your electricity and gas data within around two weeks. </p>
+      <p>If some of your schools' meters can't provide data to Energy Sparks, we'll let you know what needs to be done. You may need to ask your energy suppliers to arrange an upgrade. <a href="%{link}" target="_blank">Find out which meter types can provide data to Energy Sparks.</a></p>
+      <p>You won't be charged for a school's Energy Sparks account until we can access their data for at least one utility.</p>
+    step_3_single_school_description_html: |-
+      <p>We can normally obtain your electricity and gas data within around two weeks.</p>
+      <p>If your meters can't provide data to Energy Sparks, we'll let you know what needs to be done. You may need to ask your energy supplier to arrange an upgrade. <a href="%{link}" target="_blank">Find out which meter types can provide data to Energy Sparks.</a></p>
+      <p>If you are paying for your Energy Sparks account, you won't be charged until we can access data for at least one utility.</p>
+    step_4_mat: 4. Set up your schools' accounts and get started!
+    step_4_mat_description_html: |-
+      <p>You can set up your schools' Energy Sparks accounts centrally or delegate the task to a sustainability lead, estates or business manager in each school. You'll be able to add other staff and pupils to the accounts at any time.</p>
+      <p>Once the account setup is complete and your energy data is activated, your schools will be ready to start using Energy Sparks!</p>
+    step_4_single_school: 4. Set up your school account and get started!
+    step_4_single_school_description_html: |-
+      <p>We'll email your nominated Energy Sparks champion a link to set up your school account. They'll be able to add other staff and pupils.</p>
+      <p>Once this is complete and your energy data is activated, your school will be ready to start using Energy Sparks!</p>
+    subtitle: If you are ready to start making savings with Energy Sparks' energy management tool, you will find all the information you need on how to enrol, and what happens next on this page.
+    title: Enrol with Energy Sparks
+    what_to_expect: What to expect
