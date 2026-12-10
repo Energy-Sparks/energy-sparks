@@ -1,7 +1,6 @@
 cy:
   support_us:
     content_html: |-
-      <p>Os ydych yn gwneud penderfyniadau mewn dyngarwch, busnes neu lywodraeth sy'n ceisio grymuso cenhedlaeth y dyfodol o hyrwyddwyr hinsawdd a chefnogi camau arbed ynni cost isel yn ysgolion y DU, rydym am weithio gyda chi.</p>
       <h2>Pam partneru â Sbarcynni?</h2>
       <p>Gweledigaeth Sbarcynni yw dyfodol cynaliadwy lle mae cymuned yr ysgol wrth galon camau mesuradwy i fynd i’r afael â newid hinsawdd. Rydym yn rhoi gwybodaeth, sgiliau ac offer i blant a phobl ifanc i gymryd camau mesuradwy yn eu hysgol a’r gymuned ehangach i leihau allyriadau carbon.</p>
       <p>Rydym yn galluogi arweinwyr ysgol, staff a chymunedau i ddeall yn well a lleihau defnydd eu hysgolion o ynni a chyflwyno mesurau ehangach i leihau eu hôl troed carbon.</p>
@@ -16,4 +15,5 @@ cy:
       location: Awel Aman Tawe ac Egni Co-op
       text: Mae Sbarcynni yn offer addysgol gwych. Mae’n sail i’n rhaglen hinsawdd mewn ysgolion. Mae plant ac athrawon yn mwynhau gweld newid diriaethol yn eu defnydd o ynni o ganlyniad i'w gweithredoedd. Mae'n ei gwneud yn ystyrlon. Rydym wedi gweld tystiolaeth o blant yn cymhwyso’r dysgu yn y cartref hefyd. Ac maen nhw i gyd wrth eu bodd â bwrdd cynghrair yr ysgolion!
       title: Cyfarwyddwr
+    subtitle: Os ydych yn gwneud penderfyniadau mewn dyngarwch, busnes neu lywodraeth sy'n ceisio grymuso cenhedlaeth y dyfodol o hyrwyddwyr hinsawdd a chefnogi camau arbed ynni cost isel yn ysgolion y DU, rydym am weithio gyda chi.
     title: Cefnogwch ni

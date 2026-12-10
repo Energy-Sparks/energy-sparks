@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class AlertElectricityUsageDuringCurrentHoliday < Alerts::UsageDuringCurrentHolidayBase
+class AlertElectricityUsageDuringCurrentHoliday < Alerts::OutOfHours::UsageDuringCurrentHolidayBase
   def initialize(school)
     super(school, :holiday_electricity_usage_to_date)
   end
