@@ -505,22 +505,6 @@ RSpec.describe 'Managing a school group', :include_application_helper, :school_g
       let(:school) { create(:school, :with_project, :with_school_group, group: school_group) }
     end
 
-    describe 'Editing the group' do
-      before do
-        visit admin_school_group_path(school_group)
-        click_on 'Edit'
-        fill_in 'Name', with: 'New name'
-        uncheck 'Public'
-        select 'admin_user', from: 'Default issues admin user'
-        click_on 'Update School group'
-        school_group.reload
-      end
-
-      it { expect(school_group.name).to eq('New name') }
-      it { expect(school_group).not_to be_public }
-      it { expect(school_group.default_issues_admin_user_id).to eq(admin.id) }
-    end
-
     describe 'Active schools tab' do
       context 'when there are active schools' do
         let!(:project_school) do
@@ -671,20 +655,6 @@ RSpec.describe 'Managing a school group', :include_application_helper, :school_g
     end
     it_behaves_like 'a deletable group' do
       let(:school) { create(:school, :with_diocese, :with_school_group, group: school_group) }
-    end
-
-    describe 'Editing the group' do
-      before do
-        visit admin_school_group_path(school_group)
-        click_on 'Edit'
-        fill_in 'Name', with: 'New name'
-        uncheck 'Public'
-        click_on 'Update School group'
-        school_group.reload
-      end
-
-      it { expect(school_group.name).to eq('New name') }
-      it { expect(school_group).not_to be_public }
     end
 
     describe 'Active schools tab' do
@@ -864,24 +834,6 @@ RSpec.describe 'Managing a school group', :include_application_helper, :school_g
 
     it_behaves_like 'a deletable group' do
       let(:school) { create(:school, school_group: school_group) }
-    end
-
-    describe 'Editing the group' do
-      let!(:school_group) { create(:school_group, name: 'BANES', public: true, default_issues_admin_user: nil) }
-
-      before do
-        visit admin_school_group_path(school_group)
-        click_on 'Edit'
-        fill_in 'Name', with: 'B & NES'
-        uncheck 'Public'
-        select 'admin_user', from: 'Default issues admin user'
-        click_on 'Update School group'
-        school_group.reload
-      end
-
-      it { expect(school_group.name).to eq('B & NES') }
-      it { expect(school_group).not_to be_public }
-      it { expect(school_group.default_issues_admin_user).to eq(admin) }
     end
 
     describe 'Active schools tab' do

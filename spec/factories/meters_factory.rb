@@ -1,6 +1,28 @@
 # frozen_string_literal: true
 
 FactoryBot.define do
+  trait :with_validated_readings_for_dates do
+    transient do
+      start_date { end_date.to_date - 1.day }
+      end_date { Date.parse('02/06/2019') }
+      reading { nil }
+      reading_overrides { {} }
+      random_readings_per_day { false }
+    end
+
+    after(:create) do |meter, evaluator|
+      reading_attributes = nil
+      readings = (evaluator.start_date.to_date..evaluator.end_date.to_date).map do |date|
+        reading_attributes = nil if evaluator.random_readings_per_day && !evaluator.reading
+        reading_attributes ||= attributes_for(:amr_validated_reading, reading_date: date,
+                                                                      reading: evaluator.reading,
+                                                                      **evaluator.reading_overrides)
+        reading_attributes.merge(meter_id: meter.id, reading_date: date)
+      end
+      AmrValidatedReading.insert_all!(readings) # rubocop:disable Rails/SkipsModelValidations
+    end
+  end
+
   factory :gas_meter, class: 'Meter' do
     school
     sequence(:mpan_mprn, 10_000_001) { |n| n }
@@ -41,27 +63,16 @@ FactoryBot.define do
     end
 
     factory :gas_meter_with_validated_reading_dates do
+      with_validated_readings_for_dates
+
       transient do
-        start_date      { end_date.to_date - 1.day }
-        end_date        { Date.parse('02/06/2019') }
         status          { 'ORIG' }
-        reading         { nil }
         kwh_data_x48    { Array.new(48, reading || rand) }
         one_day_kwh     { 139.0 }
         upload_datetime { Time.zone.today }
         substitute_date { nil }
-      end
-
-      after(:create) do |meter, evaluator|
-        (evaluator.start_date.to_date..evaluator.end_date.to_date).each do |this_date|
-          create(:amr_validated_reading,
-                 meter: meter,
-                 reading_date: this_date,
-                 upload_datetime: evaluator.upload_datetime,
-                 status: evaluator.status,
-                 kwh_data_x48: evaluator.kwh_data_x48,
-                 one_day_kwh: evaluator.one_day_kwh,
-                 substitute_date: evaluator.substitute_date)
+        reading_overrides do
+          { status:, kwh_data_x48:, one_day_kwh:, upload_datetime:, substitute_date: }
         end
       end
     end
@@ -124,16 +135,10 @@ FactoryBot.define do
     end
 
     factory :electricity_meter_with_validated_reading_dates do
-      transient do
-        start_date { end_date.to_date - 1.day }
-        end_date   { Date.parse('02/06/2019') }
-        reading    { nil }
-      end
+      with_validated_readings_for_dates
 
-      after(:create) do |meter, evaluator|
-        (evaluator.start_date.to_date..evaluator.end_date.to_date).each do |this_date|
-          create(:amr_validated_reading, meter: meter, reading_date: this_date, reading: evaluator.reading)
-        end
+      transient do
+        random_readings_per_day { true }
       end
     end
   end

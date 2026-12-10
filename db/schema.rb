@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_24_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
   enable_extension "pg_catalog.plpgsql"
@@ -2001,8 +2001,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_120000) do
     t.integer "group_type", default: 0
     t.datetime "mailchimp_fields_changed_at"
     t.string "dfe_code"
+    t.bigint "default_supplier_electricity_id"
+    t.bigint "default_supplier_gas_id"
+    t.bigint "default_supplier_solar_pv_id"
     t.index ["default_issues_admin_user_id"], name: "index_school_groups_on_default_issues_admin_user_id"
     t.index ["default_scoreboard_id"], name: "index_school_groups_on_default_scoreboard_id"
+    t.index ["default_supplier_electricity_id"], name: "index_school_groups_on_default_supplier_electricity_id"
+    t.index ["default_supplier_gas_id"], name: "index_school_groups_on_default_supplier_gas_id"
+    t.index ["default_supplier_solar_pv_id"], name: "index_school_groups_on_default_supplier_solar_pv_id"
     t.index ["default_template_calendar_id"], name: "index_school_groups_on_default_template_calendar_id"
   end
 
@@ -2777,6 +2783,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_120000) do
   add_foreign_key "school_groupings", "schools"
   add_foreign_key "school_groups", "calendars", column: "default_template_calendar_id", on_delete: :nullify
   add_foreign_key "school_groups", "scoreboards", column: "default_scoreboard_id"
+  add_foreign_key "school_groups", "suppliers", column: "default_supplier_electricity_id", on_delete: :nullify
+  add_foreign_key "school_groups", "suppliers", column: "default_supplier_gas_id", on_delete: :nullify
+  add_foreign_key "school_groups", "suppliers", column: "default_supplier_solar_pv_id", on_delete: :nullify
   add_foreign_key "school_groups", "users", column: "default_issues_admin_user_id", on_delete: :nullify
   add_foreign_key "school_key_stages", "key_stages", on_delete: :restrict
   add_foreign_key "school_key_stages", "schools", on_delete: :cascade
@@ -3983,10 +3992,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_120000) do
        JOIN alerts ON ((alerts.alert_generation_run_id = alert_generation_runs.id)))
        JOIN alert_types ON ((alert_types.id = alerts.alert_type_id)))
        CROSS JOIN LATERAL jsonb_to_record(alerts.variables) data(holiday_projected_usage_gbp double precision, holiday_usage_to_date_gbp double precision, holiday_type text, holiday_start_date date, holiday_end_date date))
-    WHERE (((alert_types.class_name = 'Alerts::Electricity::UsageDuringCurrentHolidayWithCommunityUse'::text) AND (alerts.enough_data = 1)) OR (alert_types.class_name = 'AlertElectricityUsageDuringCurrentHoliday'::text))
+    WHERE (((alert_types.class_name = 'Alerts::OutOfHours::ElectricityUsageDuringCurrentHolidayWithCommunityUse'::text) AND (alerts.enough_data = 1)) OR (alert_types.class_name = 'AlertElectricityUsageDuringCurrentHoliday'::text))
     ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC,
           CASE
-              WHEN (alert_types.class_name = 'Alerts::Electricity::UsageDuringCurrentHolidayWithCommunityUse'::text) THEN 0
+              WHEN (alert_types.class_name = 'Alerts::OutOfHours::ElectricityUsageDuringCurrentHolidayWithCommunityUse'::text) THEN 0
               ELSE 1
           END;
   SQL
@@ -4071,10 +4080,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_120000) do
        JOIN alerts ON ((alerts.alert_generation_run_id = alert_generation_runs.id)))
        JOIN alert_types ON ((alert_types.id = alerts.alert_type_id)))
        CROSS JOIN LATERAL jsonb_to_record(alerts.variables) data(holiday_projected_usage_gbp double precision, holiday_usage_to_date_gbp double precision, holiday_type text, holiday_start_date date, holiday_end_date date))
-    WHERE (((alert_types.class_name = 'Alerts::Gas::HeatingHotWaterOnDuringHolidayWithCommunityUse'::text) AND (alerts.enough_data = 1)) OR (alert_types.class_name = 'AlertGasHeatingHotWaterOnDuringHoliday'::text))
+    WHERE (((alert_types.class_name = 'Alerts::OutOfHours::GasHeatingHotWaterOnDuringHolidayWithCommunityUse'::text) AND (alerts.enough_data = 1)) OR (alert_types.class_name = 'AlertGasHeatingHotWaterOnDuringHoliday'::text))
     ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC,
           CASE
-              WHEN (alert_types.class_name = 'Alerts::Gas::HeatingHotWaterOnDuringHolidayWithCommunityUse'::text) THEN 0
+              WHEN (alert_types.class_name = 'Alerts::OutOfHours::GasHeatingHotWaterOnDuringHolidayWithCommunityUse'::text) THEN 0
               ELSE 1
           END;
   SQL
@@ -4565,10 +4574,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_120000) do
        JOIN alerts ON ((alerts.alert_generation_run_id = alert_generation_runs.id)))
        JOIN alert_types ON ((alert_types.id = alerts.alert_type_id)))
        CROSS JOIN LATERAL jsonb_to_record(alerts.variables) data(holiday_projected_usage_gbp double precision, holiday_usage_to_date_gbp double precision, holiday_type text, holiday_start_date date, holiday_end_date date))
-    WHERE (((alert_types.class_name = 'Alerts::StorageHeater::HeatingOnDuringHolidayWithCommunityUse'::text) AND (alerts.enough_data = 1)) OR (alert_types.class_name = 'AlertStorageHeaterHeatingOnDuringHoliday'::text))
+    WHERE (((alert_types.class_name = 'Alerts::OutOfHours::StorageHeaterHeatingOnDuringHolidayWithCommunityUse'::text) AND (alerts.enough_data = 1)) OR (alert_types.class_name = 'AlertStorageHeaterHeatingOnDuringHoliday'::text))
     ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC,
           CASE
-              WHEN (alert_types.class_name = 'Alerts::StorageHeater::HeatingOnDuringHolidayWithCommunityUse'::text) THEN 0
+              WHEN (alert_types.class_name = 'Alerts::OutOfHours::StorageHeaterHeatingOnDuringHolidayWithCommunityUse'::text) THEN 0
               ELSE 1
           END;
   SQL

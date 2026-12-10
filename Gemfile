@@ -10,7 +10,7 @@ gem 'rails', '~> 8.1.4'
 gem 'awesome_print'
 gem 'benchmark'
 gem 'bootsnap'
-gem 'image_processing', '~> 2.2' # https://guides.rubyonrails.org/active_storage_overview.html#transforming-images
+gem 'image_processing', '~> 2.3' # https://guides.rubyonrails.org/active_storage_overview.html#transforming-images
 gem 'jbuilder', '~> 2.15' # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'mini_magick' # for image_processing
 gem 'puma' # Use Puma as the app server
@@ -99,6 +99,7 @@ gem 'friendly_id'
 gem 'sitemap_generator'
 
 # Exception handling
+gem 'newrelic_rpm'
 gem 'oj'
 gem 'rollbar'
 
@@ -118,7 +119,7 @@ gem 'roo-xls'
 # Feature flags
 gem 'flipper-active_record', '~> 1.5'
 gem 'flipper-active_support_cache_store'
-gem 'flipper-ui', '~> 1.4'
+gem 'flipper-ui', '~> 1.5'
 
 group :development, :test do
   gem 'better_html'
