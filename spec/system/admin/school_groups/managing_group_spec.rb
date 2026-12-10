@@ -511,7 +511,7 @@ RSpec.describe 'Managing a school group', :include_application_helper, :school_g
         click_on 'Edit'
         fill_in 'Name', with: 'New name'
         uncheck 'Public'
-        select 'admin_user', from: 'Default issues admin user'
+        select 'admin_user', from: 'Admin user'
         click_on 'Update School group'
         school_group.reload
       end
@@ -874,7 +874,7 @@ RSpec.describe 'Managing a school group', :include_application_helper, :school_g
         click_on 'Edit'
         fill_in 'Name', with: 'B & NES'
         uncheck 'Public'
-        select 'admin_user', from: 'Default issues admin user'
+        select 'admin_user', from: 'Admin user'
         click_on 'Update School group'
         school_group.reload
       end
