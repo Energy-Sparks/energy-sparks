@@ -22,5 +22,12 @@ module Admin
 
       :success
     end
+
+    def current_licence
+      @current_licence ||= @school.licences
+                                  .current_and_future
+                                  .where.not(status: :provisional)
+                                  .order(end_date: :desc).first
+    end
   end
 end

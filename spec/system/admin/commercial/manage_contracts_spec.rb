@@ -1145,6 +1145,20 @@ describe 'manage contracts', :include_application_helper do
         end
       end
     end
+
+    context 'with lapsing' do
+      let!(:contract) { create(:commercial_contract, :expiring) }
+
+      before do
+        click_on 'Lapsing Contracts'
+      end
+
+      it 'shows the contract' do
+        within('#contracts-table') do
+          expect(page).to have_text(contract.name)
+        end
+      end
+    end
   end
 
   context 'when viewing contract holders' do

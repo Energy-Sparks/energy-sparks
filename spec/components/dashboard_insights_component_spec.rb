@@ -129,24 +129,4 @@ RSpec.describe DashboardInsightsComponent, :include_url_helpers, type: :componen
       end
     end
   end
-
-  context 'with manual readings' do
-    context 'when some readings missing' do
-      let(:school) { create(:school, :with_fuel_configuration, :with_meter_dates) }
-
-      it 'shows the prompt' do
-        expect(alerts_text).to contain_exactly(
-          'We have limited energy data for your school. You can enter monthly consumption data to show progress ' \
-          "against any targets set or observe changes in consumption over a longer period of time.\n\nSupply " \
-          'historical manual readings'
-        )
-      end
-    end
-
-    context 'when complete' do
-      it 'shows nothing' do
-        expect(alerts_text).to eq([])
-      end
-    end
-  end
 end

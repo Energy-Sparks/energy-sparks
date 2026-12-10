@@ -15,6 +15,19 @@
     <% end %>
   <% end %>
 
+  <%# i18n-tasks-use t("manage_school_menu.manage_manual_readings") %>
+  <% add_prompt(id: :manual_reads,
+                check: manual_readings_required?,
+                list: list,
+                status: :negative,
+                icon: 'tasks',
+                link: 'manage_school_menu.manage_manual_readings',
+                path: school_manual_readings_path(school)) do %>
+    <p>
+      <%= t('schools.show.manual_readings') %>
+    </p>
+  <% end %>
+
   <%# i18n-tasks-use t("schools.show.create_pupil_account") %>
   <% add_prompt(id: :add_pupils,
                 check: prompt_for_pupils?,

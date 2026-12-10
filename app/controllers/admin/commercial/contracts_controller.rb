@@ -40,6 +40,14 @@ module Admin
         @contracts = ::Commercial::Contract.pending_invoicing.by_start_date
       end
 
+      def lapsing
+        @contracts = if filter_params[:date].present?
+                       ::Commercial::Contract.lapsing(Date.parse(filter_params[:date])).by_end_date
+                     else
+                       ::Commercial::Contract.lapsing.by_end_date
+                     end
+      end
+
       def contract_holder_options
         records = case params[:contract_holder_type]
                   when 'School'      then School.active.order(:name)

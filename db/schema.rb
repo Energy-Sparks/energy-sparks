@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
   enable_extension "pg_catalog.plpgsql"
@@ -2001,8 +2001,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_120000) do
     t.integer "group_type", default: 0
     t.datetime "mailchimp_fields_changed_at"
     t.string "dfe_code"
+    t.bigint "default_supplier_electricity_id"
+    t.bigint "default_supplier_gas_id"
+    t.bigint "default_supplier_solar_pv_id"
     t.index ["default_issues_admin_user_id"], name: "index_school_groups_on_default_issues_admin_user_id"
     t.index ["default_scoreboard_id"], name: "index_school_groups_on_default_scoreboard_id"
+    t.index ["default_supplier_electricity_id"], name: "index_school_groups_on_default_supplier_electricity_id"
+    t.index ["default_supplier_gas_id"], name: "index_school_groups_on_default_supplier_gas_id"
+    t.index ["default_supplier_solar_pv_id"], name: "index_school_groups_on_default_supplier_solar_pv_id"
     t.index ["default_template_calendar_id"], name: "index_school_groups_on_default_template_calendar_id"
   end
 
@@ -2777,6 +2783,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_120000) do
   add_foreign_key "school_groupings", "schools"
   add_foreign_key "school_groups", "calendars", column: "default_template_calendar_id", on_delete: :nullify
   add_foreign_key "school_groups", "scoreboards", column: "default_scoreboard_id"
+  add_foreign_key "school_groups", "suppliers", column: "default_supplier_electricity_id", on_delete: :nullify
+  add_foreign_key "school_groups", "suppliers", column: "default_supplier_gas_id", on_delete: :nullify
+  add_foreign_key "school_groups", "suppliers", column: "default_supplier_solar_pv_id", on_delete: :nullify
   add_foreign_key "school_groups", "users", column: "default_issues_admin_user_id", on_delete: :nullify
   add_foreign_key "school_key_stages", "key_stages", on_delete: :restrict
   add_foreign_key "school_key_stages", "schools", on_delete: :cascade
