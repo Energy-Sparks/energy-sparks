@@ -1,19 +1,19 @@
 cy:
   enrol:
     book_a_call:
+    enrol_group:
+    enrol_group_description_html:
     enrol_mat:
     enrol_now: Cofrestru nawr
     enrol_our_school: Cofrestru ein hysgol
-    enrol_group:
-    enrol_group_description_html:
     feature_card_1:
       description:
       link_text:
     feature_card_2:
-      title:
       description:
       link_one_text:
       link_two_text:
+      title:
     start_enrolment:
     step_1_mat:
     step_1_mat_description_html:
