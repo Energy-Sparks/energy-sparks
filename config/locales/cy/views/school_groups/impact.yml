@@ -1,0 +1,203 @@
+cy:
+  school_groups:
+    impact:
+      energy_efficiency:
+        analysis: Eisiau archwilio ein dadansoddiad diweddaraf yn fanylach?
+        description: Sut mae ysgolion yn y grŵp hwn yn gwneud cynnydd tuag at fod yn fwy ynni-effeithlon?
+        featured:
+          title: Ysgol ynni-effeithlon dan sylw
+        metric_types:
+          annual_saving:
+            co2:
+              subtext:
+                electricity:
+                  one: Wedi lleihau allyriadau carbon o ddefnyddio trydan mewn %{count} ysgol yn ystod y 12 mis diwethaf
+                  two: Wedi lleihau allyriadau carbon o ddefnyddio trydan mewn %{count} ysgol yn ystod y 12 mis diwethaf
+                  many: Wedi lleihau allyriadau carbon o ddefnyddio trydan mewn %{count} ysgol yn ystod y 12 mis diwethaf
+                  other: Wedi lleihau allyriadau carbon o ddefnyddio trydan mewn %{count} ysgol yn ystod y 12 mis diwethaf
+                gas:
+                  one: Wedi lleihau allyriadau carbon drwy leihau'r defnydd o nwy mewn %{count} ysgol dros y 12 mis diwethaf.
+                  two: Wedi lleihau allyriadau carbon drwy leihau'r defnydd o nwy mewn %{count} ysgol dros y 12 mis diwethaf.
+                  many: Wedi lleihau allyriadau carbon drwy leihau'r defnydd o nwy mewn %{count} ysgol dros y 12 mis diwethaf.
+                  other: Wedi lleihau allyriadau carbon drwy leihau'r defnydd o nwy mewn %{count} ysgol dros y 12 mis diwethaf.
+              title: Wedi lleihau allyriadau carbon o %{fuel_type}
+            gbp:
+              subtext:
+                one: Arbediad cost drwy leihau'r defnydd o %{fuel_type} mewn %{count} ysgol dros y 12 mis diwethaf gan ddefnyddio'r tariffau presennol
+                two: Arbediad cost drwy leihau'r defnydd o %{fuel_type} mewn %{count} ysgol dros y 12 mis diwethaf gan ddefnyddio'r tariffau presennol
+                many: Arbediad cost drwy leihau'r defnydd o %{fuel_type} mewn %{count} ysgol dros y 12 mis diwethaf gan ddefnyddio'r tariffau presennol
+                other: Arbediad cost drwy leihau'r defnydd o %{fuel_type} mewn %{count} ysgol dros y 12 mis diwethaf gan ddefnyddio'r tariffau presennol
+              title: Cyfanswm arbedion o  %{fuel_type}
+          baseload:
+            subtext: Ysgolion sy'n cyflawni sgôr wedi'i rheoli'n dda neu enghreifftiol ar gyfer rheoli llwyth sylfaenol trydan
+            title: Rheoli llwyth sylfaenol da
+          heating_control:
+            subtext: Ysgolion sy'n cyflawni sgôr wedi'i rheolin dda neu enghreifftiol ar gyfer rheoli gwres
+            title: Rheolaeth dda ar wresogi
+          holiday_previous:
+            gbp:
+              subtext:
+                one: Arbediad cost drwy leihau'r defnydd o %{fuel_type} mewn %{count} ysgol rhwng y ddau wyliau diwethaf gan ddefnyddio'r tariffau presennol.
+                two: Arbediad cost drwy leihau'r defnydd o %{fuel_type} mewn %{count} ysgol rhwng y ddau wyliau diwethaf gan ddefnyddio'r tariffau presennol.
+                many: Arbediad cost drwy leihau'r defnydd o %{fuel_type} mewn %{count} ysgol rhwng y ddau wyliau diwethaf gan ddefnyddio'r tariffau presennol.
+                other: Arbediad cost drwy leihau'r defnydd o %{fuel_type} mewn %{count} ysgol rhwng y ddau wyliau diwethaf gan ddefnyddio'r tariffau presennol
+              title: Arbedion %{fuel_type} y gwyliau diwethaf
+          holiday_previous_year:
+            gbp:
+              subtext:
+                one: Arbediad cost drwy leihau'r defnydd o %{fuel_type} mewn %{count} ysgol rhwng y gwyliau diwethaf a'r un gwyliau yn y flwyddyn flaenorol, gan ddefnyddio'r tariffau presennol.
+                two: Arbediad cost drwy leihau'r defnydd o %{fuel_type} mewn %{count} ysgol rhwng y gwyliau diwethaf a'r un gwyliau yn y flwyddyn flaenorol, gan ddefnyddio'r tariffau presennol.
+                many: Arbediad cost drwy leihau'r defnydd o %{fuel_type} mewn %{count} ysgol rhwng y gwyliau diwethaf a'r un gwyliau yn y flwyddyn flaenorol, gan ddefnyddio'r tariffau presennol.
+                other: Arbediad cost drwy leihau'r defnydd o %{fuel_type} mewn %{count} ysgol rhwng y gwyliau diwethaf a'r un gwyliau yn y flwyddyn flaenorol, gan ddefnyddio'r tariffau presennol
+              title: Arbedion %{fuel_type} dros y cyfnod gwyliau o gymharu â'r llynedd
+          long_term:
+            subtext: Ysgolion sy'n cyrraedd sgôr wedi'i rheoli'n dda neu enghreifftiol ar gyfer eu defnydd o %{fuel_type}
+            title: Lleihau defnydd %{fuel_type}
+          out_of_hours:
+            subtext: Ysgolion sy'n cyrraedd sgôr wedi'i rheoli'n dda neu enghreifftiol ar gyfer rheoli defnydd o %{fuel_type} y tu allan i oriau ysgol
+            title: Lleihau defnydd %{fuel_type} y tu allan i oriau gwaith
+          targets:
+            subtext: Ysgolion sy'n gwneud cynnydd mesuradwy o ran lleihau eu defnydd o %{fuel_type}
+            title: "Targedau arbed %{fuel_type}"
+        title: Effeithlonrwydd Ynni
+      engagement:
+        cards:
+          actions:
+            subtext: Wedi'i gofnodi yn y 12 mis diwethaf
+            title: Gweithredoedd gan oedolion
+          activities:
+            subtext: Wedi'i gofnodi yn y 12 mis diwethaf
+            title: Gweithgareddau disgyblion
+          points:
+            subtext: Pwyntiau a sgoriwyd yn ystod y 12 mis diwethaf yn ein cystadlaethau arbed ynni
+            title: Pwyntiau
+          targets:
+            subtext: Nifer y targedau arbed ynni gweithredol a osodwyd gan ysgolion yn y grŵp
+            title: Targedau presennol
+        description: Sut mae ysgolion yn y grŵp hwn yn ymgysylltu â rhaglen addysg Sbarcynni?
+        featured:
+          actions:
+            one: '%{count} gweithred i oedolion'
+            two: '%{count} weithred i oedolion'
+            many: '%{count} o weithredoedd i oedolion'
+            other: '%{count} o weithredoedd i oedolion'
+          activities:
+            one: '%{count} gweithgaredd i ddisgyblion'
+            two: '%{count} weithgaredd i ddisgyblion'
+            many: '%{count} o weithgareddau i ddisgyblion'
+            other: '%{count} o weithgareddau i ddisgyblion'
+          description:
+            actions: "%{school} yw'r ysgol fwyaf gweithgar yn y grŵp hwn ar hyn o bryd, ar ôl cofnodi %{actions} yn ystod y 12 mis diwethaf"
+            activities: "%{school} yw'r ysgol fwyaf gweithgar yn y grŵp hwn ar hyn o bryd, ar ôl cofnodi %{activities} yn ystod y 12 mis diwethaf"
+            both: "%{school} yw'r ysgol fwyaf gweithgar yn y grŵp hwn ar hyn o bryd, ar ôl cofnodi %{activities} a %{actions}yn ystod y 12 mis diwethaf"
+          title: Ysgol dan sylw
+        looking_for_more_detail: Chwilio am ragor o fanylion?
+        title: Ymgysylltiad
+      feature:
+        description_html:
+          one: Darganfyddwch sut mae ein hofferyn rheoli ynni a'n rhaglen addysg wedi bod yn cael effaith ar <strong>1</strong> ysgol yn y <strong>%{group_type}</strong> hwn
+          two: Darganfyddwch sut mae ein hofferyn rheoli ynni a'n rhaglen addysg wedi bod yn cael effaith ar <strong>%{count}</strong> o ysgolion yn y <strong>%{group_type}</strong> hwn
+          many: Darganfyddwch sut mae ein hofferyn rheoli ynni a'n rhaglen addysg wedi bod yn cael effaith ar <strong>%{count}</strong> o ysgolion yn y <strong>%{group_type}</strong> hwn
+          other: Darganfyddwch sut mae ein hofferyn rheoli ynni a'n rhaglen addysg wedi bod yn cael effaith ar <strong>%{count}</strong> o ysgolion yn y <strong>%{group_type}</strong> hwn
+        read_more_html: "<a href='%{href}'>Darllenwch ragor</a> am sut rydym yn cynhyrchu'r adroddiadau effaith hyn"
+        title: "Adroddiad Effaith %{school_group}"
+      notes:
+        comparisons_basis: Mae gostyngiadau yn y defnydd o ynni yn seiliedig ar gymharu'r defnydd â'r cyfnod o 12 mis blaenorol (%{comparison_start} - %{comparison_end}).
+        cost_savings: Mae'r arbedion costau a gyflawnwyd yn seiliedig ar y data tariff ynni cyfredol a ddarparwyd i ni gan y grŵp a/neu ysgolion unigol. Lle nad yw'r wybodaeth honno ar gael, rydym yn defnyddio tâl diofyn.
+        coverage: Mae'n bosib na fydd gan Sbarcynni gwmpas llawn ar gyfer pob mesurydd mewn ysgolion, ond dim ond lle mae gennym gwmpas sylweddol y gwneir data ysgolion ar gael i'w ddadansoddi. Mae hyn yn golygu y gallai ein ffigyrau danamcangyfrif arbedion gwirioneddol neu bosib.
+        data_updated: Diweddarwyd y data ar y dudalen hon ddiwethaf ar %{date}.
+        other_analysis: Mae dadansoddiad arall, e.e. cynnydd yn erbyn targedau ynni, yn seiliedig ar y data diweddaraf sydd ar gael ar adeg y dadansoddiad.
+        other_metrics: Mae mesurau eraill, gan gynnwys nifer y disgyblion sydd wedi cofrestru yn yr ysgol, mesurau ymgysylltu a gwerthoedd ROI, yn seiliedig ar y data diweddaraf sydd ar gael a phrisiau Sbarcynni ar adeg y dadansoddiad.
+        potential_savings: Mae arbedion cost posibl yn seiliedig ar ddata tariff cyfredol ar gyfer ysgolion unigol a/neu'r grŵp.
+        pupil_numbers: Mae niferoedd disgyblion a mesurau meincnodi eraill, megis arwynebedd llawr, yn seiliedig ar ddata a gafwyd o gronfa ddata'r Adran Addysg, neu a ddarparwyd i ni gan ddefnyddwyr.
+        reporting_basis: Mae adrodd ar arbedion ynni, meincnodi a chyfleoedd posibl yn seiliedig ar ddadansoddi data ynni hanner-awr ar gyfer y 12 mis calendr rhwng %{start_date} a %{end_date}.
+        schools_with_data: Ar adeg y dadansoddiad, roedd data ar gael ar gyfer o leiaf un cyfleustra mewn %{count} o ysgolion.
+        title: Sut wnaethom ni gyfrifo'r ffigurau hyn?
+      overview:
+        cards:
+          enrolled_schools:
+            subtext: Nifer yr ysgolion sydd wedi ymuno yn ystod y 12 mis diwethaf
+            title: Ysgolion cofrestredig
+          enrolling_schools:
+            subtext: Nifer yr ysgolion sy'n mynd drwy'r broses gofrestru ar hyn o bryd
+            title: Cofrestru ysgolion
+          pupils:
+            subtext: Yn elwa ar gael mynediad i'n rhaglen addysgol
+            title: Disgyblion
+          schools:
+            subtext:
+              one: Yn eu plith, mae dadansoddiad ynni ar gael ar gyfer %{count}.
+              two: Yn eu plith, mae dadansoddiad ynni ar gael ar gyfer %{count}.
+              many: Yn eu plith, mae dadansoddiad ynni ar gael ar gyfer %{count}.
+              other: Yn eu plith, mae dadansoddiad ynni ar gael ar gyfer %{count}
+            title: Ysgolion
+          users:
+            subtext:
+              one: Yn eu plith, mae %{count} wedi mewngofnodi i'r offeryn yn ystod y 3 mis diwethaf.
+              two: Yn eu plith, mae %{count} wedi mewngofnodi i'r offeryn yn ystod y 3 mis diwethaf.
+              many: Yn eu plith, mae %{count} wedi mewngofnodi i'r offeryn yn ystod y 3 mis diwethaf.
+              other: Yn eu plith, mae %{count} wedi mewngofnodi i'r offeryn yn ystod y 3 mis diwethaf
+            title: Defnyddwyr oedolion
+        description: Sawl ysgol a defnyddiwr sydd wedi cofrestru gyda Sbarcynni o'r grŵp hwn?
+        title: Trosolwg
+      potential_savings:
+        description: Nodwyd cyfleoedd pellach i arbed ynni a charbon ar gyfer yr ysgolion hyn
+        keys:
+          baseload:
+            one: Drwy leihau'r llwyth sylfaenol %{fuel_type} mewn %{count} ysgol
+            two: Drwy leihau'r llwyth sylfaenol %{fuel_type} mewn %{count} ysgol
+            many: Drwy leihau'r llwyth sylfaenol %{fuel_type} mewn %{count} ysgol
+            other: Drwy leihau'r llwyth sylfaenol %{fuel_type} mewn %{count} ysgol
+          heating_down:
+            one: Drwy ostwng y gwres o 1°C mewn %{count} ysgol
+            two: Drwy ostwng y gwres o 1°C mewn %{count} ysgol
+            many: Drwy ostwng y gwres o 1°C mewn %{count} ysgol
+            other: Drwy ostwng y gwres o 1°C mewn %{count} ysgol
+          heating_early:
+            one: Drwy osod y gwres i ddod ymlaen yn hwyrach yn y bore mewn %{count} ysgol
+            two: Drwy osod y gwres i ddod ymlaen yn hwyrach yn y bore mewn %{count} ysgol
+            many: Drwy osod y gwres i ddod ymlaen yn hwyrach yn y bore mewn %{count} ysgol
+            other: Drwy osod y gwres i ddod ymlaen yn hwyrach yn y bore mewn %{count} ysgol
+          heating_off:
+            one: Drwy ddiffodd y gwres mewn tywydd cynhesach mewn %{count} ysgol
+            two: Drwy ddiffodd y gwres mewn tywydd cynhesach mewn %{count} ysgol
+            many: Drwy ddiffodd y gwres mewn tywydd cynhesach mewn %{count} ysgol
+            other: Drwy ddiffodd y gwres mewn tywydd cynhesach mewn %{count} ysgol
+          insulate_pipes:
+            one: Drwy inswleiddio pibellau dŵr poeth mewn %{count} ysgol
+            two: Drwy inswleiddio pibellau dŵr poeth mewn %{count} ysgol
+            many: Drwy inswleiddio pibellau dŵr poeth mewn %{count} ysgol
+            other: Drwy inswleiddio pibellau dŵr poeth mewn %{count} ysgol
+          out_of_hours:
+            one: Drwy leihau'r defnydd o %{fuel_type} y tu allan i oriau ysgol mewn %{count} ysgol
+            two: Drwy leihau'r defnydd o %{fuel_type} y tu allan i oriau ysgol mewn %{count} ysgol
+            many: Drwy leihau'r defnydd o %{fuel_type} y tu allan i oriau ysgol mewn %{count} ysgol
+            other: Drwy leihau'r defnydd o %{fuel_type} y tu allan i oriau ysgol mewn %{count} ysgol
+          peak:
+            one: Drwy leihau'r defnydd uchaf o %{fuel_type} mewn %{count} ysgol
+            two: Drwy leihau'r defnydd uchaf o %{fuel_type} mewn %{count} ysgol
+            many: Drwy leihau'r defnydd uchaf o %{fuel_type} mewn %{count} ysgol
+            other: Drwy leihau'r defnydd uchaf o %{fuel_type} mewn %{count} ysgol
+          solar_panels:
+            one: Buddion o osod system solar ar %{count} ysgol ychwanegol
+            two: Buddion o osod system solar ar %{count} ysgol ychwanegol
+            many: Buddion o osod system solar ar %{count} ysgol ychwanegol
+            other: Buddion o osod system solar ar %{count} ysgol ychwanegol
+          thermostatic_control:
+            one: Drwy wella'r rheolaeth thermostatig mewn %{count} ysgol
+            two: Drwy wella'r rheolaeth thermostatig mewn %{count} ysgol
+            many: Drwy wella'r rheolaeth thermostatig mewn %{count} ysgol
+            other: Drwy wella'r rheolaeth thermostatig mewn %{count} ysgol
+          use:
+            one: Drwy leihau'r defnydd blynyddol o %{fuel_type} mewn %{count} ysgol
+            two: Drwy leihau'r defnydd blynyddol o %{fuel_type} mewn %{count} ysgol
+            many: Drwy leihau'r defnydd blynyddol o %{fuel_type} mewn %{count} ysgol
+            other: Drwy leihau'r defnydd blynyddol o %{fuel_type} mewn %{count} ysgol
+        title: Arbedion posib
+        titles:
+          electricity: Arbedion trydan posib
+          gas: Arbedion nwy posib
+          solar_pv: Gosod paneli solar
+      prompt:
+        title: Yr adroddiad effaith diweddaraf
+        view_report: Gweld yr adroddiad effaith

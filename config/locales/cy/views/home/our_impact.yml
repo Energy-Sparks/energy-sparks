@@ -1,0 +1,99 @@
+cy:
+  our_impact:
+    behaviour_change:
+      cards:
+        pupils:
+          description: Cwblhawyd yn y flwyddyn academaidd %{academic_year}
+          title: Gweithgareddau sy'n canolbwyntio ar ynni dan arweiniad disgyblion
+        staff:
+          description: Cwblhawyd yn y flwyddyn academaidd %{academic_year}
+          title: Gweithredoedd arbed ynni dan arweiniad oedolion
+      title: Newid ymddygiad
+    energy_savings:
+      cards:
+        total_carbon_savings:
+          description: Dyna'r un faint o CO₂ â hedfan o amgylch y byd 1,700 o weithiau!
+          title: Allyriadau llai
+        total_cost_savings:
+          description: Arbedwyd ar filiau ynni yn %{academic_year} yn seiliedig ar y tariffau cyfredol
+          title: Arbedion costau
+      description: Arbedwyd ar filiau ynni yn %{academic_year} o gymharu â'r flwyddyn flaenorol, yn seiliedig ar y tariffau cyfredol
+      title: Arbedion ynni
+    feature:
+      description_html: |-
+        <p>
+          Mae Sbarcynni yn helpu ysgolion ac ymddiriedolaethau i dorri ar wastraff ynni, lleihau allyriadau carbon ac arbed arian.
+        </p>
+        <p>
+         Gan ddefnyddio <a href="/product">ein hofferyn rheoli ynni</a> a mewnwelediadau sy'n seiliedig ar ddata, mae ysgolion yn nodi gweithredoedd
+        syml sydd heb gost ac yn optimeiddio rheolyddion gwresogi i leihau gwastraff ynni a gwella effeithlonrwydd.
+        </p>
+        <p>
+          Mae Sbarcynni yn grymuso disgyblion i ddeall defnydd ynni eu hysgol, datblygu sgiliau ymarferol ar gyfer
+        gweithredu yn wyneb newid hinsawdd, ac arwain prosiectau go iawn sy'n lleihau allyriadau carbon ac yn creu newid parhaol mewn ymddygiad.
+        </p>
+        <p>
+          Gweler y gwahaniaeth a wnaeth Sbarcynni yn ystod blwyddyn academaidd %{academic_year}
+        </p>
+      title: Ein heffaith
+    further_insights:
+      description_html: |-
+        <p>
+          Mae Sbarcynni yn cyhoeddi adroddiad rheolaidd sy'n archwilio effeithlonrwydd ynni mewn ysgolion.
+        </p>
+        <p>
+          Yn seiliedig ar ein profiad o weithio gyda miloedd o ysgolion a dadansoddi eu data, rydym yn cynnig
+        mewnwelediadau i sut y gall ysgolion ledled y DU leihau eu defnydd o ynni.
+        </p>
+        <p>
+          Rydym hefyd yn cyhoeddi astudiaethau achos rheolaidd sy'n archwilio sut mae ysgolion unigol ac ymddiriedolaethau cyfan yn defnyddio ein
+        hofferyn rheoli ynni i wneud arbedion.
+        </p>
+      report_button: Adroddiad ar effeithlonrwydd ynni mewn ysgolion
+      title: Chwilio am ragor o fewnwelediadau?
+    our_reach:
+      cards:
+        pupils:
+          description: Yn elwa ar gael mynediad at ein rhaglen addysg
+          title: Disgyblion
+        schools:
+          description: Gyda mynediad at ein hofferyn rheoli ynni
+          title: Ysgolion
+        staff:
+          description: Yn elwa ar ein hofferyn rheoli ynni, ein cyngor a'n cefnogaeth
+          title: Defnyddwyr oedolion
+      title: Ein cyrhaeddiad
+    primary_savings:
+      cards:
+        carbon:
+          description: Llai o allyriadau CO₂ o ganlyniad i leihau'r defnydd o ynni
+          title: Allyriadau llai
+        cost:
+          description: Arbedion costau drwy leihau'r defnydd o ynni gan ddefnyddio'r tariffau presennol
+          title: Arbedion costau
+        electricity:
+          description: Gostyngiad cyfartalog yn y defnydd o drydan
+          title: Defnydd o drydan
+        gas:
+          description: Gostyngiad cyfartalog yn y defnydd o nwy
+          title: Defnydd o nwy
+      description: Arbedion a wnaed gan yr ysgol gynradd gyffredin yn defnyddio Sbarcynni yn y flwyddyn academaidd %{academic_year}
+      title: Arbedion ysgol gynradd
+    secondary_savings:
+      cards:
+        carbon:
+          description: Llai o allyriadau CO₂ o ganlyniad i leihau'r defnydd o ynni
+          title: Allyriadau llai
+        cost:
+          description: Arbedion costau drwy leihau'r defnydd o ynni gan ddefnyddio'r tariffau presennol
+          title: Arbedion costau
+        electricity:
+          description: Gostyngiad cyfartalog yn y defnydd o drydan
+          title: Defnydd o drydan
+        gas:
+          description: Gostyngiad cyfartalog yn y defnydd o nwy
+          title: Defnydd o nwy
+      description: Arbedion a wnaed gan yr ysgol uwchradd gyffredin yn defnyddio Sbarcynni yn y flwyddyn academaidd %{academic_year}
+      title: Arbedion ysgol uwchradd
+    title: Ein heffaith
+    tonnes_of_carbon: "%{volume} o dunelli CO2"

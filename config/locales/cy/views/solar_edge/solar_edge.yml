@@ -1,0 +1,14 @@
+cy:
+  oauth:
+    solar_edge:
+      error:
+        description: Ni allem gysylltu eich gwefan SolarEdge (%{site_id}) â'ch ysgol (%{school_id}) ar Sbarcynni.
+        notified_html: |-
+          Mae tîm Sbarcynni wedi cael gwybod am y gwall.
+          Os yw'r broblem hon yn parhau, cysylltwch â ni yn <a href="mailto:support@energysparks.uk">support@energysparks.uk</a>
+        title: Methu cysylltu â gwefan SolarEdge
+      success:
+        description: Rydym wedi cysylltu eich gwefan SolarEdge (%{site_id}) â %{school_name}% ar Sbarcynni yn llwyddiannus.
+        next_steps: Gyda mynediad at y data o'ch system fonitro SolarEdge, gall ein tîm nawr gwblhau'r broses o sefydlu'r dadansoddiad data solar ar gyfer eich ysgol.
+        title: Gwefan SolarEdge wedi'i chysylltu
+        view_dashboard: Gweld dangosfwrdd yr ysgol

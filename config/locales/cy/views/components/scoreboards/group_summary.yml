@@ -1,0 +1,20 @@
+cy:
+  components:
+    scoreboards:
+      group_summary:
+        description_html: |-
+          <p>
+            Mae ysgolion yn cwblhau ein gweithgareddau a'n camau gweithredu argymelledig i sgorio pwyntiau, ennill gwobrau a dechrau lleihau
+            eu defnydd o ynni.
+          </p>
+          <p>
+            Gall rhaglen gydlynol helpu i ymgysylltu ag ysgolion ar draws y grŵp.
+          </p>
+        podium:
+          full_position_html: Mae eich <a href='%{scoreboard_path}'>ysgol sy'n cyflawni'r sgôr uchaf</a> yn dal <strong>safle %{national_position_ordinal}</strong> <a href='%{national_scoreboard_path}'> yn genedlaethol</a>
+          no_points_this_year: Nid yw eich ysgolion wedi sgorio unrhyw bwyntiau'r flwyddyn academaidd hon eto
+          scoreboard_position_html: Mae eich ysgol â'r sgôr uchaf yn y <strong>%{position_ordinal} safle</strong> ymhlith <a href='%{scoreboard_path}'>%{scoreboard} o ysgolion</a>
+        timeline:
+          description: Rhestr o weithgareddau diweddar dan arweiniad disgyblion ac oedolion a gofnodwyd gan ysgolion yn y grŵp hwn
+          title: Beth sydd wedi bod yn digwydd yn yr ysgolion hyn?
+        title: Diweddariad bwrdd sgorio
