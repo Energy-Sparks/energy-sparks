@@ -25,10 +25,9 @@ class AdultRemindersComponent < DashboardRemindersComponent
   end
 
   def prompt_for_pupils?
-    site_settings.message_for_no_pupil_accounts && @school.users.where(role: %i[pupil
-                                                                                student]).empty? && ability.can?(
-                                                                                  :manage_users, @school
-                                                                                )
+    site_settings.message_for_no_pupil_accounts &&
+      @school.users.where(role: %i[pupil student]).empty? &&
+      ability.can?(:manage_users, @school)
   end
 
   def last_audit
