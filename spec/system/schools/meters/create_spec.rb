@@ -146,6 +146,7 @@ describe 'Creating school meters', :meters do
       expect(page).to have_select('Supplier', selected: solar_supplier.name)
       fill_in 'Meter Point Number', with: '1234567890123'
       click_on 'Create Meter'
+      expect(page).to have_link('1234567890123')
       expect(school.meters.last).to have_attributes(mpan_mprn: 1_234_567_890_123, supplier: solar_supplier)
     end
   end
