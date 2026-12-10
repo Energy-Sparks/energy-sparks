@@ -31,11 +31,11 @@ describe '*_consumption_during_holiday' do
 
   {
     electricity_consumption_during_holiday: [AlertElectricityUsageDuringCurrentHoliday,
-                                             Alerts::Electricity::UsageDuringCurrentHolidayWithCommunityUse],
+                                             Alerts::OutOfHours::ElectricityUsageDuringCurrentHolidayWithCommunityUse],
     gas_consumption_during_holiday: [AlertGasHeatingHotWaterOnDuringHoliday,
-                                     Alerts::Gas::HeatingHotWaterOnDuringHolidayWithCommunityUse],
+                                     Alerts::OutOfHours::GasHeatingHotWaterOnDuringHolidayWithCommunityUse],
     storage_heater_consumption_during_holiday: [AlertStorageHeaterHeatingOnDuringHoliday,
-                                                Alerts::StorageHeater::HeatingOnDuringHolidayWithCommunityUse]
+                                                Alerts::OutOfHours::StorageHeaterHeatingOnDuringHolidayWithCommunityUse]
   }.flat_map { |key, classes| classes.permutation.map { |classes| [classes] + [key] } }.each do |alert_classes, key|
     describe "#{key} - #{alert_classes.first}" do
       let(:alert_classes) { alert_classes }
