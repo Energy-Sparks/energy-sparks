@@ -57,6 +57,7 @@
 #  heating_water_source_heat_pump_percent  :integer          default(0)
 #  indicated_has_solar_panels              :boolean          default(FALSE), not null
 #  indicated_has_storage_heaters           :boolean          default(FALSE)
+#  invoiced_as                             :string
 #  latitude                                :decimal(10, 6)
 #  level                                   :integer          default(0)
 #  longitude                               :decimal(10, 6)

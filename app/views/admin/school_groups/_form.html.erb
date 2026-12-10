@@ -12,6 +12,16 @@
     <%= f.text_area :description, class: 'form-control' %>
   </div>
 
+  <% if school_group.organisation? || school_group.group_type == 'project' %>
+    <div class="form-group">
+      <%= f.label :default_issues_admin_user_id, 'Admin user' %>
+      <%= f.select :default_issues_admin_user_id,
+                   options_from_collection_for_select(User.admin, 'id', 'display_name',
+                                                      school_group.default_issues_admin_user_id),
+                   { include_blank: true }, { class: 'form-control' } %>
+    </div>
+  <% end %>
+
   <% if school_group.organisation? %>
     <div class="form-group">
       <%= f.label :group_type %>
@@ -26,16 +36,6 @@
     </div>
   <% else %>
     <%= f.hidden_field :group_type, value: school_group.group_type %>
-  <% end %>
-
-  <% if school_group.group_type == 'project' %>
-    <div class="form-group">
-      <%= f.label :default_issues_admin_user_id, 'Default issues admin user' %>
-      <%= f.select :default_issues_admin_user_id,
-                   options_from_collection_for_select(User.admin, 'id', 'display_name',
-                                                      school_group.default_issues_admin_user_id),
-                   { include_blank: true }, { class: 'form-control' } %>
-    </div>
   <% end %>
 
   <div class="form-group">

@@ -44,7 +44,9 @@ RSpec.describe 'Managing school groups', :include_application_helper, :school_gr
 
         let(:reviewable_school_group) { create(:school_group) }
 
-        let!(:issue) { create(:issue, :with_group_review, issueable: reviewable_school_group, review_date: 1.day.from_now) }
+        let!(:issue) do
+          create(:issue, :with_group_review, issueable: reviewable_school_group, review_date: 1.day.from_now)
+        end
 
         before do
           create_data_for_school_groups(school_groups)
@@ -232,8 +234,8 @@ RSpec.describe 'Managing school groups', :include_application_helper, :school_gr
       end
 
       context 'when creating an organisation group' do
-        let!(:scoreboard)             { create(:scoreboard, name: 'BANES and Frome') }
-        let!(:dark_sky_weather_area)  { create(:dark_sky_area, title: 'BANES dark sky weather') }
+        let!(:scoreboard) { create(:scoreboard, name: 'BANES and Frome') }
+        let!(:weather_station) { create(:weather_station, title: 'BANES Weather') }
 
         before do
           click_on 'Manage School Groups'
@@ -256,21 +258,24 @@ RSpec.describe 'Managing school groups', :include_application_helper, :school_gr
           before do
             fill_in 'Name', with: 'BANES'
             fill_in 'Description', with: 'Bath & North East Somerset'
+            fill_in 'Invoiced as', with: 'BANES plc'
             select 'BANES and Frome', from: 'Default scoreboard'
-            select 'BANES dark sky weather', from: 'Default Dark Sky Weather Data Feed Area'
-            select 'Admin', from: 'Default issues admin user'
+            select 'BANES Weather', from: 'Default Weather Station'
+            select 'Admin', from: 'Admin user'
             select 'Wales', from: 'Default country'
             choose 'Display chart data in kwh, where available'
             click_on 'Create School group'
           end
 
-          it 'is created' do
-            expect(SchoolGroup.where(name: 'BANES').count).to eq(1)
+          it 'saves the data' do
+            saved = SchoolGroup.find_by(name: 'BANES')
+            expect(saved).to have_attributes(
+              group_type: 'multi_academy_trust',
+              default_issues_admin_user: admin,
+              default_weather_station: weather_station,
+              default_country: 'wales'
+            )
           end
-
-          it { expect(SchoolGroup.where(name: 'BANES').first.organisation?).to be(true) }
-          it { expect(SchoolGroup.where(name: 'BANES').first.default_issues_admin_user).to eq(admin) }
-          it { expect(SchoolGroup.where(name: 'BANES').first.default_country).to eq('wales') }
         end
       end
 

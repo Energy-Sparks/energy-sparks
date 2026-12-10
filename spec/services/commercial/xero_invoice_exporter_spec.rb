@@ -9,7 +9,7 @@ describe Commercial::XeroInvoiceExporter do
   shared_examples 'it adds the base price to the invoice' do
     it 'adds the correctly described fee' do
       expect(entry).to eq([
-                            invoice.contract.contract_holder.name,
+                            invoice.contract.contract_holder.invoice_name,
                             invoice.invoice_number,
                             invoice.purchase_order_number,
                             invoice.date.strftime('%d/%m/%Y'),
@@ -25,7 +25,7 @@ describe Commercial::XeroInvoiceExporter do
   shared_examples 'it adds the metering fee to the invoice' do
     it 'adds the correctly described fee' do
       expect(entry).to eq([
-                            invoice.contract.contract_holder.name,
+                            invoice.contract.contract_holder.invoice_name,
                             invoice.invoice_number,
                             invoice.purchase_order_number,
                             invoice.date.strftime('%d/%m/%Y'),
@@ -41,7 +41,7 @@ describe Commercial::XeroInvoiceExporter do
   shared_examples 'it adds the private account fee to the invoice' do
     it 'adds the correctly described fee' do
       expect(entry).to eq([
-                            invoice.contract.contract_holder.name,
+                            invoice.contract.contract_holder.invoice_name,
                             invoice.invoice_number,
                             invoice.purchase_order_number,
                             invoice.date.strftime('%d/%m/%Y'),
@@ -75,6 +75,21 @@ describe Commercial::XeroInvoiceExporter do
 
     context 'when producing invoice entry for line item without extra fees' do
       subject(:entries) { CSV.parse(csv) }
+
+      it { expect(csv.lines.length).to eq(2) }
+
+      it_behaves_like 'it adds the base price to the invoice' do
+        let(:entry) { entries[1] }
+      end
+    end
+
+    context 'when producing invoice entry and contract holder is invoiced under different name' do
+      subject(:entries) { CSV.parse(csv) }
+
+      let!(:invoice) do
+        create(:commercial_invoice, contract: create(:commercial_contract,
+                                                     contract_holder: create(:funder, invoiced_as: 'Different name')))
+      end
 
       it { expect(csv.lines.length).to eq(2) }
 

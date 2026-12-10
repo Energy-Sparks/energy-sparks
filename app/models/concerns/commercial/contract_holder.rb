@@ -23,5 +23,9 @@ module Commercial
           .distinct
       }
     end
+
+    def invoice_name
+      invoiced_as.presence || name
+    end
   end
 end

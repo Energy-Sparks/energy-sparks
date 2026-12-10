@@ -43,7 +43,7 @@ module Admin
     private
 
     def funder_params
-      params.require(:funder).permit(:name, :invoiced)
+      params.require(:funder).permit(:name, :invoiced, :invoiced_as)
     end
   end
 end
