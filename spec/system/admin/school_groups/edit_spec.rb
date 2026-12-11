@@ -15,7 +15,7 @@ describe 'Editing school groups', :school_groups do
       click_on 'Edit'
       fill_in 'Name', with: 'New name'
       uncheck 'Public'
-      select 'admin_user', from: 'Default issues admin user'
+      select 'admin_user', from: 'Admin user'
       click_on 'Update School group'
       school_group.reload
     end
@@ -57,6 +57,7 @@ describe 'Editing school groups', :school_groups do
           procurement_route: create(:procurement_route), supplier: create(:supplier) }
       end
       { name: 'A Group', description: 'Original description', group_type: :multi_academy_trust,
+        invoiced_as: 'Group plc',
         public: true, default_template_calendar: create(:calendar, calendar_type: :regional, title: calendar_title),
         default_dark_sky_area: create(:dark_sky_area),
         default_weather_station: create(:weather_station),
@@ -84,6 +85,7 @@ describe 'Editing school groups', :school_groups do
     it 'shows the saved values', :aggregate_failures do
       expect(page).to have_field('Name', with: school_group.name)
       expect(page).to have_field('Description', with: school_group.description)
+      expect(page).to have_field('Invoiced as', with: school_group.invoiced_as)
       expect(page).to have_select('Group type', selected: school_group.group_type.humanize.capitalize)
       expect(page).to have_field('Public', checked: school_group.public?)
       expect(page).to have_select('Default Template Calendar', selected: school_group.default_template_calendar.title)
@@ -95,7 +97,7 @@ describe 'Editing school groups', :school_groups do
       chart_preference = I18n.t(school_group.default_chart_preference,
                                 scope: 'school_groups.chart_updates.index.default_chart_preference')
       expect(page).to have_checked_field(chart_preference)
-      expect(page).to have_select('Default issues admin user',
+      expect(page).to have_select('Admin user',
                                   selected: school_group.default_issues_admin_user.display_name)
       fuels.each do |fuel, label|
         expect(page).to have_select("Default admin meter status for #{label}",
@@ -118,6 +120,7 @@ describe 'Editing school groups', :school_groups do
 
       fill_in 'Name', with: new_attributes[:name]
       fill_in 'Description', with: new_attributes[:description]
+      fill_in 'Invoiced as', with: new_attributes[:invoiced_as]
       select new_attributes[:group_type].humanize.capitalize, from: 'Group type'
       uncheck 'Public'
       select new_attributes[:default_template_calendar].title, from: 'Default Template Calendar'
@@ -127,7 +130,7 @@ describe 'Editing school groups', :school_groups do
       select new_attributes[:default_country].titleize, from: 'Default country'
       choose I18n.t(new_attributes[:default_chart_preference],
                     scope: 'school_groups.chart_updates.index.default_chart_preference')
-      select new_attributes[:default_issues_admin_user].display_name, from: 'Default issues admin user'
+      select new_attributes[:default_issues_admin_user].display_name, from: 'Admin user'
       fuels.each do |fuel, label|
         select new_attributes.fetch("admin_meter_status_#{fuel}").label, from: "Default admin meter status for #{label}"
         select new_attributes.fetch("default_data_source_#{fuel}").name, from: "Default data source for #{label}"
