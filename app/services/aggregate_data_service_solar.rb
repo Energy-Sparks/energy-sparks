@@ -447,20 +447,6 @@ class AggregateDataServiceSolar
   # to save endless checking downstream in the analysis code
   # backfill pv meters which don't extend backwards as far as the
   # mains electricity meter with zeros
-  def backfill_meter_with_zeros_deprecated(meter, mains_meter_start_date, _mpan_mapping_start_date)
-    return if mains_meter_start_date >= meter.amr_data.start_date
-
-    logger.debug do
-      "Backfilling pv meter #{meter.mpan_mprn} with zeros between #{mains_meter_start_date} and #{meter.amr_data.start_date}"
-    end
-    (mains_meter_start_date..meter.amr_data.start_date).each do |date|
-      meter.amr_data.add(date, OneDayAMRReading.zero_reading(date, 'BKPV'))
-    end
-  end
-
-  # to save endless checking downstream in the analysis code
-  # backfill pv meters which don't extend backwards as far as the
-  # mains electricity meter with zeros
   def backfill_meter_with_zeros(meter, start_date, end_date)
     return if start_date >= meter.amr_data.start_date
 
@@ -543,23 +529,10 @@ class AggregateDataServiceSolar
   #
   # @param SolarMeterMap [pv_meter_map] the pv meter configuration
   def create_export_self_consumption_where_real_generation_data_but_no_export(pv_meter_map)
-    am = pv_meter_map.generation.amr_data
-
-    # DEBUGGING, Ignore/remove
-    if @apply_scaling_factor_for_debug
-      scale_factor = 1.0
-      logger.debug { '*' * 50 }
-      logger.debug { "Scaling data by a factor of #{scale_factor} " }
-      pv_meter_map.generation.amr_data.scale_kwh(scale_factor, date1: am.start_date, date2: am.end_date)
-      logger.debug { '*' * 50 }
-    end
-
     # Use a customised sub-class of SolarPVPanels
     # Pads out the generation meter to match ranges of the mains consumption
     # meter, then creates export and self-consumption from the consumption and
     # generation data
-    #
-    # real generation data but no export, so calculate
     Aggregation::SolarPvPanelsMeteredProduction.new.process(pv_meter_map, @meter_collection)
 
     # Ensure meter dates align
