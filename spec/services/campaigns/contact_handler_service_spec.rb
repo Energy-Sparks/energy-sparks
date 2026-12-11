@@ -222,7 +222,8 @@ describe Campaigns::ContactHandlerService do
                                      milestone: { id: described_class::NEW_MILESTONE_ID },
                                      tags: [
                                        { name: 'Campaign' },
-                                       { name: 'School demo' }
+                                       { name: 'School demo' },
+                                       { name: 'Primary' }
                                      ]
                                    }
                                  })
