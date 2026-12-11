@@ -42,7 +42,7 @@ module Solar
       elsif latest_reading.nil?
         @installation.earliest_available_data
       else
-        [latest_reading, Date.yesterday].min
+        latest_reading + 1.day
       end
     end
 
@@ -57,21 +57,30 @@ module Solar
     def solar_pv_readings
       return {} unless @installation.can_load_meter?(:solar_pv)
 
-      site_api.production(start_date: start_date_for_meter(:solar_pv), end_date:)
+      start_date = start_date_for_meter(:solar_pv)
+      return {} if start_date > end_date
+
+      site_api.production(start_date:, end_date:)
     end
 
     def exported_solar_pv_readings
+      start_date = start_date_for_meter(:exported_solar_pv)
+      return {} if start_date > end_date
+
       with_active_meter(:exported_solar_pv) do |serial_number|
         site_api.export_energy(serial_number:,
-                               start_date: start_date_for_meter(:exported_solar_pv),
+                               start_date:,
                                end_date:)
       end
     end
 
     def electricity_readings
+      start_date = start_date_for_meter(:electricity)
+      return {} if start_date > end_date
+
       with_active_meter(:electricity) do |serial_number|
         site_api.import_energy(serial_number:,
-                               start_date: start_date_for_meter(:electricity),
+                               start_date:,
                                end_date:)
       end
     end
