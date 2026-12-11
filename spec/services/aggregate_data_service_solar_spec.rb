@@ -334,6 +334,46 @@ describe AggregateDataServiceSolar do
             eq(expected_ranges_by_type(solar_production_meter, zero_type: :SOL0))
         end
       end
+
+      context 'when commissioned date is before the mains meter start date' do
+        let(:commissioned_date) { Date.new(2026, 4, 1) }
+        let(:mains_start_date) { Date.new(2026, 5, 2) }
+        let(:meters) do
+          amr_data = build(:amr_data, :with_date_range, start_date: mains_start_date, end_date:)
+          electricity = build(:meter, meter_collection:, type: :electricity, meter_attributes:, amr_data:)
+          super().merge(electricity:)
+        end
+
+        # production meter only has 30 days of readings: enough to backfill to
+        # the mains start date, but not to the commissioned date
+        it 'uses the mains meter start date as the minimum backfill date', :aggregate_failures do
+          [solar_production_meter, solar_export_meter].each do |meter|
+            original_start = original_reading_dates[meter].first
+            expect(group_ranges_by_type(meter)).to eq(
+              SOLC: mains_start_date..original_start.prev_day,
+              ORIG: original_start..end_date
+            )
+          end
+        end
+      end
+
+      context 'with a solar pv override' do
+        let(:override_start_date) { Date.new(2026, 5, 10) }
+        let(:meter_attributes) do
+          super().merge(solar_pv_override: [{ start_date: override_start_date, kwp: 10.0,
+                                              override_generation: true, override_export: true }])
+        end
+
+        it 'overrides the copied readings with modelled data', :aggregate_failures do
+          { solar_production_meter => :SOLR, solar_export_meter => :SOLE }.each do |meter, override_type|
+            expect(group_ranges_by_type(meter)).to eq(
+              BKPV: commissioned_date.prev_day..commissioned_date.prev_day,
+              SOLC: commissioned_date..override_start_date.prev_day,
+              override_type => override_start_date..end_date
+            )
+          end
+        end
+      end
     end
   end
 end

@@ -3,16 +3,22 @@
 module Aggregation
   module SolarCommissionDateBackfill
     def self.process(pv_meter_map, solar_pv_mpan_meter_mappings)
-      pv_meter_map.meters.each do |meter|
+      mains_start_date = pv_meter_map.mains_consume.amr_data.start_date
+      pv_meter_map.meters_with_type.each do |type, meter|
+        next unless %i[generation export].include?(type)
+
         commissioned_date = solar_pv_mpan_meter_mappings.dig(meter, :commissioned_date)
-        backfill_meter_to_commissioned_date(meter, commissioned_date) if commissioned_date
+        next if commissioned_date.nil?
+
+        commissioned_date = [commissioned_date, mains_start_date].max
+        next if meter.amr_data.start_date <= commissioned_date
+
+        backfill_meter_to_commissioned_date(meter, commissioned_date)
       end
     end
 
     private_class_method def self.backfill_meter_to_commissioned_date(meter, commissioned_date)
       amr_data = meter.amr_data
-      return if commissioned_date.nil? || amr_data.start_date <= commissioned_date
-
       start_date = amr_data.start_date
       days_to_copy = (start_date - commissioned_date).to_i
       initial_solar_readings(meter, days_to_copy).each_with_index do |reading, index|
