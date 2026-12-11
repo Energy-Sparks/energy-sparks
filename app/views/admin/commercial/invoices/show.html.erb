@@ -36,6 +36,12 @@
                           polymorphic_path([:admin, @invoice.contract_holder, :contracts]) %>
             </dd>
             <dt class="col-5">
+              Invoiced as
+            </dt>
+            <dd class="col-7">
+              <%= @invoice.contract_holder.invoice_name %>
+            </dd>
+            <dt class="col-5">
               Purchase Order Number
             </dt>
             <dd class="col-7">

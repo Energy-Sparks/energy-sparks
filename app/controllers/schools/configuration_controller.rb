@@ -48,6 +48,7 @@ module Schools
         :dark_sky_area_id,
         :data_sharing,
         :full_school,
+        :invoiced_as,
         :local_authority_area_id,
         :region,
         :scoreboard_id,

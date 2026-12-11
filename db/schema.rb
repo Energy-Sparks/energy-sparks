@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_145837) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
   enable_extension "pg_catalog.plpgsql"
@@ -1152,6 +1152,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_120000) do
     t.string "name", null: false
     t.datetime "mailchimp_fields_changed_at"
     t.boolean "invoiced", default: true, null: false
+    t.string "invoiced_as"
   end
 
   create_table "global_meter_attributes", force: :cascade do |t|
@@ -2004,6 +2005,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_120000) do
     t.bigint "default_supplier_electricity_id"
     t.bigint "default_supplier_gas_id"
     t.bigint "default_supplier_solar_pv_id"
+    t.string "invoiced_as"
     t.index ["default_issues_admin_user_id"], name: "index_school_groups_on_default_issues_admin_user_id"
     t.index ["default_scoreboard_id"], name: "index_school_groups_on_default_scoreboard_id"
     t.index ["default_supplier_electricity_id"], name: "index_school_groups_on_default_supplier_electricity_id"
@@ -2217,6 +2219,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_120000) do
     t.boolean "full_school", default: true
     t.enum "renewal_behaviour", default: "renew", null: false, enum_type: "renewal_behaviour"
     t.boolean "has_battery", default: false, null: false
+    t.string "invoiced_as"
     t.index ["calendar_id"], name: "index_schools_on_calendar_id"
     t.index ["establishment_id"], name: "index_schools_on_establishment_id"
     t.index ["latitude", "longitude"], name: "index_schools_on_latitude_and_longitude"

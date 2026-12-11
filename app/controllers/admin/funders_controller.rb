@@ -1,5 +1,7 @@
 module Admin
   class FundersController < AdminController
+    before_action :enable_bootstrap5
+
     load_and_authorize_resource
 
     def index
@@ -43,7 +45,7 @@ module Admin
     private
 
     def funder_params
-      params.require(:funder).permit(:name, :invoiced)
+      params.require(:funder).permit(:name, :invoiced, :invoiced_as)
     end
   end
 end
