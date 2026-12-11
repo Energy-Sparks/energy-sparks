@@ -172,3 +172,13 @@
                    { include_blank: true }, class: 'form-control') %>
     </div>
 </div>
+
+<% { electricity: 'Electricity', gas: 'Gas', solar_pv: 'Solar PV' }.each do |fuel, label| %>
+  <div class="row">
+    <div class="col form-group">
+      <%= f.label "default_supplier_#{fuel}_id", "Default supplier for #{label}" %>
+      <%= f.select "default_supplier_#{fuel}_id", Supplier.by_name.collect { |supplier| [supplier.name, supplier.id] },
+                   { include_blank: true }, class: 'form-control' %>
+    </div>
+  </div>
+<% end %>

@@ -99,6 +99,7 @@ gem 'friendly_id'
 gem 'sitemap_generator'
 
 # Exception handling
+gem 'newrelic_rpm'
 gem 'oj'
 gem 'rollbar'
 

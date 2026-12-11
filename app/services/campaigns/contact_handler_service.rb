@@ -73,7 +73,8 @@ module Campaigns
           },
           tags: [
             { name: 'Campaign' },
-            { name: @request_type.to_s.humanize }
+            { name: @request_type.to_s.humanize },
+            { name: @contact[:org_type]&.to_s&.humanize }
           ]
         }
       }

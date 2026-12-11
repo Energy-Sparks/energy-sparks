@@ -1,0 +1,101 @@
+<% content_for :page_title, t('enrol.title') %>
+<% content_for :header do %>
+  <%= render Layout::Cards::PageHeaderComponent.new(title: t('enrol.title'), subtitle: t('enrol.subtitle')) %>
+<% end %>
+
+  <%= render Layout::GridComponent.new(id: 'enrol-school-types-cards',
+                                       cols: 2,
+                                       feature: true) do |grid| %>
+    <% grid.with_feature_card(theme: :dark, classes: 'h-100 p-4 rounded-3') do |feature| %>
+      <%= feature.with_header level: 4, title: t('enrol.enrol_our_school') %>
+      <%= feature.with_description { t('enrol.feature_card_1.description') } %>
+      <%= feature.with_link(href: '#enrol-our-school') { t('enrol.feature_card_1.link_text') } %>
+    <% end %>
+    <% grid.with_feature_card(theme: :dark, classes: 'h-100 p-4 rounded-3') do |feature| %>
+      <%= feature.with_header level: 4, title: t('enrol.feature_card_2.title') %>
+      <%= feature.with_description { t('enrol.feature_card_2.description') } %>
+      <%= feature.with_link(href: '#enrol-our-mat') { t('enrol.feature_card_2.link_one_text') } %>
+      <%= feature.with_link(href: '#enrol-other-school-groups') { t('enrol.feature_card_2.link_two_text') } %>
+    <% end %>
+  <% end %>
+
+<!-- SINGLE SCHOOL ENROLMENT -->
+<div id="enrol-our-school" class="enrol-section-heading my-5">
+  <%= render(Elements::HeaderComponent.new(title: t('enrol.enrol_our_school'), level: 2)) %>
+
+  <%= render(Elements::ButtonComponent.new(t('enrol.start_enrolment'),
+                                           'https://forms.gle/9seTjC4HaaGJCL3CA',
+                                           style: :primary, classes: 'mb-3')) %>
+  <%= render(Elements::ButtonComponent.new(t('common.labels.request_more_info'),
+                                           more_information_campaigns_path,
+                                           style: :secondary, classes: 'mb-3')) %>
+
+  <%= render(Elements::HeaderComponent.new(title: t('enrol.what_to_expect'), level: 4)) %>
+
+  <dl>
+    <dt><%= t('enrol.step_1_single_school') %></dt>
+    <dd><%= t('enrol.step_1_single_school_description_html', link: 'https://forms.gle/9seTjC4HaaGJCL3CA') %></dd>
+
+    <dt><%= t('enrol.step_2') %></dt>
+    <dd><%= t('enrol.step_2_single_school_description_html',
+              link: category_page_path('metering-data-access', 'electricity-and-gas',
+                                       anchor: 'how-to-find-your-meter-numbers',
+                                       target: '_blank')) %></dd>
+
+    <dt><%= t('enrol.step_3') %></dt>
+    <dd><%= t('enrol.step_3_single_school_description_html',
+              link: category_page_path('metering-data-access', 'electricity-and-gas',
+                                       anchor: 'what-meters-does-energy-sparks-support',
+                                       target: '_blank')) %></dd>
+
+    <dt><%= t('enrol.step_4_single_school') %></dt>
+    <dd><%= t('enrol.step_4_single_school_description_html') %></dd>
+  </dl>
+</div>
+
+<!-- MULTI-ACADEMY TRUST ENROLMENT -->
+<div id="enrol-our-mat" class="enrol-section-heading mb-5">
+  <%= render(Elements::HeaderComponent.new(title: t('enrol.enrol_mat'), level: 2)) %>
+
+  <%= render(Elements::ButtonComponent.new(t('enrol.start_enrolment'),
+                                           'https://forms.gle/c2NPkFHUPi6EuyGb8',
+                                           style: :primary, classes: 'mb-3')) %>
+  <%= render(Elements::ButtonComponent.new(t('common.labels.request_more_info'),
+                                           more_information_campaigns_path,
+                                           style: :secondary, classes: 'mb-3')) %>
+  <%= render(Elements::ButtonComponent.new(t('enrol.book_a_call'),
+                                           'https://calendly.com/energy-sparks/mat-demo',
+                                           style: :secondary, classes: 'mb-3')) %>
+
+  <%= render(Elements::HeaderComponent.new(title: t('enrol.what_to_expect'), level: 4)) %>
+
+  <dl>
+    <dt><%= t('enrol.step_1_mat') %></dt>
+    <dd><%= t('enrol.step_1_mat_description_html', link: 'https://forms.gle/c2NPkFHUPi6EuyGb8') %></dd>
+
+    <dt><%= t('enrol.step_2') %></dt>
+    <dd><%= t('enrol.step_2_mat_description_html',
+              link: category_page_path('metering-data-access', 'electricity-and-gas',
+                                       anchor: 'how-to-find-your-meter-numbers',
+                                       target: '_blank')) %></dd>
+    <dt><%= t('enrol.step_3') %></dt>
+    <dd><%= t('enrol.step_3_mat_description_html',
+              link: category_page_path('metering-data-access', 'electricity-and-gas',
+                                       anchor: 'what-meters-does-energy-sparks-support',
+                                       target: '_blank')) %></dd>
+
+    <dt><%= t('enrol.step_4_mat') %></dt>
+    <dd><%= t('enrol.step_4_mat_description_html') %></dd>
+  </dl>
+</div>
+
+<!-- OTHER SCHOOL GROUPS ENROLMENT -->
+<div id="enrol-other-school-groups" class="enrol-section-heading mb-5">
+  <%= render(Elements::HeaderComponent.new(title: t('enrol.enrol_group'), level: 2)) %>
+  <p><%= t('enrol.enrol_group_description_html',
+           email: 'hello@energysparks.uk',
+           link: 'https://calendly.com/energy-sparks/mat-demo') %></p>
+  <%= render(Elements::ButtonComponent.new(t('enrol.book_a_call'),
+                                           'https://calendly.com/energy-sparks/mat-demo',
+                                           style: :secondary)) %>
+</div>

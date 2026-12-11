@@ -1,3 +1,6 @@
+# frozen_string_literal: true
+
+# rubocop:disable-next Metrics/ClassLength
 class HomeController < ApplicationController
   include VideoHelper
   include ApplicationHelper
@@ -6,32 +9,41 @@ class HomeController < ApplicationController
   # **** ALL ACTIONS IN THIS CONTROLLER ARE PUBLIC! ****
   skip_before_action :authenticate_user!
   before_action :redirect_if_logged_in, only: :index
-  before_action :set_blog_service, only: [:index, :show]
-  before_action :set_impact_statement, only: [:index, :show]
-  before_action :enable_bootstrap5, only: %i[contact funders support_us team]
-  layout 'basic', only: %i[contact funders team]
+  before_action :set_blog_service, only: %i[index show]
+  before_action :set_impact_statement, only: %i[index show]
+  before_action :enable_bootstrap5, only: %i[contact enrol funders support_us team]
+  layout 'basic', only: %i[contact enrol funders team]
 
-  def index
-  end
+  def index; end
 
   def show
     render :index
   end
 
-  def energy_audits
-  end
+  def energy_audits; end
 
-  def education_workshops
-  end
+  def education_workshops; end
 
   def product
     @prices = formatted_prices
   end
 
-  def contact
+  def contact; end
+
+  def enrol
+    if Flipper.enabled?(:enrol_page_updates, current_user)
+      render :enrol
+    else
+      redirect_to :product
+    end
   end
 
   def enrol_our_school
+    if Flipper.enabled?(:enrol_page_updates, current_user)
+      redirect_to :enrol
+    else
+      render :enrol_our_school
+    end
   end
 
   def enrol_our_multi_academy_trust
@@ -42,23 +54,17 @@ class HomeController < ApplicationController
     redirect_to 'https://forms.gle/v78XueeSdfggcyhz8', allow_other_host: true
   end
 
-  def cookies
-  end
+  def cookies; end
 
-  def privacy_and_cookie_policy
-  end
+  def privacy_and_cookie_policy; end
 
-  def support_us
-  end
+  def support_us; end
 
-  def terms_and_conditions
-  end
+  def terms_and_conditions; end
 
-  def attribution
-  end
+  def attribution; end
 
-  def child_safeguarding_policy
-  end
+  def child_safeguarding_policy; end
 
   def funders
     @school_count = School.visible.count
@@ -69,9 +75,9 @@ class HomeController < ApplicationController
     list_events = Events::ListEvents.new
     @events = list_events.events
 
-    unless Flipper.enabled?(:training_page, current_user)
-      @show_images = list_events.events_without_images.none? || (params[:show_images] && current_user&.admin?)
-    end
+    return if Flipper.enabled?(:training_page, current_user)
+
+    @show_images = list_events.events_without_images.none? || (params[:show_images] && current_user&.admin?)
   end
 
   def user_guide_videos
@@ -106,8 +112,9 @@ class HomeController < ApplicationController
   def videos
     [
       { title: 'What is Energy Sparks - an introduction', embed_url: 'https://www.youtube.com/embed/yPx8LCsK_rc' },
-      { title: 'An introduction to Energy Sparks for eco teams', embed_url: 'https://www.youtube.com/embed/P9yJMOP9O9w' },
-      { title: 'Saundersfoot CP School and Energy Sparks', embed_url: 'https://www.youtube.com/embed/Rg0znmJtr5s' },
+      { title: 'An introduction to Energy Sparks for eco teams',
+        embed_url: 'https://www.youtube.com/embed/P9yJMOP9O9w' },
+      { title: 'Saundersfoot CP School and Energy Sparks', embed_url: 'https://www.youtube.com/embed/Rg0znmJtr5s' }
     ]
   end
 
@@ -152,6 +159,7 @@ class HomeController < ApplicationController
   def formatted_prices
     product = Commercial::Product.default_product
     return {} unless product
+
     {
       small_school_price: format_price(product.small_school_price, decimals: false),
       large_school_price: format_price(product.large_school_price, decimals: false),
