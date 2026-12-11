@@ -131,7 +131,7 @@ RSpec.describe 'home' do
       %w[
         for-schools for-local-authorities for-multi-academy-trusts
         for-teachers for-pupils for-management
-        enrol find-out-more pricing
+        find-out-more pricing
       ]
     end
 
@@ -147,6 +147,32 @@ RSpec.describe 'home' do
         get "/#{path}", params: utm_params
         expect(response).to redirect_to("#{product_path}?#{utm_params.to_query}")
       end
+    end
+  end
+
+  describe 'Enrol button from product page' do
+    context without_feature: :enrol_page_updates do
+      before do
+        create(:commercial_product, :default_product)
+        visit product_path
+        within('#hero') do
+          click_on('Enrol now')
+        end
+      end
+
+      it { expect(page).to have_current_path(enrol_our_school_path) }
+    end
+
+    context with_feature: :enrol_page_updates do
+      before do
+        create(:commercial_product, :default_product)
+        visit product_path
+        within('#hero') do
+          click_on('Enrol now')
+        end
+      end
+
+      it { expect(page).to have_current_path(enrol_path) }
     end
   end
 
