@@ -52,7 +52,7 @@ RSpec.describe 'Adding a new school group', :include_application_helper, :school
       before { click_on 'Create School group' }
 
       it { expect(page).to have_text('New School group') }
-      it { expect(page).to have_text("Name can't be blank") }
+      it { expect(page).to have_text("can't be blank") }
     end
 
     context 'when required data have been entered' do
@@ -148,7 +148,7 @@ RSpec.describe 'Adding a new school group', :include_application_helper, :school
       before { click_on 'Create School group' }
 
       it { expect(page).to have_text('New Project group') }
-      it { expect(page).to have_text("Name can't be blank") }
+      it { expect(page).to have_text("can't be blank") }
     end
 
     context 'when all data has been entered' do

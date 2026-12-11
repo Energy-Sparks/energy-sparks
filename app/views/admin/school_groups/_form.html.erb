@@ -1,49 +1,24 @@
-<%= form_for([:admin, school_group]) do |f| %>
-
-  <%= render 'shared/errors', subject: school_group, subject_name: 'school group' %>
-
-  <div class="form-group">
-    <%= f.label :name %>
-    <%= f.text_field :name, class: 'form-control' %>
-  </div>
-
-  <div class="form-group">
-    <%= f.label :description %>
-    <%= f.text_area :description, class: 'form-control' %>
-  </div>
+<%= simple_form_for([:admin, school_group]) do |f| %>
+  <%= f.input :name %>
+  <%= f.input :description %>
 
   <% if school_group.organisation? || school_group.group_type == 'project' %>
-    <div class="form-group">
-      <%= f.label :default_issues_admin_user_id, 'Admin user' %>
-      <%= f.select :default_issues_admin_user_id,
-                   options_from_collection_for_select(User.admin, 'id', 'display_name',
-                                                      school_group.default_issues_admin_user_id),
-                   { include_blank: true }, { class: 'form-control' } %>
-    </div>
+    <%= f.input :default_issues_admin_user_id,
+                label: 'Admin user',
+                collection: User.admin, label_method: :display_name, include_blank: true %>
   <% end %>
 
   <% if school_group.organisation? %>
-    <div class="form-group">
-      <%= f.label :group_type %>
-      <%= f.select :group_type,
-                   options_from_collection_for_select(
-                     SchoolGroup.organisation_group_types.map do |k, _v|
-                       OpenStruct.new(id: k, group_type: k.humanize.capitalize)
-                     end,
-                     'id', 'group_type', school_group.group_type
-                   ),
-                   { include_blank: false }, { class: 'form-control' } %>
-    </div>
+    <%= f.input :group_type,
+                collection: SchoolGroup.organisation_group_types.map { |k, _v|
+                  OpenStruct.new(id: k, group_type: k.humanize.capitalize)
+                },
+                label_method: :group_type, include_blank: false %>
   <% else %>
-    <%= f.hidden_field :group_type, value: school_group.group_type %>
+    <%= f.hidden_field :group_type %>
   <% end %>
 
-  <div class="form-group">
-    <div class="form-check form-check-inline">
-      <%= f.check_box :public, class: 'form-check-input' %>
-      <%= f.label :public, class: 'form-check-label' %>
-    </div>
-  </div>
+  <%= f.input :public, as: :boolean %>
 
   <% if school_group.organisation? %>
     <%= render 'group_default_fields', f: f, school_group: school_group %>

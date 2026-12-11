@@ -7,7 +7,7 @@ module Admin
 
     load_and_authorize_resource
 
-    before_action :enable_bootstrap5, only: [:show]
+    before_action :enable_bootstrap5, except: [:index]
 
     def index
       @group_type = group_type
@@ -51,7 +51,9 @@ module Admin
       if @school_group.update(school_group_params)
         redirect_to admin_school_group_path(@school_group), notice: 'School group was successfully updated.'
       else
-        render :edit
+        @schools = @school_group.assigned_schools.by_name
+        group_settings_breadcrumbs('edit')
+        render :edit, layout: 'group_settings'
       end
     end
 
