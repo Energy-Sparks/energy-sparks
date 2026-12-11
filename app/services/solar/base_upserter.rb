@@ -22,8 +22,8 @@ module Solar
         Amr::DataFeedUpserter.new(@amr_data_feed_config,
                                   @amr_data_feed_import_log,
                                   data_feed_reading_array(details[:readings], meter.id, meter.mpan_mprn)).perform
-        log_perform_upsert
       end
+      log_perform_upsert
     end
 
     private
