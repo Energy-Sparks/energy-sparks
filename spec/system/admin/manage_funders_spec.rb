@@ -30,7 +30,7 @@ describe 'manage funders' do
 
       it 'displays errors' do
         click_on 'Create'
-        expect(page).to have_text("Name can't be blank")
+        expect(page).to have_text("can't be blank")
       end
     end
   end

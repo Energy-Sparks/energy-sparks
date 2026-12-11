@@ -1,5 +1,7 @@
 module Admin
   class FundersController < AdminController
+    before_action :enable_bootstrap5
+
     load_and_authorize_resource
 
     def index
