@@ -254,6 +254,52 @@ describe Schools::Remover, :schools, type: :service do
       end
     end
 
+    context 'when user is only linked to other archived or removed schools' do
+      let(:other_school) { create(:school, :archived) }
+
+      before do
+        school_admin.add_cluster_school(other_school)
+        remove
+      end
+
+      it 'locks the user account' do
+        expect(school_admin.reload).to be_inactive
+      end
+
+      it 'removes alert contacts' do
+        expect(Contact.count).to eq 0
+      end
+
+      context 'when archiving' do
+        let(:archive) { true }
+
+        it 'locks the user account' do
+          expect(school_admin.reload).to be_inactive
+        end
+
+        it 'keeps the alert contacts' do
+          expect(Contact.count).to eq 1
+        end
+      end
+    end
+
+    context 'when user is linked to a mix of active and inactive schools' do
+      let(:archived_school) { create(:school, :archived) }
+      let(:other_school) { create(:school) }
+
+      before do
+        school_admin.add_cluster_school(archived_school)
+        school_admin.add_cluster_school(other_school)
+        remove
+      end
+
+      it 'does not lock user and switches them to the active school' do
+        school_admin.reload
+        expect(school_admin).to be_active
+        expect(school_admin.school).to eq(other_school)
+      end
+    end
+
     context 'when a user is not confirmed' do
       before { create(:school_admin, school: school, confirmed_at: nil) }
 
