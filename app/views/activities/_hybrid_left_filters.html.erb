@@ -1,0 +1,170 @@
+<%# Hybrid left navigation: help-style collapsible sections with the filter
+    checkboxes and radio buttons inside. Duration starts open. All sections share
+    one form, so any Apply button submits every filter the user has changed. %>
+<div class="page-nav-component">
+  <%= form_with url: activities_path, method: :get, local: true,
+                class: 'activities-filter-form', id: 'activities-hybrid-filters-form',
+                data: { apply_when_dirty: true } do |form| %>
+    <%= render 'activities/hidden_filter_fields',
+               omit: %w[duration subject topic aim focus] %>
+
+    <% if @task_type == 'activity' %>
+      <div>
+        <%= link_to '#activities-duration-collapse',
+                    class: 'nav-link toggler generic-section',
+                    data: { toggle: 'collapse', bs_toggle: 'collapse' },
+                    role: 'button',
+                    aria: { expanded: 'true', controls: 'activities-duration-collapse' } do %>
+          <%= text_with_icon(t('activities.index.explore.duration'), 'clock', class: 'fuel fa-fw') %>
+          <span class="nav-toggle-icons"><%= activities_filter_toggler %></span>
+        <% end %>
+
+        <div id="activities-duration-collapse" class="collapse show">
+          <ul class="list-unstyled mb-0 px-4 py-2">
+            <% @filter_state.options.durations.each do |option| %>
+              <% selected = @filter_state.selected_durations.include?(option) %>
+              <li class="form-check activities-hybrid-option py-1 mb-0">
+                <%= check_box_tag 'duration[]', option.id, selected,
+                                  id: "activities-duration-#{option.id}",
+                                  class: 'form-check-input' %>
+                <label class="form-check-label f7" for="activities-duration-<%= option.id %>">
+                  <%= option.name %>
+                </label>
+              </li>
+            <% end %>
+          </ul>
+
+          <div class="px-4 pb-2">
+            <%= render 'activities/filter_submit', when_dirty: true, primary: true %>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-top">
+        <%= link_to '#activities-subject-collapse',
+                    class: 'nav-link toggler generic-section collapsed',
+                    data: { toggle: 'collapse', bs_toggle: 'collapse' },
+                    role: 'button',
+                    aria: { expanded: 'false', controls: 'activities-subject-collapse' } do %>
+          <%= text_with_icon(t('activities.index.explore.subject'), 'book', class: 'fuel fa-fw') %>
+          <span class="nav-toggle-icons"><%= activities_filter_toggler %></span>
+        <% end %>
+
+        <div id="activities-subject-collapse" class="collapse">
+          <ul class="list-unstyled mb-0 px-4 py-2">
+            <% @filter_state.options.subjects.each do |option| %>
+              <% selected = @filter_state.selected_subjects.include?(option) %>
+              <li class="form-check activities-hybrid-option py-1 mb-0">
+                <%= check_box_tag 'subject[]', option.id, selected,
+                                  id: "activities-subject-#{option.id}",
+                                  class: 'form-check-input' %>
+                <label class="form-check-label f7" for="activities-subject-<%= option.id %>">
+                  <%= option.name %>
+                </label>
+              </li>
+            <% end %>
+          </ul>
+
+          <div class="px-4 pb-2">
+            <%= render 'activities/filter_submit', when_dirty: true, primary: true %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+
+    <% if @task_type == 'activity' %>
+      <div class="border-top">
+        <%= link_to '#activities-topics-collapse',
+                    class: 'nav-link toggler generic-section collapsed',
+                    data: { toggle: 'collapse', bs_toggle: 'collapse' },
+                    role: 'button',
+                    aria: { expanded: 'false', controls: 'activities-topics-collapse' } do %>
+          <%= text_with_icon(t('activities.index.explore.topic'), 'tag', class: 'fuel fa-fw') %>
+          <span class="nav-toggle-icons"><%= activities_filter_toggler %></span>
+        <% end %>
+
+        <div id="activities-topics-collapse" class="collapse">
+          <ul class="list-unstyled mb-0 px-4 py-2">
+            <% @filter_state.options.topics.each do |option| %>
+              <% selected = @filter_state.selected_topics.include?(option) %>
+              <li class="form-check activities-hybrid-option py-1 mb-0">
+                <%= check_box_tag 'topic[]', option.id, selected,
+                                  id: "activities-hybrid-topic-#{option.id}",
+                                  class: 'form-check-input' %>
+                <label class="form-check-label f7" for="activities-hybrid-topic-#{option.id}">
+                  <%= option.name %>
+                </label>
+              </li>
+            <% end %>
+          </ul>
+
+          <div class="px-4 pb-2">
+            <%= render 'activities/filter_submit', when_dirty: true, primary: true %>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-top">
+        <%= link_to '#activities-aims-collapse',
+                    class: 'nav-link toggler generic-section collapsed',
+                    data: { toggle: 'collapse', bs_toggle: 'collapse' },
+                    role: 'button',
+                    aria: { expanded: 'false', controls: 'activities-aims-collapse' } do %>
+          <%= text_with_icon(t('activities.index.explore.aim'), 'bullseye', class: 'fuel fa-fw') %>
+          <span class="nav-toggle-icons"><%= activities_filter_toggler %></span>
+        <% end %>
+
+        <div id="activities-aims-collapse" class="collapse">
+          <ul class="list-unstyled mb-0 px-4 py-2">
+            <% @filter_state.options.aims.each do |option| %>
+              <% selected = @filter_state.selected_aims.include?(option) %>
+              <li class="form-check activities-hybrid-option py-1 mb-0">
+                <%= check_box_tag 'aim[]', option.id, selected,
+                                  id: "activities-hybrid-aim-#{option.id}",
+                                  class: 'form-check-input' %>
+                <label class="form-check-label f7" for="activities-hybrid-aim-#{option.id}">
+                  <%= option.name %>
+                </label>
+              </li>
+            <% end %>
+          </ul>
+
+          <div class="px-4 pb-2">
+            <%= render 'activities/filter_submit', when_dirty: true, primary: true %>
+          </div>
+        </div>
+      </div>
+    <% else %>
+      <div>
+        <%= link_to '#activities-focus-collapse',
+                    class: 'nav-link toggler generic-section',
+                    data: { toggle: 'collapse', bs_toggle: 'collapse' },
+                    role: 'button',
+                    aria: { expanded: 'true', controls: 'activities-focus-collapse' } do %>
+          <%= text_with_icon(t('activities.index.explore.focus'), 'bullseye', class: 'fuel fa-fw') %>
+          <span class="nav-toggle-icons"><%= activities_filter_toggler %></span>
+        <% end %>
+
+        <div id="activities-focus-collapse" class="collapse show">
+          <ul class="list-unstyled mb-0 px-4 py-2">
+            <% @filter_state.options.focuses.each do |option| %>
+              <% selected = @filter_state.selected_focuses.include?(option) %>
+              <li class="form-check activities-hybrid-option py-1 mb-0">
+                <%= check_box_tag 'focus[]', option.id, selected,
+                                  id: "activities-hybrid-focus-#{option.id}",
+                                  class: 'form-check-input' %>
+                <label class="form-check-label f7" for="activities-hybrid-focus-#{option.id}">
+                  <%= option.name %>
+                </label>
+              </li>
+            <% end %>
+          </ul>
+
+          <div class="px-4 pb-2">
+            <%= render 'activities/filter_submit', when_dirty: true, primary: true %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</div>

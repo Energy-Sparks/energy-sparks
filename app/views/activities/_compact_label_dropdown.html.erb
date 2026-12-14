@@ -1,0 +1,39 @@
+<%# One single-select dropdown for a topic, aim or focus. Each kind is its own
+    form, so changing one can clear the other. The button shows the selected
+    option, or just the list name when nothing is chosen. %>
+<% full_width = local_assigns.fetch(:full_width, false) %>
+<% button_classes = class_names(
+     'btn btn-secondary dropdown-toggle d-inline-flex align-items-center gap-1',
+     'activities-compact-dropdown',
+     'w-100': full_width
+   ) %>
+<%= form_with url: activities_path, method: :get, local: true,
+              class: 'activities-filter-form', id: form_id do |form| %>
+  <%= render 'activities/hidden_filter_fields', omit: kind %>
+  <%= hidden_field_tag :label_changed, kind, id: nil %>
+  <div class="dropdown">
+    <button type="button" class="<%= button_classes %>"
+            id="<%= button_id %>"
+            data-toggle="dropdown" data-bs-toggle="dropdown" aria-expanded="false">
+      <%= render Elements::IconComponent.new(name: icon, size: 'f8') %>
+      <%# i18n-tasks-use t('activities.index.explore.topic') %>
+      <%# i18n-tasks-use t('activities.index.explore.aim') %>
+      <%# i18n-tasks-use t('activities.index.explore.focus') %>
+      <span class="text-truncate activities-compact-dropdown-label">
+        <%= selected&.name || t("activities.index.explore.#{kind}") %>
+      </span>
+    </button>
+    <ul class="dropdown-menu p-3 activities-compact-menu" aria-labelledby="<%= button_id %>">
+      <% options.each do |option| %>
+        <li class="form-check">
+          <%= radio_button_tag kind, option.id, selected == option,
+                               id: "#{option_id_prefix}-#{option.id}", class: 'form-check-input' %>
+          <label class="form-check-label" for="<%= option_id_prefix %>-<%= option.id %>">
+            <%= option.name %>
+          </label>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+  <%= render 'activities/filter_submit' %>
+<% end %>

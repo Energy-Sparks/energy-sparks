@@ -50,11 +50,13 @@ module Admin
       end
 
       def create_params
-        params.expect(learning_stage: [*t_params(LearningStage.mobility_attributes), :country, :position])
+        params.expect(learning_stage: [*t_params(LearningStage.mobility_attributes), :country, :position,
+                                       :lower_age, :upper_age])
       end
 
       def learning_stage_params
-        params.expect(learning_stage: [*t_params(LearningStage.mobility_attributes), :position])
+        params.expect(learning_stage: [*t_params(LearningStage.mobility_attributes), :position,
+                                       :lower_age, :upper_age])
       end
     end
   end

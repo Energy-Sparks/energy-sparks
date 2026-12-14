@@ -1,0 +1,19 @@
+<%# Grid/compact/list switch for the results cards. The links are Bootstrap
+    buttons; the group stretches to the height of the sort control beside it. %>
+<div class="activities-view-switch activities-theme-<%= @task_type %> d-inline-flex rounded overflow-hidden bg-white flex-shrink-0"
+     role="group" aria-label="<%= t('activities.index.view_style.label') %>">
+  <% { grid: 'table-cells-large', compact: 'table-cells', list: 'list' }.each do |style, icon| %>
+    <% current = @filter_state.view_style == style.to_s %>
+    <%= link_to activities_filter_path(view_style: style),
+                class: class_names(
+                  'activities-view-switch-link btn btn-sm p-0 d-inline-flex align-items-center',
+                  'justify-content-center',
+                  ('current btn-primary' if current), ('text-body-secondary' unless current)
+                ),
+                title: t("activities.index.view_style.#{style}"),
+                'aria-label': t("activities.index.view_style.#{style}"),
+                'aria-current': (current ? 'true' : nil) do %>
+      <%= render Elements::IconComponent.new(name: icon, size: 'f8') %>
+    <% end %>
+  <% end %>
+</div>

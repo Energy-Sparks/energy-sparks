@@ -1,5 +1,6 @@
 cy:
   activity_types:
+    duration_about_an_hour: Tua awr
     errors:
       invalid_fuel_type:
         one: 'math o danwydd annilys:'

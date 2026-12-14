@@ -35,6 +35,15 @@
                 input_html: { min: 0 },
                 hint: 'Learning stages are displayed in this order, then alphabetically by name' %>
 
+    <div class="row">
+      <div class="col">
+        <%= f.input :lower_age, as: :integer, input_html: { min: 0 } %>
+      </div>
+      <div class="col">
+        <%= f.input :upper_age, as: :integer, input_html: { min: 0 } %>
+      </div>
+    </div>
+
     <div class="py-3 d-flex gap-2 align-items-center">
       <%= f.submit 'Save', class: 'btn btn-primary' %>
 

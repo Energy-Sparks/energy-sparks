@@ -1,91 +1,61 @@
-
 <% content_for :page_title, t('activities.index.page_title') %>
-
-<%= content_for :header do %>
-  <div class="pb-2">
-    <h1 class="mb-1"><%= t('activities.index.title') %></h1>
-    <p class="mb-0">
-      <%= t('activities.index.intro_html',
-            activities: ActivityType.active_and_not_custom.count,
-            actions: InterventionType.active_and_not_custom.count) %>.
-    </p>
-  </div>
+<%# The results sit on a full-width grey band, so the application wrapper must
+    not be a container; the band has its own inner container for the content. %>
+<% content_for :container_size, 'none' %>
+<%# Modules go through content_for :head so they are emitted in the head. The
+    task type form is on every page; the explore modules are harmless when the
+    sidebar or band is absent. %>
+<% content_for :head do %>
+  <%= javascript_import_module_tag 'activities/view_by_toggle' %>
+  <%= javascript_import_module_tag 'activities/filter_form' %>
+  <%= javascript_import_module_tag 'activities/card_preview' %>
 <% end %>
 
-  <h4 class="my-2"><%= t('activities.index.choose_type') %></h4>
+<%= content_for :header do %>
+  <%= render 'activities/page_header', select_type: true %>
+  <%= render 'activities/task_type_filter', heading: false %>
+<% end %>
 
-  <%= render Layout::GridComponent.new(cols: 2, classes: 'pb-3', cell_classes: 'mb-3 mb-lg-0') do |grid| %>
-    <% grid.with_cell do %>
-      <%= render Forms::FilterButton.new(
-            title: t('activities.index.task_types.activity.title'),
-            description: t('activities.index.task_types.activity.description'),
-            icon: 'book-open',
-            url: activities_filter_path(task_type: 'activity'),
-            selected: @task_type == 'activity'
-          ) %>
-    <% end %>
+<div class="container py-3">
+  <%= render 'activities/country_and_stages' %>
+</div>
 
-    <% grid.with_cell do %>
-      <%= render Forms::FilterButton.new(
-            title: t('activities.index.task_types.action.title'),
-            description: t('activities.index.task_types.action.description'),
-            icon: 'school',
-            url: activities_filter_path(task_type: 'action'),
-            selected: @task_type == 'action'
-          ) %>
-    <% end %>
-  <% end %>
+<div class="activities-results-band activities-theme-<%= @task_type %> py-4">
+  <div class="container">
+    <div class="row" id="activities-results-region">
+      <div class="col-lg-3 mb-4 d-flex flex-column" id="activities-explore-filters">
+        <h2 class="f6 m-0 pt-0 pb-1 text-nowrap">
+          <%# i18n-tasks-use t('activities.index.explore.view_by') %>
+          <%# i18n-tasks-use t('activities.index.explore.focus_on') %>
+          <%= t("activities.index.explore.#{@task_type == 'activity' ? 'view_by' : 'focus_on'}") %>
+        </h2>
 
-  <% if @task_type == 'activity' %>
-    <h4 class="my-2"><%= t('activities.index.country.title') %></h4>
+        <div class="bg-white rounded-3 p-3 flex-grow-1">
+          <%= render 'activities/hybrid_explore_filters' %>
+        </div>
+      </div>
 
-    <%= render Layout::GridComponent.new(cols: 3, classes: 'pb-3', cell_classes: 'mb-3 mb-lg-0') do |grid| %>
-      <% ActivitiesController::COUNTRIES.each do |country| %>
-        <% grid.with_cell do %>
-          <%= render Forms::FilterButton.new(
-                title: t("activities.index.country.#{country}"),
-                description: '',
-                icon_text: country_flag(country),
-                url: activities_filter_path(country:),
-                selected: @country == country
-              ) %>
+      <div class="col-lg-9">
+        <%= render 'activities/results_header' %>
+        <%= render 'selected_filters' %>
+
+        <%= render Layout::GridComponent.new(
+              id: 'tasks',
+              cols: @filter_state.list_view? ? 1 : 3,
+              classes: class_names('pb-4', ('activities-tags-hidden' if @layout == 'hybrid'),
+                                   ('task-list-view' if @filter_state.list_view?),
+                                   ('task-compact-view' if @filter_state.compact_view?)),
+              cell_classes: 'mb-4',
+              component_classes: 'h-100'
+            ) do |grid| %>
+          <% @tasks.each do |task| %>
+            <%= grid.with_task_card(task: task, country: @country, show_summary: false,
+                                    quick_preview: true) %>
+          <% end %>
         <% end %>
-      <% end %>
-    <% end %>
-  <% end %>
 
-  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <p class="h5 mb-0">
-      <%# i18n-tasks-use t('activities.index.task_types.action.results_found') %>
-      <%# i18n-tasks-use t('activities.index.task_types.activity.results_found') %>
-      <%= t("activities.index.task_types.#{@task_type}.results_found", count: @tasks.size) %>
-    </p>
-
-    <%= form_with url: activities_path,
-                  method: :get,
-                  local: true,
-                  class: 'd-flex align-items-center gap-2' do |form| %>
-      <%= form.hidden_field :task_type, value: @task_type %>
-      <%= form.hidden_field :country, value: @country %>
-      <%= form.label :sort, 'Sort by', class: 'form-label mb-0 text-nowrap' %>
-      <%= form.select :sort,
-                      options_for_select([['A–Z', 'name_asc'], ['Z–A', 'name_desc'],
-                                          ['Highest points first', 'score_desc'],
-                                          ['Lowest points first', 'score_asc']], @sort),
-                      {},
-                      class: 'form-select form-select-sm',
-                      onchange: 'this.form.requestSubmit()' %>
-    <% end %>
+        <%= render 'activities/no_results' if @tasks.empty? %>
+      </div>
+    </div>
   </div>
-
-  <%= render Layout::GridComponent.new(
-        id: 'tasks',
-        cols: 4,
-        classes: 'pb-4',
-        cell_classes: 'mb-4',
-        component_classes: 'h-100'
-      ) do |grid| %>
-    <% @tasks.each do |task| %>
-      <%= grid.with_task_card(task: task, country: @country, show_summary: false) %>
-    <% end %>
-  <% end %>
+</div>

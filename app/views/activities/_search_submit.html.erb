@@ -1,0 +1,5 @@
+<%# Subtle submit button inside the search field, for people who do not press Return. %>
+<button type="submit" class="activities-search-submit"
+        aria-label="<%= t('activities.index.search.label') %>">
+  <%= render Elements::IconComponent.new(name: 'arrow-right', size: 'f8') %>
+</button>

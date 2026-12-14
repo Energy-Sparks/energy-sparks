@@ -1,0 +1,14 @@
+<div class="pb-2 mb-3">
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+    <h1 class="mb-1"><%= t('activities.index.title') %></h1>
+    <% if Flipper.enabled?(:activities_version_switcher, current_user) %>
+      <%= render 'activities/layout_switch' %>
+    <% end %>
+  </div>
+  <p class="mb-0">
+    <%= t('activities.index.intro_html',
+          activities: ActivityType.active_and_not_custom.count,
+          actions: InterventionType.active_and_not_custom.count) %>.
+    <%= t('activities.index.intro_select') if local_assigns[:select_type] %>
+  </p>
+</div>

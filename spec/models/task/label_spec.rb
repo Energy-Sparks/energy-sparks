@@ -11,6 +11,30 @@ describe Task::Label do
     it { expect(label).to validate_presence_of(:label_type) }
   end
 
+  describe '.by_position' do
+    let!(:last) { create(:label, label_type: :duration, name: 'Day or over', position: 5) }
+    let!(:first) { create(:label, label_type: :duration, name: 'Under 30 mins', position: 1) }
+    let!(:unpositioned) { create(:label, label_type: :duration, name: 'Anytime') }
+
+    it 'orders by position and puts unpositioned labels last' do
+      expect(described_class.of_type(:duration).by_position).to eq([first, last, unpositioned])
+    end
+  end
+
+  describe '#short_name' do
+    it 'shortens a known duration' do
+      expect(build(:label, label_type: :duration, name: 'Half a day').short_name).to eq('½ a day')
+    end
+
+    it 'falls back to the name for an unknown duration' do
+      expect(build(:label, label_type: :duration, name: 'One hour').short_name).to eq('One hour')
+    end
+
+    it 'falls back to the name for other label types' do
+      expect(build(:label, label_type: :aim, name: 'Half a day').short_name).to eq('Half a day')
+    end
+  end
+
   describe 'label types' do
     it 'are the types tasks can be classified with' do
       expect(described_class.label_types.keys).to contain_exactly('aim', 'duration', 'topic', 'focus')

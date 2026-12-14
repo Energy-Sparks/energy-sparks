@@ -21,19 +21,21 @@ module Layout
       renders_one :summary, lambda { |**kwargs|
         Elements::TagComponent.new(:div, **merge_classes('pt-2 pb-4 small', kwargs))
       }
-      def initialize(task:, country: :england, show_summary: false, recommended: false, **_kwargs)
+      def initialize(task:, country: :england, show_summary: false, recommended: false, # rubocop:disable Metrics/ParameterLists
+                     quick_preview: false, **_kwargs)
         super
         @task = task
         @country = country.to_s.downcase.to_sym
         @show_summary = show_summary
         @recommended = recommended
+        @quick_preview = quick_preview
         validate_inclusion country: @country, in: COUNTRIES
       end
 
       def before_render
         with_image(src: cdn_link_url(task.t_attached_or_default(:image, placeholder: 'placeholder300x200.png')))
         with_header(title: task.name)
-        with_summary { task.summary } if show_summary?
+        with_summary { task.summary } if show_summary? && task.summary.present?
       end
 
       def activity_type?
@@ -42,12 +44,35 @@ module Layout
 
       def show_summary? = @show_summary
 
+      def quick_preview? = @quick_preview
+
+      def preview_trigger_id = "task-preview-#{task.public_type}-#{task.id}"
+
+      def preview_content_id = "#{preview_trigger_id}-content"
+
+      def preview_stages
+        return [] unless activity_type?
+
+        learning_stages.map do |stage|
+          [stage.name, helpers.learning_stage_age_range(stage)].compact_blank.join(' · ')
+        end
+      end
+
+      def preview_subjects = activity_type? ? subject_areas.map(&:name) : []
+      def preview_durations = activity_type? ? durations.map(&:name) : []
+      def preview_topics = activity_type? ? task.topics.by_name.map(&:name) : []
+      def preview_aims = activity_type? ? task.aims.by_name.map(&:name) : []
+      def preview_focuses = activity_type? ? [] : task.focuses.by_name.map(&:name)
+
+      def preview_programmes
+        task.programme_types_todo.by_title.to_a.uniq.map do |programme|
+          [programme, programme.activity_type_tasks.distinct.count,
+           programme.intervention_type_tasks.distinct.count]
+        end
+      end
+
       def primary_tags
-        @primary_tags ||= if activity_type?
-                            subject_areas.map(&:name)
-                          else
-                            [task.category.name]
-                          end
+        @primary_tags ||= activity_type? ? subject_areas.map(&:name) : action_tags
       end
 
       def secondary_tags
@@ -55,6 +80,13 @@ module Layout
       end
 
       private
+
+      # Actions are classified by focus; fall back to the group only if an
+      # action has no focus labels.
+      def action_tags
+        focuses = task.focuses.by_name.map(&:name)
+        focuses.any? ? focuses : [task.category.name]
+      end
 
       def learning_stages
         @learning_stages ||= task.learning_stages
@@ -73,10 +105,20 @@ module Layout
       end
 
       def durations
-        @durations ||= task.durations.sort_by(&:name)
+        @durations ||= task.durations.sort_by do |duration|
+          [duration.position.nil? ? 1 : 0, duration.position || 0, duration.name]
+        end
       end
 
-      def duration_label = durations.one? ? durations.first.name : t('activity_types.duration_various')
+      def duration_label
+        return durations.first.name if durations.one?
+
+        from = durations.first.short_name
+        to = durations.last.short_name
+        return t('activity_types.duration_about_an_hour') if from == to
+
+        t('activity_types.duration_range', from:, to:)
+      end
 
       def duration_tooltip
         return t('activity_types.duration_tooltip') if durations.one?

@@ -1,0 +1,82 @@
+<%# One choice only, so radio buttons %>
+<%= form_with url: activities_path, method: :get, local: true,
+              class: 'activities-filter-form', id: 'activities-label-form' do |form| %>
+  <%= render 'activities/hidden_filter_fields', omit: @view_by %>
+
+  <ul id="activities-view-by-options" class="list-unstyled mb-0">
+    <% @filter_state.options.options_for(@view_by).each do |option| %>
+      <% selected = @filter_state.selected_label == option %>
+      <li class="form-check py-1 mb-0">
+        <%= radio_button_tag @view_by, option.id, selected,
+                             id: "activities-#{@view_by}-#{option.id}",
+                             class: 'form-check-input' %>
+        <label class="form-check-label f7" for="activities-<%= @view_by %>-<%= option.id %>">
+          <%= option.name %>
+        </label>
+      </li>
+    <% end %>
+  </ul>
+  <%= render 'activities/filter_submit' %>
+<% end %>
+
+<% if @task_type == 'activity' %>
+  <%# The duration and subject filters used to live in the More filters
+      offcanvas; in the hybrid they sit under the exploration list. %>
+  <div class="border-top mt-3 pt-3">
+    <div class="f7 fw-semibold text-blue-very-dark d-flex align-items-center gap-2 mb-2 activities-header-label">
+      <%= render Elements::IconComponent.new(name: 'clock', size: 'f7') %>
+      <%= t('activities.index.explore.duration') %>
+    </div>
+
+    <%= form_with url: activities_path, method: :get, local: true,
+                  class: 'activities-filter-form', id: 'activities-duration-form',
+                  data: { apply_when_dirty: true } do |form| %>
+      <%= render 'activities/hidden_filter_fields', omit: 'duration' %>
+
+      <ul class="list-unstyled mb-0">
+        <% @filter_state.options.durations.each do |option| %>
+          <% selected = @filter_state.selected_durations.include?(option) %>
+          <li class="form-check py-1 mb-0">
+            <%= check_box_tag 'duration[]', option.id, selected,
+                              id: "activities-duration-#{option.id}",
+                              class: 'form-check-input' %>
+            <label class="form-check-label f7" for="activities-duration-<%= option.id %>">
+              <%= option.name %>
+            </label>
+          </li>
+        <% end %>
+      </ul>
+
+      <%= render 'activities/filter_submit', when_dirty: true, primary: true %>
+    <% end %>
+  </div>
+
+  <div class="border-top mt-3 pt-3">
+    <div class="f7 fw-semibold text-blue-very-dark d-flex align-items-center gap-2 mb-2 activities-header-label">
+      <%= render Elements::IconComponent.new(name: 'book', size: 'f7') %>
+      <%= t('activities.index.explore.subject') %>
+    </div>
+
+    <%= form_with url: activities_path, method: :get, local: true,
+                  class: 'activities-filter-form', id: 'activities-subject-form',
+                  data: { apply_when_dirty: true } do |form| %>
+      <%= render 'activities/hidden_filter_fields', omit: 'subject' %>
+
+      <ul class="list-unstyled mb-0">
+        <% @filter_state.options.subjects.each do |option| %>
+          <% selected = @filter_state.selected_subjects.include?(option) %>
+          <li class="form-check py-1 mb-0">
+            <%= check_box_tag 'subject[]', option.id, selected,
+                              id: "activities-subject-#{option.id}",
+                              class: 'form-check-input' %>
+            <label class="form-check-label f7" for="activities-subject-<%= option.id %>">
+              <%= option.name %>
+            </label>
+          </li>
+        <% end %>
+      </ul>
+
+      <%= render 'activities/filter_submit', when_dirty: true, primary: true %>
+    <% end %>
+  </div>
+<% end %>

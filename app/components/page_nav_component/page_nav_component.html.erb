@@ -1,6 +1,8 @@
 <%= tag.div id: 'page-nav', class: class_names(classes, 'collapse d-md-flex mb-2') do %>
   <ul class="nav flex-column flex-nowrap w-100">
-    <li class="nav-item"><%= header %></li>
+    <% if name.present? %>
+      <li class="nav-item"><%= header %></li>
+    <% end %>
     <% sections.each do |section| %>
       <% if section.visible %>
         <li class="nav-item overflow-hidden section">

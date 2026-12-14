@@ -36,13 +36,77 @@ en:
     index:
       activities_and_actions: Activities and actions
       choose_type: What are you looking for?
+      clear_all: Clear all
       country:
         england: England
         scotland: Scotland
-        title: Our school is in…
+        title: Our school is in
         wales: Wales
+      explore:
+        aim: Aim
+        apply: Apply
+        clear: Clear my choices
+        duration: Duration
+        focus: Focus
+        focus_on: I want to focus on…
+        more:
+          one: More filters (1)
+          other: More filters (%{count})
+          zero: More filters
+        more_title: More filters
+        refine: Refine results
+        selected:
+          one: 1 selected
+          other: "%{count} selected"
+          zero: Any
+        subject: Subject
+        topic: Topic
+        view_by: I want to explore by…
       intro_html: Choose from <strong>%{activities}</strong> educational activities and <strong>%{actions}</strong> school actions to save energy, save money, tackle climate change and earn points for your school
+      intro_select: Select the type of resource you are looking for below.
+      layouts:
+        compact: Compact view
+        compact_short: Compact
+        full: Full view
+        full_short: Full
+        hybrid: Hybrid view
+        hybrid_short: Hybrid
+        label: Layout
+        white: White view
+        white_short: White
+      learning_stages:
+        age_range: Ages %{range}
+        any_age: Any age
+        any_stages:
+          england: Any Key Stage
+          scotland: Any Level
+          wales: Any Progression Step
+        clear: Clear
+        hint: Choose as many as you like
+        looking_for: Suitable for…
+        short_titles:
+          england: Key stage
+          scotland: CfE level
+          wales: Progression step
+        titles:
+          england: Key stages
+          scotland: Curriculum for Excellence (CfE) levels
+          wales: Progression steps
+      no_results:
+        action: No matching actions. Try changing your filters or search terms.
+        activity: No matching activities. Try changing your filters or search terms.
       page_title: Activities and actions
+      search:
+        actions: Search actions
+        activities: Search activities
+        label: Search
+      sort_by: Sort by
+      sort_by_short: Sort
+      sorts:
+        name_asc: A–Z
+        name_desc: Z–A
+        score_asc: Lowest points first
+        score_desc: Highest points first
       task_types:
         action:
           description: Practical changes to buildings, systems and operations.
@@ -57,6 +121,11 @@ en:
             other: "%{count} educational activities found"
           title: Educational activities
       title: Find an activity or action
+      view_style:
+        compact: Compact view
+        grid: Grid view
+        label: Card view
+        list: List view
     new:
       page_title: Record activity
       record_a_new_activity: Record a new energy saving activity for your school

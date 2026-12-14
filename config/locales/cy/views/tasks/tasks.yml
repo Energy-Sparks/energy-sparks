@@ -1,7 +1,30 @@
 cy:
   tasks:
     download_resources: Lawrlwytho adnoddau
+    more_info: Mwy o wybodaeth
+    more_info_short: Gwybodaeth
     select_school: Dewiswch ysgol...
+    preview:
+      action_count:
+        one: 1 weithred ysgol
+        other: "%{count} o weithredoedd ysgol"
+      activity_count:
+        one: 1 gweithgaredd addysgol
+        other: "%{count} o weithgareddau addysgol"
+      aims: Nodau
+      duration_options: Opsiynau hyd
+      focus: Ffocws
+      programmes: Rhaglenni
+      points_description:
+        action: Cwblhewch a chofnodwch y weithred hon ar Energy Sparks i ennill pwyntiau ar fwrdd sgorio eich ysgol.
+        activity: Cwblhewch a chofnodwch y gweithgaredd hwn ar Energy Sparks i ennill pwyntiau ar fwrdd sgorio eich ysgol.
+      programmes_description:
+        action: Mae'r weithred hon yn rhan o'r rhaglenni canlynol, sy'n dod â gweithgareddau addysgol a gweithredoedd ysgol cysylltiedig ynghyd.
+        activity: Mae'r gweithgaredd hwn yn rhan o'r rhaglenni canlynol, sy'n dod â gweithgareddau addysgol a gweithredoedd ysgol cysylltiedig ynghyd.
+      subjects: Pynciau
+      topics: Themâu
+      view_action: Gweld y weithred lawn
+      view_activity: Gweld y gweithgaredd llawn
     login_to_record:
       are_you_an_energy_sparks_user: Ydych chi'n ddefnyddiwr Sbarcynni
     previous_records:
@@ -58,4 +81,3 @@ cy:
     form:
       tell_us_more: Dywedwch ragor wrthym am yr hyn a wnaethoch
       you_can_add_formatting: Gallwch ychwanegu fformatio, dolenni ac atodi lluniau gan ddefnyddio'r bar offer isod. Gallwch hofran dros bob eicon i ddysgu beth mae'n ei wneud
-

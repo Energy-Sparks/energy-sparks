@@ -1,0 +1,9 @@
+<button type="button" id="<%= trigger_id %>"
+        class="activities-quick-preview badge rounded-pill bg-white border shadow-sm f8 text-decoration-none"
+        aria-label="<%= t('tasks.more_info') %>"
+        aria-haspopup="true" aria-expanded="false"
+        data-preview-content="#<%= content_id %>">
+  <%= render Elements::IconComponent.new(name: 'circle-info', size: 'f8') %>
+  <span class="activities-quick-preview-label"><%= t('tasks.more_info') %></span>
+  <span class="activities-quick-preview-label-short"><%= t('tasks.more_info_short') %></span>
+</button>

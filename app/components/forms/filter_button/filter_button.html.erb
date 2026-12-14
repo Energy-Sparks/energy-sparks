@@ -1,22 +1,32 @@
-<%= link_to url, class: classes do %>
-  <div class="card-body d-flex align-items-start gap-3">
+<%# Single choice, so a radio button beside its label, using the documented
+    Bootstrap .btn-check + .btn pattern. A url is still supported for callers
+    that are not part of a form. %>
+<% body = capture do %>
+  <span class="icon-wrap d-flex flex-shrink-0 align-items-center
+               justify-content-center rounded-circle <%= icon_wrap_classes %>">
     <% if icon_text %>
-      <span class="forms-filter-button-icon-text" aria-hidden="true"><%= icon_text %></span>
+      <span class="f4 lh-1" aria-hidden="true"><%= icon_text %></span>
     <% else %>
-      <%= render Elements::IconComponent.new(name: icon, size: 'f1',
-                                             classes: class_names(selected? ? 'text-success' : 'text-muted',
-                                                                  'align-self-center')) %>
+      <%# Solid is the only style Font Awesome Free has for these glyphs %>
+      <%= render Elements::IconComponent.new(name: icon, size: 'f4') %>
     <% end %>
+  </span>
 
-    <div class="flex-grow-1">
-      <h3 class="h5 mb-1"><%= title %></h3>
-      <p class="text-muted mb-0"><%= description %></p>
-    </div>
-
-    <%= render Elements::IconComponent.new(name: selected? ? 'circle-check' : 'circle',
-                                           icon_set: selected? ? 'fas' : 'far',
-                                           size: 'f5',
-                                           classes: class_names(selected? ? 'text-success' : 'text-muted',
-                                                                'align-self-center')) %>
+  <div class="flex-grow-1">
+    <h5 class="mb-1 lh-sm"><%= title %></h5>
+    <p class="<%= selected? ? 'opacity-75' : 'text-muted' %> mb-0 f8 lh-sm">
+      <%= description %>
+    </p>
   </div>
+<% end %>
+
+<% if radio? %>
+  <%= radio_button_tag name, value, selected?, id: input_id, class: 'btn-check' %>
+  <label class="<%= classes %>" for="<%= input_id %>">
+    <%= body %>
+  </label>
+<% else %>
+  <%= link_to url, class: classes do %>
+    <%= body %>
+  <% end %>
 <% end %>

@@ -1,0 +1,53 @@
+<h4 class="d-flex align-items-center justify-content-between pb-0">
+  <%# i18n-tasks-use t('activities.index.learning_stages.looking_for') %>
+  <%= t('activities.index.learning_stages.looking_for') %>
+  <span class="f8 fw-normal d-flex align-items-center gap-2">
+    <span class="text-grey-dark"><%= t('activities.index.learning_stages.hint') %></span>
+    <% if @filter_state.selected_learning_stages.any? %>
+      <%# i18n-tasks-use t('activities.index.learning_stages.clear') %>
+      <%= link_to t('activities.index.learning_stages.clear'),
+                  activities_filter_path(learning_stages: []),
+                  class: 'text-decoration-underline' %>
+    <% end %>
+  </span>
+</h4>
+
+<%# Multiple choice, so checkboxes. The whole tile is the label. %>
+<%= form_with url: activities_path, method: :get, local: true,
+              class: 'activities-filter-form', id: 'activities-learning-stages-form' do |form| %>
+  <%= render 'activities/hidden_filter_fields', omit: 'learning_stages' %>
+  <%= hidden_field_tag 'learning_stages[]', '', id: nil %>
+
+  <div class="d-flex gap-2">
+    <%# Country-specific "any" tile, selected when no stage is chosen. %>
+    <% any_selected = @filter_state.selected_learning_stages.empty? %>
+    <% any_classes = class_names(
+         'btn activities-tile d-flex flex-column justify-content-center flex-fill',
+         any_selected ? 'btn-primary' : 'btn-secondary'
+       ) %>
+    <%# i18n-tasks-use t('activities.index.learning_stages.any_stages.england') %>
+    <%# i18n-tasks-use t('activities.index.learning_stages.any_stages.scotland') %>
+    <%# i18n-tasks-use t('activities.index.learning_stages.any_stages.wales') %>
+    <%= link_to activities_filter_path(learning_stages: []), class: any_classes do %>
+      <span class="f7 fw-semibold"><%= t("activities.index.learning_stages.any_stages.#{@country}") %></span>
+      <%# i18n-tasks-use t('activities.index.learning_stages.any_age') %>
+      <span class="f9 <%= any_selected ? 'text-yellow-medium' : 'opacity-75' %>">
+        <%= t('activities.index.learning_stages.any_age') %>
+      </span>
+    <% end %>
+
+    <% @filter_state.options.learning_stages.each do |stage| %>
+      <% selected = @filter_state.selected_learning_stages.include?(stage) %>
+      <%= check_box_tag 'learning_stages[]', stage.id, selected,
+                        id: "activities-learning-stage-#{stage.id}",
+                        class: 'btn-check' %>
+      <label class="btn <%= selected ? 'btn-primary' : 'btn-secondary' %> activities-tile d-flex flex-column justify-content-center flex-fill"
+             for="activities-learning-stage-<%= stage.id %>">
+        <span class="f7 fw-semibold"><%= stage.name %></span>
+        <span class="f9 <%= selected ? 'text-yellow-medium' : 'opacity-75' %>"><%= learning_stage_age_range(stage) %></span>
+      </label>
+    <% end %>
+  </div>
+
+  <%= render 'activities/filter_submit' %>
+<% end %>

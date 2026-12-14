@@ -1,9 +1,9 @@
 <%# i18n-tasks-use t('tasks.points.tooltip.action') %>
 <%# i18n-tasks-use t('tasks.points.tooltip.activity') %>
-<%= link_to helpers.url_for(task),
-            id: id,
+<%= tag.div(id: id,
             class: class_names(classes, 'card border-0 h-100 d-flex flex-column text-decoration-none',
-                               'rounded-3 overflow-hidden', "task-#{task.public_type}") do %>
+                               'rounded-3 overflow-hidden position-relative', "task-#{task.public_type}")) do %>
+  <%= link_to '', helpers.url_for(task), class: 'stretched-link', aria: { label: task.name } %>
   <div class="image position-relative">
     <div class="ratio ratio-16x9">
       <%= image %>
@@ -16,10 +16,14 @@
             ) %>
       </div>
     <% end %>
+    <% if quick_preview? %>
+      <%= render 'activities/quick_preview_button', trigger_id: preview_trigger_id,
+                                                    content_id: preview_content_id %>
+    <% end %>
   </div>
   <%= tag.div(class: 'card-body bg-light rounded-bottom-3 flex-grow-1 d-flex flex-column') do %>
     <% if primary_tags.any? || secondary_tags.any? %>
-      <div class="d-flex flex-wrap gap-1 pb-1">
+      <div class="task-card-tags d-flex flex-wrap gap-1 pb-1">
         <% primary_tags.each do |label| %>
           <%= render Elements::BadgeComponent.new(label, classes: 'primary') %>
         <% end %>
@@ -35,7 +39,18 @@
     <% end %>
 
     <%= header %>
-    <%= summary if summary %>
+    <% if quick_preview? %>
+      <div id="<%= preview_content_id %>" class="d-none">
+        <%= render 'activities/quick_preview_content',
+                   task: task, trigger_id: preview_trigger_id,
+                   activity_type: activity_type?, country: country, stages: preview_stages,
+                   subjects: preview_subjects, durations: preview_durations,
+                   topics: preview_topics, aims: preview_aims, focuses: preview_focuses,
+                   programmes: preview_programmes %>
+      </div>
+    <% elsif summary %>
+      <%= summary %>
+    <% end %>
 
     <div class="footer <%= activity_type? ? 'border-warning-subtle' : 'border-info-subtle' %>
                 d-flex justify-content-between align-items-center gap-2 border-top pt-3 mt-auto">

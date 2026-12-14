@@ -1,0 +1,14 @@
+<% if @task_type == 'activity' %>
+  <%# Country and stages side by side, each group stretching to fill its column.
+      Both keep their own form, so changing country submits independently of the
+      stage selection. %>
+  <div class="row gx-5 pb-3 activities-theme-activity">
+    <div class="col-12 col-lg-3">
+      <%= render 'activities/country_tiles' %>
+    </div>
+
+    <div class="col-12 col-lg-9 activities-country-stages-divider">
+      <%= render 'activities/stage_tiles' %>
+    </div>
+  </div>
+<% end %>

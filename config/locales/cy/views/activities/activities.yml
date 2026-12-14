@@ -32,11 +32,77 @@ cy:
       update_activity: Diweddaru gweithgaredd
       when_did_you_complete_this_activity: Pryd wnaethoch chi gwblhau'r gweithgaredd hwn?
     index:
+      clear_all: Clirio'r cyfan
       country:
         england: Lloegr
         scotland: Yr Alban
         title: Mae ein hysgol yn…
         wales: Cymru
+      explore:
+        aim: Nod
+        apply: Cymhwyso
+        clear: Clirio fy newisiadau
+        duration: Hyd
+        focus: Ffocws
+        focus_on: Rwyf am ffocysu ar…
+        more:
+          one: Mwy o hidlwyr (1)
+          other: Mwy o hidlwyr (%{count})
+          zero: Mwy o hidlwyr
+        more_title: Mwy o hidlwyr
+        refine: Mireinio canlyniadau
+        selected:
+          one: 1 wedi'i ddewis
+          other: "%{count} wedi'u dewis"
+          zero: Unrhyw
+        subject: Pwnc
+        topic: Thema
+        view_by: Rwyf am archwilio yn ôl…
+        intro_select: Dewiswch y math o adnodd rydych chi'n chwilio amdano isod.
+      sorts:
+        name_asc: A–Z
+        name_desc: Z–A
+        score_asc: Pwyntiau isaf yn gyntaf
+        score_desc: Pwyntiau uchaf yn gyntaf
+      search:
+        actions: Chwilio gweithredoedd
+        activities: Chwilio gweithgareddau
+        label: Chwilio
+      sort_by: Trefnu yn ôl
+      sort_by_short: Trefnu
+      learning_stages:
+        age_range: Oedrannau %{range}
+        any_age: Unrhyw oedran
+        any_stages:
+          england: Unrhyw Gyfnod Allweddol
+          scotland: Unrhyw Lefel
+          wales: Unrhyw Gam Cynnydd
+        clear: Clirio
+        hint: Dewiswch gymaint ag y dymunwch
+        looking_for: Addas ar gyfer…
+        short_titles:
+          england: Cyfnod allweddol
+          scotland: Lefel CfE
+          wales: Cam cynnydd
+        titles:
+          england: Cyfnodau Allweddol…
+          scotland: Lefelau'r Cwricwlwm dros Raoriaeth (CfE)…
+          wales: Camau Cynnydd…
+      layouts:
+        compact: Golwg gryno
+        compact_short: Cryno
+        full: Golwg llawn
+        full_short: Llawn
+        white: Golwg wen
+        white_short: Gwyn
+        hybrid: Golygfa hybrid
+        hybrid_short: Hybrid
+        label: Gosodiad
+      view_style:
+        compact: Golwg gryno
+        grid: Golwg grid
+        label: Golwg cardiau
+        list: Golwg rhestr
     new:
       page_title: Cofnodi gweithgaredd
       record_a_new_activity: Cofnodi gweithgaredd arbed ynni newydd ar gyfer eich ysgol

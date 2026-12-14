@@ -14,6 +14,23 @@ describe LearningStage do
     it { expect(learning_stage).to validate_presence_of(:abbreviation) }
     it { expect(learning_stage).to validate_uniqueness_of(:abbreviation).scoped_to(:country) }
     it { expect(learning_stage).to validate_numericality_of(:position).only_integer.is_greater_than_or_equal_to(0) }
+
+    it do
+      expect(learning_stage).to validate_numericality_of(:lower_age)
+        .only_integer.is_greater_than_or_equal_to(0).allow_nil
+    end
+
+    it do
+      expect(learning_stage).to validate_numericality_of(:upper_age)
+        .only_integer.is_greater_than_or_equal_to(0).allow_nil
+    end
+
+    it 'is invalid when the upper age is below the lower age' do
+      learning_stage.assign_attributes(lower_age: 11, upper_age: 10)
+
+      expect(learning_stage).not_to be_valid
+      expect(learning_stage.errors[:upper_age]).to be_present
+    end
   end
 
   describe 'relationships' do

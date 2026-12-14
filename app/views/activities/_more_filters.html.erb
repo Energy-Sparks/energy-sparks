@@ -1,0 +1,64 @@
+<%# The filters that do not fit in the compact band: duration and subject. One
+    GET form, applied when the panel closes. %>
+<div class="offcanvas offcanvas-end activities-theme-<%= @task_type %>" tabindex="-1"
+     id="activities-more-filters" aria-labelledby="activities-more-filters-title">
+  <div class="offcanvas-header">
+    <h5 class="mb-0 py-0" id="activities-more-filters-title"><%= t('activities.index.explore.more_title') %></h5>
+    <button type="button" class="btn-close" data-dismiss="offcanvas" data-bs-dismiss="offcanvas"
+            aria-label="<%= t('common.labels.close') %>"></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <%= form_with url: activities_path, method: :get, local: true,
+                  class: 'activities-filter-form', id: 'activities-more-filters-form',
+                  data: { apply_on_close: true } do |form| %>
+      <%= render 'activities/hidden_filter_fields', omit: %w[duration subject] %>
+
+      <div class="mb-4">
+        <h6 class="mb-0 py-0 d-flex align-items-center gap-2">
+          <%= render Elements::IconComponent.new(name: 'clock', size: 'f8') %>
+          <%= t('activities.index.explore.duration') %>
+        </h6>
+        <ul class="list-unstyled mb-0">
+          <% @filter_state.options.durations.each do |option| %>
+            <% selected = @filter_state.selected_durations.include?(option) %>
+            <li class="form-check py-2 pe-2 mb-0">
+              <%= check_box_tag 'duration[]', option.id, selected,
+                                id: "activities-compact-duration-#{option.id}",
+                                class: 'form-check-input' %>
+              <label class="form-check-label f6" for="activities-compact-duration-<%= option.id %>">
+                <%= option.name %>
+              </label>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+
+      <div class="mb-4">
+        <h6 class="mb-0 py-0 d-flex align-items-center gap-2">
+          <%= render Elements::IconComponent.new(name: 'book', size: 'f8') %>
+          <%= t('activities.index.explore.subject') %>
+        </h6>
+        <ul class="list-unstyled mb-0">
+          <% @filter_state.options.subjects.each do |option| %>
+            <% selected = @filter_state.selected_subjects.include?(option) %>
+            <li class="form-check py-2 pe-2 mb-0">
+              <%= check_box_tag 'subject[]', option.id, selected,
+                                id: "activities-compact-subject-#{option.id}",
+                                class: 'form-check-input' %>
+              <label class="form-check-label f6" for="activities-compact-subject-<%= option.id %>">
+                <%= option.name %>
+              </label>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+
+      <div class="d-flex gap-2 mt-3">
+        <%# Stays visible: an explicit "apply now" for the deferred panel %>
+        <%= submit_tag t('activities.index.explore.apply'),
+                       class: 'btn btn-primary w-100 activities-apply-now' %>
+      </div>
+    <% end %>
+  </div>
+</div>

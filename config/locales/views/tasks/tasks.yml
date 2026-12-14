@@ -56,6 +56,8 @@ en:
       you_can_add_formatting: You can add formatting, links and attach images using the toolbar below. Hover over each icon to learn what it does
     login_to_record:
       are_you_an_energy_sparks_user: Are you an Energy Sparks user?
+    more_info: More info
+    more_info_short: Info
     points:
       action: Points for this action
       activity: Points for this activity
@@ -66,6 +68,27 @@ en:
         activity:
           one: If you record this activity, your school will earn 1 point
           other: If you record this activity, your school will earn %{count} points
+    preview:
+      action_count:
+        one: 1 school action
+        other: "%{count} school actions"
+      activity_count:
+        one: 1 educational activity
+        other: "%{count} educational activities"
+      aims: Aims
+      duration_options: Duration options
+      focus: Focus
+      points_description:
+        action: Complete and log this action on Energy Sparks to earn points on your school's scoreboard.
+        activity: Complete and log this activity on Energy Sparks to earn points on your school's scoreboard.
+      programmes: Programmes
+      programmes_description:
+        action: This action is part of the following programmes, which bring together related educational activities and school actions.
+        activity: This activity is part of the following programmes, which bring together related educational activities and school actions.
+      subjects: Subjects
+      topics: Topics
+      view_action: View full action
+      view_activity: View full activity
     previous_records:
       completed_most_recently_on: most recently on
       completed_on: 'on'

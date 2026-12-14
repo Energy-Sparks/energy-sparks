@@ -10,6 +10,13 @@
       </div>
     </div>
   <% end %>
+  <% if content_for?(:sub_header) %>
+    <div class="container-fluid">
+      <div class="container">
+        <%= yield :sub_header %>
+      </div>
+    </div>
+  <% end %>
   <div class="application <%= container_class %>">
     <%= render 'shared/page/breadcrumbs_and_flash' unless content_for?(:header) %>
     <% if content_for?(:page_nav) %>

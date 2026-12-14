@@ -57,4 +57,12 @@
 <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
 <![endif]-->
 
+<noscript>
+  <%# The activities filter Apply buttons are hidden in CSS to avoid a flash on load %>
+  <style>
+    .activities-filter-submit,
+    .activities-apply-when-dirty { display: inline-block !important; }
+  </style>
+</noscript>
+
 <%= yield :head %>
