@@ -55,6 +55,23 @@ describe AggregateDataServiceSolar do
       expect(sub_meters[:generation]).to eq(solar_production_meter)
     end
 
+    context 'with lagging electricity data' do
+      let(:electricity_meter) do
+        amr_data = build(:amr_data,
+                         :with_date_range,
+                         start_date: Date.new(2025, 5, 1),
+                         end_date: Date.new(2025, 5, 10),
+                         kwh_data_x48: Array.new(48, 1))
+        build(:meter, meter_collection:, type: :electricity, meter_attributes:, amr_data:)
+      end
+
+      it_behaves_like 'a correctly aggregated solar setup'
+
+      it 'configures the generation meter as the sub meter' do
+        expect(sub_meters[:generation]).to eq(solar_production_meter)
+      end
+    end
+
     context 'with lagging generation data' do
       let(:solar_production_meter) do
         amr_data = build(:amr_data,
@@ -118,6 +135,31 @@ describe AggregateDataServiceSolar do
 
       it 'calculates an export meter' do
         expect(sub_meters[:export].amr_data.values.map(&:one_day_kwh)).to eq(Array.new(8, 0))
+      end
+
+      context 'with generation data ending before the electricity data starts' do
+        let(:solar_production_meter) do
+          amr_data = build(:amr_data,
+                           :with_date_range,
+                           start_date: Date.new(2025, 5, 1),
+                           end_date: Date.new(2025, 5, 10),
+                           kwh_data_x48: Array.new(48, 1))
+          build(:meter, meter_collection:, type: :solar_pv, amr_data:)
+        end
+
+        it 'throws an exception' do
+          expect { processed_meters }.to raise_error(EnergySparksUnexpectedStateException)
+        end
+
+        context 'and there is an override' do # rubocop:disable RSpec/NestedGroups
+          let(:meter_attributes) do
+            super().merge({ solar_pv_override: [{ start_date: Date.new(2025, 5, 10), kwp: 10.0,
+                                                  override_generation: true, override_self_consume: true,
+                                                  override_export: true }] })
+          end
+
+          it_behaves_like 'a correctly aggregated solar setup'
+        end
       end
     end
 
