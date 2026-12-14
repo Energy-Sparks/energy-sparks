@@ -109,7 +109,7 @@ module Solar
 
       context 'and they are all lagging' do
         let(:reading_date)  { Date.yesterday - 20 }
-        let(:expected_start) { reading_date }
+        let(:expected_start) { reading_date + 1.day }
         let(:expected_end) { Date.yesterday }
 
         it 'uses last reading date as start date to catch up' do
@@ -119,8 +119,8 @@ module Solar
         end
       end
 
-      context 'and they are recent' do
-        let(:reading_date) { Date.yesterday }
+      context 'and yesterdays data is to be loaded' do
+        let(:reading_date) { Date.yesterday - 1.day }
         let(:expected_start) { Date.yesterday }
         let(:expected_end) { Date.yesterday }
 
@@ -128,6 +128,19 @@ module Solar
           upserter.perform
           expect_solar_meter_api_methods(site_api:, start_date: expected_start, end_date: expected_end,
                                          serial_number: '12345')
+        end
+      end
+
+      context 'and they are all up to date' do
+        let(:reading_date) { Date.yesterday }
+        let(:expected_start) { nil }
+        let(:expected_end) { nil }
+
+        it 'does not reload any data' do
+          upserter.perform
+          expect(site_api).not_to have_received(:production)
+          expect(site_api).not_to have_received(:import_energy)
+          expect(site_api).not_to have_received(:export_energy)
         end
       end
 
@@ -167,7 +180,7 @@ module Solar
 
     context 'when the import and export meters are inactive' do
       let(:reading_date) { Date.yesterday - 20 }
-      let(:expected_start) { reading_date }
+      let(:expected_start) { reading_date + 1.day }
       let(:expected_end) { Date.yesterday }
 
       before do
@@ -199,7 +212,7 @@ module Solar
 
     context 'when the import and electricity SolarEdge meters are inactive' do
       let(:reading_date) { Date.yesterday - 20 }
-      let(:expected_start) { reading_date }
+      let(:expected_start) { reading_date + 1.day }
       let(:expected_end) { Date.yesterday }
 
       let(:installation) { create(:solar_edge_installation, :with_inactive_import_and_export) }
@@ -238,7 +251,7 @@ module Solar
                school: installation.school,
                solar_edge_installation: installation)
 
-        allow(site_api).to receive(:production).with(start_date: Date.yesterday - 5,
+        allow(site_api).to receive(:production).with(start_date: Date.yesterday - 4,
                                                      end_date: Date.yesterday).and_return(readings)
 
         create(:electricity_meter, :with_unvalidated_readings,
@@ -247,7 +260,7 @@ module Solar
                solar_edge_installation: installation)
 
         allow(site_api).to receive(:import_energy).with(serial_number: '12345',
-                                                        start_date: Date.yesterday - 20,
+                                                        start_date: Date.yesterday - 19,
                                                         end_date: Date.yesterday).and_return(readings)
 
         create(:exported_solar_pv_meter, :with_unvalidated_readings,
@@ -256,21 +269,21 @@ module Solar
                solar_edge_installation: installation)
 
         allow(site_api).to receive(:export_energy).with(serial_number: '12345',
-                                                        start_date: Date.yesterday - 15,
+                                                        start_date: Date.yesterday - 14,
                                                         end_date: Date.yesterday).and_return(readings)
       end
 
       it 'requests separate date ranges for each meter' do
         expect { upserter.perform }.to change(AmrDataFeedReading, :count).from(3).to(9)
-        expect(site_api).to have_received(:production).with(start_date: Date.yesterday - 5,
+        expect(site_api).to have_received(:production).with(start_date: Date.yesterday - 4,
                                                             end_date: Date.yesterday)
 
         expect(site_api).to have_received(:import_energy).with(serial_number: '12345',
-                                                               start_date: Date.yesterday - 20,
+                                                               start_date: Date.yesterday - 19,
                                                                end_date: Date.yesterday)
 
         expect(site_api).to have_received(:export_energy).with(serial_number: '12345',
-                                                               start_date: Date.yesterday - 15,
+                                                               start_date: Date.yesterday - 14,
                                                                end_date: Date.yesterday)
       end
     end
