@@ -34,7 +34,7 @@ module Campaigns
         { name: 'Campaign' },
         { name: @request_type.to_s.humanize }
       ]
-      tags = tags + [{ name: @contact[:org_type]&.to_s&.humanize }]
+      tags = tags + [{ name: org_type_tag(@contact) }]
       {
         party: {
           type: :person,
@@ -74,7 +74,7 @@ module Campaigns
           tags: [
             { name: 'Campaign' },
             { name: @request_type.to_s.humanize },
-            { name: @contact[:org_type]&.to_s&.humanize }
+            { name: org_type_tag(@contact) }
           ]
         }
       }
@@ -103,6 +103,12 @@ module Campaigns
     def can_create_party?
       return true unless Rails.env.production?
       return ENV['ENVIRONMENT_IDENTIFIER'] != 'test'
+    end
+
+    def org_type_tag(contact)
+      return 'MAT' if contact[:org_type] == 'multi_academy_trust'
+
+      contact[:org_type].to_s.humanize
     end
   end
 end
