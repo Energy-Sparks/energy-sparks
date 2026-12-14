@@ -7,7 +7,7 @@ module Solar
     private
 
     def log_perform_start
-      count = @readings.count { |meter_type, details| details[:readings].any? }
+      count = @readings.count { |_meter_type, details| details[:readings].any? }
       Rails.logger.info "Upserting readings for #{count} meters for #{@installation.display_name}"
     end
 
