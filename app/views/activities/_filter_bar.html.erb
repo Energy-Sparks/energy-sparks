@@ -4,7 +4,7 @@
     controls do not nest. %>
 <% section_classes = 'col-12 col-lg-3 d-flex flex-column gap-1' %>
 <% control_classes = 'btn btn-secondary dropdown-toggle d-inline-flex align-items-center gap-1 w-100' %>
-<% label_classes = 'form-label mb-1 fw-semibold text-blue-very-dark f6 activities-header-label' %>
+<% label_classes = 'form-label h6 py-0 mb-1' %>
 <div id="activities-filter-bar" class="p-3 mb-3 activities-theme-<%= @task_type %>">
   <div class="row g-5 align-items-end">
     <% if @task_type == 'activity' %>
@@ -113,15 +113,16 @@
       <%= form_with url: activities_path, method: :get, local: true,
                     class: 'activities-filter-form', id: 'activities-search-form' do |form| %>
         <%= render 'activities/hidden_filter_fields', omit: 'search' %>
-        <div class="activities-search">
-          <span class="activities-search-icon" aria-hidden="true">
+        <div class="activities-search position-relative">
+          <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-blue-dark pe-none"
+                aria-hidden="true">
             <%= render Elements::IconComponent.new(name: 'magnifying-glass', size: 'f8') %>
           </span>
           <%# i18n-tasks-use t('activities.index.search.activities') %>
           <%# i18n-tasks-use t('activities.index.search.actions') %>
           <%= search_field_tag :search, @filter_state.search,
                                id: 'activities-search',
-                               class: 'form-control',
+                               class: 'form-control ps-5 pe-5',
                                placeholder: search_placeholder,
                                autocomplete: 'off' %>
           <%= render 'activities/search_submit' %>

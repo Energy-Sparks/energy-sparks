@@ -81,48 +81,6 @@ img.activity-card-img-thumbnail {
   max-height: 60vh;
 }
 
-// The search has its icon inside the field, matching the dropdown buttons
-// rather than using a boxed input-group addon.
-.activities-search {
-  position: relative;
-
-  .form-control {
-    padding-left: 2.25rem;
-    padding-right: 2.5rem;
-  }
-
-  .activities-search-submit {
-    align-items: center;
-    background-color: $grey-pale;
-    border: 0;
-    border-radius: $border-radius;
-    bottom: 0.25rem;
-    color: $blue-very-dark;
-    display: flex;
-    padding: 0 .5rem;
-    position: absolute;
-    right: 0.25rem;
-    top: 0.25rem;
-  }
-
-  .activities-theme-activity .activities-search-submit:hover {
-    background-color: $yellow-pale;
-  }
-
-  .activities-theme-action .activities-search-submit:hover {
-    background-color: $blue-light;
-  }
-
-  .activities-search-icon {
-    position: absolute;
-    left: .75rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: $blue-dark;
-    pointer-events: none;
-  }
-}
-
 // The unselected filter buttons take the hover colour of the current task type,
 // matching the top task type cards. Selected buttons keep their navy state.
 .activities-theme-activity {
@@ -143,6 +101,10 @@ img.activity-card-img-thumbnail {
   .activities-search .form-control:hover {
     background-color: $yellow-pale;
     border-color: $blue-very-dark;
+  }
+
+  .activities-search-submit:hover {
+    background-color: $yellow-pale;
   }
 }
 
@@ -165,6 +127,10 @@ img.activity-card-img-thumbnail {
     background-color: $blue-light;
     border-color: $blue-very-dark;
   }
+
+  .activities-search-submit:hover {
+    background-color: $blue-light;
+  }
 }
 
 // The sort control takes the task type hover colour, like the dropdowns.
@@ -186,79 +152,11 @@ img.activity-card-img-thumbnail {
   }
 }
 
-// The card image carries a border, so carry it around the card body too and
-// outline the whole card.
-.activities-results-band .card-body {
-  border-right: 1px solid $grey-light;
-  border-bottom: 1px solid $grey-light;
-  border-left: 1px solid $grey-light;
-}
-// The discovery page hides the badge row at the top of each card.
-#tasks.activities-tags-hidden .task-card-tags {
-  display: none !important;
-}
-
-// Discovery cards lift with a shadow on hover/focus. Their normal grey outline
-// is left unchanged.
-#tasks .layout-cards-task {
-  transition: box-shadow 0.15s ease-in-out;
-
-  &:hover,
-  &:focus-visible {
-    box-shadow: var(--bs-box-shadow);
-  }
-}
-
-// Quick-preview pill in the top right of the card image, using the site's
-// btn-xs button with utilities for the pill, border, shadow and layout.
-// It appears when the card is hovered or focused, and is always visible on
-// touch devices.
-#tasks .activities-quick-preview {
-  // btn-xs is 12px; the pill label uses the site's f8 size instead.
-  font-size: $f8;
-  opacity: 0;
-  transition: opacity 0.15s ease-in-out;
-}
-
-// In the wide list card the button floats to the right of the title, on the
-// title's row, so it is positioned against the card rather than the image.
-#tasks.task-list-view .layout-cards-task .image {
-  position: static !important;
-}
-
-#tasks.task-list-view .activities-quick-preview {
-  left: auto !important;
-  margin: 0 !important;
-  right: 0.875rem !important;
-  top: 0.75rem !important;
-}
-
-#tasks.task-list-view .layout-cards-task h6 {
-  padding-right: 8.5rem;
-}
-
-#tasks .layout-cards-task:hover .activities-quick-preview,
-#tasks .layout-cards-task:focus-within .activities-quick-preview {
-  opacity: 1;
-}
-
-@media (hover: none) {
-  #tasks .activities-quick-preview {
-    opacity: 1;
-  }
-}
-
 // The activity/action image sits to the left of the title at the same width as
 // the image in the wide list card (10rem column minus 1rem padding either side).
 .activities-preview-image {
   flex: 0 0 8rem;
   width: 8rem;
-}
-
-// Bootstrap popover opened from the quick-preview button.
-div.popover.activities-preview-activity,
-div.popover.activities-preview-action {
-  max-width: min(44rem, calc(100vw - 2rem));
 }
 
 .activities-preview-two-columns {
@@ -272,16 +170,8 @@ div.popover.activities-preview-action {
   }
 }
 
-.activities-preview-activity .activities-preview-heading i {
-  color: $yellow-medium;
-}
-
-.activities-preview-action .activities-preview-heading i {
-  color: $blue-bright;
-}
-
-// BadgeComponent adds Bootstrap's .text-dark utility, so the chip colour needs
-// the !important override.
+// BadgeComponent adds Bootstrap's .text-dark utility and .badge sets a smaller
+// font size, so both need overriding.
 .activities-preview-chip {
   color: $blue-dark !important;
   font-size: $f8;
@@ -295,22 +185,9 @@ div.popover.activities-preview-action {
   border-top-color: $blue-medium;
 }
 
-.activities-preview-description {
-  line-height: 1.4;
-}
-
-.activities-preview-list {
-  line-height: 1.4;
-
-  li + li {
-    margin-top: 0.35rem;
-  }
-}
-
-// Points explanation sits between the points and the button, separated from
-// the points by a light vertical rule.
-.activities-preview-points-description {
-  line-height: 1.4;
+// Keep programme list items slightly apart; Bootstrap's gap utilities do not work on list items.
+.activities-preview-list li + li {
+  margin-top: 0.35rem;
 }
 
 // The sort control and view switch sit side by side and share their height.
@@ -357,143 +234,6 @@ div.popover.activities-preview-action {
 .activities-view-switch.activities-theme-action
   .activities-view-switch-link:not(.current):hover {
   background-color: $blue-light;
-}
-
-// List view: one card per row with a small thumbnail beside the content.
-// Card padding, content gap and vertical alignment come from the Bootstrap
-// utilities passed to the card (p-3, gap-3, align-items-center).
-#tasks.task-list-view .layout-cards-task {
-  border: 1px solid $grey-light !important;
-  flex-direction: row !important;
-  padding-bottom: 0.75rem;
-  padding-top: 0.75rem;
-}
-
-// Keep the thumbnail at roughly 100-110px wide with its 16:9 ratio.
-#tasks.task-list-view .layout-cards-task .image {
-  flex: 0 0 6.5rem;
-  max-width: 6.5rem;
-}
-
-#tasks.task-list-view .layout-cards-task .ratio {
-  aspect-ratio: 16 / 9;
-  height: auto;
-  width: 100%;
-}
-
-#tasks.task-list-view .layout-cards-task .ratio::before {
-  display: none;
-}
-
-#tasks.task-list-view .layout-cards-task .card-img-top {
-  border: 0 !important;
-  border-radius: $border-radius !important;
-  height: 100%;
-  object-fit: cover;
-  width: 100%;
-}
-
-#tasks.task-list-view .layout-cards-task .card-body {
-  border: 0;
-  border-radius: 0;
-}
-
-// Match the visual space above the footer divider.
-#tasks.task-list-view .layout-cards-task .footer {
-  padding-top: 0.375rem;
-}
-
-@media (max-width: 767.98px) {
-  #tasks.task-list-view .layout-cards-task {
-    flex-direction: column !important;
-  }
-
-  #tasks.task-list-view .layout-cards-task .image {
-    flex: none;
-    max-width: none;
-  }
-
-}
-
-// Compact view: a dense grid of short cards with the image beside the title and
-// the duration/points footer running across the full width of the card.
-#tasks.task-compact-view .layout-cards-task {
-  background-color: $white;
-  border: 1px solid $grey-light !important;
-  column-gap: 0.75rem;
-  display: grid !important;
-  grid-template-columns: 4.5rem 1fr;
-  grid-template-rows: auto 1fr;
-  padding: 0.75rem;
-}
-
-#tasks.task-compact-view .layout-cards-task .image {
-  grid-column: 1;
-  grid-row: 1 / 2;
-}
-
-#tasks.task-compact-view .layout-cards-task .ratio {
-  aspect-ratio: 1 / 1;
-  height: auto;
-  width: 100%;
-}
-
-#tasks.task-compact-view .layout-cards-task .ratio::before {
-  display: none;
-}
-
-#tasks.task-compact-view .layout-cards-task .card-img-top {
-  border: 0 !important;
-  border-radius: $border-radius !important;
-  height: 100%;
-  object-fit: contain !important;
-  width: 100%;
-}
-
-// Flatten the card body so its header and footer become grid items of the
-// card itself, which lets the footer sit below the image too.
-#tasks.task-compact-view .layout-cards-task .card-body {
-  background: none;
-  border: 0;
-  display: contents !important;
-}
-
-#tasks.task-compact-view .layout-cards-task h6 {
-  align-self: center;
-  grid-column: 2;
-  grid-row: 1 / 2;
-}
-
-#tasks.task-compact-view .layout-cards-task .footer {
-  align-self: end;
-  grid-column: 1 / -1;
-  grid-row: 2 / 3;
-  margin-top: 0 !important;
-}
-
-// The tag row and the labelled pill do not fit the compact card, so the tags
-// are hidden and the preview button shows its icon only.
-#tasks.task-compact-view .task-card-tags {
-  display: none !important;
-}
-
-// The pill is positioned against the card rather than the small image, so its
-// inset from the card's left edge matches its inset from the top edge.
-#tasks.task-compact-view .layout-cards-task .image {
-  position: static !important;
-}
-
-#tasks.task-compact-view .activities-quick-preview {
-  left: 0.5rem !important;
-  margin: 0 !important;
-  right: auto !important;
-  top: 0.5rem !important;
-}
-
-// The filter labels use the heading font so they match the exploration heading
-// above the results.
-.activities-header-label {
-  font-family: $header-font-family;
 }
 
 // Filter nav options: very light grey hover/selected rows matching the help nav.
@@ -561,12 +301,6 @@ div.popover.activities-preview-action {
 
 #activities-filter-nav .nav-link.toggler:not(.collapsed):hover .activities-filter-chevron {
   transform: rotate(0deg);
-}
-
-// The site toggler rule pulls every icon left; keep the section's leading
-// icon inside the panel, while the chevrons stay right-aligned.
-#activities-filter-nav .nav-link.toggler > i.fas {
-  margin-left: 0;
 }
 
 // Give each section heading room above the text, whether the section is open

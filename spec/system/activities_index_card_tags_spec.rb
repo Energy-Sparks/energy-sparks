@@ -17,10 +17,11 @@ describe 'activities index card tags' do
       create(:intervention_type, name: 'An action')
     end
 
-    it 'hides card tags' do
+    it 'does not show card tags' do
       visit activities_path
 
-      expect(page).to have_css('#tasks.activities-tags-hidden')
+      expect(page).to have_css('#tasks .layout-cards-task')
+      expect(page).to have_no_css('#tasks .task-card-tags')
     end
   end
 end

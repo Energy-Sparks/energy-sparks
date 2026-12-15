@@ -6,6 +6,7 @@ describe 'activities index card quick preview', :js do
   def open_preview
     find('.layout-cards-task').hover
     find('.activities-quick-preview').click
+    expect(page).to have_css('.modal.show:focus')
   end
 
   context 'with the activities index feature', with_feature: :activities_index do
@@ -34,12 +35,12 @@ describe 'activities index card quick preview', :js do
       Todo.create!(task: activity, assignable: activity_only_programme)
     end
 
-    it 'opens the activity details in a popover' do
+    it 'opens the activity details in a modal' do
       visit activities_path(view_style: 'list')
 
       open_preview
 
-      within('.popover.activities-preview-activity') do
+      within('.modal.show.activities-preview-activity') do
         expect(page).to have_text('Heating activity')
         expect(page).to have_text('This is the activity summary')
         expect(page).to have_text('Key stages')
@@ -52,7 +53,7 @@ describe 'activities index card quick preview', :js do
 
       open_preview
 
-      within('.popover.activities-preview-activity') do
+      within('.modal.show.activities-preview-activity') do
         expect(page).to have_text('Key Stage 2 · Ages 7–11')
         expect(page).to have_text('Science')
         expect(page).to have_text('Under 30 mins')
@@ -64,7 +65,7 @@ describe 'activities index card quick preview', :js do
 
       open_preview
 
-      within('.popover.activities-preview-activity') do
+      within('.modal.show.activities-preview-activity') do
         expect(page).to have_text('Topics')
         expect(page).to have_text('Renewable energy')
         expect(page).to have_text('Aims')
@@ -77,7 +78,7 @@ describe 'activities index card quick preview', :js do
 
       open_preview
 
-      within('.popover.activities-preview-activity') do
+      within('.modal.show.activities-preview-activity') do
         expect(page).to have_text('Programmes')
         expect(page).to have_text(
           'This activity is part of the following programmes, which bring together related ' \
@@ -94,7 +95,7 @@ describe 'activities index card quick preview', :js do
 
       open_preview
 
-      within('.popover') do
+      within('.modal.show') do
         within('.activities-preview-list li', text: 'Activities only') do
           expect(page).to have_text('(1 educational activity)')
           expect(page).to have_no_text('school action')
@@ -107,27 +108,27 @@ describe 'activities index card quick preview', :js do
 
       open_preview
 
-      within('.popover') { expect(page).to have_link('View full activity', count: 2) }
+      within('.modal.show') { expect(page).to have_link('View activity', count: 2) }
     end
 
-    it 'closes the popover with its close button' do
+    it 'closes the modal with its close button' do
       visit activities_path(view_style: 'list')
 
       open_preview
-      within('.popover') { find('.activities-preview-close').click }
+      within('.modal.show') { find('.activities-preview-close').click }
 
-      expect(page).to have_no_css('.popover.show')
+      expect(page).to have_no_css('.modal.show')
     end
 
-    it 'closes the popover when clicking outside' do
+    it 'closes the modal when clicking the backdrop' do
       visit activities_path(view_style: 'list')
 
       open_preview
-      expect(page).to have_css('.popover.show')
+      expect(page).to have_css('.modal.show')
 
-      find_by_id('activities-results-count').click
+      find('.modal.show').click(x: -600, y: 0)
 
-      expect(page).to have_no_css('.popover.show')
+      expect(page).to have_no_css('.modal.show')
     end
 
     it 'shows the preview in the grid view' do
@@ -137,7 +138,7 @@ describe 'activities index card quick preview', :js do
 
       open_preview
 
-      expect(page).to have_css('.popover.show')
+      expect(page).to have_css('.modal.show')
       expect(page).to have_text('This is the activity summary')
     end
   end

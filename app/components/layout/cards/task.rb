@@ -9,11 +9,7 @@ module Layout
       attr_reader :task, :country, :recommended
 
       renders_one :image, lambda { |**kwargs|
-        Elements::ImageComponent.new(
-          fit: false, rounded: false,
-          **merge_classes('card-img-top bg-white object-fit-cover rounded-top-3 border-top border-start border-end',
-                          kwargs)
-        )
+        Elements::ImageComponent.new(fit: false, rounded: false, **kwargs)
       }
       renders_one :header, lambda { |**kwargs|
         Elements::HeaderComponent.new(**merge_classes('pt-0 pb-0', kwargs), level: 6)
@@ -22,7 +18,7 @@ module Layout
         Elements::TagComponent.new(:div, **merge_classes('pt-2 pb-4 small', kwargs))
       }
       def initialize(task:, country: :england, show_summary: false, recommended: false, # rubocop:disable Metrics/ParameterLists
-                     quick_preview: false, list_view: false, compact_view: false, **_kwargs)
+                     quick_preview: false, list_view: false, compact_view: false, hide_tags: false, **_kwargs)
         super
         @task = task
         @country = country.to_s.downcase.to_sym
@@ -31,28 +27,39 @@ module Layout
         @quick_preview = quick_preview
         @list_view = list_view
         @compact_view = compact_view
+        @hide_tags = hide_tags
         validate_inclusion country: @country, in: COUNTRIES
       end
 
       def before_render
-        with_image(src: cdn_link_url(task.t_attached_or_default(:image, placeholder: 'placeholder300x200.png')))
-        with_header(title: task.name, classes: list_view? ? 'mb-0' : 'mb-2')
+        with_image(src: cdn_link_url(task.t_attached_or_default(:image, placeholder: 'placeholder300x200.png')),
+                   classes: image_classes)
+        with_header(title: task.name, classes: header_classes)
         with_summary { task.summary } if show_summary? && task.summary.present?
       end
 
-      def activity_type?
-        task.is_a?(ActivityType)
+      def image_classes
+        fit = compact_view? ? 'object-fit-contain' : 'object-fit-cover'
+        shape = list_view? || compact_view? ? 'rounded' : 'rounded-top-3 border-top border-start border-end'
+        class_names('card-img-top bg-white', fit, shape)
       end
+
+      def header_classes
+        class_names(list_view? ? 'mb-0' : 'mb-2', ('align-self-center' if compact_view?))
+      end
+
+      def activity_type? = task.is_a?(ActivityType)
 
       def show_summary? = @show_summary
 
       def quick_preview? = @quick_preview
       def list_view? = @list_view
       def compact_view? = @compact_view
+      def hide_tags? = @hide_tags
 
       def preview_trigger_id = "task-preview-#{task.public_type}-#{task.id}"
 
-      def preview_content_id = "#{preview_trigger_id}-content"
+      def preview_modal_id = "#{preview_trigger_id}-modal"
 
       def preview_stages
         return [] unless activity_type?
@@ -104,9 +111,7 @@ module Layout
                                .sort_by(&:name)
       end
 
-      def learning_stage_tag_labels
-        learning_stages.map(&:abbreviation)
-      end
+      def learning_stage_tag_labels = learning_stages.map(&:abbreviation)
 
       def durations
         @durations ||= task.durations.sort_by do |duration|
