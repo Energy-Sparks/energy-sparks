@@ -17,7 +17,7 @@ RSpec.describe 'Bootstrap switcher', type: :system do
 
   context with_feature: :bootstrap_switcher do
     context 'when bs5 param is not set' do
-      before { visit root_path }
+      before { visit schools_path }
 
       it_behaves_like 'a bootstrap 4 page'
     end
@@ -36,7 +36,7 @@ RSpec.describe 'Bootstrap switcher', type: :system do
 
     context 'when clicking the switch link' do
       before do
-        visit root_path
+        visit schools_path
         click_link 'switch to 5'
       end
 
@@ -66,14 +66,14 @@ RSpec.describe 'Bootstrap switcher', type: :system do
 
   context without_feature: :bootstrap_switcher do
     context 'when visiting the root path' do
-      before { visit root_path }
+      before { visit schools_path }
 
       it 'does not show the switcher' do
         expect(page).to have_no_text('Bootstrap')
       end
 
       context 'when bs5 param is set to true' do
-        before { visit root_path(bs5: 'true') }
+        before { visit schools_path(bs5: 'true') }
 
         it { expect(page).to have_no_css('.bs5') }
         it { expect(page).to have_css('.bs4') }
