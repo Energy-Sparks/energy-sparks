@@ -60,7 +60,9 @@ module Admin
       end
 
       def label_params
-        params.expect(task_label: [*t_params(Task::Label.mobility_attributes), :position])
+        permitted = t_params(Task::Label.mobility_attributes)
+        permitted << :position if @label_type == 'duration'
+        params.expect(task_label: permitted)
       end
 
       def add_breadcrumbs

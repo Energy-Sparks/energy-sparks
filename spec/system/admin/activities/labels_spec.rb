@@ -122,16 +122,15 @@ RSpec.describe 'Admin::Activities::Labels system spec' do
     end
 
     context 'when editing a duration position' do
-      before do
-        visit admin_activities_labels_path(label_type: 'duration')
+      before { visit admin_activities_labels_path(label_type: 'duration') }
+
+      it 'saves the position' do
         within 'tr', text: duration.name do
           click_on 'Edit'
         end
         fill_in :task_label_position, with: 2
         click_on 'Save'
-      end
 
-      it 'saves the position' do
         expect(page).to have_text('Duration was successfully updated.')
         expect(duration.reload.position).to eq(2)
       end
@@ -140,14 +139,13 @@ RSpec.describe 'Admin::Activities::Labels system spec' do
     context 'when editing a topic' do
       let!(:topic) { create(:label, label_type: :topic, name: 'Energy') }
 
-      before do
-        visit admin_activities_labels_path(label_type: 'topic')
+      before { visit admin_activities_labels_path(label_type: 'topic') }
+
+      it 'does not show the position field' do
         within 'tr', text: topic.name do
           click_on 'Edit'
         end
-      end
 
-      it 'does not show the position field' do
         expect(page).to have_no_field(:task_label_position)
       end
     end

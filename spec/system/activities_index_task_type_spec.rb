@@ -63,11 +63,10 @@ describe 'activities index task type switch' do
     before do
       create(:activity_type, name: 'An activity')
       create(:intervention_type, name: 'An action')
+      visit activities_path
     end
 
     it 'switches task type using the apply button' do
-      visit activities_path
-
       within('#activities-task-type-form') do
         find('label.forms-filter-button', text: 'School actions').click
         find('input[type=submit]').click
