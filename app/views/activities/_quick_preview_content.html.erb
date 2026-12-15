@@ -28,18 +28,18 @@
     </div>
   </div>
 
-  <hr class="activities-preview-divider border-<%= task.public_type == :activity ? 'warning' : 'info' %>-subtle my-3 opacity-100">
+  <hr class="border-<%= task.public_type == :activity ? 'warning' : 'info' %>-subtle my-3 opacity-100">
 
   <% two_columns = topics.any? || aims.any? %>
   <div class="<%= 'activities-preview-two-columns d-grid gap-4' if two_columns %>">
-    <div class="activities-preview-column d-flex flex-column gap-3">
+    <div class="d-flex flex-column gap-3">
       <% if durations.any? %>
         <div>
           <div class="activities-preview-heading d-flex align-items-center gap-2 fw-semibold text-blue-very-dark f7 mb-2">
             <%= render Elements::IconComponent.new(name: 'clock', size: 'f8') %>
             <%= t('tasks.preview.duration_options') %>
           </div>
-          <div class="activities-preview-chips d-flex flex-wrap gap-1">
+          <div class="d-flex flex-wrap gap-1">
             <% durations.each do |duration| %>
               <%= render Elements::BadgeComponent.new(duration, colour: :light,
                                                                 classes: 'fw-normal activities-preview-chip') %>
@@ -54,7 +54,7 @@
             <%= render Elements::IconComponent.new(name: 'book', size: 'f8') %>
             <%= t('tasks.preview.subjects') %>
           </div>
-          <div class="activities-preview-chips d-flex flex-wrap gap-1">
+          <div class="d-flex flex-wrap gap-1">
             <% subjects.each do |subject| %>
               <%= render Elements::BadgeComponent.new(subject, colour: :light,
                                                                classes: 'fw-normal activities-preview-chip') %>
@@ -72,7 +72,7 @@
             <%# i18n-tasks-use t('activities.index.learning_stages.titles.wales') %>
             <%= t("activities.index.learning_stages.titles.#{country}") %>
           </div>
-          <div class="activities-preview-chips d-flex flex-column align-items-start gap-1">
+          <div class="d-flex flex-column align-items-start gap-1">
             <% stages.each do |stage| %>
               <%= render Elements::BadgeComponent.new(stage, colour: :light,
                                                              classes: 'fw-normal activities-preview-chip') %>
@@ -87,7 +87,7 @@
             <%= render Elements::IconComponent.new(name: 'bullseye', size: 'f8') %>
             <%= t('tasks.preview.focus') %>
           </div>
-          <div class="activities-preview-chips d-flex flex-wrap gap-1">
+          <div class="d-flex flex-wrap gap-1">
             <% focuses.each do |focus| %>
               <%= render Elements::BadgeComponent.new(focus, colour: :light,
                                                              classes: 'fw-normal activities-preview-chip') %>
@@ -98,7 +98,7 @@
     </div>
 
     <% if two_columns %>
-      <div class="activities-preview-column d-flex flex-column gap-3">
+      <div class="d-flex flex-column gap-3">
         <% if topics.any? %>
           <div>
             <div class="activities-preview-heading d-flex align-items-center gap-2 fw-semibold text-blue-very-dark f7 mb-2">
@@ -131,7 +131,7 @@
   </div>
 
   <% if programmes.any? %>
-    <hr class="activities-preview-divider border-<%= task.public_type == :activity ? 'warning' : 'info' %>-subtle my-3 opacity-100">
+    <hr class="border-<%= task.public_type == :activity ? 'warning' : 'info' %>-subtle my-3 opacity-100">
     <div>
       <div class="activities-preview-heading d-flex align-items-center gap-2 fw-semibold text-blue-very-dark f7 mb-2">
         <%= render Elements::IconComponent.new(name: 'layer-group', size: 'f8') %>
@@ -158,10 +158,10 @@
     </div>
   <% end %>
 
-  <hr class="activities-preview-divider border-<%= task.public_type == :activity ? 'warning' : 'info' %>-subtle my-3 opacity-100">
+  <hr class="border-<%= task.public_type == :activity ? 'warning' : 'info' %>-subtle my-3 opacity-100">
 
-  <div class="activities-preview-footer d-flex align-items-center justify-content-between gap-3">
-    <span class="activities-preview-points text-body-secondary f8 d-flex align-items-center gap-2 flex-shrink-0">
+  <div class="d-flex align-items-center justify-content-between gap-3">
+    <span class="text-body-secondary f8 d-flex align-items-center gap-2 flex-shrink-0">
       <%= render Elements::IconComponent.new(name: 'pen-to-square', size: 'f8') %>
       <%= t('nav.points', count: task.score) %>
     </span>
