@@ -576,11 +576,11 @@ GEM
     parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
-    pg (1.7.0)
-    pg (1.7.0-aarch64-linux)
-    pg (1.7.0-arm64-darwin)
-    pg (1.7.0-x86_64-darwin)
-    pg (1.7.0-x86_64-linux)
+    pg (1.7.1)
+    pg (1.7.1-aarch64-linux)
+    pg (1.7.1-arm64-darwin)
+    pg (1.7.1-x86_64-darwin)
+    pg (1.7.1-x86_64-linux)
     pg_search (2.4.0)
       activerecord (>= 8.0)
       activesupport (>= 8.0)
@@ -1056,9 +1056,6 @@ CONTENT ADDRESSES
   rubydex (0.4.4-arm64-darwin) 65c9c50c abi=3.4
   rubydex (0.4.4-x86_64-darwin) 9b74e92d abi=3.4
   rubydex (0.4.4-x86_64-linux) aff68219 abi=3.4
-
-RUBY ABIS
-  3.4
 
 RUBY VERSION
   ruby 3.4.13
