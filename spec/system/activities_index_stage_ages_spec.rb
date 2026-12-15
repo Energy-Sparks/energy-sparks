@@ -18,40 +18,50 @@ describe 'activities index stage ages' do
                               position: 3, lower_age: 11, upper_age: 14)
     end
 
+    let(:visit_path) { activities_path }
+
     before do
       create(:activity_type, name: 'Heating activity', activity_category: category,
                              learning_stages: [key_stage_one, key_stage_three])
+      visit visit_path
     end
 
     it 'defaults the learning stages button to any age' do
-      visit activities_path
-
       expect(page).to have_css('#activities-stages', text: 'Any age')
     end
 
-    it 'shows the combined age range and stage abbreviations for the selected stages' do
-      visit activities_path(learning_stages: [key_stage_one.id, key_stage_three.id])
+    context 'when KS1 and KS3 are selected' do
+      let(:visit_path) do
+        activities_path(learning_stages: [key_stage_one.id, key_stage_three.id])
+      end
 
-      expect(page).to have_css('#activities-stages', text: 'Ages 5–14')
-      expect(page).to have_css('#activities-stages .f9', text: 'KS1 - KS3')
+      it 'shows the combined age range and stage abbreviations for the selected stages' do
+        expect(page).to have_css('#activities-stages', text: 'Ages 5–14')
+        expect(page).to have_css('#activities-stages .f9', text: 'KS1 - KS3')
+      end
     end
 
-    it 'shows only the lowest and highest selected stages' do
-      visit activities_path(learning_stages: [key_stage_one.id, key_stage_two.id, key_stage_three.id])
+    context 'when KS1, KS2 and KS3 are selected' do
+      let(:visit_path) do
+        activities_path(learning_stages: [key_stage_one.id, key_stage_two.id, key_stage_three.id])
+      end
 
-      expect(page).to have_css('#activities-stages .f9', text: 'KS1 - KS3')
-      expect(page).to have_no_css('#activities-stages .f9', text: 'KS2')
+      it 'shows only the lowest and highest selected stages' do
+        expect(page).to have_css('#activities-stages .f9', text: 'KS1 - KS3')
+        expect(page).to have_no_css('#activities-stages .f9', text: 'KS2')
+      end
     end
 
-    it 'shows a single selected stage as its own range' do
-      visit activities_path(learning_stages: [key_stage_one.id])
+    context 'when a single stage is selected' do
+      let(:visit_path) { activities_path(learning_stages: [key_stage_one.id]) }
 
-      expect(page).to have_css('#activities-stages', text: 'Ages 5–7')
-      expect(page).to have_css('#activities-stages .f9', text: 'KS1')
+      it 'shows a single selected stage as its own range' do
+        expect(page).to have_css('#activities-stages', text: 'Ages 5–7')
+        expect(page).to have_css('#activities-stages .f9', text: 'KS1')
+      end
     end
 
     it 'shows the age range before the stage name in the menu' do
-      visit activities_path
       find_by_id('activities-stages').click
 
       expect(page).to have_css("label[for='activities-stage-#{key_stage_one.id}']",

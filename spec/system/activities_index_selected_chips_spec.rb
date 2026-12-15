@@ -11,56 +11,59 @@ describe 'selected filter chips' do
                               position: 2, lower_age: 7, upper_age: 11)
     end
 
+    let(:visit_path) { activities_path }
+
     before do
       create(:activity_type, name: 'An activity', activity_category: category,
                              topics: [heating], learning_stages: [stage])
+      visit visit_path
     end
 
     it 'lists no chips when only task type and country are set' do
-      visit activities_path
-
       expect(page).to have_css('#activities-results-count')
       expect(page).to have_no_css('#activities-selected-filters .btn')
     end
 
-    it 'lists only the filters the user chose' do
-      visit activities_path(topic: [heating.id])
+    context 'when a topic is selected' do
+      let(:visit_path) { activities_path(topic: [heating.id]) }
 
-      expect(page.all('#activities-selected-filters .btn').map { |chip| chip.text.strip }).to eq(['Heating'])
+      it 'lists only the filters the user chose' do
+        expect(page.all('#activities-selected-filters .btn').map { |chip| chip.text.strip }).to eq(['Heating'])
+      end
+
+      it 'does not repeat the task type or country' do
+        expect(page).to have_css('#activities-selected-filters .btn', text: 'Heating')
+        expect(page).to have_no_css('#activities-selected-filters .btn', text: 'Educational activities')
+        expect(page).to have_no_css('#activities-selected-filters .btn', text: 'England')
+      end
     end
 
-    it 'shows the age range and stage name in the learning stage chip' do
-      visit activities_path(learning_stages: [stage.id])
+    context 'when a learning stage is selected' do
+      let(:visit_path) { activities_path(learning_stages: [stage.id]) }
 
-      expect(page).to have_css('#activities-selected-filters .btn', text: 'Ages 7–11 · Key Stage 2')
+      it 'shows the age range and stage name in the learning stage chip' do
+        expect(page).to have_css('#activities-selected-filters .btn', text: 'Ages 7–11 · Key Stage 2')
+      end
     end
 
-    it 'shows the search term as a removable chip' do
-      visit activities_path(search: 'Heating')
+    context 'when searching' do
+      let(:visit_path) { activities_path(search: 'Heating') }
 
-      expect(page.all('#activities-selected-filters .btn').map { |chip| chip.text.strip }).to eq(['Heating'])
+      it 'shows the search term as a removable chip' do
+        expect(page.all('#activities-selected-filters .btn').map { |chip| chip.text.strip }).to eq(['Heating'])
 
-      find('#activities-selected-filters .btn', text: 'Heating').click
+        find('#activities-selected-filters .btn', text: 'Heating').click
 
-      expect(page).to have_no_css('#activities-selected-filters .btn')
-      expect(page).to have_no_link('Clear all')
-    end
+        expect(page).to have_no_css('#activities-selected-filters .btn')
+        expect(page).to have_no_link('Clear all')
+      end
 
-    it 'clears the search term with clear all' do
-      visit activities_path(search: 'Heating')
+      it 'clears the search term with clear all' do
+        click_link 'Clear all'
 
-      click_link 'Clear all'
-
-      expect(page).to have_no_css('#activities-selected-filters .btn')
-      expect(page).to have_no_link('Clear all')
-    end
-
-    it 'does not repeat the task type or country' do
-      visit activities_path(topic: [heating.id])
-
-      expect(page).to have_css('#activities-selected-filters .btn', text: 'Heating')
-      expect(page).to have_no_css('#activities-selected-filters .btn', text: 'Educational activities')
-      expect(page).to have_no_css('#activities-selected-filters .btn', text: 'England')
+        expect(page).to have_no_css('#activities-selected-filters .btn')
+        expect(page).to have_no_link('Clear all')
+      end
     end
   end
 end

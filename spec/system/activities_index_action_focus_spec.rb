@@ -10,15 +10,15 @@ describe 'activities index action focus filter' do
     let(:lighting) { create(:label, label_type: :focus, name: 'Lighting') }
     let(:topic) { create(:label, label_type: :topic, name: 'A topic') }
     let(:duration) { create(:label, label_type: :duration, name: 'Under 30 mins') }
+    let(:visit_path) { activities_path(task_type: 'action') }
 
     before do
       create(:intervention_type, name: 'Boiler heating upgrade', focuses: [heating])
       create(:intervention_type, name: 'LED lighting swap', focuses: [lighting])
+      visit visit_path
     end
 
     it 'offers focus in the left filters' do
-      visit activities_path(task_type: 'action')
-
       expect(page).to have_text('2 school actions found')
       expect(page).to have_text('I want to focus on…')
       expect(page).to have_css('#activities-filter-nav a.nav-link', text: 'Focus')
@@ -27,8 +27,6 @@ describe 'activities index action focus filter' do
     end
 
     it 'does not offer activity classifications' do
-      visit activities_path(task_type: 'action')
-
       %w[Duration Subject Topic Aim].each do |heading|
         expect(page).to have_no_css('#activities-filter-nav a.nav-link', text: heading)
       end
@@ -37,8 +35,6 @@ describe 'activities index action focus filter' do
     end
 
     it 'filters the actions by the chosen focus' do
-      visit activities_path(task_type: 'action')
-
       within('#activities-focus-collapse') do
         find("#activities-focus-#{heating.id}").check
         find('input[type=submit]').click
@@ -51,29 +47,33 @@ describe 'activities index action focus filter' do
       expect(find("#activities-focus-#{heating.id}")).to be_checked
     end
 
-    it 'shows a removable chip for the chosen focus' do
-      visit activities_path(task_type: 'action', focus: [heating.id])
+    context 'when a focus is selected' do
+      let(:visit_path) { activities_path(task_type: 'action', focus: [heating.id]) }
 
-      expect(page).to have_css('#activities-selected-filters .btn', text: 'Heating')
+      it 'shows a removable chip for the chosen focus' do
+        expect(page).to have_css('#activities-selected-filters .btn', text: 'Heating')
 
-      find('#activities-selected-filters .btn', text: 'Heating').click
+        find('#activities-selected-filters .btn', text: 'Heating').click
 
-      expect(page).to have_text('2 school actions found')
-      expect(page).to have_no_checked_field('Heating')
-      expect(page).to have_current_path(/task_type=action/)
+        expect(page).to have_text('2 school actions found')
+        expect(page).to have_no_checked_field('Heating')
+        expect(page).to have_current_path(/task_type=action/)
+      end
     end
 
-    it 'offers focus after switching task type from activities' do
-      visit activities_path
+    context 'when starting from activities' do
+      let(:visit_path) { activities_path }
 
-      within('#activities-task-type-form') do
-        find('label.forms-filter-button', text: 'School actions').click
-        find('input[type=submit]').click
+      it 'offers focus after switching task type from activities' do
+        within('#activities-task-type-form') do
+          find('label.forms-filter-button', text: 'School actions').click
+          find('input[type=submit]').click
+        end
+
+        expect(page).to have_text('2 school actions found')
+        expect(page).to have_text('I want to focus on…')
+        expect(page).to have_no_checked_field('A topic')
       end
-
-      expect(page).to have_text('2 school actions found')
-      expect(page).to have_text('I want to focus on…')
-      expect(page).to have_no_checked_field('A topic')
     end
   end
 end

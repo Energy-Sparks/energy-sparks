@@ -15,11 +15,10 @@ describe 'activities index card tags' do
       create(:activity_type, name: 'Heating activity', activity_category: category,
                              subject_areas: [subject_area], learning_stages: [stage])
       create(:intervention_type, name: 'An action')
+      visit activities_path
     end
 
     it 'does not show card tags' do
-      visit activities_path
-
       expect(page).to have_css('#tasks .layout-cards-task')
       expect(page).to have_no_css('#tasks .task-card-tags')
     end

@@ -36,25 +36,25 @@ describe 'activities index page' do
     let!(:other_aim) { create(:label, label_type: :aim, name: 'Reduce gas') }
     let(:duration) { create(:label, label_type: :duration, name: 'Under 30 mins') }
     let(:focus_label) { create(:label, label_type: :focus, name: 'Heating') }
+    let(:visit_path) { activities_path }
+    let(:activity_subject_areas) { [] }
 
     before do
       create(:activity_type, name: 'Heating activity', activity_category: category,
-                             topics: [heating], durations: [duration])
+                             topics: [heating], durations: [duration],
+                             subject_areas: activity_subject_areas)
       create(:intervention_type, name: 'An action')
       create(:intervention_type, name: 'Insulate the loft', focuses: [focus_label])
+      visit visit_path
     end
 
     it 'keeps the task type cards in the header with the filter bar below' do
-      visit activities_path
-
       expect(page).to have_css('.container-fluid.adult #activities-task-type-form')
       expect(page).to have_css('#activities-filter-bar')
       expect(page).to have_css('.activities-results-band')
     end
 
     it 'puts the filters in a collapsible left navigation' do
-      visit activities_path
-
       %w[Duration Subject Topic Aim].each do |heading|
         expect(page).to have_css('#activities-filter-nav a.nav-link', text: heading)
       end
@@ -65,30 +65,24 @@ describe 'activities index page' do
       expect(page).to have_no_css('#activities-aims-collapse.show')
     end
 
-    it 'shows a chip for the search term' do
-      visit activities_path(search: 'Heating')
+    context 'when searching' do
+      let(:visit_path) { activities_path(search: 'Heating') }
 
-      expect(page).to have_css('#activities-selected-filters .btn', text: 'Heating')
+      it 'shows a chip for the search term' do
+        expect(page).to have_css('#activities-selected-filters .btn', text: 'Heating')
+      end
     end
 
     it 'lists the topics inside the collapsed topics section' do
-      visit activities_path
-
       expect(page).to have_css("#activities-topic-#{heating.id}", visible: :all)
       expect(page).to have_css('#activities-topics-collapse', text: heating.name, visible: :all)
     end
 
     context 'when several sections have changes' do
       let(:subject_area) { create(:subject_area, name: 'Science', country: :england) }
-
-      before do
-        ActivityType.find_by(name: 'Heating activity').update!(
-          durations: [duration], subject_areas: [subject_area]
-        )
-      end
+      let(:activity_subject_areas) { [subject_area] }
 
       it 'applies them all with one Apply button' do
-        visit activities_path
         within('#activities-duration-collapse') { check "activities-duration-#{duration.id}" }
         within('#activities-subject-collapse') { check "activities-subject-#{subject_area.id}" }
         within('#activities-duration-collapse') { find('input[type=submit]').click }
@@ -100,8 +94,6 @@ describe 'activities index page' do
 
     context 'with javascript', :js do
       it 'selects an aim from the aims section' do
-        visit activities_path
-
         choose_aims(aim)
 
         expect(page).to have_current_path(/aim/)
@@ -109,20 +101,21 @@ describe 'activities index page' do
         expect(page).to have_css('#activities-aims-collapse.show')
       end
 
-      it 'opens focus by default on the action page' do
-        visit activities_path
+      it 'closes the duration section' do
         find('a.nav-link', text: 'Duration').click
         expect(page).to have_no_css('#activities-duration-collapse.show')
+      end
 
-        visit activities_path(task_type: 'action')
+      context 'when viewing actions' do
+        let(:visit_path) { activities_path(task_type: 'action') }
 
-        expect(page).to have_css('#activities-focus-collapse.show')
-        expect(page).to have_css("#activities-focus-#{focus_label.id}")
+        it 'opens focus by default' do
+          expect(page).to have_css('#activities-focus-collapse.show')
+          expect(page).to have_css("#activities-focus-#{focus_label.id}")
+        end
       end
 
       it 'selects a topic and an aim at the same time' do
-        visit activities_path
-
         choose_topics(heating)
         expect(page).to have_css('#activities-selected-filters .btn', text: heating.name)
 
@@ -137,11 +130,10 @@ describe 'activities index page' do
         before do
           create(:activity_type, name: 'Transport activity', activity_category: category,
                                  topics: [other_topic])
+          visit visit_path
         end
 
         it 'selects multiple topics' do
-          visit activities_path
-
           choose_topics(heating, other_topic)
 
           expect(page).to have_css('#activities-selected-filters .btn', text: heating.name)
@@ -156,11 +148,10 @@ describe 'activities index page' do
           ActivityType.find_by(name: 'Heating activity').update!(aims: [aim])
           create(:activity_type, name: 'Transport activity', activity_category: category,
                                  aims: [other_aim])
+          visit visit_path
         end
 
         it 'selects multiple aims' do
-          visit activities_path
-
           choose_aims(aim, other_aim)
 
           expect(page).to have_css('#activities-selected-filters .btn', text: aim.name)
@@ -171,11 +162,10 @@ describe 'activities index page' do
       end
 
       it 'starts from the default sections after a plain page load' do
-        visit activities_path
         find('a.nav-link', text: 'Subject').click
         expect(page).to have_css('#activities-subject-collapse.show')
 
-        visit activities_path
+        page.refresh
 
         expect(page).to have_css('#activities-duration-collapse.show')
         expect(page).to have_no_css('#activities-subject-collapse.show')
@@ -183,14 +173,15 @@ describe 'activities index page' do
 
       context 'when actions have several focuses' do
         let(:lighting) { create(:label, label_type: :focus, name: 'Lighting') }
+        let(:visit_path) { activities_path(task_type: 'action') }
 
         before do
           create(:intervention_type, name: 'Boiler upgrade', focuses: [focus_label])
           create(:intervention_type, name: 'LED swap', focuses: [lighting])
+          visit visit_path
         end
 
         it 'selects multiple focuses' do
-          visit activities_path(task_type: 'action')
           choose_focuses(focus_label, lighting)
 
           expect(page).to have_css('#activities-selected-filters .btn', text: 'Heating')
@@ -201,7 +192,6 @@ describe 'activities index page' do
       end
 
       it 'remembers which sections were open before the filter submitted' do
-        visit activities_path
         find('a.nav-link', text: 'Topic').click
         expect(page).to have_css('#activities-topics-collapse.show')
 
@@ -216,8 +206,6 @@ describe 'activities index page' do
     end
 
     it 'switches task type from the filter panel' do
-      visit activities_path
-
       within('#activities-task-type-form') do
         find('label.forms-filter-button', text: 'School actions').click
         find('input[type=submit]').click

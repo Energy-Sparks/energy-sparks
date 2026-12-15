@@ -15,29 +15,37 @@ describe 'activities index filter checkbox colours' do
     end
     let(:duration) { create(:label, label_type: :duration, name: 'Under 30 mins') }
     let(:focus_label) { create(:label, label_type: :focus, name: 'Heating') }
+    let(:visit_path) { activities_path }
 
     before do
       create(:activity_type, name: 'Heating activity', activity_category: category,
                              learning_stages: [stage], durations: [duration])
       create(:intervention_type, name: 'Boiler upgrade', focuses: [focus_label])
+      visit visit_path
     end
 
-    it 'colours a checked stage checkbox yellow', :js do
-      visit activities_path(learning_stages: [stage.id])
+    context 'when a learning stage is selected' do
+      let(:visit_path) { activities_path(learning_stages: [stage.id]) }
 
-      expect(background_colour("#activities-stage-#{stage.id}")).to eq('rgb(249, 178, 51)')
+      it 'colours a checked stage checkbox yellow', :js do
+        expect(background_colour("#activities-stage-#{stage.id}")).to eq('rgb(249, 178, 51)')
+      end
     end
 
-    it 'colours a checked duration checkbox yellow', :js do
-      visit activities_path(duration: [duration.id])
+    context 'when a duration is selected' do
+      let(:visit_path) { activities_path(duration: [duration.id]) }
 
-      expect(background_colour("#activities-duration-#{duration.id}")).to eq('rgb(249, 178, 51)')
+      it 'colours a checked duration checkbox yellow', :js do
+        expect(background_colour("#activities-duration-#{duration.id}")).to eq('rgb(249, 178, 51)')
+      end
     end
 
-    it 'colours a checked action focus checkbox blue', :js do
-      visit activities_path(task_type: 'action', focus: [focus_label.id])
+    context 'when an action focus is selected' do
+      let(:visit_path) { activities_path(task_type: 'action', focus: [focus_label.id]) }
 
-      expect(background_colour("#activities-focus-#{focus_label.id}")).to eq('rgb(60, 100, 195)')
+      it 'colours a checked action focus checkbox blue', :js do
+        expect(background_colour("#activities-focus-#{focus_label.id}")).to eq('rgb(60, 100, 195)')
+      end
     end
   end
 end

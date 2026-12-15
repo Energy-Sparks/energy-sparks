@@ -11,24 +11,28 @@ describe 'activities index sort hover' do
 
   context 'with the activities index feature', with_feature: :activities_index do
     let(:category) { create(:activity_category) }
+    let(:visit_path) { activities_path }
 
     before do
       create(:activity_type, name: 'Heating activity', activity_category: category)
       create(:intervention_type, name: 'An action')
+      visit visit_path
     end
 
     it 'tints the activity sort control yellow on hover', :js do
-      visit activities_path
       find('.activities-sort-form').hover
 
       expect(sort_background).to eq('rgb(253, 239, 200)')
     end
 
-    it 'tints the action sort control blue on hover', :js do
-      visit activities_path(task_type: 'action')
-      find('.activities-sort-form').hover
+    context 'when viewing actions' do
+      let(:visit_path) { activities_path(task_type: 'action') }
 
-      expect(sort_background).to eq('rgb(220, 236, 253)')
+      it 'tints the action sort control blue on hover', :js do
+        find('.activities-sort-form').hover
+
+        expect(sort_background).to eq('rgb(220, 236, 253)')
+      end
     end
   end
 end
