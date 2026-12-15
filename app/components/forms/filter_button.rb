@@ -4,15 +4,14 @@
 # radio button inside its own label, so it behaves like the single choice it is.
 module Forms
   class FilterButton < ApplicationComponent
-    attr_reader :title, :description, :icon, :icon_text, :url, :name, :value, :variant
+    attr_reader :title, :description, :icon, :url, :name, :value, :variant
 
-    def initialize(title:, description:, url: nil, name: nil, value: nil, icon: nil, icon_text: nil,
+    def initialize(title:, description:, url: nil, name: nil, value: nil, icon: nil,
                    selected: false, variant: nil, **_kwargs) # rubocop:disable Metrics/ParameterLists
       super
       @title = title
       @description = description
       @icon = icon
-      @icon_text = icon_text
       @url = url
       @name = name
       @value = value
