@@ -185,14 +185,6 @@ img.activity-card-img-thumbnail {
   background-color: $grey-pale;
 }
 
-// Fallback Apply buttons are hidden before first paint so they do not flash on
-// load. filter_form.js reveals the deferred ones when their form is dirty; the
-// noscript block in the head shows them when JavaScript is disabled.
-.activities-filter-submit,
-.activities-apply-when-dirty:not(.activities-apply-visible) {
-  display: none;
-}
-
 // The sort control takes the task type hover colour, like the dropdowns.
 .activities-sort-form.activities-theme-activity:hover {
   background-color: $yellow-pale !important;

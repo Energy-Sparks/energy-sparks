@@ -18,6 +18,11 @@
 
 const SCROLL_KEY = "activities-filter-scroll";
 
+// Hide the fallback Apply buttons as soon as the module runs. Without JavaScript
+// they stay visible in the markup and the forms still work.
+document.querySelectorAll(".activities-filter-submit, .activities-apply-when-dirty")
+  .forEach((button) => button.classList.add("d-none"));
+
 document.addEventListener("DOMContentLoaded", () => {
   restoreScroll();
 
@@ -121,7 +126,7 @@ function revealApplyWhenDirty(form) {
     markDirty(form);
 
     buttons.forEach((button) => {
-      button.classList.add("activities-apply-visible");
+      button.classList.remove("d-none");
     });
   });
 }

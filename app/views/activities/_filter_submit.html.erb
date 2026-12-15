@@ -1,6 +1,6 @@
 <%# Apply button for a filter form.
-     Both kinds are hidden by CSS before the first paint, so they do not flash
-     on load. The head's noscript style shows them when JavaScript is disabled.
+     Visible by default so the forms still work without JavaScript; filter_form.js
+     hides them with Bootstrap's d-none utility when it runs.
      - Immediate forms (single control): changing the control submits.
      - Deferred forms (multi-select, pass `when_dirty: true`): JS reveals the
        button once something changes, because there is no reliable "done"
