@@ -35,6 +35,35 @@ RSpec.describe 'home' do
       end
     end
 
+    context with_feature: :homepage_updates do
+      context 'with all components available' do
+        include_context 'with blog cache'
+
+        before do
+          create(:testimonial, category: :default)
+          visit root_path
+        end
+
+        it 'renders all the components', :aggregate_failures do
+          expect(page).to have_css('#stats-header')
+          expect(page).to have_css('#stats')
+          expect(page).to have_css('#updated-features-header')
+          expect(page).to have_css('#updated-features')
+          expect(page).to have_css('#updated-buttons')
+          expect(page).to have_css('#product-visualisation-header')
+          expect(page).to have_css('#product-visualisation')
+          expect(page).to have_css('#more-buttons')
+          expect(page).to have_css('#testimonials-header')
+          expect(page).to have_css('#moved-testimonials')
+          expect(page).to have_css('#updated-organisations-header')
+          expect(page).to have_css('#moved-organisations')
+          expect(page).to have_css('#moved-general')
+          expect(page).to have_css('#blog-header')
+          expect(page).to have_css('#blog')
+        end
+      end
+    end
+
     context 'without blog cache' do
       before do
         visit root_path

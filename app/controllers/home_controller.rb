@@ -11,7 +11,7 @@ class HomeController < ApplicationController
   before_action :redirect_if_logged_in, only: :index
   before_action :set_blog_service, only: %i[index show]
   before_action :set_impact_statement, only: %i[index show]
-  before_action :enable_bootstrap5, only: %i[contact enrol funders support_us team]
+  before_action :enable_bootstrap5, only: %i[contact enrol funders index show support_us team]
   layout 'basic', only: %i[contact enrol funders team]
 
   def index; end

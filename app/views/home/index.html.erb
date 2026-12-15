@@ -75,6 +75,159 @@
       <% end %>
     <% end %>
 
+  <% if Flipper.enabled?(:homepage_updates, current_user) %>
+
+    <%= render Layout::Cards::SectionHeaderComponent.new(
+          id: 'updated-features-header'
+        ) do |section_header| %>
+      <%= section_header.with_header title: t('home.features.header_new') %>
+      <%= section_header.with_description { t('home.features.description_new_html') } %>
+    <% end %>
+
+    <%= render Layout::GridComponent.new(
+          id: 'updated-features',
+          cols: 3,
+          cell_classes: 'mb-4',
+          component_classes: 'rounded-xl'
+        ) do |grid| %>
+      <% I18n.t('home.features.cards').each do |card| %>
+        <% grid.with_statement_card(theme: :dark) do |statement| %>
+          <%= statement.with_badge(card[:badge]) %>
+          <%= statement.with_statement { card[:statement] } %>
+        <% end %>
+      <% end %>
+    <% end %>
+
+    <div class='pb-4 mb-4 text-center' id='updated-buttons'>
+      <%= render Elements::ButtonComponent.new(
+            t('home.buttons.explore_tool'),
+            product_path, style: :primary, classes: 'mb-2 me-2'
+          ) %>
+      <%= render Elements::ButtonComponent.new(
+            t('home.buttons.watch_a_demo'),
+            watch_demo_campaigns_path, style: :secondary, classes: 'mb-2 me-2'
+          ) %>
+      <%= render Elements::ButtonComponent.new(
+            t('about_menu.our_impact'),
+            our_impact_path, style: :secondary, classes: 'mb-2'
+          ) %>
+    </div>
+
+    <%= render Layout::Cards::SectionHeaderComponent.new(
+          id: 'product-visualisation-header'
+        ) do |section_header| %>
+      <%= section_header.with_header title: t('home.product.header') %>
+    <% end %>
+
+    <%= render Layout::CarouselComponent.new(id: 'product-visualisation',
+                                            show_markers: false,
+                                            theme: :light,
+                                            classes: 'rounded-xl p-4 mb-4',
+                                            show_arrows: :side) do |carousel| %>
+      <% images = %w[laptop.jpg laptop.jpg laptop.jpg laptop.jpg laptop.jpg laptop.jpg] %>
+      <% images.each.with_index(1) do |image, index| %>
+        <%= carousel.with_grid cols: 2 do |grid| %>
+          <%= grid.with_image(src: image) %>
+          <%= grid.with_feature_card do |card| %>
+            <% card.with_header title: t("home.product.title_#{index}") %>
+            <% card.with_description { t("home.product.description_#{index}_html") } %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+
+    <div class='pb-4 mb-4 text-center' id='more-buttons'>
+      <%= render Elements::ButtonComponent.new(
+            t('home.buttons.watch_a_demo'),
+            watch_demo_campaigns_path, style: :primary, classes: 'mb-2 me-2'
+          ) %>
+      <%= render Elements::ButtonComponent.new(
+            t('home.buttons.view_a_real_school'),
+            schools_path, style: :secondary, classes: 'mb-2 me-2'
+          ) %>
+      <%= render Elements::ButtonComponent.new(
+            t('home.buttons.explore_tool'),
+            product_path, style: :secondary, classes: 'mb-2'
+          ) %>
+    </div>
+
+    <%= render Layout::Cards::SectionHeaderComponent.new(
+          id: 'testimonials-header'
+        ) do |section_header| %>
+      <%= section_header.with_header title: t('home.testimonials.header') %>
+    <% end %>
+
+    <%= render Layout::CarouselComponent.new(id: 'moved-testimonials',
+                                             show_markers: false,
+                                             theme: :accent,
+                                             classes: 'rounded-xl p-4 mb-4',
+                                             show_arrows: :side) do |carousel| %>
+      <% Testimonial.all.active.default.shuffle.each do |testimonial| %>
+        <%= carousel.with_testimonial_card(testimonial: testimonial) %>
+      <% end %>
+    <% end %>
+
+    <%= render Layout::Cards::SectionHeaderComponent.new(
+          id: 'updated-organisations-header',
+          classes: 'pt-3'
+        ) do |section_header| %>
+      <%= section_header.with_header title: t('home.organisations.header_new') %>
+      <%= section_header.with_description { t('home.organisations.description_new') } %>
+    <% end %>
+
+    <%= render Layout::GridComponent.new(
+          id: 'moved-organisations',
+          cols: 3,
+          classes: 'mb-5',
+          cell_classes: 'mb-4',
+          component_classes: 'h-100'
+        ) do |grid| %>
+      <%= grid.with_card do |card| %>
+        <%= card.with_image(src: 'for-schools.jpg', rounded: :top) %>
+        <%= card.with_feature_card(theme: :dark, size: :sm, classes: 'p-4 rounded-bottom-xl') do |feature| %>
+          <%= feature.with_header(title: t('home.organisations.cards.school.title')) %>
+          <%= feature.with_description { t('home.organisations.cards.school.description') } %>
+          <%= feature.with_link(href: product_path) { t('common.labels.learn_more') } %>
+        <% end %>
+      <% end %>
+
+      <%= grid.with_card do |card| %>
+        <%= card.with_image(src: 'for-multi-academies.jpg', rounded: :top) %>
+        <%= card.with_feature_card(theme: :dark, size: :sm, classes: 'p-4 rounded-bottom-xl') do |feature| %>
+          <%= feature.with_header(title: t('home.organisations.cards.multi_academy.title')) %>
+          <%= feature.with_description { t('home.organisations.cards.multi_academy.description') } %>
+          <%= feature.with_link(href: product_path) { t('common.labels.learn_more') } %>
+        <% end %>
+      <% end %>
+
+      <%= grid.with_card do |card| %>
+        <%= card.with_image(src: 'for-local-authorities.jpg', rounded: :top) %>
+        <%= card.with_feature_card(theme: :dark, size: :sm, classes: 'rounded-bottom-xl') do |feature| %>
+          <%= feature.with_header(title: t('home.organisations.cards.local_authority.title')) %>
+          <%= feature.with_description(classes: '') { t('home.organisations.cards.local_authority.description') } %>
+          <%= feature.with_link(href: product_path) { t('common.labels.learn_more') } %>
+        <% end %>
+      <% end %>
+    <% end %>
+
+    <%= render Layout::GridComponent.new(
+          id: 'moved-general',
+          cols: 2,
+          theme: :light,
+          classes: 'rounded-xl p-4 my-4',
+          cell_classes: 'my-auto'
+        ) do |grid| %>
+      <%= grid.with_feature_card(classes: '', size: :md) do |feature| %>
+        <%= feature.with_header(title: t('home.general.title')) %>
+        <%= feature.with_description { t('home.general.description_new_html', count: schools_count) } %>
+        <%= feature.with_button(t('home.buttons.our_mission'), product_path, style: :primary) %>
+        <%= feature.with_button(t('home.buttons.workshops'), product_path, style: :secondary) %>
+        <%= feature.with_button(t('home.buttons.audits'), product_path, style: :secondary) %>
+      <% end %>
+      <%= grid.with_image(src: 'pupils-jumping.jpg') %>
+    <% end %>
+
+  <% else %>
     <%= render Layout::CarouselComponent.new(id: 'testimonials',
                                              show_markers: false,
                                              theme: :accent,
@@ -178,6 +331,7 @@
         <% end %>
       <% end %>
     <% end %>
+  <% end %>
   </div>
 
   <% if @blog.items.count >= 3 %>
