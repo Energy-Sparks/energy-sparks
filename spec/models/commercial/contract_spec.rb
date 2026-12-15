@@ -583,4 +583,28 @@ describe Commercial::Contract do
       end
     end
   end
+
+  describe '.lapsing' do
+    let!(:contract) { create(:commercial_contract) }
+
+    it { expect(described_class.lapsing).to be_empty }
+
+    context 'with expired contract' do
+      let!(:contract) { create(:commercial_contract, :expired) }
+
+      it { expect(described_class.lapsing).to be_empty }
+    end
+
+    context 'with expiring contract' do
+      let!(:contract) { create(:commercial_contract, :expiring) }
+
+      it { expect(described_class.lapsing).to include(contract) }
+
+      context 'and a future contract' do
+        before { create(:commercial_contract, :future, contract_holder: contract.contract_holder) }
+
+        it { expect(described_class.lapsing).to be_empty }
+      end
+    end
+  end
 end

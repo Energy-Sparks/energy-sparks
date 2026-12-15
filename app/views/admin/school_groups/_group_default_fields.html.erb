@@ -111,6 +111,14 @@
                    { include_blank: true }, class: 'form-control') %>
     </div>
 
+    <% { electricity: 'Electricity', gas: 'Gas', solar_pv: 'Solar PV' }.each do |fuel, label| %>
+      <div class="form-group">
+        <%= f.label "default_supplier_#{fuel}_id", "Default supplier for #{label}" %>
+        <%= f.select "default_supplier_#{fuel}_id", Supplier.by_name.collect { |supplier| [supplier.name, supplier.id] },
+                     { include_blank: true }, class: 'form-control' %>
+      </div>
+    <% end %>
+
     <div class="form-group">
       <label><%= t('school_groups.chart_updates.index.default_chart_preference.form_group') %></label>
       <p class="small"><%= t('school_groups.chart_updates.index.default_chart_preference.explanation') %></p>

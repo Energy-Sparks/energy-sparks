@@ -26,19 +26,28 @@
 #  default_procurement_route_gas_id         :bigint(8)
 #  default_procurement_route_solar_pv_id    :bigint(8)
 #  default_scoreboard_id                    :bigint(8)
+#  default_supplier_electricity_id          :bigint(8)
+#  default_supplier_gas_id                  :bigint(8)
+#  default_supplier_solar_pv_id             :bigint(8)
 #  default_template_calendar_id             :bigint(8)
 #  default_weather_station_id               :bigint(8)
 #
 # Indexes
 #
-#  index_school_groups_on_default_issues_admin_user_id  (default_issues_admin_user_id)
-#  index_school_groups_on_default_scoreboard_id         (default_scoreboard_id)
-#  index_school_groups_on_default_template_calendar_id  (default_template_calendar_id)
+#  index_school_groups_on_default_issues_admin_user_id     (default_issues_admin_user_id)
+#  index_school_groups_on_default_scoreboard_id            (default_scoreboard_id)
+#  index_school_groups_on_default_supplier_electricity_id  (default_supplier_electricity_id)
+#  index_school_groups_on_default_supplier_gas_id          (default_supplier_gas_id)
+#  index_school_groups_on_default_supplier_solar_pv_id     (default_supplier_solar_pv_id)
+#  index_school_groups_on_default_template_calendar_id     (default_template_calendar_id)
 #
 # Foreign Keys
 #
 #  fk_rails_...  (default_issues_admin_user_id => users.id) ON DELETE => nullify
 #  fk_rails_...  (default_scoreboard_id => scoreboards.id)
+#  fk_rails_...  (default_supplier_electricity_id => suppliers.id) ON DELETE => nullify
+#  fk_rails_...  (default_supplier_gas_id => suppliers.id) ON DELETE => nullify
+#  fk_rails_...  (default_supplier_solar_pv_id => suppliers.id) ON DELETE => nullify
 #  fk_rails_...  (default_template_calendar_id => calendars.id) ON DELETE => nullify
 #
 
@@ -108,6 +117,9 @@ class SchoolGroup < ApplicationRecord
   belongs_to :default_procurement_route_electricity, class_name: 'ProcurementRoute', optional: true
   belongs_to :default_procurement_route_gas, class_name: 'ProcurementRoute', optional: true
   belongs_to :default_procurement_route_solar_pv, class_name: 'ProcurementRoute', optional: true
+  belongs_to :default_supplier_electricity, class_name: 'Supplier', optional: true
+  belongs_to :default_supplier_gas, class_name: 'Supplier', optional: true
+  belongs_to :default_supplier_solar_pv, class_name: 'Supplier', optional: true
 
   has_many :meter_attributes, inverse_of: :school_group, class_name: 'SchoolGroupMeterAttribute'
 

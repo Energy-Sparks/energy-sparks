@@ -22,6 +22,7 @@ Rails.application.routes.draw do
   get 'school_statistics_key_data', to: 'home#school_statistics_key_data'
 
   get 'contact', to: 'home#contact'
+  get 'enrol', to: 'home#enrol'
   get 'enrol-our-school', to: 'home#enrol_our_school'
   get 'enrol-our-multi-academy-trust', to: 'home#enrol_our_multi_academy_trust'
   get 'enrol-our-local-authority', to: 'home#enrol_our_local_authority'
@@ -685,6 +686,7 @@ Rails.application.routes.draw do
           get :expired
           get :expiring
           get :future
+          get :lapsing
           get :over_licensed
           get :overlapping
           get :pending_invoicing
@@ -1060,7 +1062,7 @@ Rails.application.routes.draw do
   %w[
     for-schools for-local-authorities for-multi-academy-trusts
     for-teachers for-pupils for-management
-    enrol find-out-more pricing
+    find-out-more pricing
   ].each do |path|
     get path, to: redirect(path: '/product')
   end
