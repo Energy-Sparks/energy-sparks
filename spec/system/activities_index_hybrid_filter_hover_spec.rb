@@ -5,12 +5,16 @@ require 'rails_helper'
 describe 'activities index hybrid filter hover' do
   context 'with the activities index feature', with_feature: :activities_index do
     let(:category) { create(:activity_category) }
+    let(:duration) { create(:label, label_type: :duration, name: 'Under 30 mins') }
+    let(:focus_label) { create(:label, label_type: :focus, name: 'Heating') }
 
-    it 'tints an unselected activity option yellow on hover', :js do
-      duration = create(:label, label_type: :duration, name: 'Under 30 mins')
+    before do
       create(:activity_type, name: 'Heating activity', activity_category: category,
                              durations: [duration])
+      create(:intervention_type, name: 'Boiler upgrade', focuses: [focus_label])
+    end
 
+    it 'tints an unselected activity option yellow on hover', :js do
       visit activities_path
       find('#activities-duration-collapse .activities-hybrid-option', text: duration.name).hover
 
@@ -21,10 +25,6 @@ describe 'activities index hybrid filter hover' do
     end
 
     it 'keeps a selected option grey on hover', :js do
-      duration = create(:label, label_type: :duration, name: 'Under 30 mins')
-      create(:activity_type, name: 'Heating activity', activity_category: category,
-                             durations: [duration])
-
       visit activities_path(duration: [duration.id])
       find('#activities-duration-collapse .activities-hybrid-option', text: duration.name).hover
 
@@ -35,11 +35,8 @@ describe 'activities index hybrid filter hover' do
     end
 
     it 'tints an unselected action option blue on hover', :js do
-      focus = create(:label, label_type: :focus, name: 'Heating')
-      create(:intervention_type, name: 'Boiler upgrade', focuses: [focus])
-
       visit activities_path(task_type: 'action')
-      find('#activities-focus-collapse .activities-hybrid-option', text: focus.name).hover
+      find('#activities-focus-collapse .activities-hybrid-option', text: focus_label.name).hover
 
       expect(page.evaluate_script(
                "getComputedStyle(document.querySelector('#activities-focus-collapse " \

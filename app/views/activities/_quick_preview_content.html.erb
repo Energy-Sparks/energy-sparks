@@ -50,7 +50,7 @@
         <div>
           <div class="activities-preview-heading d-flex align-items-center gap-2 fw-semibold text-blue-very-dark f7 mb-2">
             <%= render Elements::IconComponent.new(name: 'book', size: 'f8') %>
-            <%= t('tasks.preview.subjects') %>
+            <%= t('activity_types.subjects') %>
           </div>
           <div class="d-flex flex-wrap gap-1">
             <% subjects.each do |subject| %>
@@ -133,7 +133,7 @@
     <div>
       <div class="activities-preview-heading d-flex align-items-center gap-2 fw-semibold text-blue-very-dark f7 mb-2">
         <%= render Elements::IconComponent.new(name: 'layer-group', size: 'f8') %>
-        <%= t('tasks.preview.programmes') %>
+        <%= t('common.programmes') %>
       </div>
       <%# i18n-tasks-use t('tasks.preview.programmes_description.activity') %>
       <%# i18n-tasks-use t('tasks.preview.programmes_description.action') %>

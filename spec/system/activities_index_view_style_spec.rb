@@ -114,19 +114,24 @@ describe 'activities index card view style' do
              )).to eq('grid')
     end
 
-    it 'keeps the list view when a filter is applied' do
-      duration = create(:label, label_type: :duration, name: 'Under 30 mins')
-      ActivityType.find_by(name: 'Heating activity').update!(durations: [duration])
+    context 'when a duration filter is available' do
+      let(:duration) { create(:label, label_type: :duration, name: 'Under 30 mins') }
 
-      visit activities_path(view_style: 'list')
-
-      within('#activities-duration-collapse') do
-        check "activities-duration-#{duration.id}"
-        find('input[type=submit]').click
+      before do
+        ActivityType.find_by(name: 'Heating activity').update!(durations: [duration])
       end
 
-      expect(page).to have_current_path(/view_style=list/)
-      expect(page).to have_css('#tasks.task-list-view')
+      it 'keeps the list view when a filter is applied' do
+        visit activities_path(view_style: 'list')
+
+        within('#activities-duration-collapse') do
+          check "activities-duration-#{duration.id}"
+          find('input[type=submit]').click
+        end
+
+        expect(page).to have_current_path(/view_style=list/)
+        expect(page).to have_css('#tasks.task-list-view')
+      end
     end
   end
 end

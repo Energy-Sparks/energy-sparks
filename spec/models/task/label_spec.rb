@@ -22,16 +22,24 @@ describe Task::Label do
   end
 
   describe '#short_name' do
-    it 'shortens a known duration' do
-      expect(build(:label, label_type: :duration, name: 'Half a day').short_name).to eq('½ a day')
+    subject(:short_name) { label.short_name }
+
+    context 'when the duration is known' do
+      let(:label) { build(:label, label_type: :duration, name: 'Half a day') }
+
+      it { expect(short_name).to eq('½ a day') }
     end
 
-    it 'falls back to the name for an unknown duration' do
-      expect(build(:label, label_type: :duration, name: 'One hour').short_name).to eq('One hour')
+    context 'when the duration is unknown' do
+      let(:label) { build(:label, label_type: :duration, name: 'One hour') }
+
+      it { expect(short_name).to eq('One hour') }
     end
 
-    it 'falls back to the name for other label types' do
-      expect(build(:label, label_type: :aim, name: 'Half a day').short_name).to eq('Half a day')
+    context 'when the label is not a duration' do
+      let(:label) { build(:label, label_type: :aim, name: 'Half a day') }
+
+      it { expect(short_name).to eq('Half a day') }
     end
   end
 

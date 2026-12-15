@@ -23,7 +23,7 @@ describe 'activities index hybrid layout' do
 
   def choose_hybrid_focuses(*focuses)
     within('#activities-focus-collapse') do
-      focuses.each { |focus| check "activities-hybrid-focus-#{focus.id}" }
+      focuses.each { |focus_option| check "activities-hybrid-focus-#{focus_option.id}" }
       find('input[type=submit]').click
     end
   end
@@ -34,10 +34,14 @@ describe 'activities index hybrid layout' do
     let!(:other_topic) { create(:label, label_type: :topic, name: 'Transport') }
     let!(:aim) { create(:label, label_type: :aim, name: 'Reduce electricity baseload') }
     let!(:other_aim) { create(:label, label_type: :aim, name: 'Reduce gas') }
+    let(:duration) { create(:label, label_type: :duration, name: 'Under 30 mins') }
+    let(:focus_label) { create(:label, label_type: :focus, name: 'Heating') }
 
     before do
-      create(:activity_type, name: 'Heating activity', activity_category: category, topics: [heating])
+      create(:activity_type, name: 'Heating activity', activity_category: category,
+                             topics: [heating], durations: [duration])
       create(:intervention_type, name: 'An action')
+      create(:intervention_type, name: 'Insulate the loft', focuses: [focus_label])
     end
 
     it 'keeps the task type cards in the header with the compact filters below' do
@@ -75,7 +79,6 @@ describe 'activities index hybrid layout' do
     end
 
     context 'when several sections have changes' do
-      let(:duration) { create(:label, label_type: :duration, name: 'Under 30 mins') }
       let(:subject_area) { create(:subject_area, name: 'Science', country: :england) }
 
       before do
@@ -107,9 +110,6 @@ describe 'activities index hybrid layout' do
       end
 
       it 'opens focus by default on the action page' do
-        focus = create(:label, label_type: :focus, name: 'Heating')
-        create(:intervention_type, name: 'Insulate the loft', focuses: [focus])
-
         visit activities_path
         find('a.nav-link', text: 'Duration').click
         expect(page).to have_no_css('#activities-duration-collapse.show')
@@ -117,7 +117,7 @@ describe 'activities index hybrid layout' do
         visit activities_path(task_type: 'action')
 
         expect(page).to have_css('#activities-focus-collapse.show')
-        expect(page).to have_css("#activities-hybrid-focus-#{focus.id}")
+        expect(page).to have_css("#activities-hybrid-focus-#{focus_label.id}")
       end
 
       it 'selects a topic and an aim at the same time' do
@@ -133,33 +133,41 @@ describe 'activities index hybrid layout' do
         expect(page).to have_css('#activities-selected-filters .btn', text: aim.name)
       end
 
-      it 'selects multiple topics' do
-        create(:activity_type, name: 'Transport activity', activity_category: category,
-                               topics: [other_topic])
+      context 'when another activity has a topic' do
+        before do
+          create(:activity_type, name: 'Transport activity', activity_category: category,
+                                 topics: [other_topic])
+        end
 
-        visit activities_path
+        it 'selects multiple topics' do
+          visit activities_path
 
-        choose_hybrid_topics(heating, other_topic)
+          choose_hybrid_topics(heating, other_topic)
 
-        expect(page).to have_css('#activities-selected-filters .btn', text: heating.name)
-        expect(page).to have_css('#activities-selected-filters .btn', text: other_topic.name)
-        expect(page).to have_text('Heating activity')
-        expect(page).to have_text('Transport activity')
+          expect(page).to have_css('#activities-selected-filters .btn', text: heating.name)
+          expect(page).to have_css('#activities-selected-filters .btn', text: other_topic.name)
+          expect(page).to have_text('Heating activity')
+          expect(page).to have_text('Transport activity')
+        end
       end
 
-      it 'selects multiple aims' do
-        ActivityType.find_by(name: 'Heating activity').update!(aims: [aim])
-        create(:activity_type, name: 'Transport activity', activity_category: category,
-                               aims: [other_aim])
+      context 'when activities have aims' do
+        before do
+          ActivityType.find_by(name: 'Heating activity').update!(aims: [aim])
+          create(:activity_type, name: 'Transport activity', activity_category: category,
+                                 aims: [other_aim])
+        end
 
-        visit activities_path
+        it 'selects multiple aims' do
+          visit activities_path
 
-        choose_hybrid_aims(aim, other_aim)
+          choose_hybrid_aims(aim, other_aim)
 
-        expect(page).to have_css('#activities-selected-filters .btn', text: aim.name)
-        expect(page).to have_css('#activities-selected-filters .btn', text: other_aim.name)
-        expect(page).to have_text('Heating activity')
-        expect(page).to have_text('Transport activity')
+          expect(page).to have_css('#activities-selected-filters .btn', text: aim.name)
+          expect(page).to have_css('#activities-selected-filters .btn', text: other_aim.name)
+          expect(page).to have_text('Heating activity')
+          expect(page).to have_text('Transport activity')
+        end
       end
 
       it 'starts from the default sections after a plain page load' do
@@ -173,24 +181,26 @@ describe 'activities index hybrid layout' do
         expect(page).to have_no_css('#activities-subject-collapse.show')
       end
 
-      it 'selects multiple focuses' do
-        heating = create(:label, label_type: :focus, name: 'Heating')
-        lighting = create(:label, label_type: :focus, name: 'Lighting')
-        create(:intervention_type, name: 'Boiler upgrade', focuses: [heating])
-        create(:intervention_type, name: 'LED swap', focuses: [lighting])
+      context 'when actions have several focuses' do
+        let(:lighting) { create(:label, label_type: :focus, name: 'Lighting') }
 
-        visit activities_path(task_type: 'action')
-        choose_hybrid_focuses(heating, lighting)
+        before do
+          create(:intervention_type, name: 'Boiler upgrade', focuses: [focus_label])
+          create(:intervention_type, name: 'LED swap', focuses: [lighting])
+        end
 
-        expect(page).to have_css('#activities-selected-filters .btn', text: 'Heating')
-        expect(page).to have_css('#activities-selected-filters .btn', text: 'Lighting')
-        expect(page).to have_text('Boiler upgrade')
-        expect(page).to have_text('LED swap')
+        it 'selects multiple focuses' do
+          visit activities_path(task_type: 'action')
+          choose_hybrid_focuses(focus_label, lighting)
+
+          expect(page).to have_css('#activities-selected-filters .btn', text: 'Heating')
+          expect(page).to have_css('#activities-selected-filters .btn', text: 'Lighting')
+          expect(page).to have_text('Boiler upgrade')
+          expect(page).to have_text('LED swap')
+        end
       end
 
       it 'remembers which sections were open before the filter submitted' do
-        duration = create(:label, label_type: :duration, name: 'Under 30 mins')
-
         visit activities_path
         find('a.nav-link', text: 'Topic').click
         expect(page).to have_css('#activities-topics-collapse.show')

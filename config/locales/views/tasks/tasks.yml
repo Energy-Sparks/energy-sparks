@@ -73,11 +73,9 @@ en:
       points_description:
         action: Complete and log this action on Energy Sparks to earn points on your school's scoreboard.
         activity: Complete and log this activity on Energy Sparks to earn points on your school's scoreboard.
-      programmes: Programmes
       programmes_description:
         action: This action is part of the following programmes, which bring together related educational activities and school actions.
         activity: This activity is part of the following programmes, which bring together related educational activities and school actions.
-      subjects: Subjects
       topics: Topics
       view_action: View full action
       view_activity: View full activity

@@ -1,7 +1,7 @@
 <%# Pagination centred under the results grid rather than in a narrow column,
     which would push a wide paginator off centre. %>
 <% if @pagy.pages > 1 %>
-  <div class="activities-pagination d-flex justify-content-center">
+  <div class="d-flex justify-content-center">
     <%= render partial: 'shared/pagy/bootstrap_nav', locals: { pagy: @pagy } %>
   </div>
 <% end %>
