@@ -24,6 +24,7 @@
 #
 #  index_solar_edge_installations_on_amr_data_feed_config_id  (amr_data_feed_config_id)
 #  index_solar_edge_installations_on_school_id                (school_id)
+#  index_solar_edge_installations_on_site_id                  (site_id) UNIQUE
 #
 # Foreign Keys
 #
