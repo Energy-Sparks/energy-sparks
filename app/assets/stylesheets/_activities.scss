@@ -137,16 +137,27 @@ img.activity-card-img-thumbnail {
 }
 
 // The filter row keeps its controls on one line: the search section is allowed
-// to shrink instead of growing.
+// to shrink instead of growing. The dropdown filters and search field all use
+// the site's dark blue outline.
 #activities-filter-bar {
+  .btn-secondary {
+    --bs-btn-border-color: #{$blue-very-dark};
+  }
+
+  .activities-search .form-control {
+    border-color: $blue-very-dark;
+  }
+
   .activities-search-section {
     min-width: 0;
   }
 }
 
-// Leave room for the native search clear button and the submit button inside
-// the pill-shaped search field.
+// Leave room for the search icon on the left (1rem offset, 0.875rem glyph at
+// f8 and the dropdowns' 0.5rem gap), plus the native clear button and submit
+// button on the right.
 .activities-search .form-control {
+  padding-left: calc(1rem + 0.875rem + 0.5rem - var(--bs-border-width));
   padding-right: 5.5rem;
 }
 

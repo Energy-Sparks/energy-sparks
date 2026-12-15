@@ -3,7 +3,7 @@
     the search takes the remaining space. Each group keeps its own form so the
     controls do not nest. %>
 <% section_classes = 'col-12 col-lg-3 d-flex flex-column gap-1' %>
-<% control_classes = 'btn btn-secondary dropdown-toggle d-inline-flex align-items-center gap-1 w-100' %>
+<% control_classes = 'btn btn-secondary dropdown-toggle d-inline-flex align-items-center gap-2 w-100' %>
 <% label_classes = 'form-label h6 py-0 mb-1' %>
 <div id="activities-filter-bar" class="p-3 mb-3 activities-theme-<%= @task_type %>">
   <div class="row g-5 align-items-end">
@@ -53,7 +53,7 @@
           <%= render 'activities/hidden_filter_fields', omit: 'learning_stages' %>
 
           <div class="dropdown">
-            <button type="button" class="<%= control_classes %> gap-2"
+            <button type="button" class="<%= control_classes %>"
                     id="activities-stages"
                     data-toggle="dropdown" data-bs-toggle="dropdown"
                     data-bs-auto-close="outside" aria-expanded="false"
@@ -125,7 +125,7 @@
           </span>
           <%= search_field_tag :search, @filter_state.search,
                                id: 'activities-search',
-                               class: 'form-control rounded-pill ps-5',
+                               class: 'form-control rounded-pill',
                                placeholder: search_placeholder,
                                autocomplete: 'off' %>
           <%= render 'activities/search_submit' %>

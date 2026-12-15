@@ -101,6 +101,18 @@ describe 'activities index page' do
         expect(page).to have_css('#activities-aims-collapse.show')
       end
 
+      it 'gives the search field and dropdown filters a dark blue outline' do
+        expect(page.evaluate_script(
+                 "getComputedStyle(document.querySelector('#activities-search')).borderColor"
+               )).to eq('rgb(25, 42, 82)')
+        expect(page.evaluate_script(
+                 "getComputedStyle(document.querySelector('#activities-country')).borderColor"
+               )).to eq('rgb(25, 42, 82)')
+        expect(page.evaluate_script(
+                 "getComputedStyle(document.querySelector('#activities-stages')).borderColor"
+               )).to eq('rgb(25, 42, 82)')
+      end
+
       it 'closes the duration section' do
         find('a.nav-link', text: 'Duration').click
         expect(page).to have_no_css('#activities-duration-collapse.show')
