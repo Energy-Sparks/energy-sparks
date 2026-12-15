@@ -102,10 +102,6 @@ img.activity-card-img-thumbnail {
     background-color: $yellow-pale;
     border-color: $blue-very-dark;
   }
-
-  .activities-search-submit:hover {
-    background-color: $yellow-pale;
-  }
 }
 
 .activities-theme-action {
@@ -127,10 +123,6 @@ img.activity-card-img-thumbnail {
     background-color: $blue-light;
     border-color: $blue-very-dark;
   }
-
-  .activities-search-submit:hover {
-    background-color: $blue-light;
-  }
 }
 
 // The sort control takes the task type hover colour, like the dropdowns.
@@ -150,6 +142,12 @@ img.activity-card-img-thumbnail {
   .activities-search-section {
     min-width: 0;
   }
+}
+
+// Leave room for the native search clear button and the submit button inside
+// the pill-shaped search field.
+.activities-search .form-control {
+  padding-right: 5.5rem;
 }
 
 // The activity/action image sits to the left of the title at the same width as

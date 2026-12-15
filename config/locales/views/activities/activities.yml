@@ -74,6 +74,9 @@ en:
         actions: Search actions
         activities: Search activities
         label: Search
+        placeholders:
+          action: Try ‘heating’, ‘lighting’ or ‘insulation’
+          activity: Try ‘solar panels’, ‘electricity’ or ‘climate change’
       sort_by_short: Sort
       sorts:
         name_asc: A–Z

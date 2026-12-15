@@ -43,6 +43,18 @@ describe 'activities index task type switch' do
       expect(page).to have_checked_field('School actions')
       expect(page).to have_no_checked_field('Educational activities')
     end
+
+    context 'when a search is active' do
+      before { visit activities_path(search: 'Heating') }
+
+      it 'clears the search when switching task type' do
+        select_task_type.call('School actions')
+
+        expect(page).to have_current_path(/task_type=action/)
+        expect(page).to have_no_current_path(/search=/)
+        expect(page).to have_field('activities-search', with: '')
+      end
+    end
   end
 
   context 'without javascript', with_feature: :activities_index do

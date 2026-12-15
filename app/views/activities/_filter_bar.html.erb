@@ -107,9 +107,14 @@
          ('border-start' if @task_type == 'activity')
        ) %>
     <div class="<%= search_section_classes %>">
-      <%= label_tag 'activities-search', t('activities.index.search.label'),
+      <%# i18n-tasks-use t('activities.index.search.activities') %>
+      <%# i18n-tasks-use t('activities.index.search.actions') %>
+      <%= label_tag 'activities-search',
+                    t("activities.index.search.#{@task_type == 'activity' ? 'activities' : 'actions'}"),
                     class: label_classes %>
-      <% search_placeholder = t("activities.index.search.#{@task_type == 'activity' ? 'activities' : 'actions'}") %>
+      <%# i18n-tasks-use t('activities.index.search.placeholders.activity') %>
+      <%# i18n-tasks-use t('activities.index.search.placeholders.action') %>
+      <% search_placeholder = t("activities.index.search.placeholders.#{@task_type}") %>
       <%= form_with url: activities_path, method: :get, local: true,
                     class: 'activities-filter-form', id: 'activities-search-form' do |form| %>
         <%= render 'activities/hidden_filter_fields', omit: 'search' %>
@@ -118,11 +123,9 @@
                 aria-hidden="true">
             <%= render Elements::IconComponent.new(name: 'magnifying-glass', size: 'f8') %>
           </span>
-          <%# i18n-tasks-use t('activities.index.search.activities') %>
-          <%# i18n-tasks-use t('activities.index.search.actions') %>
           <%= search_field_tag :search, @filter_state.search,
                                id: 'activities-search',
-                               class: 'form-control ps-5 pe-5',
+                               class: 'form-control rounded-pill ps-5',
                                placeholder: search_placeholder,
                                autocomplete: 'off' %>
           <%= render 'activities/search_submit' %>
