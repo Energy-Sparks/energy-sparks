@@ -16,28 +16,28 @@ describe 'activities index card quick preview', :js do
                               position: 2, lower_age: 7, upper_age: 11)
     end
     let(:subject_area) { create(:subject_area, name: 'Science', country: :england) }
-    let(:duration) { create(:label, label_type: :duration, name: 'Under 30 mins') }
-    let(:topic) { create(:label, label_type: :topic, name: 'Renewable energy') }
-    let(:aim) { create(:label, label_type: :aim, name: 'Understand energy') }
     let(:activity) do
       create(:activity_type, name: 'Heating activity', activity_category: category,
                              summary: 'This is the activity summary',
                              learning_stages: [stage], subject_areas: [subject_area],
-                             durations: [duration], topics: [topic], aims: [aim])
+                             durations: [create(:label, label_type: :duration, name: 'Under 30 mins')],
+                             topics: [create(:label, label_type: :topic, name: 'Renewable energy')],
+                             aims: [create(:label, label_type: :aim, name: 'Understand energy')])
     end
     let(:programme_type) { create(:programme_type, title: 'Solar Schools') }
     let(:activity_only_programme) { create(:programme_type, title: 'Activities only') }
     let(:action) { create(:intervention_type, name: 'An action') }
 
+    let(:view_style) { 'list' }
+
     before do
       Todo.create!(task: activity, assignable: programme_type)
       Todo.create!(task: action, assignable: programme_type)
       Todo.create!(task: activity, assignable: activity_only_programme)
+      visit activities_path(view_style: view_style)
     end
 
     it 'opens the activity details in a modal' do
-      visit activities_path(view_style: 'list')
-
       open_preview
 
       within('.modal.show.activities-preview-activity') do
@@ -49,8 +49,6 @@ describe 'activities index card quick preview', :js do
     end
 
     it 'lists each learning stage with its age range and the classifications' do
-      visit activities_path(view_style: 'list')
-
       open_preview
 
       within('.modal.show.activities-preview-activity') do
@@ -61,8 +59,6 @@ describe 'activities index card quick preview', :js do
     end
 
     it 'lists the topics and aims' do
-      visit activities_path(view_style: 'list')
-
       open_preview
 
       within('.modal.show.activities-preview-activity') do
@@ -74,8 +70,6 @@ describe 'activities index card quick preview', :js do
     end
 
     it 'links to the programmes' do
-      visit activities_path(view_style: 'list')
-
       open_preview
 
       within('.modal.show.activities-preview-activity') do
@@ -91,8 +85,6 @@ describe 'activities index card quick preview', :js do
     end
 
     it 'omits zero counts from the programme details' do
-      visit activities_path(view_style: 'list')
-
       open_preview
 
       within('.modal.show') do
@@ -104,16 +96,12 @@ describe 'activities index card quick preview', :js do
     end
 
     it 'links to the activity' do
-      visit activities_path(view_style: 'list')
-
       open_preview
 
       within('.modal.show') { expect(page).to have_link('View activity', count: 2) }
     end
 
     it 'closes the modal with its close button' do
-      visit activities_path(view_style: 'list')
-
       open_preview
       within('.modal.show') { find('.activities-preview-close').click }
 
@@ -121,8 +109,6 @@ describe 'activities index card quick preview', :js do
     end
 
     it 'closes the modal when clicking the backdrop' do
-      visit activities_path(view_style: 'list')
-
       open_preview
       expect(page).to have_css('.modal.show')
 
@@ -131,15 +117,17 @@ describe 'activities index card quick preview', :js do
       expect(page).to have_no_css('.modal.show')
     end
 
-    it 'shows the preview in the grid view' do
-      visit activities_path
+    context 'when showing the grid view' do
+      let(:view_style) { 'grid' }
 
-      expect(page).to have_css('.image .activities-quick-preview', visible: :all)
+      it 'shows the preview' do
+        expect(page).to have_css('.image .activities-quick-preview', visible: :all)
 
-      open_preview
+        open_preview
 
-      expect(page).to have_css('.modal.show')
-      expect(page).to have_text('This is the activity summary')
+        expect(page).to have_css('.modal.show')
+        expect(page).to have_text('This is the activity summary')
+      end
     end
   end
 end

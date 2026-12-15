@@ -15,10 +15,12 @@ describe 'activities index task type switch' do
       end
     end
 
+    let(:initial_path) { activities_path }
+
     before do
       create(:activity_type, name: 'An activity')
       create(:intervention_type, name: 'An action')
-      visit activities_path
+      visit initial_path
     end
 
     it 'switches to actions without showing the apply fallback' do
@@ -45,7 +47,7 @@ describe 'activities index task type switch' do
     end
 
     context 'when a search is active' do
-      before { visit activities_path(search: 'Heating') }
+      let(:initial_path) { activities_path(search: 'Heating') }
 
       it 'clears the search when switching task type' do
         select_task_type.call('School actions')

@@ -1,6 +1,7 @@
 <%= tag.div(id: id,
             class: class_names(classes, 'card border-0 h-100 text-decoration-none',
                                'rounded-3 overflow-hidden position-relative', "task-#{task.public_type}",
+                               "style-#{style}",
                                compact_view? ? 'd-grid' : 'd-flex flex-column',
                                ('px-3 align-items-center flex-md-row' if list_view?))) do %>
   <%= link_to '', helpers.url_for(task), class: 'stretched-link', aria: { label: task.name } %>
