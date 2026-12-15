@@ -33,7 +33,6 @@ class ActivitiesController < ApplicationController
     @filter_state = Activities::FilterState.from_params(
       params, task_type: @task_type, sort: @sort, country: @country
     )
-    @options = @filter_state.options
   end
 
   def activity?
@@ -66,7 +65,8 @@ class ActivitiesController < ApplicationController
 
   def task_includes
     if @task_type == 'action'
-      return [{ image_en_attachment: :blob, image_cy_attachment: :blob }, :intervention_type_group]
+      return [{ image_en_attachment: :blob, image_cy_attachment: :blob },
+              :intervention_type_group, :focuses]
     end
 
     [{ image_en_attachment: :blob, image_cy_attachment: :blob },
