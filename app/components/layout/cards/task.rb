@@ -119,12 +119,6 @@ module Layout
 
         t('activity_types.duration_range', from:, to:)
       end
-
-      def duration_tooltip
-        return t('activity_types.duration_tooltip') if durations.one?
-
-        t('activity_types.duration_tooltip_multiple', durations: durations.map(&:name).to_sentence)
-      end
     end
   end
 end

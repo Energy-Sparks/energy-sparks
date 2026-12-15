@@ -1,5 +1,3 @@
-<%# i18n-tasks-use t('tasks.points.tooltip.action') %>
-<%# i18n-tasks-use t('tasks.points.tooltip.activity') %>
 <%= tag.div(id: id,
             class: class_names(classes, 'card border-0 h-100 d-flex flex-column text-decoration-none',
                                'rounded-3 overflow-hidden position-relative', "task-#{task.public_type}")) do %>
@@ -55,22 +53,16 @@
     <div class="footer <%= activity_type? ? 'border-warning-subtle' : 'border-info-subtle' %>
                 d-flex justify-content-between align-items-center gap-2 border-top pt-3 mt-auto">
       <% if activity_type? && durations.any? %>
-        <%= render Elements::TooltipComponent.new(
-              duration_tooltip,
-              classes: 'text-muted f8 d-flex align-items-center gap-2'
-            ) do %>
+        <span class="text-muted f8 d-flex align-items-center gap-2">
           <%= render Elements::IconComponent.new(name: 'clock', icon_set: 'far', size: 'f8') %>
           <%= duration_label %>
-        <% end %>
+        </span>
       <% end %>
 
-      <%= render Elements::TooltipComponent.new(
-            t("tasks.points.tooltip.#{task.public_type}", count: task.score),
-            classes: 'text-muted f8 d-flex align-items-center gap-2 ms-auto'
-          ) do %>
-          <%= render Elements::IconComponent.new(name: 'pen-to-square', size: 'f8') %>
-          <%= t('nav.points', count: task.score) %>
-        <% end %>
+      <span class="text-muted f8 d-flex align-items-center gap-2 ms-auto">
+        <%= render Elements::IconComponent.new(name: 'pen-to-square', size: 'f8') %>
+        <%= t('nav.points', count: task.score) %>
+      </span>
     </div>
   <% end %>
 <% end %>

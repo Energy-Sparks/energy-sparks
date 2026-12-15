@@ -36,8 +36,7 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
     end
 
     it 'shows the points' do
-      expect(page).to have_css("[title='#{I18n.t("tasks.points.tooltip.#{task.public_type}", count: task.score)}']",
-                               text: I18n.t('nav.points', count: task.score))
+      expect(page).to have_css('.footer', text: I18n.t('nav.points', count: task.score))
     end
   end
 
@@ -55,12 +54,8 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
       expect(page).to have_css("a.stretched-link[href='#{activity_type_path(task)}']")
     end
 
-    it 'shows the points tooltip' do
-      expect(page).to have_css("[title='#{I18n.t('tasks.points.tooltip.activity', count: task.score)}']")
-    end
-
     it 'shows the duration' do
-      expect(page).to have_css("[title='#{I18n.t('activity_types.duration_tooltip')}']", text: duration.name)
+      expect(page).to have_css('.footer', text: duration.name)
       expect(page).to have_css('.fa-clock')
     end
   end
@@ -73,11 +68,8 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
 
     before { render_inline(component) }
 
-    it 'shows the range and lists the options in the tooltip' do
-      tooltip = I18n.t('activity_types.duration_tooltip_multiple',
-                       durations: task.durations.by_name.map(&:name).to_sentence)
-
-      expect(page).to have_css("[title='#{tooltip}']", text: '1-2 hrs to 30 mins')
+    it 'shows the range' do
+      expect(page).to have_css('.footer', text: '1-2 hrs to 30 mins')
     end
   end
 
@@ -211,10 +203,6 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
 
     it 'links to the intervention type' do
       expect(page).to have_css("a.stretched-link[href='#{intervention_type_path(task)}']")
-    end
-
-    it 'shows the points tooltip' do
-      expect(page).to have_css("[title='#{I18n.t('tasks.points.tooltip.action', count: task.score)}']")
     end
 
     it 'shows the focus' do
