@@ -59,8 +59,8 @@
             ) do |grid| %>
           <% @tasks.each do |task| %>
             <%= grid.with_task_card(task: task, country: @country, show_summary: false,
-                                    quick_preview: true, list_view: @filter_state.list_view?,
-                                    compact_view: @filter_state.compact_view?, hide_tags: true) %>
+                                    quick_preview: true, style: @filter_state.card_style,
+                                    hide_tags: true) %>
           <% end %>
         <% end %>
 

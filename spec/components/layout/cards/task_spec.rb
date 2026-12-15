@@ -267,5 +267,12 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
           .to raise_error(ArgumentError, /not a permitted value/)
       end
     end
+
+    context 'with an unsupported style' do
+      it 'raises an error' do
+        expect { described_class.new(task: task, style: :unknown) }
+          .to raise_error(ArgumentError, /not a permitted value/)
+      end
+    end
   end
 end

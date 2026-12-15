@@ -4,9 +4,10 @@ module Layout
   module Cards
     class Task < LayoutComponent
       COUNTRIES = Enums::Country::ENUM_COUNTRY.keys.freeze
-      private_constant :COUNTRIES
+      STYLES = %i[regular list compact].freeze
+      private_constant :COUNTRIES, :STYLES
 
-      attr_reader :task, :country, :recommended
+      attr_reader :task, :country, :recommended, :style
 
       renders_one :image, lambda { |**kwargs|
         Elements::ImageComponent.new(fit: false, rounded: false, **kwargs)
@@ -18,17 +19,17 @@ module Layout
         Elements::TagComponent.new(:div, **merge_classes('pt-2 pb-4 small', kwargs))
       }
       def initialize(task:, country: :england, show_summary: false, recommended: false, # rubocop:disable Metrics/ParameterLists
-                     quick_preview: false, list_view: false, compact_view: false, hide_tags: false, **_kwargs)
+                     quick_preview: false, style: :regular, hide_tags: false, **_kwargs)
         super
         @task = task
         @country = country.to_s.downcase.to_sym
         @show_summary = show_summary
         @recommended = recommended
         @quick_preview = quick_preview
-        @list_view = list_view
-        @compact_view = compact_view
+        @style = style.to_sym
         @hide_tags = hide_tags
         validate_inclusion country: @country, in: COUNTRIES
+        validate_inclusion style: @style, in: STYLES
       end
 
       def before_render
@@ -53,8 +54,8 @@ module Layout
       def show_summary? = @show_summary
 
       def quick_preview? = @quick_preview
-      def list_view? = @list_view
-      def compact_view? = @compact_view
+      def list_view? = style == :list
+      def compact_view? = style == :compact
       def hide_tags? = @hide_tags
 
       def preview_trigger_id = "task-preview-#{task.public_type}-#{task.id}"

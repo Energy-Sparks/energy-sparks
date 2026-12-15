@@ -46,6 +46,7 @@ module Activities
     def activity? = task_type == 'activity'
     def list_view? = view_style == 'list'
     def compact_view? = view_style == 'compact'
+    def card_style = { 'list' => :list, 'compact' => :compact }.fetch(view_style, :regular)
 
     # The selected options, as opposed to those available in the sidebar
     def selected_learning_stages = selections[:learning_stages]
