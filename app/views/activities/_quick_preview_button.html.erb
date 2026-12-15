@@ -1,8 +1,7 @@
-<% position_class = local_assigns[:compact_view] ? 'start-0' : 'end-0' %>
 <button type="button" id="<%= trigger_id %>"
         class="activities-quick-preview btn btn-xs bg-white border shadow-sm f8 fw-normal
                d-inline-flex align-items-center gap-1 px-2 text-blue-dark text-nowrap
-               position-absolute top-0 <%= position_class %> m-2 z-2"
+               position-absolute top-0 end-0 m-2 z-2"
         aria-label="<%= t('tasks.more_info') %>"
         aria-haspopup="dialog"
         data-toggle="modal" data-bs-toggle="modal"

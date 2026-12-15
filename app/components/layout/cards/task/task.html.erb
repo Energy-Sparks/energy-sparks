@@ -19,8 +19,7 @@
     <% end %>
     <% if quick_preview? %>
       <%= render 'activities/quick_preview_button', trigger_id: preview_trigger_id,
-                                                    modal_id: preview_modal_id,
-                                                    compact_view: compact_view? %>
+                                                    modal_id: preview_modal_id %>
     <% end %>
   </div>
   <%= tag.div(class: class_names('card-body bg-white rounded-bottom-3 flex-grow-1 d-flex flex-column',
