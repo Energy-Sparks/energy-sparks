@@ -70,7 +70,6 @@ img.activity-card-img {
   --bs-btn-padding-x: 10px;
   height: 70px;
   line-height: 1.2;
-  white-space: normal;
 }
 
 img.activity-card-img-thumbnail {
@@ -85,17 +84,11 @@ img.activity-card-img-thumbnail {
   }
 }
 
-// A little more room between the stage icon and its label ("Any age" or the selected range).
-.activities-stages-control {
-  gap: 0.5rem !important;
-}
-
 // The stages dropdown is long, so cap its height and let it scroll. Bootstrap
 // has no max-height utility, so this is the one spacing rule that cannot be a class.
 .activities-compact-menu {
   min-width: 16rem;
   max-height: 60vh;
-  overflow-y: auto;
 }
 
 // The compact search has its icon inside the field, matching the dropdown
@@ -187,15 +180,9 @@ img.activity-card-img-thumbnail {
 // Selected and hovered options in the compact More filters panel take a light
 // grey background, so the current selection is easy to scan while the panel is
 // open. :has() gives immediate feedback before the panel is applied.
-#activities-more-filters {
-  .form-check {
-    border-radius: $border-radius-lg;
-
-    &:hover,
-    &:has(.form-check-input:checked) {
-      background-color: $grey-pale;
-    }
-  }
+// Selected options carry the bg-grey-pale utility and keep it while hovered.
+#activities-more-filters .form-check:not(.bg-grey-pale):hover {
+  background-color: $grey-pale;
 }
 
 // Fallback Apply buttons are hidden before first paint so they do not flash on
@@ -217,22 +204,13 @@ img.activity-card-img-thumbnail {
   border-color: $blue-very-dark !important;
 }
 
-// The compact filter row separates the stage controls, the topic/aim (or focus)
-// controls and the search with thin vertical rules.
-.activities-compact-divider {
-  background-color: $grey-light;
-  opacity: 1;
-}
-
 // The compact results sit on a full-width grey band below the filter divider,
 // with white cards to stand out against it. Bootstrap's .bg-light reads
 // --bs-light-rgb, so overriding it turns the shared card body white only
-// inside this band.
+// inside this band. The band background itself is the bg-grey-pale utility.
 .activities-results-band {
   --bs-light: #{$white};
-  --bs-light-rgb: 255, 255, 255;
-
-  background-color: $grey-pale;
+  --bs-light-rgb: #{to-rgb($white)};
 }
 
 // The compact row keeps More filters on the same line: the search is allowed
@@ -275,43 +253,17 @@ img.activity-card-img-thumbnail {
   }
 }
 
-// Quick-preview pill in the top right of the card image, using Bootstrap's
-// badge with rounded-pill plus utilities for the white pill, border and shadow.
+// Quick-preview pill in the top right of the card image, using the site's
+// btn-xs button with utilities for the white pill, border, shadow and layout.
 // It appears when the card is hovered or focused, and is always visible on
-// touch devices. The text matches the footer duration/points but stays navy.
-// The compact view uses the short "Info" label, the other views "More info".
-.activities-quick-preview-label-short {
-  display: none;
-}
-
+// touch devices.
 #tasks .activities-quick-preview {
-  align-items: center;
-  color: $blue-dark;
-  cursor: pointer;
-  display: inline-flex;
-  font-family: $default-font-family;
-  font-size: 0.875rem;
-  font-weight: $default-font-weight;
-  gap: 0.5rem;
-  line-height: 24px;
+  // btn-xs is 12px; the pill label uses the site's f8 size instead.
+  font-size: $f8;
   opacity: 0;
-  padding: 0.25rem 1rem;
-  position: absolute;
-  right: 0.5rem;
-  top: 0.5rem;
   transition: opacity 0.15s ease-in-out;
-  white-space: nowrap;
-  z-index: 2;
-
-  &:hover,
-  &:focus,
-  &:active {
-    color: $blue-dark;
-  }
 }
 
-// In the wide list card the image sits on the left, so pin the pill to the top
-// left too, keeping equal inset from the card's left and top edges.
 // In the wide list card the button floats to the right of the title, on the
 // title's row, so it is positioned against the card rather than the image.
 #tasks.task-list-view .layout-cards-task .image {
@@ -319,9 +271,10 @@ img.activity-card-img-thumbnail {
 }
 
 #tasks.task-list-view .activities-quick-preview {
-  left: auto;
-  right: 1rem;
-  top: 0.875rem;
+  left: auto !important;
+  margin: 0 !important;
+  right: 1rem !important;
+  top: 0.875rem !important;
 }
 
 #tasks.task-list-view .layout-cards-task h6 {
@@ -339,85 +292,28 @@ img.activity-card-img-thumbnail {
   }
 }
 
+// The activity/action image sits to the left of the title at the same width as
+// the image in the wide list card (10rem column minus 1rem padding either side).
+.activities-preview-image {
+  flex: 0 0 8rem;
+  width: 8rem;
+}
+
 // Bootstrap popover opened from the quick-preview button.
 div.popover.activities-preview-activity,
 div.popover.activities-preview-action {
   max-width: min(44rem, calc(100vw - 2rem));
 }
 
-.activities-preview-divider {
-  border-color: $yellow-pale;
-  margin: 0.75rem 0;
-  opacity: 1;
-}
-
-.activities-preview-action .activities-preview-divider {
-  border-color: $blue-light;
-}
-
-.activities-preview-title {
-  color: $blue-very-dark;
-  font-family: $header-font-family;
-  font-size: 1.125rem;
-  line-height: 30px;
-  padding: 0;
-}
-
-.activities-preview-summary {
-  color: $blue-very-dark;
-  font-size: 0.95rem;
-  margin-top: 0.5rem;
-}
-
-.activities-preview-view-link {
-  color: $blue-dark;
-  font-size: 0.85rem;
-  margin-left: 0.25rem;
-  text-decoration: underline;
-  white-space: nowrap;
-
-  i {
-    margin-left: 0.15rem;
-  }
-
-  &:hover {
-    color: $blue-very-dark;
-  }
-}
-
-.activities-preview-columns {
-  display: block;
-}
-
 .activities-preview-two-columns {
-  display: grid;
-  gap: 1.5rem;
   grid-template-columns: 1fr 1.15fr;
-}
-
-.activities-preview-section {
-  margin-top: 0.85rem;
-}
-
-.activities-preview-column > .activities-preview-section:first-child {
-  margin-top: 0;
 }
 
 @media (max-width: 767.98px) {
   .activities-preview-two-columns {
     grid-template-columns: 1fr;
-    gap: 0;
+    gap: 0 !important;
   }
-}
-
-.activities-preview-heading {
-  align-items: center;
-  color: $blue-very-dark;
-  display: flex;
-  font-size: 0.9rem;
-  font-weight: 600;
-  gap: 0.5rem;
-  margin-bottom: 0.4rem;
 }
 
 .activities-preview-activity .activities-preview-heading i {
@@ -428,74 +324,34 @@ div.popover.activities-preview-action {
   color: $blue-bright;
 }
 
-.activities-preview-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
+// BadgeComponent adds Bootstrap's .text-dark utility, so the chip colour needs
+// the !important override.
 .activities-preview-chip {
   color: $blue-very-dark !important;
-  font-size: 0.8rem;
+  font-size: $f8;
 }
 
 .activities-preview-description {
-  color: var(--bs-secondary-color);
-  font-size: 0.8rem;
   line-height: 1.4;
-  margin: 0 0 0.4rem;
-}
-
-.activities-preview-count {
-  color: var(--bs-secondary-color);
-  font-size: 0.8rem;
 }
 
 .activities-preview-list {
-  color: $blue-very-dark;
-  font-size: 0.9rem;
   line-height: 1.4;
-  margin: 0;
-  padding-left: 1.1rem;
 
   li + li {
     margin-top: 0.35rem;
   }
-
-  a {
-    color: $blue-dark;
-    text-decoration: underline;
-
-    &:hover {
-      color: $blue-very-dark;
-    }
-  }
-}
-
-.activities-preview-footer {
-  align-items: center;
-  display: flex;
-  gap: 1rem;
-  justify-content: space-between;
-}
-
-.activities-preview-points {
-  flex-shrink: 0;
 }
 
 // Points explanation sits between the points and the button, separated from
 // the points by a light vertical rule.
 .activities-preview-points-description {
-  border-left: 1px solid $grey-light;
-  color: var(--bs-secondary-color);
-  flex: 1;
-  font-size: 0.8rem;
   line-height: 1.4;
-  margin: 0;
-  padding-left: 1rem;
 }
 
 // The sort control and view switch sit side by side and share their height.
+// A grid keeps the toggle's height definite before its aspect-ratio resolves,
+// which a stretched flex item does not; Bootstrap has no grid-template utility.
 .activities-controls {
   align-items: stretch;
   display: grid;
@@ -660,30 +516,16 @@ div.popover.activities-preview-action {
 }
 
 #tasks.task-compact-view .activities-quick-preview {
-  gap: 0.35rem;
-  left: 0.5rem;
-  padding: 0.375rem 0.625rem;
-  right: auto;
-}
-
-#tasks.task-compact-view .activities-quick-preview-label {
-  display: none;
-}
-
-#tasks.task-compact-view .activities-quick-preview-label-short {
-  display: inline;
+  left: 0.5rem !important;
+  margin: 0 !important;
+  right: auto !important;
+  top: 0.5rem !important;
 }
 
 // The hybrid filter labels use the heading font so they match the exploration
 // heading above the results.
 .activities-header-label {
   font-family: $header-font-family;
-}
-
-// In the hybrid aligned filter row, separate every filter with a vertical rule
-// matching the compact dividers.
-.activities-aligned-divider {
-  border-left: 1px solid $grey-light;
 }
 
 // The full view separates the country tiles from the learning stages with a
@@ -716,32 +558,26 @@ div.popover.activities-preview-action {
 }
 
 // Hybrid filter nav options: very light grey hover/selected rows matching the help nav.
+// Pull the option row out to the full width of the section content, so the
+// hover/selected background lines up with the leading icon on the left and the
+// chevron on the right, while the checkbox and label stay where they are.
+// The radius and selected background are Bootstrap utilities on the row.
 .activities-hybrid-option {
-  border-radius: $border-radius;
-  // Pull the row out to the full width of the section content, so the
-  // hover/selected background lines up with the leading icon on the left and
-  // the chevron on the right, while the checkbox and label stay where they are.
   margin-left: -1.5rem;
   margin-right: -1.5rem;
+  // 1.5em matches Bootstrap's form-check padding before the checkbox.
   padding-left: calc(1.5em + 1.5rem);
-  padding-right: 1rem;
-
-  // Selected rows stay grey, including while hovered.
-  &:has(.form-check-input:checked) {
-    background-color: $grey-pale;
-  }
 }
 
-// Selected-filter chip icons use the task type hover colour.
 // Unselected rows hover in the task type's light colour, matching the other
-// filters on the page.
+// filters on the page. Selected rows carry bg-grey-pale and keep it.
 #activities-hybrid-filters.activities-theme-activity
-  .activities-hybrid-option:not(:has(.form-check-input:checked)):hover {
+  .activities-hybrid-option:not(.bg-grey-pale):hover {
   background-color: $yellow-pale;
 }
 
 #activities-hybrid-filters.activities-theme-action
-  .activities-hybrid-option:not(:has(.form-check-input:checked)):hover {
+  .activities-hybrid-option:not(.bg-grey-pale):hover {
   background-color: $blue-light;
 }
 

@@ -23,7 +23,7 @@
         <%= selected&.name || t("activities.index.explore.#{kind}") %>
       </span>
     </button>
-    <ul class="dropdown-menu p-3 activities-compact-menu" aria-labelledby="<%= button_id %>">
+    <ul class="dropdown-menu p-3 activities-compact-menu overflow-y-auto" aria-labelledby="<%= button_id %>">
       <% options.each do |option| %>
         <li class="form-check">
           <%= radio_button_tag kind, option.id, selected == option,

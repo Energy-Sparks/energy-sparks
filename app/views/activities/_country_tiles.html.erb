@@ -16,7 +16,7 @@
       <%= radio_button_tag :country, country, selected,
                            id: "activities-country-#{country}",
                            class: 'btn-check' %>
-      <label class="btn <%= selected ? 'btn-primary' : 'btn-secondary' %> activities-tile d-flex flex-column justify-content-center flex-fill"
+      <label class="btn <%= selected ? 'btn-primary' : 'btn-secondary' %> activities-tile d-flex flex-column justify-content-center flex-fill text-wrap"
              for="activities-country-<%= country %>">
         <span class="f8"><%= t("activities.index.country.#{country}") %></span>
         <span class="f7 lh-1" aria-hidden="true"><%= country_flag(country) %></span>

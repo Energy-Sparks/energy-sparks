@@ -1,35 +1,45 @@
 <div class="activities-preview">
-  <div class="d-flex justify-content-between align-items-start gap-2">
-    <h6 class="activities-preview-title mb-0"><%= task.name %></h6>
-    <button type="button" class="btn-close activities-preview-close"
-            aria-label="<%= t('common.labels.close') %>"
-            data-preview-trigger="<%= trigger_id %>"></button>
+  <div class="d-flex align-items-start gap-3">
+    <div class="activities-preview-image ratio ratio-16x9 flex-shrink-0 overflow-hidden rounded-3 bg-white border">
+      <%= render Elements::ImageComponent.new(
+            src: cdn_link_url(task.t_attached_or_default(:image, placeholder: 'placeholder300x200.png')),
+            rounded: false
+          ) %>
+    </div>
+    <div class="flex-grow-1">
+      <div class="d-flex justify-content-between align-items-start gap-2">
+        <h6 class="activities-preview-title f5 py-0 mb-0"><%= task.name %></h6>
+        <button type="button" class="btn-close activities-preview-close"
+                aria-label="<%= t('common.labels.close') %>"
+                data-preview-trigger="<%= trigger_id %>"></button>
+      </div>
+
+      <div class="activities-preview-summary text-blue-very-dark f7 mt-2">
+        <% if task.summary.present? %>
+          <%= task.summary %>
+        <% end %>
+        <%# i18n-tasks-use t('tasks.preview.view_activity') %>
+        <%# i18n-tasks-use t('tasks.preview.view_action') %>
+        <%= link_to url_for(task), class: 'activities-preview-view-link text-blue-dark f8 ms-1 text-nowrap' do %>
+          <%= t("tasks.preview.view_#{task.public_type}") %>
+          <%= render Elements::IconComponent.new(name: 'arrow-right', size: 'f9', classes: 'ms-1') %>
+        <% end %>
+      </div>
+    </div>
   </div>
 
-  <div class="activities-preview-summary">
-    <% if task.summary.present? %>
-      <%= task.summary %>
-    <% end %>
-    <%# i18n-tasks-use t('tasks.preview.view_activity') %>
-    <%# i18n-tasks-use t('tasks.preview.view_action') %>
-    <%= link_to url_for(task), class: 'activities-preview-view-link' do %>
-      <%= t("tasks.preview.view_#{task.public_type}") %>
-      <%= render Elements::IconComponent.new(name: 'arrow-right', size: 'f9') %>
-    <% end %>
-  </div>
-
-  <hr class="activities-preview-divider">
+  <hr class="activities-preview-divider border-<%= task.public_type == :activity ? 'warning' : 'info' %>-subtle my-3 opacity-100">
 
   <% two_columns = topics.any? || aims.any? %>
-  <div class="activities-preview-columns <%= 'activities-preview-two-columns' if two_columns %>">
-    <div class="activities-preview-column">
+  <div class="<%= 'activities-preview-two-columns d-grid gap-4' if two_columns %>">
+    <div class="activities-preview-column d-flex flex-column gap-3">
       <% if durations.any? %>
-        <div class="activities-preview-section">
-          <div class="activities-preview-heading">
-            <%= render Elements::IconComponent.new(name: 'clock', icon_set: 'far', size: 'f8') %>
+        <div>
+          <div class="activities-preview-heading d-flex align-items-center gap-2 fw-semibold text-blue-very-dark f7 mb-2">
+            <%= render Elements::IconComponent.new(name: 'clock', size: 'f8') %>
             <%= t('tasks.preview.duration_options') %>
           </div>
-          <div class="activities-preview-chips">
+          <div class="activities-preview-chips d-flex flex-wrap gap-1">
             <% durations.each do |duration| %>
               <%= render Elements::BadgeComponent.new(duration, colour: :light,
                                                                 classes: 'fw-normal activities-preview-chip') %>
@@ -39,12 +49,12 @@
       <% end %>
 
       <% if subjects.any? %>
-        <div class="activities-preview-section">
-          <div class="activities-preview-heading">
+        <div>
+          <div class="activities-preview-heading d-flex align-items-center gap-2 fw-semibold text-blue-very-dark f7 mb-2">
             <%= render Elements::IconComponent.new(name: 'book', size: 'f8') %>
             <%= t('tasks.preview.subjects') %>
           </div>
-          <div class="activities-preview-chips">
+          <div class="activities-preview-chips d-flex flex-wrap gap-1">
             <% subjects.each do |subject| %>
               <%= render Elements::BadgeComponent.new(subject, colour: :light,
                                                                classes: 'fw-normal activities-preview-chip') %>
@@ -54,15 +64,15 @@
       <% end %>
 
       <% if stages.any? %>
-        <div class="activities-preview-section">
-          <div class="activities-preview-heading">
+        <div>
+          <div class="activities-preview-heading d-flex align-items-center gap-2 fw-semibold text-blue-very-dark f7 mb-2">
             <%= render Elements::IconComponent.new(name: 'book-open-reader', size: 'f8') %>
             <%# i18n-tasks-use t('activities.index.learning_stages.titles.england') %>
             <%# i18n-tasks-use t('activities.index.learning_stages.titles.scotland') %>
             <%# i18n-tasks-use t('activities.index.learning_stages.titles.wales') %>
             <%= t("activities.index.learning_stages.titles.#{country}") %>
           </div>
-          <div class="activities-preview-chips">
+          <div class="activities-preview-chips d-flex flex-column align-items-start gap-1">
             <% stages.each do |stage| %>
               <%= render Elements::BadgeComponent.new(stage, colour: :light,
                                                              classes: 'fw-normal activities-preview-chip') %>
@@ -72,12 +82,12 @@
       <% end %>
 
       <% if focuses.any? %>
-        <div class="activities-preview-section">
-          <div class="activities-preview-heading">
+        <div>
+          <div class="activities-preview-heading d-flex align-items-center gap-2 fw-semibold text-blue-very-dark f7 mb-2">
             <%= render Elements::IconComponent.new(name: 'bullseye', size: 'f8') %>
             <%= t('tasks.preview.focus') %>
           </div>
-          <div class="activities-preview-chips">
+          <div class="activities-preview-chips d-flex flex-wrap gap-1">
             <% focuses.each do |focus| %>
               <%= render Elements::BadgeComponent.new(focus, colour: :light,
                                                              classes: 'fw-normal activities-preview-chip') %>
@@ -88,14 +98,14 @@
     </div>
 
     <% if two_columns %>
-      <div class="activities-preview-column">
+      <div class="activities-preview-column d-flex flex-column gap-3">
         <% if topics.any? %>
-          <div class="activities-preview-section">
-            <div class="activities-preview-heading">
+          <div>
+            <div class="activities-preview-heading d-flex align-items-center gap-2 fw-semibold text-blue-very-dark f7 mb-2">
               <%= render Elements::IconComponent.new(name: 'tags', size: 'f8') %>
               <%= t('tasks.preview.topics') %>
             </div>
-            <ul class="activities-preview-list">
+            <ul class="activities-preview-list text-blue-very-dark f7 m-0">
               <% topics.each do |topic| %>
                 <li><%= topic %></li>
               <% end %>
@@ -104,12 +114,12 @@
         <% end %>
 
         <% if aims.any? %>
-          <div class="activities-preview-section">
-            <div class="activities-preview-heading">
+          <div>
+            <div class="activities-preview-heading d-flex align-items-center gap-2 fw-semibold text-blue-very-dark f7 mb-2">
               <%= render Elements::IconComponent.new(name: 'bullseye', size: 'f8') %>
               <%= t('tasks.preview.aims') %>
             </div>
-            <ul class="activities-preview-list">
+            <ul class="activities-preview-list text-blue-very-dark f7 m-0">
               <% aims.each do |aim| %>
                 <li><%= aim %></li>
               <% end %>
@@ -121,18 +131,18 @@
   </div>
 
   <% if programmes.any? %>
-    <hr class="activities-preview-divider">
-    <div class="activities-preview-section">
-      <div class="activities-preview-heading">
-        <%= render Elements::IconComponent.new(name: 'diagram-project', size: 'f8') %>
+    <hr class="activities-preview-divider border-<%= task.public_type == :activity ? 'warning' : 'info' %>-subtle my-3 opacity-100">
+    <div>
+      <div class="activities-preview-heading d-flex align-items-center gap-2 fw-semibold text-blue-very-dark f7 mb-2">
+        <%= render Elements::IconComponent.new(name: 'layer-group', size: 'f8') %>
         <%= t('tasks.preview.programmes') %>
       </div>
       <%# i18n-tasks-use t('tasks.preview.programmes_description.activity') %>
       <%# i18n-tasks-use t('tasks.preview.programmes_description.action') %>
-      <p class="activities-preview-description">
+      <p class="activities-preview-description text-body-secondary f7 mb-1">
         <%= t("tasks.preview.programmes_description.#{task.public_type}") %>
       </p>
-      <ul class="activities-preview-list">
+      <ul class="activities-preview-list text-blue-very-dark f7 m-0">
         <% programmes.each do |programme, activity_count, action_count| %>
           <% count_parts = [] %>
           <% count_parts << t('tasks.preview.activity_count', count: activity_count) if activity_count.positive? %>
@@ -140,7 +150,7 @@
           <li>
             <%= link_to programme.title, programme_type_path(programme) %>
             <% if count_parts.any? %>
-              <span class="activities-preview-count">(<%= count_parts.join(' · ') %>)</span>
+              <span class="activities-preview-count text-body-secondary f8">(<%= count_parts.join(' · ') %>)</span>
             <% end %>
           </li>
         <% end %>
@@ -148,16 +158,16 @@
     </div>
   <% end %>
 
-  <hr class="activities-preview-divider">
+  <hr class="activities-preview-divider border-<%= task.public_type == :activity ? 'warning' : 'info' %>-subtle my-3 opacity-100">
 
-  <div class="activities-preview-footer">
-    <span class="activities-preview-points text-muted f8 d-flex align-items-center gap-2">
+  <div class="activities-preview-footer d-flex align-items-center justify-content-between gap-3">
+    <span class="activities-preview-points text-body-secondary f8 d-flex align-items-center gap-2 flex-shrink-0">
       <%= render Elements::IconComponent.new(name: 'pen-to-square', size: 'f8') %>
       <%= t('nav.points', count: task.score) %>
     </span>
     <%# i18n-tasks-use t('tasks.preview.points_description.activity') %>
     <%# i18n-tasks-use t('tasks.preview.points_description.action') %>
-    <p class="activities-preview-points-description">
+    <p class="activities-preview-points-description border-start ps-3 flex-grow-1 text-body-secondary f8 m-0">
       <%= t("tasks.preview.points_description.#{task.public_type}") %>
     </p>
     <%# i18n-tasks-use t('tasks.preview.view_activity') %>

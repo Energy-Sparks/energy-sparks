@@ -22,7 +22,7 @@
     <%# Country-specific "any" tile, selected when no stage is chosen. %>
     <% any_selected = @filter_state.selected_learning_stages.empty? %>
     <% any_classes = class_names(
-         'btn activities-tile d-flex flex-column justify-content-center flex-fill',
+         'btn activities-tile d-flex flex-column justify-content-center flex-fill text-wrap',
          any_selected ? 'btn-primary' : 'btn-secondary'
        ) %>
     <%# i18n-tasks-use t('activities.index.learning_stages.any_stages.england') %>
@@ -41,7 +41,7 @@
       <%= check_box_tag 'learning_stages[]', stage.id, selected,
                         id: "activities-learning-stage-#{stage.id}",
                         class: 'btn-check' %>
-      <label class="btn <%= selected ? 'btn-primary' : 'btn-secondary' %> activities-tile d-flex flex-column justify-content-center flex-fill"
+      <label class="btn <%= selected ? 'btn-primary' : 'btn-secondary' %> activities-tile d-flex flex-column justify-content-center flex-fill text-wrap"
              for="activities-learning-stage-<%= stage.id %>">
         <span class="f7 fw-semibold"><%= stage.name %></span>
         <span class="f9 <%= selected ? 'text-yellow-medium' : 'opacity-75' %>"><%= learning_stage_age_range(stage) %></span>

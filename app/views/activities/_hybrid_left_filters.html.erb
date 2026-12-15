@@ -23,7 +23,9 @@
           <ul class="list-unstyled mb-0 px-4 py-2">
             <% @filter_state.options.durations.each do |option| %>
               <% selected = @filter_state.selected_durations.include?(option) %>
-              <li class="form-check activities-hybrid-option py-1 mb-0">
+              <% option_classes = class_names('form-check activities-hybrid-option py-1 mb-0 rounded pe-3',
+                                              ('bg-grey-pale' if selected)) %>
+              <li class="<%= option_classes %>">
                 <%= check_box_tag 'duration[]', option.id, selected,
                                   id: "activities-duration-#{option.id}",
                                   class: 'form-check-input' %>
@@ -54,7 +56,9 @@
           <ul class="list-unstyled mb-0 px-4 py-2">
             <% @filter_state.options.subjects.each do |option| %>
               <% selected = @filter_state.selected_subjects.include?(option) %>
-              <li class="form-check activities-hybrid-option py-1 mb-0">
+              <% option_classes = class_names('form-check activities-hybrid-option py-1 mb-0 rounded pe-3',
+                                              ('bg-grey-pale' if selected)) %>
+              <li class="<%= option_classes %>">
                 <%= check_box_tag 'subject[]', option.id, selected,
                                   id: "activities-subject-#{option.id}",
                                   class: 'form-check-input' %>
@@ -79,7 +83,7 @@
                     data: { toggle: 'collapse', bs_toggle: 'collapse' },
                     role: 'button',
                     aria: { expanded: 'false', controls: 'activities-topics-collapse' } do %>
-          <%= text_with_icon(t('activities.index.explore.topic'), 'tag', class: 'fuel fa-fw') %>
+          <%= text_with_icon(t('activities.index.explore.topic'), 'tags', class: 'fuel fa-fw') %>
           <span class="nav-toggle-icons"><%= activities_filter_toggler %></span>
         <% end %>
 
@@ -87,7 +91,9 @@
           <ul class="list-unstyled mb-0 px-4 py-2">
             <% @filter_state.options.topics.each do |option| %>
               <% selected = @filter_state.selected_topics.include?(option) %>
-              <li class="form-check activities-hybrid-option py-1 mb-0">
+              <% option_classes = class_names('form-check activities-hybrid-option py-1 mb-0 rounded pe-3',
+                                              ('bg-grey-pale' if selected)) %>
+              <li class="<%= option_classes %>">
                 <%= check_box_tag 'topic[]', option.id, selected,
                                   id: "activities-hybrid-topic-#{option.id}",
                                   class: 'form-check-input' %>
@@ -118,7 +124,9 @@
           <ul class="list-unstyled mb-0 px-4 py-2">
             <% @filter_state.options.aims.each do |option| %>
               <% selected = @filter_state.selected_aims.include?(option) %>
-              <li class="form-check activities-hybrid-option py-1 mb-0">
+              <% option_classes = class_names('form-check activities-hybrid-option py-1 mb-0 rounded pe-3',
+                                              ('bg-grey-pale' if selected)) %>
+              <li class="<%= option_classes %>">
                 <%= check_box_tag 'aim[]', option.id, selected,
                                   id: "activities-hybrid-aim-#{option.id}",
                                   class: 'form-check-input' %>
@@ -149,7 +157,9 @@
           <ul class="list-unstyled mb-0 px-4 py-2">
             <% @filter_state.options.focuses.each do |option| %>
               <% selected = @filter_state.selected_focuses.include?(option) %>
-              <li class="form-check activities-hybrid-option py-1 mb-0">
+              <% option_classes = class_names('form-check activities-hybrid-option py-1 mb-0 rounded pe-3',
+                                              ('bg-grey-pale' if selected)) %>
+              <li class="<%= option_classes %>">
                 <%= check_box_tag 'focus[]', option.id, selected,
                                   id: "activities-hybrid-focus-#{option.id}",
                                   class: 'form-check-input' %>

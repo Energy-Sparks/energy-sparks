@@ -30,7 +30,7 @@
               <span aria-hidden="true"><%= country_flag(@country) %></span>
               <%= t("activities.index.country.#{@country}") %>
             </button>
-            <ul class="dropdown-menu p-3 activities-compact-menu"
+            <ul class="dropdown-menu p-3 activities-compact-menu overflow-y-auto"
                 aria-labelledby="activities-compact-country-label">
               <% ActivitiesController::COUNTRIES.each do |country| %>
                 <li class="form-check">
@@ -49,7 +49,7 @@
         <% end %>
       </div>
 
-      <div class="<%= section_classes %> <%= 'activities-aligned-divider' if aligned %>">
+      <div class="<%= section_classes %> <%= 'border-start' if aligned %>">
         <span id="activities-compact-stages-label" class="<%= label_classes %>">
           <%# i18n-tasks-use t('activities.index.learning_stages.looking_for') %>
           <%= t('activities.index.learning_stages.looking_for') %>
@@ -60,7 +60,7 @@
           <%= render 'activities/hidden_filter_fields', omit: 'learning_stages' %>
 
           <div class="dropdown">
-            <button type="button" class="<%= control_classes %> activities-stages-control"
+            <button type="button" class="<%= control_classes %> gap-2"
                     id="activities-compact-stages"
                     data-toggle="dropdown" data-bs-toggle="dropdown"
                     data-bs-auto-close="outside" aria-expanded="false"
@@ -72,7 +72,7 @@
               <% else %>
                 <%= selected_learning_stages_age_range(@filter_state.selected_learning_stages).presence ||
                       t('activities.index.explore.selected', count: stage_count) %>
-                <span class="f9 text-muted">
+                <span class="f9 text-body-secondary">
                   <%= selected_learning_stages_abbreviation_range(@filter_state.selected_learning_stages) %>
                 </span>
               <% end %>
@@ -90,7 +90,7 @@
                     <%= label_tag "activities-compact-stage-#{stage.id}", class: 'form-check-label' do %>
                       <% if age_range.present? %>
                         <span class="fw-semibold"><%= age_range %></span>
-                        <span class="text-muted small"> · <%= stage.name %></span>
+                        <span class="text-body-secondary small"> · <%= stage.name %></span>
                       <% else %>
                         <%= stage.name %>
                       <% end %>
@@ -108,7 +108,7 @@
       </div>
 
       <% if show_explore_filters %>
-        <div class="vr activities-compact-divider d-none d-xl-block" aria-hidden="true"></div>
+        <div class="vr bg-grey-light opacity-100 d-none d-xl-block" aria-hidden="true"></div>
       <% end %>
     <% end %>
 
@@ -156,7 +156,7 @@
     <% search_classes = class_names(
          'd-flex flex-column gap-1 activities-compact-search-section',
          ('col-12 col-lg' if aligned),
-         ('activities-aligned-divider' if aligned && @task_type == 'activity'),
+         ('border-start' if aligned && @task_type == 'activity'),
          ('flex-grow-1' unless aligned)
        ) %>
     <div class="<%= search_classes %>">
@@ -186,7 +186,7 @@
     <% if @task_type == 'activity' && show_more_filters %>
       <% more_filter_classes = class_names(
            ('col-12 col-lg-auto d-flex justify-content-lg-end align-items-end' if aligned),
-           ('align-self-stretch activities-aligned-divider' if aligned)
+           ('align-self-stretch border-start' if aligned)
          ) %>
       <div class="<%= more_filter_classes %>">
         <button type="button" class="btn btn-secondary flex-shrink-0"

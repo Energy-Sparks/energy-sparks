@@ -68,7 +68,6 @@ cy:
         actions: Chwilio gweithredoedd
         activities: Chwilio gweithgareddau
         label: Chwilio
-      sort_by: Trefnu yn ôl
       sort_by_short: Trefnu
       learning_stages:
         age_range: Oedrannau %{range}
@@ -80,10 +79,6 @@ cy:
         clear: Clirio
         hint: Dewiswch gymaint ag y dymunwch
         looking_for: Addas ar gyfer…
-        short_titles:
-          england: Cyfnod allweddol
-          scotland: Lefel CfE
-          wales: Cam cynnydd
         titles:
           england: Cyfnodau Allweddol…
           scotland: Lefelau'r Cwricwlwm dros Raoriaeth (CfE)…

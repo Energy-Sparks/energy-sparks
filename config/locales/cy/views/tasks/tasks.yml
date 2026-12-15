@@ -2,7 +2,6 @@ cy:
   tasks:
     download_resources: Lawrlwytho adnoddau
     more_info: Mwy o wybodaeth
-    more_info_short: Gwybodaeth
     select_school: Dewiswch ysgol...
     preview:
       action_count:

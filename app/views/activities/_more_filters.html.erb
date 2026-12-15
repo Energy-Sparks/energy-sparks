@@ -22,7 +22,9 @@
         <ul class="list-unstyled mb-0">
           <% @filter_state.options.durations.each do |option| %>
             <% selected = @filter_state.selected_durations.include?(option) %>
-            <li class="form-check py-2 pe-2 mb-0">
+            <% option_classes = class_names('form-check py-2 pe-2 mb-0 rounded-3',
+                                            ('bg-grey-pale' if selected)) %>
+            <li class="<%= option_classes %>">
               <%= check_box_tag 'duration[]', option.id, selected,
                                 id: "activities-compact-duration-#{option.id}",
                                 class: 'form-check-input' %>
@@ -42,7 +44,9 @@
         <ul class="list-unstyled mb-0">
           <% @filter_state.options.subjects.each do |option| %>
             <% selected = @filter_state.selected_subjects.include?(option) %>
-            <li class="form-check py-2 pe-2 mb-0">
+            <% option_classes = class_names('form-check py-2 pe-2 mb-0 rounded-3',
+                                            ('bg-grey-pale' if selected)) %>
+            <li class="<%= option_classes %>">
               <%= check_box_tag 'subject[]', option.id, selected,
                                 id: "activities-compact-subject-#{option.id}",
                                 class: 'form-check-input' %>

@@ -1,14 +1,13 @@
 <%# Chips for the filters the user has actually chosen. Task type and country are
     always set and are shown by their own controls above, so they are not repeated
     here. Shape, spacing and layout are all Bootstrap utilities. %>
-<% chip_classes = 'btn btn-xs btn-outline-secondary ' \
+<% chip_classes = 'btn btn-sm btn-outline-secondary f9 py-0 px-2 ' \
                   'd-inline-flex align-items-center gap-1' %>
 <div id="activities-selected-filters" class="d-flex flex-wrap align-items-center gap-2 mb-2">
   <% if @filter_state.search.present? %>
     <%= link_to activities_filter_path(search: ''),
                 class: chip_classes do %>
-      <%= render Elements::IconComponent.new(name: 'magnifying-glass', size: 'f9',
-                                             classes: 'activities-chip-icon') %>
+      <%= render Elements::IconComponent.new(name: 'magnifying-glass', size: 'f9') %>
       <%= @filter_state.search %>
       <%= render Elements::IconComponent.new(name: 'xmark', size: 'f9') %>
     <% end %>
