@@ -77,7 +77,7 @@ module Layout
       def preview_focuses = activity_type? ? [] : task.focuses.by_name.map(&:name)
 
       def preview_programmes
-        task.programme_types_todo.by_title.to_a.uniq.map do |programme|
+        task.programme_types_todo.active.by_title.to_a.uniq.map do |programme|
           [programme, programme.activity_type_tasks.distinct.count,
            programme.intervention_type_tasks.distinct.count]
         end

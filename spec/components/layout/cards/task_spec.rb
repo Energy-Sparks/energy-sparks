@@ -179,6 +179,23 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
     end
   end
 
+  context 'with active and inactive programmes in the quick preview' do
+    let(:params) { super().merge(show_summary: false, quick_preview: true) }
+    let(:active_programme) { create(:programme_type, title: 'Active programme') }
+    let(:inactive_programme) { create(:programme_type, title: 'Inactive programme', active: false) }
+
+    before do
+      Todo.create!(task: task, assignable: active_programme)
+      Todo.create!(task: task, assignable: inactive_programme)
+      render_inline(component)
+    end
+
+    it 'links only active programmes' do
+      expect(page).to have_link('Active programme', visible: :all)
+      expect(page).to have_no_link('Inactive programme', visible: :all)
+    end
+  end
+
   context 'with the summary switched on' do
     before { render_inline(component) }
 
