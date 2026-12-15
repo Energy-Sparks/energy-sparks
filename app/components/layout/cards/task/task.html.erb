@@ -1,8 +1,9 @@
 <%= tag.div(id: id,
             class: class_names(classes, 'card border-0 h-100 d-flex flex-column text-decoration-none',
-                               'rounded-3 overflow-hidden position-relative', "task-#{task.public_type}")) do %>
+                               'rounded-3 overflow-hidden position-relative', "task-#{task.public_type}",
+                               ('px-3 align-items-center' if list_view?))) do %>
   <%= link_to '', helpers.url_for(task), class: 'stretched-link', aria: { label: task.name } %>
-  <div class="image position-relative">
+  <div class="<%= class_names('image position-relative', ('me-3' if list_view?)) %>">
     <div class="ratio ratio-16x9">
       <%= image %>
     </div>
@@ -10,7 +11,7 @@
       <div class="position-absolute top-0 start-0 m-2 z-1">
         <%= render Elements::BadgeComponent.new(
               t('tasks.recommended'),
-              classes: 'bg-white text-dark border shadow-sm'
+              classes: 'bg-white text-grey-very-dark border shadow-sm'
             ) %>
       </div>
     <% end %>
@@ -19,7 +20,8 @@
                                                     content_id: preview_content_id %>
     <% end %>
   </div>
-  <%= tag.div(class: 'card-body bg-light rounded-bottom-3 flex-grow-1 d-flex flex-column') do %>
+  <%= tag.div(class: class_names('card-body bg-white rounded-bottom-3 flex-grow-1 d-flex flex-column',
+                                 ('p-0' if list_view?), ('py-2' unless list_view?))) do %>
     <% if primary_tags.any? || secondary_tags.any? %>
       <div class="task-card-tags d-flex flex-wrap gap-1 pb-1">
         <% primary_tags.each do |label| %>
@@ -30,7 +32,7 @@
         <% secondary_tags.each do |label| %>
           <%= render Elements::BadgeComponent.new(
                 label,
-                classes: 'stage bg-white border text-dark'
+                classes: 'stage bg-white border text-grey-very-dark'
               ) %>
         <% end %>
       </div>
@@ -50,8 +52,12 @@
       <%= summary %>
     <% end %>
 
-    <div class="footer <%= activity_type? ? 'border-warning-subtle' : 'border-info-subtle' %>
-                d-flex justify-content-between align-items-center gap-2 border-top pt-3 mt-auto">
+    <% footer_classes = class_names(
+         'footer', 'd-flex justify-content-between align-items-center gap-2 border-top',
+         list_view? ? 'my-1' : 'pt-2 mt-auto',
+         ('mb-1' if !list_view? && !compact_view?)
+       ) %>
+    <div class="<%= footer_classes %>">
       <% if activity_type? && durations.any? %>
         <span class="text-muted f8 d-flex align-items-center gap-2">
           <%= render Elements::IconComponent.new(name: 'clock', icon_set: 'far', size: 'f8') %>

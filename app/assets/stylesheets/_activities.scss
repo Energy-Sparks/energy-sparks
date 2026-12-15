@@ -178,15 +178,6 @@ img.activity-card-img-thumbnail {
   border-color: $blue-very-dark !important;
 }
 
-// The results sit on a full-width grey band below the filter divider, with
-// white cards to stand out against it. Bootstrap's .bg-light reads
-// --bs-light-rgb, so overriding it turns the shared card body white only inside
-// this band. The band background itself is the bg-grey-pale utility.
-.activities-results-band {
-  --bs-light: #{$white};
-  --bs-light-rgb: #{to-rgb($white)};
-}
-
 // The filter row keeps its controls on one line: the search section is allowed
 // to shrink instead of growing.
 #activities-compact-filters {
@@ -198,9 +189,9 @@ img.activity-card-img-thumbnail {
 // The card image carries a border, so carry it around the white compact card
 // body too and outline the whole card.
 .activities-results-band .card-body {
-  border-right: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color);
-  border-bottom: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color);
-  border-left: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color);
+  border-right: 1px solid $grey-light;
+  border-bottom: 1px solid $grey-light;
+  border-left: 1px solid $grey-light;
 }
 // The hybrid view hides the badge row at the top of each card.
 #tasks.activities-tags-hidden .task-card-tags {
@@ -238,8 +229,8 @@ img.activity-card-img-thumbnail {
 #tasks.task-list-view .activities-quick-preview {
   left: auto !important;
   margin: 0 !important;
-  right: 1rem !important;
-  top: 0.875rem !important;
+  right: 0.875rem !important;
+  top: 0.75rem !important;
 }
 
 #tasks.task-list-view .layout-cards-task h6 {
@@ -292,8 +283,16 @@ div.popover.activities-preview-action {
 // BadgeComponent adds Bootstrap's .text-dark utility, so the chip colour needs
 // the !important override.
 .activities-preview-chip {
-  color: $blue-very-dark !important;
+  color: $blue-dark !important;
   font-size: $f8;
+}
+
+.activities-preview-activity .activities-preview-divider {
+  border-top-color: $yellow-light;
+}
+
+.activities-preview-action .activities-preview-divider {
+  border-top-color: $blue-medium;
 }
 
 .activities-preview-description {
@@ -332,7 +331,7 @@ div.popover.activities-preview-action {
 }
 
 .activities-view-switch-link {
-  border: 1px solid var(--bs-border-color);
+  border: 1px solid $grey-light;
   border-radius: 0;
   flex: 1 1 0;
   min-width: 0;
@@ -360,21 +359,20 @@ div.popover.activities-preview-action {
   background-color: $blue-light;
 }
 
-// List view: one card per row with the image beside the content.
+// List view: one card per row with a compact thumbnail beside the content.
+// Card padding, content gap and vertical alignment come from the Bootstrap
+// utilities passed to the card (p-3, gap-3, align-items-center).
 #tasks.task-list-view .layout-cards-task {
-  align-items: stretch;
-  border: 1px solid var(--bs-border-color) !important;
+  border: 1px solid $grey-light !important;
   flex-direction: row !important;
+  padding-bottom: 0.75rem;
+  padding-top: 0.75rem;
 }
 
-// Inset the image so the card has a white margin around it. The image keeps its
-// 16:9 ratio and is centred vertically in the column.
+// Keep the thumbnail at roughly 100-110px wide with its 16:9 ratio.
 #tasks.task-list-view .layout-cards-task .image {
-  align-items: center;
-  display: flex;
-  flex: 0 0 10rem;
-  max-width: 10rem;
-  padding: 1rem;
+  flex: 0 0 6.5rem;
+  max-width: 6.5rem;
 }
 
 #tasks.task-list-view .layout-cards-task .ratio {
@@ -400,6 +398,11 @@ div.popover.activities-preview-action {
   border-radius: 0;
 }
 
+// Match the visual space above the footer divider.
+#tasks.task-list-view .layout-cards-task .footer {
+  padding-top: 0.375rem;
+}
+
 @media (max-width: 767.98px) {
   #tasks.task-list-view .layout-cards-task {
     flex-direction: column !important;
@@ -416,7 +419,7 @@ div.popover.activities-preview-action {
 // the duration/points footer running across the full width of the card.
 #tasks.task-compact-view .layout-cards-task {
   background-color: $white;
-  border: 1px solid var(--bs-border-color) !important;
+  border: 1px solid $grey-light !important;
   column-gap: 0.75rem;
   display: grid !important;
   grid-template-columns: 4.5rem 1fr;
@@ -465,7 +468,7 @@ div.popover.activities-preview-action {
   align-self: end;
   grid-column: 1 / -1;
   grid-row: 2 / 3;
-  margin-top: 0.5rem !important;
+  margin-top: 0 !important;
 }
 
 // The tag row and the labelled pill do not fit the compact card, so the tags

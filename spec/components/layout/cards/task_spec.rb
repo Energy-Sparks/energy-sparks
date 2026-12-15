@@ -174,7 +174,7 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
     end
 
     it 'shows a quick preview control on the image' do
-      expect(page).to have_css('.image .activities-quick-preview[aria-label="More info"]')
+      expect(page).to have_css('.image .activities-quick-preview[aria-label="Quick look"]')
       expect(page).to have_css('.image .activities-quick-preview[aria-expanded="false"]')
     end
   end

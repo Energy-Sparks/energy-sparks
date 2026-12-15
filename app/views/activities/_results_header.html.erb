@@ -20,7 +20,7 @@
                     ) do |form| %>
       <%= render 'activities/hidden_filter_fields', omit: 'sort' %>
       <%= form.label :sort, t('activities.index.sort_by_short'),
-                     class: 'form-label mb-0 text-nowrap small text-body-secondary' %>
+                     class: 'form-label mb-0 text-nowrap small text-muted' %>
       <%= form.select :sort,
                       options_for_select([
                                            [t('activities.index.sorts.name_asc'), 'name_asc'],

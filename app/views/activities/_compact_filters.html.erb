@@ -65,7 +65,7 @@
               <% else %>
                 <%= selected_learning_stages_age_range(@filter_state.selected_learning_stages).presence ||
                       t('activities.index.explore.selected', count: stage_count) %>
-                <span class="f9 text-body-secondary">
+                <span class="f9 text-muted">
                   <%= selected_learning_stages_abbreviation_range(@filter_state.selected_learning_stages) %>
                 </span>
               <% end %>
@@ -83,7 +83,7 @@
                     <%= label_tag "activities-compact-stage-#{stage.id}", class: 'form-check-label' do %>
                       <% if age_range.present? %>
                         <span class="fw-semibold"><%= age_range %></span>
-                        <span class="text-body-secondary small"> · <%= stage.name %></span>
+                        <span class="text-muted small"> · <%= stage.name %></span>
                       <% else %>
                         <%= stage.name %>
                       <% end %>
@@ -93,7 +93,7 @@
               <% end %>
               <li class="border-top mt-2 pt-2">
                 <%= submit_tag t('activities.index.explore.apply'),
-                               class: 'btn btn-sm btn-secondary w-100 activities-apply-when-dirty' %>
+                               class: 'btn btn-sm btn-primary w-100 activities-apply-when-dirty' %>
               </li>
             </ul>
           </div>

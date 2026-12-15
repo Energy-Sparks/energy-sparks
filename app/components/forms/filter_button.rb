@@ -41,7 +41,7 @@ module Forms
       when :action
         class_names(selected? ? 'bg-white text-blue-bright' : 'bg-blue-bright text-white')
       else
-        class_names(selected? ? 'bg-white text-primary' : 'bg-blue-light text-primary')
+        class_names(selected? ? 'bg-white text-primary' : 'bg-blue-light text-blue-very-dark')
       end
     end
   end

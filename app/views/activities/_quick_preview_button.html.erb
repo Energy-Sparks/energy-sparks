@@ -1,8 +1,8 @@
 <button type="button" id="<%= trigger_id %>"
-        class="activities-quick-preview btn btn-xs bg-white border shadow-sm f8 fw-normal d-inline-flex align-items-center gap-2 text-blue-dark text-nowrap position-absolute top-0 end-0 m-2 z-2"
+        class="activities-quick-preview btn btn-xs bg-white border shadow-sm f8 fw-normal d-inline-flex align-items-center gap-1 px-2 text-blue-dark text-nowrap position-absolute top-0 end-0 m-2 z-2"
         aria-label="<%= t('tasks.more_info') %>"
         aria-haspopup="true" aria-expanded="false"
         data-preview-content="#<%= content_id %>">
-  <%= render Elements::IconComponent.new(name: 'circle-info', size: 'f8') %>
+  <%= render Elements::IconComponent.new(name: 'eye', size: 'f8') %>
   <%= t('tasks.more_info') %>
 </button>

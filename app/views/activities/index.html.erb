@@ -57,12 +57,13 @@
                 classes: class_names('pb-4 activities-tags-hidden',
                                      ('task-list-view' if @filter_state.list_view?),
                                      ('task-compact-view' if @filter_state.compact_view?)),
-                cell_classes: 'mb-4',
+                cell_classes: @filter_state.list_view? ? 'mb-2' : 'mb-4',
                 component_classes: 'h-100'
               ) do |grid| %>
             <% @tasks.each do |task| %>
               <%= grid.with_task_card(task: task, country: @country, show_summary: false,
-                                      quick_preview: true) %>
+                                      quick_preview: true, list_view: @filter_state.list_view?,
+                                      compact_view: @filter_state.compact_view?) %>
             <% end %>
           <% end %>
 

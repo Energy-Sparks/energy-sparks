@@ -19,7 +19,7 @@ describe 'activities index card hover' do
       expect(page.evaluate_script(
                "getComputedStyle(document.querySelector('#tasks .task-activity .card-body'))" \
                '.borderRightColor'
-             )).to eq('rgb(222, 226, 230)')
+             )).to eq('rgb(220, 220, 220)')
       expect(page.evaluate_script(
                "getComputedStyle(document.querySelector('#tasks .task-activity')).boxShadow"
              )).not_to eq('none')
@@ -33,7 +33,7 @@ describe 'activities index card hover' do
       expect(page.evaluate_script(
                "getComputedStyle(document.querySelector('#tasks .task-action .card-body'))" \
                '.borderRightColor'
-             )).to eq('rgb(222, 226, 230)')
+             )).to eq('rgb(220, 220, 220)')
       expect(page.evaluate_script(
                "getComputedStyle(document.querySelector('#tasks .task-action')).boxShadow"
              )).not_to eq('none')

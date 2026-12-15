@@ -13,4 +13,12 @@
     background-color: $blue-light;
     border-color: $blue-medium;
   }
+
+  &.task-activity .footer {
+    border-top-color: $yellow-light !important;
+  }
+
+  &.task-action .footer {
+    border-top-color: $blue-medium !important;
+  }
 }

@@ -22,19 +22,21 @@ module Layout
         Elements::TagComponent.new(:div, **merge_classes('pt-2 pb-4 small', kwargs))
       }
       def initialize(task:, country: :england, show_summary: false, recommended: false, # rubocop:disable Metrics/ParameterLists
-                     quick_preview: false, **_kwargs)
+                     quick_preview: false, list_view: false, compact_view: false, **_kwargs)
         super
         @task = task
         @country = country.to_s.downcase.to_sym
         @show_summary = show_summary
         @recommended = recommended
         @quick_preview = quick_preview
+        @list_view = list_view
+        @compact_view = compact_view
         validate_inclusion country: @country, in: COUNTRIES
       end
 
       def before_render
         with_image(src: cdn_link_url(task.t_attached_or_default(:image, placeholder: 'placeholder300x200.png')))
-        with_header(title: task.name)
+        with_header(title: task.name, classes: list_view? ? 'mb-0' : 'mb-2')
         with_summary { task.summary } if show_summary? && task.summary.present?
       end
 
@@ -45,6 +47,8 @@ module Layout
       def show_summary? = @show_summary
 
       def quick_preview? = @quick_preview
+      def list_view? = @list_view
+      def compact_view? = @compact_view
 
       def preview_trigger_id = "task-preview-#{task.public_type}-#{task.id}"
 

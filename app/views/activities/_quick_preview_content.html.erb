@@ -14,7 +14,7 @@
                 data-preview-trigger="<%= trigger_id %>"></button>
       </div>
 
-      <div class="activities-preview-summary text-blue-very-dark f7 mt-2">
+      <div class="activities-preview-summary text-blue-dark f7 mt-2">
         <% if task.summary.present? %>
           <%= task.summary %>
         <% end %>
@@ -26,7 +26,7 @@
     </div>
   </div>
 
-  <hr class="border-<%= task.public_type == :activity ? 'warning' : 'info' %>-subtle my-3 opacity-100">
+  <hr class="activities-preview-divider my-3 opacity-100">
 
   <% two_columns = topics.any? || aims.any? %>
   <div class="<%= 'activities-preview-two-columns d-grid gap-4' if two_columns %>">
@@ -103,7 +103,7 @@
               <%= render Elements::IconComponent.new(name: 'tags', size: 'f8') %>
               <%= t('tasks.preview.topics') %>
             </div>
-            <ul class="activities-preview-list text-blue-very-dark f7 m-0">
+            <ul class="activities-preview-list text-blue-dark f7 m-0">
               <% topics.each do |topic| %>
                 <li><%= topic %></li>
               <% end %>
@@ -117,7 +117,7 @@
               <%= render Elements::IconComponent.new(name: 'bullseye', size: 'f8') %>
               <%= t('tasks.preview.aims') %>
             </div>
-            <ul class="activities-preview-list text-blue-very-dark f7 m-0">
+            <ul class="activities-preview-list text-blue-dark f7 m-0">
               <% aims.each do |aim| %>
                 <li><%= aim %></li>
               <% end %>
@@ -129,7 +129,7 @@
   </div>
 
   <% if programmes.any? %>
-    <hr class="border-<%= task.public_type == :activity ? 'warning' : 'info' %>-subtle my-3 opacity-100">
+    <hr class="activities-preview-divider my-3 opacity-100">
     <div>
       <div class="activities-preview-heading d-flex align-items-center gap-2 fw-semibold text-blue-very-dark f7 mb-2">
         <%= render Elements::IconComponent.new(name: 'layer-group', size: 'f8') %>
@@ -137,10 +137,10 @@
       </div>
       <%# i18n-tasks-use t('tasks.preview.programmes_description.activity') %>
       <%# i18n-tasks-use t('tasks.preview.programmes_description.action') %>
-      <p class="activities-preview-description text-body-secondary f7 mb-1">
+      <p class="activities-preview-description text-muted f7 mb-1">
         <%= t("tasks.preview.programmes_description.#{task.public_type}") %>
       </p>
-      <ul class="activities-preview-list text-blue-very-dark f7 m-0">
+      <ul class="activities-preview-list text-blue-dark f7 m-0">
         <% programmes.each do |programme, activity_count, action_count| %>
           <% count_parts = [] %>
           <% count_parts << t('tasks.preview.activity_count', count: activity_count) if activity_count.positive? %>
@@ -148,7 +148,7 @@
           <li>
             <%= link_to programme.title, programme_type_path(programme) %>
             <% if count_parts.any? %>
-              <span class="activities-preview-count text-body-secondary f8">(<%= count_parts.join(' · ') %>)</span>
+              <span class="activities-preview-count text-muted f8">(<%= count_parts.join(' · ') %>)</span>
             <% end %>
           </li>
         <% end %>
@@ -156,16 +156,16 @@
     </div>
   <% end %>
 
-  <hr class="border-<%= task.public_type == :activity ? 'warning' : 'info' %>-subtle my-3 opacity-100">
+  <hr class="activities-preview-divider my-3 opacity-100">
 
   <div class="d-flex align-items-center justify-content-between gap-3">
-    <span class="text-body-secondary f8 d-flex align-items-center gap-2 flex-shrink-0">
+    <span class="text-muted f8 d-flex align-items-center gap-2 flex-shrink-0">
       <%= render Elements::IconComponent.new(name: 'pen-to-square', size: 'f8') %>
       <%= t('nav.points', count: task.score) %>
     </span>
     <%# i18n-tasks-use t('tasks.preview.points_description.activity') %>
     <%# i18n-tasks-use t('tasks.preview.points_description.action') %>
-    <p class="activities-preview-points-description border-start ps-3 flex-grow-1 text-body-secondary f8 m-0">
+    <p class="activities-preview-points-description border-start ps-3 flex-grow-1 text-muted f8 m-0">
       <%= t("tasks.preview.points_description.#{task.public_type}") %>
     </p>
     <%# i18n-tasks-use t('tasks.preview.view_activity') %>
