@@ -312,14 +312,4 @@ img.activity-card-img-thumbnail {
   transform: rotate(0deg);
 }
 
-// Give each section heading room above the text, whether the section is open
-// or collapsed.
-#activities-filter-nav .border-top > .nav-link.toggler {
-  padding-top: 0.75rem;
-}
 
-// A closed section has no option list underneath to separate its heading from
-// the next divider, so give the heading extra room when collapsed.
-#activities-filter-nav .nav-link.toggler.collapsed {
-  padding-bottom: 0.75rem;
-}

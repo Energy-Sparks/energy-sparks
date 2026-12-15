@@ -11,7 +11,7 @@
     <% if @task_type == 'activity' %>
       <div>
         <%= link_to '#activities-duration-collapse',
-                    class: 'nav-link toggler generic-section',
+                    class: 'nav-link toggler generic-section py-2',
                     data: { toggle: 'collapse', bs_toggle: 'collapse' },
                     role: 'button',
                     aria: { expanded: 'true', controls: 'activities-duration-collapse' } do %>
@@ -20,7 +20,7 @@
         <% end %>
 
         <div id="activities-duration-collapse" class="collapse show">
-          <ul class="list-unstyled mb-0 px-4 py-2">
+          <ul class="list-unstyled mb-0 px-4 pb-1 pt-1">
             <% @filter_state.options.durations.each do |option| %>
               <% selected = @filter_state.selected_durations.include?(option) %>
               <% option_classes = class_names('form-check activities-filter-option py-1 mb-0 rounded pe-3',
@@ -44,7 +44,7 @@
 
       <div class="border-top">
         <%= link_to '#activities-subject-collapse',
-                    class: 'nav-link toggler generic-section collapsed',
+                    class: 'nav-link toggler generic-section collapsed py-2',
                     data: { toggle: 'collapse', bs_toggle: 'collapse' },
                     role: 'button',
                     aria: { expanded: 'false', controls: 'activities-subject-collapse' } do %>
@@ -53,7 +53,7 @@
         <% end %>
 
         <div id="activities-subject-collapse" class="collapse">
-          <ul class="list-unstyled mb-0 px-4 py-2">
+          <ul class="list-unstyled mb-0 px-4 pb-1 pt-1">
             <% @filter_state.options.subjects.each do |option| %>
               <% selected = @filter_state.selected_subjects.include?(option) %>
               <% option_classes = class_names('form-check activities-filter-option py-1 mb-0 rounded pe-3',
@@ -79,7 +79,7 @@
     <% if @task_type == 'activity' %>
       <div class="border-top">
         <%= link_to '#activities-topics-collapse',
-                    class: 'nav-link toggler generic-section collapsed',
+                    class: 'nav-link toggler generic-section collapsed py-2',
                     data: { toggle: 'collapse', bs_toggle: 'collapse' },
                     role: 'button',
                     aria: { expanded: 'false', controls: 'activities-topics-collapse' } do %>
@@ -88,7 +88,7 @@
         <% end %>
 
         <div id="activities-topics-collapse" class="collapse">
-          <ul class="list-unstyled mb-0 px-4 py-2">
+          <ul class="list-unstyled mb-0 px-4 pb-1 pt-1">
             <% @filter_state.options.topics.each do |option| %>
               <% selected = @filter_state.selected_topics.include?(option) %>
               <% option_classes = class_names('form-check activities-filter-option py-1 mb-0 rounded pe-3',
@@ -112,7 +112,7 @@
 
       <div class="border-top">
         <%= link_to '#activities-aims-collapse',
-                    class: 'nav-link toggler generic-section collapsed',
+                    class: 'nav-link toggler generic-section collapsed py-2',
                     data: { toggle: 'collapse', bs_toggle: 'collapse' },
                     role: 'button',
                     aria: { expanded: 'false', controls: 'activities-aims-collapse' } do %>
@@ -121,7 +121,7 @@
         <% end %>
 
         <div id="activities-aims-collapse" class="collapse">
-          <ul class="list-unstyled mb-0 px-4 py-2">
+          <ul class="list-unstyled mb-0 px-4 pb-1 pt-1">
             <% @filter_state.options.aims.each do |option| %>
               <% selected = @filter_state.selected_aims.include?(option) %>
               <% option_classes = class_names('form-check activities-filter-option py-1 mb-0 rounded pe-3',
@@ -145,7 +145,7 @@
     <% else %>
       <div>
         <%= link_to '#activities-focus-collapse',
-                    class: 'nav-link toggler generic-section',
+                    class: 'nav-link toggler generic-section py-2',
                     data: { toggle: 'collapse', bs_toggle: 'collapse' },
                     role: 'button',
                     aria: { expanded: 'true', controls: 'activities-focus-collapse' } do %>
@@ -154,7 +154,7 @@
         <% end %>
 
         <div id="activities-focus-collapse" class="collapse show">
-          <ul class="list-unstyled mb-0 px-4 py-2">
+          <ul class="list-unstyled mb-0 px-4 pb-1 pt-1">
             <% @filter_state.options.focuses.each do |option| %>
               <% selected = @filter_state.selected_focuses.include?(option) %>
               <% option_classes = class_names('form-check activities-filter-option py-1 mb-0 rounded pe-3',
