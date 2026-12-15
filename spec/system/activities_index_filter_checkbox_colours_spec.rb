@@ -22,29 +22,22 @@ describe 'activities index filter checkbox colours' do
       create(:intervention_type, name: 'Boiler upgrade', focuses: [focus_label])
     end
 
-    it 'colours a checked compact stage checkbox yellow', :js do
-      visit activities_path(layout: 'compact', learning_stages: [stage.id])
+    it 'colours a checked stage checkbox yellow', :js do
+      visit activities_path(learning_stages: [stage.id])
 
       expect(background_colour("#activities-compact-stage-#{stage.id}")).to eq('rgb(249, 178, 51)')
     end
 
-    it 'colours a checked More filters checkbox yellow', :js do
-      visit activities_path(layout: 'compact', duration: [duration.id])
-
-      expect(background_colour("#activities-compact-duration-#{duration.id}"))
-        .to eq('rgb(249, 178, 51)')
-    end
-
-    it 'colours a checked full-layout duration checkbox yellow', :js do
+    it 'colours a checked duration checkbox yellow', :js do
       visit activities_path(duration: [duration.id])
 
       expect(background_colour("#activities-duration-#{duration.id}")).to eq('rgb(249, 178, 51)')
     end
 
-    it 'colours a checked compact action focus blue', :js do
-      visit activities_path(layout: 'compact', task_type: 'action', focus: [focus_label.id])
+    it 'colours a checked action focus checkbox blue', :js do
+      visit activities_path(task_type: 'action', focus: [focus_label.id])
 
-      expect(background_colour("#activities-compact-focus-#{focus_label.id}")).to eq('rgb(60, 100, 195)')
+      expect(background_colour("#activities-hybrid-focus-#{focus_label.id}")).to eq('rgb(60, 100, 195)')
     end
   end
 end

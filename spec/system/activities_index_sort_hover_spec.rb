@@ -18,21 +18,17 @@ describe 'activities index sort hover' do
     end
 
     it 'tints the activity sort control yellow on hover', :js do
-      %w[full compact hybrid white].each do |layout|
-        visit activities_path(layout:)
-        find('.activities-sort-form').hover
+      visit activities_path
+      find('.activities-sort-form').hover
 
-        expect(sort_background).to eq('rgb(253, 239, 200)')
-      end
+      expect(sort_background).to eq('rgb(253, 239, 200)')
     end
 
     it 'tints the action sort control blue on hover', :js do
-      %w[full compact hybrid white].each do |layout|
-        visit activities_path(layout:, task_type: 'action')
-        find('.activities-sort-form').hover
+      visit activities_path(task_type: 'action')
+      find('.activities-sort-form').hover
 
-        expect(sort_background).to eq('rgb(220, 236, 253)')
-      end
+      expect(sort_background).to eq('rgb(220, 236, 253)')
     end
   end
 end

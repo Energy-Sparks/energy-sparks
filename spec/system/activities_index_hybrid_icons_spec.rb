@@ -17,13 +17,13 @@ describe 'activities index hybrid section icons' do
     end
 
     it 'colours the activity section icons dark yellow', :js do
-      visit activities_path(layout: 'hybrid')
+      visit activities_path
 
       expect(icon_colour_for('activities-duration-collapse')).to eq('rgb(249, 178, 51)')
     end
 
     it 'colours the action section icons dark blue', :js do
-      visit activities_path(layout: 'hybrid', task_type: 'action')
+      visit activities_path(task_type: 'action')
 
       expect(icon_colour_for('activities-focus-collapse')).to eq('rgb(60, 100, 195)')
     end
@@ -32,7 +32,7 @@ describe 'activities index hybrid section icons' do
       duration = create(:label, label_type: :duration, name: 'Under 30 mins')
       ActivityType.find_by(name: 'Heating activity').update!(durations: [duration])
 
-      visit activities_path(layout: 'hybrid', duration: [duration.id])
+      visit activities_path(duration: [duration.id])
 
       expect(page.evaluate_script(
                "getComputedStyle(document.querySelector('#activities-duration-#{duration.id}'))" \
@@ -44,7 +44,7 @@ describe 'activities index hybrid section icons' do
       focus = create(:label, label_type: :focus, name: 'Heating')
       create(:intervention_type, name: 'Boiler upgrade', focuses: [focus])
 
-      visit activities_path(layout: 'hybrid', task_type: 'action', focus: [focus.id])
+      visit activities_path(task_type: 'action', focus: [focus.id])
 
       expect(page.evaluate_script(
                "getComputedStyle(document.querySelector('#activities-hybrid-focus-#{focus.id}'))" \

@@ -27,7 +27,7 @@ describe 'activities index card view style' do
     end
 
     it 'hovers the unselected view in the activity colour', :js do
-      visit activities_path(layout: 'hybrid')
+      visit activities_path
       find('.activities-view-switch-link[title="List view"]').hover
 
       expect(page.evaluate_script(
@@ -37,14 +37,14 @@ describe 'activities index card view style' do
     end
 
     it 'starts in the grid view' do
-      visit activities_path(layout: 'hybrid')
+      visit activities_path
 
       expect(page).to have_css('#tasks:not(.task-list-view)')
       expect(page).to have_css('.activities-view-switch-link.current[title="Grid view"]')
     end
 
     it 'switches to the list view' do
-      visit activities_path(layout: 'hybrid')
+      visit activities_path
 
       find('.activities-view-switch-link[title="List view"]').click
 
@@ -54,7 +54,7 @@ describe 'activities index card view style' do
     end
 
     it 'switches back to the grid view' do
-      visit activities_path(layout: 'hybrid', view_style: 'list')
+      visit activities_path(view_style: 'list')
 
       find('.activities-view-switch-link[title="Grid view"]').click
 
@@ -62,7 +62,7 @@ describe 'activities index card view style' do
     end
 
     it 'matches the sort control height with square buttons', :js do
-      visit activities_path(layout: 'hybrid')
+      visit activities_path
 
       metrics = page.evaluate_script(toggle_metrics_script)
 
@@ -72,7 +72,7 @@ describe 'activities index card view style' do
     end
 
     it 'uses white for the selected icon and muted blue for the others', :js do
-      visit activities_path(layout: 'hybrid')
+      visit activities_path
 
       expect(page.evaluate_script(
                "getComputedStyle(document.querySelector('.activities-view-switch-link.current i')).color"
@@ -83,7 +83,7 @@ describe 'activities index card view style' do
     end
 
     it 'renders the view icons at 14px', :js do
-      visit activities_path(layout: 'hybrid')
+      visit activities_path
 
       expect(page.evaluate_script(
                "getComputedStyle(document.querySelector('.activities-view-switch-link i')).fontSize"
@@ -91,7 +91,7 @@ describe 'activities index card view style' do
     end
 
     it 'switches to the compact view' do
-      visit activities_path(layout: 'hybrid')
+      visit activities_path
 
       find('.activities-view-switch-link[title="Compact view"]').click
 
@@ -101,13 +101,13 @@ describe 'activities index card view style' do
     end
 
     it 'marks the compact view with the table-cells icon' do
-      visit activities_path(layout: 'hybrid')
+      visit activities_path
 
       expect(page).to have_css('.activities-view-switch-link[title="Compact view"] .fa-table-cells')
     end
 
     it 'lays the compact cards out with the image beside the title', :js do
-      visit activities_path(layout: 'hybrid', view_style: 'compact')
+      visit activities_path(view_style: 'compact')
 
       expect(page.evaluate_script(
                "getComputedStyle(document.querySelector('#tasks .layout-cards-task')).display"
@@ -118,7 +118,7 @@ describe 'activities index card view style' do
       duration = create(:label, label_type: :duration, name: 'Under 30 mins')
       ActivityType.find_by(name: 'Heating activity').update!(durations: [duration])
 
-      visit activities_path(layout: 'hybrid', view_style: 'list')
+      visit activities_path(view_style: 'list')
 
       within('#activities-duration-collapse') do
         check "activities-duration-#{duration.id}"

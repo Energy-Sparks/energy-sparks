@@ -62,16 +62,6 @@ img.activity-card-img {
   object-fit: contain;
 }
 
-// Country and learning stage tiles: Bootstrap buttons laid out as fixed height
-// cards. The site's buttons are pills, so the radius is reset for these.
-.btn.activities-tile {
-  --bs-btn-border-radius: #{$border-radius-lg};
-  --bs-btn-padding-y: 6px;
-  --bs-btn-padding-x: 10px;
-  height: 70px;
-  line-height: 1.2;
-}
-
 img.activity-card-img-thumbnail {
   min-height: 100px;
   max-height: 100px;
@@ -177,14 +167,6 @@ img.activity-card-img-thumbnail {
   }
 }
 
-// Selected and hovered options in the compact More filters panel take a light
-// grey background, so the current selection is easy to scan while the panel is
-// open. :has() gives immediate feedback before the panel is applied.
-// Selected options carry the bg-grey-pale utility and keep it while hovered.
-#activities-more-filters .form-check:not(.bg-grey-pale):hover {
-  background-color: $grey-pale;
-}
-
 // The sort control takes the task type hover colour, like the dropdowns.
 .activities-sort-form.activities-theme-activity:hover {
   background-color: $yellow-pale !important;
@@ -196,30 +178,21 @@ img.activity-card-img-thumbnail {
   border-color: $blue-very-dark !important;
 }
 
-// The compact results sit on a full-width grey band below the filter divider,
-// with white cards to stand out against it. Bootstrap's .bg-light reads
-// --bs-light-rgb, so overriding it turns the shared card body white only
-// inside this band. The band background itself is the bg-grey-pale utility.
+// The results sit on a full-width grey band below the filter divider, with
+// white cards to stand out against it. Bootstrap's .bg-light reads
+// --bs-light-rgb, so overriding it turns the shared card body white only inside
+// this band. The band background itself is the bg-grey-pale utility.
 .activities-results-band {
   --bs-light: #{$white};
   --bs-light-rgb: #{to-rgb($white)};
 }
 
-// The compact row keeps More filters on the same line: the search is allowed
-// to shrink, and the topic/aim dropdowns cap their width and truncate long
-// labels instead of growing.
+// The filter row keeps its controls on one line: the search section is allowed
+// to shrink instead of growing.
 #activities-compact-filters {
   .activities-compact-search-section {
     min-width: 0;
   }
-}
-
-.activities-compact-dropdown {
-  max-width: 12rem;
-}
-
-.activities-compact-dropdown-label {
-  min-width: 0;
 }
 
 // The card image carries a border, so carry it around the white compact card
@@ -514,39 +487,10 @@ div.popover.activities-preview-action {
   top: 0.5rem !important;
 }
 
-// The hybrid filter labels use the heading font so they match the exploration
-// heading above the results.
+// The filter labels use the heading font so they match the exploration heading
+// above the results.
 .activities-header-label {
   font-family: $header-font-family;
-}
-
-// The full view separates the country tiles from the learning stages with a
-// vertical rule on large screens. The rule is inset from the top and bottom so
-// it does not touch the light blue header.
-.activities-country-stages-divider {
-  position: relative;
-
-  @media (min-width: 992px) {
-    &::before {
-      background-color: $grey-light;
-      bottom: 0;
-      content: '';
-      left: 0;
-      position: absolute;
-      top: 1rem;
-      width: 1px;
-    }
-  }
-}
-
-// Search box in the full view's results header, beside the sort control.
-.activities-full-search {
-  width: 16rem;
-
-  // Match the sort form's overall 39px height.
-  .form-control {
-    height: 2.4375rem;
-  }
 }
 
 // Hybrid filter nav options: very light grey hover/selected rows matching the help nav.
@@ -598,25 +542,21 @@ div.popover.activities-preview-action {
 // One chevron per section, rotated between the states so hovering looks like
 // the arrow is turning rather than swapping icons. Collapsed points down, open
 // points up; hovering previews the state the click will produce.
-#activities-hybrid-filters .nav-link.toggler .activities-filter-chevron,
-#activities-explore-filters .nav-link.toggler .activities-filter-chevron {
+#activities-hybrid-filters .nav-link.toggler .activities-filter-chevron {
   display: inline-block;
   transition: transform 0.2s ease;
   transform: rotate(0deg);
 }
 
-#activities-hybrid-filters .nav-link.toggler:not(.collapsed) .activities-filter-chevron,
-#activities-explore-filters .nav-link.toggler:not(.collapsed) .activities-filter-chevron {
+#activities-hybrid-filters .nav-link.toggler:not(.collapsed) .activities-filter-chevron {
   transform: rotate(180deg);
 }
 
-#activities-hybrid-filters .nav-link.toggler.collapsed:hover .activities-filter-chevron,
-#activities-explore-filters .nav-link.toggler.collapsed:hover .activities-filter-chevron {
+#activities-hybrid-filters .nav-link.toggler.collapsed:hover .activities-filter-chevron {
   transform: rotate(180deg);
 }
 
-#activities-hybrid-filters .nav-link.toggler:not(.collapsed):hover .activities-filter-chevron,
-#activities-explore-filters .nav-link.toggler:not(.collapsed):hover .activities-filter-chevron {
+#activities-hybrid-filters .nav-link.toggler:not(.collapsed):hover .activities-filter-chevron {
   transform: rotate(0deg);
 }
 

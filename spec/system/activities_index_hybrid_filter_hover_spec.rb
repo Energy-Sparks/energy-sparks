@@ -11,7 +11,7 @@ describe 'activities index hybrid filter hover' do
       create(:activity_type, name: 'Heating activity', activity_category: category,
                              durations: [duration])
 
-      visit activities_path(layout: 'hybrid')
+      visit activities_path
       find('#activities-duration-collapse .activities-hybrid-option', text: duration.name).hover
 
       expect(page.evaluate_script(
@@ -25,7 +25,7 @@ describe 'activities index hybrid filter hover' do
       create(:activity_type, name: 'Heating activity', activity_category: category,
                              durations: [duration])
 
-      visit activities_path(layout: 'hybrid', duration: [duration.id])
+      visit activities_path(duration: [duration.id])
       find('#activities-duration-collapse .activities-hybrid-option', text: duration.name).hover
 
       expect(page.evaluate_script(
@@ -38,7 +38,7 @@ describe 'activities index hybrid filter hover' do
       focus = create(:label, label_type: :focus, name: 'Heating')
       create(:intervention_type, name: 'Boiler upgrade', focuses: [focus])
 
-      visit activities_path(layout: 'hybrid', task_type: 'action')
+      visit activities_path(task_type: 'action')
       find('#activities-focus-collapse .activities-hybrid-option', text: focus.name).hover
 
       expect(page.evaluate_script(

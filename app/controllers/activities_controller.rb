@@ -5,7 +5,6 @@ class ActivitiesController < ApplicationController
 
   SORTS = %w[name_asc name_desc score_desc score_asc].freeze
   COUNTRIES = Enums::Country::ENUM_COUNTRY.keys.map(&:to_s).freeze
-  LAYOUTS = %w[full compact hybrid white].freeze
   PER_PAGE = 24
 
   before_action :enable_bootstrap5
@@ -17,27 +16,23 @@ class ActivitiesController < ApplicationController
   def index
     set_filters
     set_tasks
-    render @filter_state.layout unless @filter_state.layout == 'full'
   end
 
   private
 
-  # Paginated in the compact layout, all on one page in the full prototype view
   def set_tasks
     @tasks = sort_tasks(filtered_tasks)
-    @pagy, @tasks = pagy(@tasks, limit: PER_PAGE) if @filter_state.compact? || @filter_state.layout == 'hybrid'
+    @pagy, @tasks = pagy(@tasks, limit: PER_PAGE)
   end
 
   # The whole filter state, so the view and every generated path agree
-  def set_filters # rubocop:disable Metrics/AbcSize
+  def set_filters
     @task_type = params[:task_type] == 'action' ? 'action' : 'activity'
     @sort = SORTS.include?(params[:sort]) ? params[:sort] : 'name_asc'
     @country = selected_country
-    @layout = LAYOUTS.include?(params[:layout]) ? params[:layout] : 'hybrid'
     @filter_state = Activities::FilterState.from_params(
-      params, task_type: @task_type, sort: @sort, country: @country, layout: @layout
+      params, task_type: @task_type, sort: @sort, country: @country
     )
-    @view_by = @filter_state.view_by
     @options = @filter_state.options
   end
 
@@ -113,13 +108,6 @@ class ActivitiesController < ApplicationController
     activities_filter_path(**@filter_state.cleared_params(*kinds))
   end
   helper_method :clear_filter_path
-
-  # Switching view starts from a clean state: only the layout and task type are
-  # kept, so no filter carries over.
-  def layout_path(layout)
-    activities_path(layout:, task_type: @filter_state.task_type)
-  end
-  helper_method :layout_path
 
   def enable_feature
     redirect_to root_path unless Flipper.enabled?(:activities_index, current_user)

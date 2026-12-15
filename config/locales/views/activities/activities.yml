@@ -49,12 +49,6 @@ en:
         duration: Duration
         focus: Focus
         focus_on: I want to focus on…
-        more:
-          one: More filters (1)
-          other: More filters (%{count})
-          zero: More filters
-        more_title: More filters
-        refine: Refine results
         selected:
           one: 1 selected
           other: "%{count} selected"
@@ -64,25 +58,9 @@ en:
         view_by: I want to explore by…
       intro_html: Choose from <strong>%{activities}</strong> educational activities and <strong>%{actions}</strong> school actions to save energy, save money, tackle climate change and earn points for your school
       intro_select: Select the type of resource you are looking for below.
-      layouts:
-        compact: Compact view
-        compact_short: Compact
-        full: Full view
-        full_short: Full
-        hybrid: Hybrid view
-        hybrid_short: Hybrid
-        label: Layout
-        white: White view
-        white_short: White
       learning_stages:
         age_range: Ages %{range}
         any_age: Any age
-        any_stages:
-          england: Any Key Stage
-          scotland: Any Level
-          wales: Any Progression Step
-        clear: Clear
-        hint: Choose as many as you like
         looking_for: Suitable for…
         titles:
           england: Key stages

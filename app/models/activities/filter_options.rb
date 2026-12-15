@@ -5,9 +5,6 @@
 # country and task type count, so a stale query parameter cannot filter results.
 module Activities
   class FilterOptions
-    # Activities can be browsed by topic or aim; actions by focus
-    VIEW_BY = { 'activity' => %w[topic aim], 'action' => %w[focus] }.freeze
-
     # Activities carry topics, aims, durations and subjects; actions carry focus
     def initialize(task_type:, country:, params:)
       @activity = task_type == 'activity'
@@ -40,34 +37,7 @@ module Activities
       @focuses ||= available_for_actions { Task::Label.of_type(:focus).by_name }
     end
 
-    # The lists offered for the current task type
-    def choices
-      VIEW_BY.fetch(@activity ? 'activity' : 'action')
-    end
-
-    # A stale or missing view_by falls back to the first list that is offered
-    def resolve_view_by(requested)
-      choices.include?(requested) ? requested : choices.first
-    end
-
-    # The labels of the list being shown, which is topic, aim or focus
-    def options_for(view_by)
-      case view_by.to_s
-      when 'topic' then topics
-      when 'aim' then aims
-      when 'focus' then focuses
-      else []
-      end
-    end
-
-    def selected_label(view_by)
-      case view_by.to_s
-      when 'topic' then selected_topics.first
-      when 'aim' then selected_aims.first
-      when 'focus' then selected_focuses.first
-      end
-    end
-
+    # Activities carry topics, aims, durations and subjects; actions carry focus
     def selected_topics = selected(:topic, topics)
     def selected_aims = selected(:aim, aims)
     def selected_focuses = selected(:focus, focuses)

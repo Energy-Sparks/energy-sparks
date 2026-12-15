@@ -22,13 +22,5 @@ describe 'activities index empty state' do
 
       expect(page).to have_text('No matching actions. Try changing your filters or search terms.')
     end
-
-    it 'shows the message in the compact and hybrid layouts' do
-      %w[compact hybrid].each do |layout|
-        visit activities_path(layout:, search: 'zzzz-no-match')
-
-        expect(page).to have_text('No matching activities. Try changing your filters or search terms.')
-      end
-    end
   end
 end

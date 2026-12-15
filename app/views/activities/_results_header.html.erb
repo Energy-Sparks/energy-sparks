@@ -1,4 +1,4 @@
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 <%= 'mb-2' unless local_assigns[:flush] %>">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
   <h6 class="py-0 mb-0 d-flex align-items-center gap-2" id="activities-results-count">
     <%= render Elements::IconComponent.new(name: @task_type == 'action' ? 'school' : 'book-open',
                                            size: 'f7') %>
@@ -9,29 +9,6 @@
   </h6>
 
   <div class="d-flex flex-wrap align-items-center gap-2">
-    <% if @filter_state.layout == 'full' %>
-      <% search_placeholder = t("activities.index.search.#{@task_type == 'activity' ? 'activities' : 'actions'}") %>
-      <%= form_with url: activities_path, method: :get, local: true,
-                    class: 'activities-filter-form', id: 'activities-full-search-form' do |form| %>
-        <%= render 'activities/hidden_filter_fields', omit: 'search' %>
-        <div class="activities-compact-search activities-full-search">
-          <span class="activities-compact-search-icon" aria-hidden="true">
-            <%= render Elements::IconComponent.new(name: 'magnifying-glass', size: 'f8') %>
-          </span>
-          <%# i18n-tasks-use t('activities.index.search.activities') %>
-          <%# i18n-tasks-use t('activities.index.search.actions') %>
-          <%= search_field_tag :search, @filter_state.search,
-                               id: 'activities-full-search',
-                               class: 'form-control form-control-sm',
-                               placeholder: search_placeholder,
-                               autocomplete: 'off',
-                               aria: { label: t('activities.index.search.label') } %>
-          <%= render 'activities/search_submit' %>
-        </div>
-        <%= render 'activities/filter_submit' %>
-      <% end %>
-    <% end %>
-
     <%# The sort control sets the height and the view switch stretches to match it. %>
     <div class="activities-controls">
       <%= form_with url: activities_path,

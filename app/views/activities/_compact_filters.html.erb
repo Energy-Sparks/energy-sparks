@@ -1,19 +1,12 @@
-<%# Compact filter band: the most used filters inline, duration and subject in
-    the More filters panel. The country, learning stages and label controls are
-    compact button dropdowns with their icon inside, and the search takes the
-    remaining space. Each group keeps its own form so the controls do not nest. %>
-<% show_explore_filters = local_assigns.fetch(:show_explore_filters, true) %>
-<% show_more_filters = local_assigns.fetch(:show_more_filters, true) %>
-<% aligned = local_assigns.fetch(:aligned, false) %>
-<% section_classes = aligned ? 'col-12 col-lg-3 d-flex flex-column gap-1' : 'd-flex flex-column gap-1' %>
-<% control_classes = class_names(
-     'btn btn-secondary dropdown-toggle d-inline-flex align-items-center gap-1',
-     'w-100': aligned
-   ) %>
-<% label_classes = class_names('form-label mb-1 fw-semibold text-blue-very-dark',
-                               aligned ? 'f6 activities-header-label' : 'f9') %>
+<%# Filter band above the results: country, learning stages and search. The
+    country and stage controls are compact button dropdowns with their icon
+    inside, and the search takes the remaining space. Each group keeps its own
+    form so the controls do not nest. %>
+<% section_classes = 'col-12 col-lg-3 d-flex flex-column gap-1' %>
+<% control_classes = 'btn btn-secondary dropdown-toggle d-inline-flex align-items-center gap-1 w-100' %>
+<% label_classes = 'form-label mb-1 fw-semibold text-blue-very-dark f6 activities-header-label' %>
 <div id="activities-compact-filters" class="p-3 mb-3 activities-theme-<%= @task_type %>">
-  <div class="<%= aligned ? 'row g-5 align-items-end' : 'd-flex flex-wrap flex-xl-nowrap align-items-end gap-3' %>">
+  <div class="row g-5 align-items-end">
     <% if @task_type == 'activity' %>
       <div class="<%= section_classes %>">
         <span id="activities-compact-country-label" class="<%= label_classes %>">
@@ -49,7 +42,7 @@
         <% end %>
       </div>
 
-      <div class="<%= section_classes %> <%= 'border-start' if aligned %>">
+      <div class="<%= section_classes %> border-start">
         <span id="activities-compact-stages-label" class="<%= label_classes %>">
           <%# i18n-tasks-use t('activities.index.learning_stages.looking_for') %>
           <%= t('activities.index.learning_stages.looking_for') %>
@@ -106,60 +99,14 @@
           </div>
         <% end %>
       </div>
-
-      <% if show_explore_filters %>
-        <div class="vr bg-grey-light opacity-100 d-none d-xl-block" aria-hidden="true"></div>
-      <% end %>
     <% end %>
 
-    <% if show_explore_filters %>
-      <div class="<%= section_classes %>">
-        <span class="<%= label_classes %>">
-          <%# i18n-tasks-use t('activities.index.explore.view_by') %>
-          <%# i18n-tasks-use t('activities.index.explore.focus_on') %>
-          <%= t("activities.index.explore.#{@task_type == 'activity' ? 'view_by' : 'focus_on'}") %>
-        </span>
-
-        <div class="d-flex align-items-center gap-2">
-          <% if @task_type == 'activity' %>
-            <%# Topic and aim are separate single-select dropdowns, so one of each
-                can be chosen at once. Neither switches the other's list. %>
-            <%= render 'activities/compact_label_dropdown',
-                       kind: 'topic', icon: 'tag',
-                       form_id: 'activities-compact-topic-form',
-                       button_id: 'activities-compact-topic',
-                       option_id_prefix: 'activities-compact-topic',
-                       selected: @filter_state.selected_topic,
-                       options: @filter_state.options.topics %>
-            <%= render 'activities/compact_label_dropdown',
-                       kind: 'aim', icon: 'bullseye',
-                       form_id: 'activities-compact-aim-form',
-                       button_id: 'activities-compact-aim',
-                       option_id_prefix: 'activities-compact-aim',
-                       selected: @filter_state.selected_aim,
-                       options: @filter_state.options.aims %>
-          <% else %>
-            <%= render 'activities/compact_label_dropdown',
-                       kind: 'focus', icon: 'bullseye',
-                       form_id: 'activities-compact-focus-form',
-                       button_id: 'activities-compact-focus',
-                       option_id_prefix: 'activities-compact-focus',
-                       selected: @filter_state.selected_focus,
-                       options: @filter_state.options.focuses %>
-          <% end %>
-        </div>
-      </div>
-
-      <div class="vr bg-grey-light opacity-100 d-none d-xl-block" aria-hidden="true"></div>
-    <% end %>
-
-    <% search_classes = class_names(
-         'd-flex flex-column gap-1 activities-compact-search-section',
-         ('col-12 col-lg' if aligned),
-         ('border-start' if aligned && @task_type == 'activity'),
-         ('flex-grow-1' unless aligned)
+    <% search_section_classes = class_names(
+         'col-12 col-lg d-flex flex-column gap-1',
+         'activities-compact-search-section',
+         ('border-start' if @task_type == 'activity')
        ) %>
-    <div class="<%= search_classes %>">
+    <div class="<%= search_section_classes %>">
       <%= label_tag 'activities-compact-search', t('activities.index.search.label'),
                     class: label_classes %>
       <% search_placeholder = t("activities.index.search.#{@task_type == 'activity' ? 'activities' : 'actions'}") %>
@@ -182,21 +129,5 @@
         <%= render 'activities/filter_submit' %>
       <% end %>
     </div>
-
-    <% if @task_type == 'activity' && show_more_filters %>
-      <% more_filter_classes = class_names(
-           ('col-12 col-lg-auto d-flex justify-content-lg-end align-items-end' if aligned),
-           ('align-self-stretch border-start' if aligned)
-         ) %>
-      <div class="<%= more_filter_classes %>">
-        <button type="button" class="btn btn-secondary flex-shrink-0"
-                data-toggle="offcanvas" data-bs-toggle="offcanvas"
-                data-bs-target="#activities-more-filters"
-                aria-controls="activities-more-filters">
-          <%= render Elements::IconComponent.new(name: 'sliders', size: 'f8') %>
-          <%= t('activities.index.explore.more', count: @filter_state.refine_filter_count) %>
-        </button>
-      </div>
-    <% end %>
   </div>
 </div>

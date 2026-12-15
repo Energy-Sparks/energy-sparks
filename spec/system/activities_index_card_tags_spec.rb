@@ -17,19 +17,10 @@ describe 'activities index card tags' do
       create(:intervention_type, name: 'An action')
     end
 
-    it 'hides card tags on the hybrid view' do
-      visit activities_path(layout: 'hybrid')
+    it 'hides card tags' do
+      visit activities_path
 
       expect(page).to have_css('#tasks.activities-tags-hidden')
-    end
-
-    it 'shows card tags on the other layouts' do
-      %w[full compact white].each do |layout|
-        visit activities_path(layout:)
-
-        expect(page).to have_css('#tasks .task-card-tags', text: 'Science')
-        expect(page).to have_no_css('#tasks.activities-tags-hidden')
-      end
     end
   end
 end

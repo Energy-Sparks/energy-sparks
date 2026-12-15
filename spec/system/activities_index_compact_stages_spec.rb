@@ -19,7 +19,7 @@ describe 'compact learning stages multi-select', :js do
                              learning_stages: [stage_one])
       create(:activity_type, name: 'KS2 activity', activity_category: category,
                              learning_stages: [stage_two])
-      visit activities_path(layout: 'compact')
+      visit activities_path
       find_by_id('activities-compact-stages').click
     end
 

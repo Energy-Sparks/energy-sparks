@@ -35,7 +35,7 @@ describe 'activities index card quick preview', :js do
     end
 
     it 'opens the activity details in a popover' do
-      visit activities_path(layout: 'hybrid', view_style: 'list')
+      visit activities_path(view_style: 'list')
 
       open_preview
 
@@ -48,7 +48,7 @@ describe 'activities index card quick preview', :js do
     end
 
     it 'lists each learning stage with its age range and the classifications' do
-      visit activities_path(layout: 'hybrid', view_style: 'list')
+      visit activities_path(view_style: 'list')
 
       open_preview
 
@@ -60,7 +60,7 @@ describe 'activities index card quick preview', :js do
     end
 
     it 'lists the topics and aims' do
-      visit activities_path(layout: 'hybrid', view_style: 'list')
+      visit activities_path(view_style: 'list')
 
       open_preview
 
@@ -73,7 +73,7 @@ describe 'activities index card quick preview', :js do
     end
 
     it 'links to the programmes' do
-      visit activities_path(layout: 'hybrid', view_style: 'list')
+      visit activities_path(view_style: 'list')
 
       open_preview
 
@@ -90,7 +90,7 @@ describe 'activities index card quick preview', :js do
     end
 
     it 'omits zero counts from the programme details' do
-      visit activities_path(layout: 'hybrid', view_style: 'list')
+      visit activities_path(view_style: 'list')
 
       open_preview
 
@@ -103,7 +103,7 @@ describe 'activities index card quick preview', :js do
     end
 
     it 'links to the activity' do
-      visit activities_path(layout: 'hybrid', view_style: 'list')
+      visit activities_path(view_style: 'list')
 
       open_preview
 
@@ -111,7 +111,7 @@ describe 'activities index card quick preview', :js do
     end
 
     it 'closes the popover with its close button' do
-      visit activities_path(layout: 'hybrid', view_style: 'list')
+      visit activities_path(view_style: 'list')
 
       open_preview
       within('.popover') { find('.activities-preview-close').click }
@@ -120,7 +120,7 @@ describe 'activities index card quick preview', :js do
     end
 
     it 'closes the popover when clicking outside' do
-      visit activities_path(layout: 'hybrid', view_style: 'list')
+      visit activities_path(view_style: 'list')
 
       open_preview
       expect(page).to have_css('.popover.show')
@@ -131,7 +131,7 @@ describe 'activities index card quick preview', :js do
     end
 
     it 'shows the preview in the grid view' do
-      visit activities_path(layout: 'hybrid')
+      visit activities_path
 
       expect(page).to have_css('.image .activities-quick-preview', visible: :all)
 

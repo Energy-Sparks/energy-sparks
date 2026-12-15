@@ -12,7 +12,7 @@ describe 'scroll position after filtering', :js do
     before do
       create(:activity_type, name: 'Heating activity', activity_category: category,
                              topics: [heating], durations: [short], learning_stages: [stage])
-      visit activities_path(layout: 'full')
+      visit activities_path
     end
 
     # This test browser grows the body to fit its content, so the page cannot
@@ -22,7 +22,7 @@ describe 'scroll position after filtering', :js do
       page.execute_script("Object.defineProperty(window, 'scrollY', { value: 742, configurable: true })")
 
       page.execute_script(<<~JS)
-        const form = document.querySelector('#activities-learning-stages-form');
+        const form = document.querySelector('#activities-compact-stages-form');
         form.addEventListener('submit', function(e){ e.preventDefault(); }, { once: true, capture: true });
         form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
       JS
