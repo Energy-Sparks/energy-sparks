@@ -203,6 +203,26 @@ describe 'activities index page' do
         expect(page).to have_css('#activities-topics-collapse.show')
         expect(page).to have_css("#activities-topic-#{heating.id}", visible: :all)
       end
+
+      context 'with malformed stored nav state' do
+        before do
+          page.execute_script(<<~JS)
+            window.sessionStorage.setItem('activities-filter-nav-restore', '1');
+            window.sessionStorage.setItem('activities-filter-nav-open', '42');
+          JS
+          page.refresh
+
+          find('a.nav-link', text: 'Subject').click
+          within('#activities-duration-collapse') do
+            check "activities-duration-#{duration.id}"
+            find('input[type=submit]', visible: :all).click
+          end
+        end
+
+        it 'ignores malformed stored nav state' do
+          expect(page).to have_css('#activities-subject-collapse.show')
+        end
+      end
     end
 
     it 'switches task type from the filter panel' do

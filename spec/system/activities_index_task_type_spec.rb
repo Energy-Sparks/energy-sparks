@@ -57,6 +57,30 @@ describe 'activities index task type switch' do
         expect(page).to have_field('activities-search', with: '')
       end
     end
+
+    context 'when a list view is selected' do
+      let(:initial_path) { activities_path(view_style: 'list') }
+
+      before { select_task_type.call('School actions') }
+
+      it 'keeps the view style when switching task type' do
+        expect(page).to have_current_path(/task_type=action/)
+        expect(page).to have_current_path(/view_style=list/)
+        expect(page).to have_css('.list-view')
+      end
+    end
+
+    context 'when a compact view is selected' do
+      let(:initial_path) { activities_path(view_style: 'compact') }
+
+      before { select_task_type.call('School actions') }
+
+      it 'keeps the view style when switching task type' do
+        expect(page).to have_current_path(/task_type=action/)
+        expect(page).to have_current_path(/view_style=compact/)
+        expect(page).to have_css('.compact-view')
+      end
+    end
   end
 
   context 'without javascript', with_feature: :activities_index do

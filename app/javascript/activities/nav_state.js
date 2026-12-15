@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Only override the server-rendered defaults after a filter submission.
   const stored = shouldRestore() ? read() : null;
-  if (stored) {
+  if (Array.isArray(stored)) {
     toggles.forEach((toggle) => setOpen(toggle, stored.includes(sectionId(toggle))));
   } else {
     // Start from the server defaults, so a later submission keeps only the

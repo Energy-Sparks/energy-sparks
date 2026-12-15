@@ -108,13 +108,18 @@ describe 'activities index card quick preview', :js do
       expect(page).to have_no_css('.modal.show')
     end
 
-    it 'closes the modal when clicking the backdrop' do
-      open_preview
-      expect(page).to have_css('.modal.show')
+    context 'when clicking the backdrop' do
+      before do
+        find('.layout-cards-task').hover
+        find('.activities-quick-preview').click
+        find('.modal.show:focus')
+      end
 
-      find('.modal.show').click(x: -600, y: 0)
+      it 'closes the modal' do
+        page.driver.browser.action.move_to_location(2, 2).click.perform
 
-      expect(page).to have_no_css('.modal.show')
+        expect(page).to have_no_css('.modal.show')
+      end
     end
 
     context 'when showing the grid view' do

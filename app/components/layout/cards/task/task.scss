@@ -50,8 +50,14 @@
     }
   }
 
-  // Regular style: the image carries the top border, so carry it around the
-  // card body too and outline the whole card.
+  // Regular style: outline the image and card body with the same site border
+  // colour so the whole card has one consistent outline.
+  &.style-regular .card-img-top {
+    border-top: 1px solid $grey-light;
+    border-right: 1px solid $grey-light;
+    border-left: 1px solid $grey-light;
+  }
+
   &.style-regular .card-body {
     border-right: 1px solid $grey-light;
     border-bottom: 1px solid $grey-light;

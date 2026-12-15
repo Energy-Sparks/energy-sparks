@@ -6,6 +6,7 @@
               class: 'activities-filter-form mt-3', id: 'activities-task-type-form' do |form| %>
   <%= hidden_field_tag :sort, @filter_state.sort, id: nil %>
   <%= hidden_field_tag :country, @filter_state.country, id: nil %>
+  <%= hidden_field_tag :view_style, @filter_state.view_style, id: nil %>
 
   <%= render Layout::GridComponent.new(cols: 2, classes: 'pb-3', cell_classes: 'mb-3 mb-lg-0') do |grid| %>
     <% grid.with_cell do %>

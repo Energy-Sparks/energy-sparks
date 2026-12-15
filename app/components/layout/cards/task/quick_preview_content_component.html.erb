@@ -1,9 +1,8 @@
-<% preview_icon_classes = task.public_type == :activity ? 'text-yellow-medium' : 'text-blue-bright' %>
 <div class="activities-preview">
   <div class="d-flex align-items-start gap-3">
     <div class="activities-preview-image ratio ratio-16x9 flex-shrink-0 overflow-hidden rounded-3 bg-white border">
       <%= render Elements::ImageComponent.new(
-            src: cdn_link_url(task.t_attached_or_default(:image, placeholder: 'placeholder300x200.png')),
+            src: helpers.cdn_link_url(task.t_attached_or_default(:image, placeholder: 'placeholder300x200.png')),
             rounded: false
           ) %>
     </div>
@@ -21,7 +20,7 @@
         <% end %>
         <%# i18n-tasks-use t('tasks.view.activity') %>
         <%# i18n-tasks-use t('tasks.view.action') %>
-        <%= link_to t("tasks.view.#{task.public_type}"), url_for(task),
+        <%= link_to t("tasks.view.#{task.public_type}"), helpers.url_for(task),
                     class: 'activities-preview-view-link text-blue-dark f8 ms-1 text-nowrap' %>
       </div>
     </div>
@@ -147,7 +146,7 @@
           <% count_parts << t('tasks.preview.activity_count', count: activity_count) if activity_count.positive? %>
           <% count_parts << t('tasks.preview.action_count', count: action_count) if action_count.positive? %>
           <li>
-            <%= link_to programme.title, programme_type_path(programme) %>
+            <%= link_to programme.title, helpers.programme_type_path(programme) %>
             <% if count_parts.any? %>
               <span class="activities-preview-count text-muted f8">(<%= count_parts.join(' · ') %>)</span>
             <% end %>
@@ -171,7 +170,7 @@
     </p>
     <%# i18n-tasks-use t('tasks.view.activity') %>
     <%# i18n-tasks-use t('tasks.view.action') %>
-    <%= link_to t("tasks.view.#{task.public_type}"), url_for(task),
+    <%= link_to t("tasks.view.#{task.public_type}"), helpers.url_for(task),
                 class: 'btn btn-primary btn-sm flex-shrink-0 text-nowrap' %>
   </div>
 </div>

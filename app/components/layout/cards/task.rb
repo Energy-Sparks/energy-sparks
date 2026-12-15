@@ -41,7 +41,7 @@ module Layout
 
       def image_classes
         fit = compact_view? ? 'object-fit-contain' : 'object-fit-cover'
-        shape = list_view? || compact_view? ? 'rounded' : 'rounded-top-3 border-top border-start border-end'
+        shape = list_view? || compact_view? ? 'rounded' : 'rounded-top-3'
         class_names('card-img-top bg-white', fit, shape)
       end
 
