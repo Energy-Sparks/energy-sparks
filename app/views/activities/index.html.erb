@@ -6,6 +6,14 @@
 <% content_for :head do %>
   <%= javascript_import_module_tag 'activities/nav_state' %>
   <%= javascript_import_module_tag 'activities/filter_form' %>
+  <noscript>
+    <style>
+      .activities-filter-submit,
+      .activities-apply-when-dirty {
+        display: inline-block !important;
+      }
+    </style>
+  </noscript>
 <% end %>
 
 <%= content_for :header do %>

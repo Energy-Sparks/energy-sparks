@@ -12,14 +12,11 @@
 //   Apply button is revealed once something changes and the user applies when
 //   finished.
 //
-// Without this script every form still works, via its Apply button.
+// Without this script every form still works, via its Apply button. The buttons
+// start hidden with d-none to avoid flashing before this module runs, and the
+// page's noscript style reveals them when JavaScript is disabled.
 
 const SCROLL_KEY = "activities-filter-scroll";
-
-// Hide the fallback Apply buttons as soon as the module runs. Without JavaScript
-// they stay visible in the markup and the forms still work.
-document.querySelectorAll(".activities-filter-submit, .activities-apply-when-dirty")
-  .forEach((button) => button.classList.add("d-none"));
 
 document.addEventListener("DOMContentLoaded", () => {
   restoreScroll();
@@ -86,8 +83,8 @@ function restoreScroll() {
   requestAnimationFrame(apply);
 }
 
-// Shows the Apply button as soon as the selection changes. The button is hidden
-// with d-none when this script starts and stays visible without JavaScript.
+// Shows the Apply button as soon as the selection changes. The button starts
+// hidden with d-none so it does not flash before the script runs.
 function revealApplyWhenDirty(form) {
   const buttons = form.querySelectorAll(".activities-apply-when-dirty");
 

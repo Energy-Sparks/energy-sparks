@@ -1,6 +1,6 @@
 <%# Apply button for a filter form.
-     Visible by default so the forms still work without JavaScript; filter_form.js
-     hides them with Bootstrap's d-none utility when it runs.
+     Hidden by default so it does not flash before the page's JavaScript runs.
+     The page's noscript style reveals it when JavaScript is disabled.
      - Immediate forms (single control): changing the control submits.
      - Deferred forms (multi-select, pass `when_dirty: true`): JS reveals the
        button once something changes, because there is no reliable "done"
@@ -10,4 +10,4 @@
 <% state_class = local_assigns[:when_dirty] ? 'activities-apply-when-dirty' : 'activities-filter-submit' %>
 <% button_classes = local_assigns[:primary] ? 'btn btn-sm btn-primary w-100 mt-2' : 'btn btn-sm btn-secondary mt-2' %>
 <%= submit_tag t('activities.index.explore.apply'),
-               class: "#{button_classes} #{state_class}" %>
+               class: "#{button_classes} #{state_class} d-none" %>
