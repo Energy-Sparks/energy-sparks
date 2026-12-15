@@ -76,14 +76,14 @@ img.activity-card-img-thumbnail {
 
 // The stages dropdown is long, so cap its height and let it scroll. Bootstrap
 // has no max-height utility, so this is the one spacing rule that cannot be a class.
-.activities-compact-menu {
+.activities-filter-menu {
   min-width: 16rem;
   max-height: 60vh;
 }
 
-// The compact search has its icon inside the field, matching the dropdown
-// buttons rather than using a boxed input-group addon.
-.activities-compact-search {
+// The search has its icon inside the field, matching the dropdown buttons
+// rather than using a boxed input-group addon.
+.activities-search {
   position: relative;
 
   .form-control {
@@ -113,7 +113,7 @@ img.activity-card-img-thumbnail {
     background-color: $blue-light;
   }
 
-  .activities-compact-search-icon {
+  .activities-search-icon {
     position: absolute;
     left: .75rem;
     top: 50%;
@@ -140,7 +140,7 @@ img.activity-card-img-thumbnail {
   }
 
   // The search field takes the same hover treatment as the dropdown buttons.
-  .activities-compact-search .form-control:hover {
+  .activities-search .form-control:hover {
     background-color: $yellow-pale;
     border-color: $blue-very-dark;
   }
@@ -161,7 +161,7 @@ img.activity-card-img-thumbnail {
   }
 
   // The search field takes the same hover treatment as the dropdown buttons.
-  .activities-compact-search .form-control:hover {
+  .activities-search .form-control:hover {
     background-color: $blue-light;
     border-color: $blue-very-dark;
   }
@@ -180,20 +180,20 @@ img.activity-card-img-thumbnail {
 
 // The filter row keeps its controls on one line: the search section is allowed
 // to shrink instead of growing.
-#activities-compact-filters {
-  .activities-compact-search-section {
+#activities-filter-bar {
+  .activities-search-section {
     min-width: 0;
   }
 }
 
-// The card image carries a border, so carry it around the white compact card
-// body too and outline the whole card.
+// The card image carries a border, so carry it around the card body too and
+// outline the whole card.
 .activities-results-band .card-body {
   border-right: 1px solid $grey-light;
   border-bottom: 1px solid $grey-light;
   border-left: 1px solid $grey-light;
 }
-// The hybrid view hides the badge row at the top of each card.
+// The discovery page hides the badge row at the top of each card.
 #tasks.activities-tags-hidden .task-card-tags {
   display: none !important;
 }
@@ -210,7 +210,7 @@ img.activity-card-img-thumbnail {
 }
 
 // Quick-preview pill in the top right of the card image, using the site's
-// btn-xs button with utilities for the white pill, border, shadow and layout.
+// btn-xs button with utilities for the pill, border, shadow and layout.
 // It appears when the card is hovered or focused, and is always visible on
 // touch devices.
 #tasks .activities-quick-preview {
@@ -359,7 +359,7 @@ div.popover.activities-preview-action {
   background-color: $blue-light;
 }
 
-// List view: one card per row with a compact thumbnail beside the content.
+// List view: one card per row with a small thumbnail beside the content.
 // Card padding, content gap and vertical alignment come from the Bootstrap
 // utilities passed to the card (p-3, gap-3, align-items-center).
 #tasks.task-list-view .layout-cards-task {
@@ -496,12 +496,12 @@ div.popover.activities-preview-action {
   font-family: $header-font-family;
 }
 
-// Hybrid filter nav options: very light grey hover/selected rows matching the help nav.
+// Filter nav options: very light grey hover/selected rows matching the help nav.
 // Pull the option row out to the full width of the section content, so the
 // hover/selected background lines up with the leading icon on the left and the
 // chevron on the right, while the checkbox and label stay where they are.
 // The radius and selected background are Bootstrap utilities on the row.
-.activities-hybrid-option {
+.activities-filter-option {
   margin-left: -1.5rem;
   margin-right: -1.5rem;
   // 1.5em matches Bootstrap's form-check padding before the checkbox.
@@ -510,23 +510,23 @@ div.popover.activities-preview-action {
 
 // Unselected rows hover in the task type's light colour, matching the other
 // filters on the page. Selected rows carry bg-grey-pale and keep it.
-#activities-hybrid-filters.activities-theme-activity
-  .activities-hybrid-option:not(.bg-grey-pale):hover {
+#activities-filter-nav.activities-theme-activity
+  .activities-filter-option:not(.bg-grey-pale):hover {
   background-color: $yellow-pale;
 }
 
-#activities-hybrid-filters.activities-theme-action
-  .activities-hybrid-option:not(.bg-grey-pale):hover {
+#activities-filter-nav.activities-theme-action
+  .activities-filter-option:not(.bg-grey-pale):hover {
   background-color: $blue-light;
 }
 
 // Section icons use the task type accent from the form buttons: dark yellow
 // for activities, dark blue for actions.
-#activities-hybrid-filters.activities-theme-activity .nav-link.generic-section i.fuel {
+#activities-filter-nav.activities-theme-activity .nav-link.generic-section i.fuel {
   color: $yellow-medium;
 }
 
-#activities-hybrid-filters.activities-theme-action .nav-link.generic-section i.fuel {
+#activities-filter-nav.activities-theme-action .nav-link.generic-section i.fuel {
   color: $blue-bright;
 }
 
@@ -545,38 +545,38 @@ div.popover.activities-preview-action {
 // One chevron per section, rotated between the states so hovering looks like
 // the arrow is turning rather than swapping icons. Collapsed points down, open
 // points up; hovering previews the state the click will produce.
-#activities-hybrid-filters .nav-link.toggler .activities-filter-chevron {
+#activities-filter-nav .nav-link.toggler .activities-filter-chevron {
   display: inline-block;
   transition: transform 0.2s ease;
   transform: rotate(0deg);
 }
 
-#activities-hybrid-filters .nav-link.toggler:not(.collapsed) .activities-filter-chevron {
+#activities-filter-nav .nav-link.toggler:not(.collapsed) .activities-filter-chevron {
   transform: rotate(180deg);
 }
 
-#activities-hybrid-filters .nav-link.toggler.collapsed:hover .activities-filter-chevron {
+#activities-filter-nav .nav-link.toggler.collapsed:hover .activities-filter-chevron {
   transform: rotate(180deg);
 }
 
-#activities-hybrid-filters .nav-link.toggler:not(.collapsed):hover .activities-filter-chevron {
+#activities-filter-nav .nav-link.toggler:not(.collapsed):hover .activities-filter-chevron {
   transform: rotate(0deg);
 }
 
 // The site toggler rule pulls every icon left; keep the section's leading
 // icon inside the panel, while the chevrons stay right-aligned.
-#activities-hybrid-filters .nav-link.toggler > i.fas {
+#activities-filter-nav .nav-link.toggler > i.fas {
   margin-left: 0;
 }
 
 // Give each section heading room above the text, whether the section is open
 // or collapsed.
-#activities-hybrid-filters .border-top > .nav-link.toggler {
+#activities-filter-nav .border-top > .nav-link.toggler {
   padding-top: 0.75rem;
 }
 
 // A closed section has no option list underneath to separate its heading from
 // the next divider, so give the heading extra room when collapsed.
-#activities-hybrid-filters .nav-link.toggler.collapsed {
+#activities-filter-nav .nav-link.toggler.collapsed {
   padding-bottom: 0.75rem;
 }

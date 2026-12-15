@@ -2,9 +2,9 @@
 
 require 'rails_helper'
 
-describe 'activities index hybrid section icons' do
+describe 'activities index section icons' do
   def icon_colour_for(collapse_id)
-    selector = "#activities-hybrid-filters a[href='##{collapse_id}'] i.fuel"
+    selector = "#activities-filter-nav a[href='##{collapse_id}'] i.fuel"
     page.evaluate_script("getComputedStyle(document.querySelector(#{selector.to_json})).color")
   end
 
@@ -44,7 +44,7 @@ describe 'activities index hybrid section icons' do
       visit activities_path(task_type: 'action', focus: [focus_label.id])
 
       expect(page.evaluate_script(
-               "getComputedStyle(document.querySelector('#activities-hybrid-focus-#{focus_label.id}'))" \
+               "getComputedStyle(document.querySelector('#activities-focus-#{focus_label.id}'))" \
                '.backgroundColor'
              )).to eq('rgb(60, 100, 195)')
     end

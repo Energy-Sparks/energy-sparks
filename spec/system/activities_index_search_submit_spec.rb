@@ -13,7 +13,7 @@ describe 'activities index search submit' do
 
     it 'submits the search with the button' do
       visit activities_path
-      fill_in 'activities-compact-search', with: 'Heating'
+      fill_in 'activities-search', with: 'Heating'
       find('.activities-search-submit').click
 
       expect(page).to have_current_path(/search=Heating/)

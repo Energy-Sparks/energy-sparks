@@ -2,28 +2,28 @@
 
 require 'rails_helper'
 
-# The task type cards sit in the white filter panel with the collapsible left
-# navigation.
-describe 'activities index hybrid layout' do
-  def choose_hybrid_topics(*topics)
+# The task type cards sit in the header above the filter bar, with the
+# collapsible filter navigation beside the results.
+describe 'activities index page' do
+  def choose_topics(*topics)
     find('a.nav-link', text: 'Topic').click unless page.has_css?('#activities-topics-collapse.show')
     within('#activities-topics-collapse') do
-      topics.each { |topic| check "activities-hybrid-topic-#{topic.id}" }
+      topics.each { |topic| check "activities-topic-#{topic.id}" }
       find('input[type=submit]').click
     end
   end
 
-  def choose_hybrid_aims(*aims)
+  def choose_aims(*aims)
     find('a.nav-link', text: 'Aim').click unless page.has_css?('#activities-aims-collapse.show')
     within('#activities-aims-collapse') do
-      aims.each { |aim| check "activities-hybrid-aim-#{aim.id}" }
+      aims.each { |aim| check "activities-aim-#{aim.id}" }
       find('input[type=submit]').click
     end
   end
 
-  def choose_hybrid_focuses(*focuses)
+  def choose_focuses(*focuses)
     within('#activities-focus-collapse') do
-      focuses.each { |focus_option| check "activities-hybrid-focus-#{focus_option.id}" }
+      focuses.each { |focus_option| check "activities-focus-#{focus_option.id}" }
       find('input[type=submit]').click
     end
   end
@@ -44,11 +44,11 @@ describe 'activities index hybrid layout' do
       create(:intervention_type, name: 'Insulate the loft', focuses: [focus_label])
     end
 
-    it 'keeps the task type cards in the header with the compact filters below' do
+    it 'keeps the task type cards in the header with the filter bar below' do
       visit activities_path
 
       expect(page).to have_css('.container-fluid.adult #activities-task-type-form')
-      expect(page).to have_css('#activities-hybrid-panel #activities-compact-filters')
+      expect(page).to have_css('#activities-filter-bar')
       expect(page).to have_css('.activities-results-band')
     end
 
@@ -56,7 +56,7 @@ describe 'activities index hybrid layout' do
       visit activities_path
 
       %w[Duration Subject Topic Aim].each do |heading|
-        expect(page).to have_css('#activities-hybrid-filters a.nav-link', text: heading)
+        expect(page).to have_css('#activities-filter-nav a.nav-link', text: heading)
       end
 
       expect(page).to have_css('#activities-duration-collapse.show')
@@ -74,7 +74,7 @@ describe 'activities index hybrid layout' do
     it 'lists the topics inside the collapsed topics section' do
       visit activities_path
 
-      expect(page).to have_css("#activities-hybrid-topic-#{heating.id}", visible: :all)
+      expect(page).to have_css("#activities-topic-#{heating.id}", visible: :all)
       expect(page).to have_css('#activities-topics-collapse', text: heating.name, visible: :all)
     end
 
@@ -102,7 +102,7 @@ describe 'activities index hybrid layout' do
       it 'selects an aim from the aims section' do
         visit activities_path
 
-        choose_hybrid_aims(aim)
+        choose_aims(aim)
 
         expect(page).to have_current_path(/aim/)
         expect(page).to have_css('#activities-selected-filters .btn', text: aim.name)
@@ -117,16 +117,16 @@ describe 'activities index hybrid layout' do
         visit activities_path(task_type: 'action')
 
         expect(page).to have_css('#activities-focus-collapse.show')
-        expect(page).to have_css("#activities-hybrid-focus-#{focus_label.id}")
+        expect(page).to have_css("#activities-focus-#{focus_label.id}")
       end
 
       it 'selects a topic and an aim at the same time' do
         visit activities_path
 
-        choose_hybrid_topics(heating)
+        choose_topics(heating)
         expect(page).to have_css('#activities-selected-filters .btn', text: heating.name)
 
-        choose_hybrid_aims(aim)
+        choose_aims(aim)
 
         expect(page).to have_current_path(/topic.*aim/)
         expect(page).to have_css('#activities-selected-filters .btn', text: heating.name)
@@ -142,7 +142,7 @@ describe 'activities index hybrid layout' do
         it 'selects multiple topics' do
           visit activities_path
 
-          choose_hybrid_topics(heating, other_topic)
+          choose_topics(heating, other_topic)
 
           expect(page).to have_css('#activities-selected-filters .btn', text: heating.name)
           expect(page).to have_css('#activities-selected-filters .btn', text: other_topic.name)
@@ -161,7 +161,7 @@ describe 'activities index hybrid layout' do
         it 'selects multiple aims' do
           visit activities_path
 
-          choose_hybrid_aims(aim, other_aim)
+          choose_aims(aim, other_aim)
 
           expect(page).to have_css('#activities-selected-filters .btn', text: aim.name)
           expect(page).to have_css('#activities-selected-filters .btn', text: other_aim.name)
@@ -191,7 +191,7 @@ describe 'activities index hybrid layout' do
 
         it 'selects multiple focuses' do
           visit activities_path(task_type: 'action')
-          choose_hybrid_focuses(focus_label, lighting)
+          choose_focuses(focus_label, lighting)
 
           expect(page).to have_css('#activities-selected-filters .btn', text: 'Heating')
           expect(page).to have_css('#activities-selected-filters .btn', text: 'Lighting')
@@ -211,11 +211,11 @@ describe 'activities index hybrid layout' do
         end
 
         expect(page).to have_css('#activities-topics-collapse.show')
-        expect(page).to have_css("#activities-hybrid-topic-#{heating.id}", visible: :all)
+        expect(page).to have_css("#activities-topic-#{heating.id}", visible: :all)
       end
     end
 
-    it 'switches task type from the hybrid panel' do
+    it 'switches task type from the filter panel' do
       visit activities_path
 
       within('#activities-task-type-form') do

@@ -1,12 +1,12 @@
 "use strict";
 
-// Remembers which collapsible sections were open in the hybrid filter nav, so
+// Remembers which collapsible sections were open in the filter nav, so
 // submitting a filter does not collapse the section the user was working in.
 // A plain page load or reload starts from the server defaults, so a section the
 // user opened once does not become permanently open.
 
 document.addEventListener("DOMContentLoaded", () => {
-  const nav = document.querySelector("#activities-hybrid-filters .page-nav-component");
+  const nav = document.querySelector("#activities-filter-nav .page-nav-component");
   if (!nav) return;
 
   const toggles = Array.from(nav.querySelectorAll('[data-bs-toggle="collapse"]'));
@@ -17,9 +17,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // its open state should not be overridden by the sections remembered from the
   // activity filters.
   const key = document.querySelector("#activities-focus-collapse")
-    ? "activities-hybrid-nav-open-action"
-    : "activities-hybrid-nav-open";
-  const restoreKey = "activities-hybrid-nav-restore";
+    ? "activities-filter-nav-open-action"
+    : "activities-filter-nav-open";
+  const restoreKey = "activities-filter-nav-restore";
 
   const sectionId = (toggle) => {
     const target = toggle.getAttribute("data-bs-target") || toggle.getAttribute("href") || "";

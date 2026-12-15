@@ -23,40 +23,40 @@ describe 'activities index stage ages' do
                              learning_stages: [key_stage_one, key_stage_three])
     end
 
-    it 'defaults the compact stage button to any age' do
+    it 'defaults the learning stages button to any age' do
       visit activities_path
 
-      expect(page).to have_css('#activities-compact-stages', text: 'Any age')
+      expect(page).to have_css('#activities-stages', text: 'Any age')
     end
 
     it 'shows the combined age range and stage abbreviations for the selected stages' do
       visit activities_path(learning_stages: [key_stage_one.id, key_stage_three.id])
 
-      expect(page).to have_css('#activities-compact-stages', text: 'Ages 5–14')
-      expect(page).to have_css('#activities-compact-stages .f9', text: 'KS1 - KS3')
+      expect(page).to have_css('#activities-stages', text: 'Ages 5–14')
+      expect(page).to have_css('#activities-stages .f9', text: 'KS1 - KS3')
     end
 
     it 'shows only the lowest and highest selected stages' do
       visit activities_path(learning_stages: [key_stage_one.id, key_stage_two.id, key_stage_three.id])
 
-      expect(page).to have_css('#activities-compact-stages .f9', text: 'KS1 - KS3')
-      expect(page).to have_no_css('#activities-compact-stages .f9', text: 'KS2')
+      expect(page).to have_css('#activities-stages .f9', text: 'KS1 - KS3')
+      expect(page).to have_no_css('#activities-stages .f9', text: 'KS2')
     end
 
     it 'shows a single selected stage as its own range' do
       visit activities_path(learning_stages: [key_stage_one.id])
 
-      expect(page).to have_css('#activities-compact-stages', text: 'Ages 5–7')
-      expect(page).to have_css('#activities-compact-stages .f9', text: 'KS1')
+      expect(page).to have_css('#activities-stages', text: 'Ages 5–7')
+      expect(page).to have_css('#activities-stages .f9', text: 'KS1')
     end
 
     it 'shows the age range before the stage name in the menu' do
       visit activities_path
-      find_by_id('activities-compact-stages').click
+      find_by_id('activities-stages').click
 
-      expect(page).to have_css("label[for='activities-compact-stage-#{key_stage_one.id}']",
+      expect(page).to have_css("label[for='activities-stage-#{key_stage_one.id}']",
                                text: 'Ages 5–7 · Key Stage 1')
-      expect(page).to have_css("label[for='activities-compact-stage-#{key_stage_three.id}']",
+      expect(page).to have_css("label[for='activities-stage-#{key_stage_three.id}']",
                                text: 'Ages 11–14 · Key Stage 3')
     end
   end

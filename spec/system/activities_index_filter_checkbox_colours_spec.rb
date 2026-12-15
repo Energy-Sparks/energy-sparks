@@ -25,7 +25,7 @@ describe 'activities index filter checkbox colours' do
     it 'colours a checked stage checkbox yellow', :js do
       visit activities_path(learning_stages: [stage.id])
 
-      expect(background_colour("#activities-compact-stage-#{stage.id}")).to eq('rgb(249, 178, 51)')
+      expect(background_colour("#activities-stage-#{stage.id}")).to eq('rgb(249, 178, 51)')
     end
 
     it 'colours a checked duration checkbox yellow', :js do
@@ -37,7 +37,7 @@ describe 'activities index filter checkbox colours' do
     it 'colours a checked action focus checkbox blue', :js do
       visit activities_path(task_type: 'action', focus: [focus_label.id])
 
-      expect(background_colour("#activities-hybrid-focus-#{focus_label.id}")).to eq('rgb(60, 100, 195)')
+      expect(background_colour("#activities-focus-#{focus_label.id}")).to eq('rgb(60, 100, 195)')
     end
   end
 end

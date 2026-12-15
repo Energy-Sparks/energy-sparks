@@ -1,9 +1,9 @@
-<%# Hybrid left navigation: help-style collapsible sections with the filter
-    checkboxes and radio buttons inside. Duration starts open. All sections share
-    one form, so any Apply button submits every filter the user has changed. %>
+<%# Filter navigation: help-style collapsible sections with the filter checkboxes
+    and radio buttons inside. Duration starts open. All sections share one form,
+    so any Apply button submits every filter the user has changed. %>
 <div class="page-nav-component">
   <%= form_with url: activities_path, method: :get, local: true,
-                class: 'activities-filter-form', id: 'activities-hybrid-filters-form',
+                class: 'activities-filter-form', id: 'activities-filter-nav-form',
                 data: { apply_when_dirty: true } do |form| %>
     <%= render 'activities/hidden_filter_fields',
                omit: %w[duration subject topic aim focus] %>
@@ -23,7 +23,7 @@
           <ul class="list-unstyled mb-0 px-4 py-2">
             <% @filter_state.options.durations.each do |option| %>
               <% selected = @filter_state.selected_durations.include?(option) %>
-              <% option_classes = class_names('form-check activities-hybrid-option py-1 mb-0 rounded pe-3',
+              <% option_classes = class_names('form-check activities-filter-option py-1 mb-0 rounded pe-3',
                                               ('bg-grey-pale' if selected)) %>
               <li class="<%= option_classes %>">
                 <%= check_box_tag 'duration[]', option.id, selected,
@@ -56,7 +56,7 @@
           <ul class="list-unstyled mb-0 px-4 py-2">
             <% @filter_state.options.subjects.each do |option| %>
               <% selected = @filter_state.selected_subjects.include?(option) %>
-              <% option_classes = class_names('form-check activities-hybrid-option py-1 mb-0 rounded pe-3',
+              <% option_classes = class_names('form-check activities-filter-option py-1 mb-0 rounded pe-3',
                                               ('bg-grey-pale' if selected)) %>
               <li class="<%= option_classes %>">
                 <%= check_box_tag 'subject[]', option.id, selected,
@@ -91,13 +91,13 @@
           <ul class="list-unstyled mb-0 px-4 py-2">
             <% @filter_state.options.topics.each do |option| %>
               <% selected = @filter_state.selected_topics.include?(option) %>
-              <% option_classes = class_names('form-check activities-hybrid-option py-1 mb-0 rounded pe-3',
+              <% option_classes = class_names('form-check activities-filter-option py-1 mb-0 rounded pe-3',
                                               ('bg-grey-pale' if selected)) %>
               <li class="<%= option_classes %>">
                 <%= check_box_tag 'topic[]', option.id, selected,
-                                  id: "activities-hybrid-topic-#{option.id}",
+                                  id: "activities-topic-#{option.id}",
                                   class: 'form-check-input' %>
-                <label class="form-check-label f7" for="activities-hybrid-topic-#{option.id}">
+                <label class="form-check-label f7" for="activities-topic-#{option.id}">
                   <%= option.name %>
                 </label>
               </li>
@@ -124,13 +124,13 @@
           <ul class="list-unstyled mb-0 px-4 py-2">
             <% @filter_state.options.aims.each do |option| %>
               <% selected = @filter_state.selected_aims.include?(option) %>
-              <% option_classes = class_names('form-check activities-hybrid-option py-1 mb-0 rounded pe-3',
+              <% option_classes = class_names('form-check activities-filter-option py-1 mb-0 rounded pe-3',
                                               ('bg-grey-pale' if selected)) %>
               <li class="<%= option_classes %>">
                 <%= check_box_tag 'aim[]', option.id, selected,
-                                  id: "activities-hybrid-aim-#{option.id}",
+                                  id: "activities-aim-#{option.id}",
                                   class: 'form-check-input' %>
-                <label class="form-check-label f7" for="activities-hybrid-aim-#{option.id}">
+                <label class="form-check-label f7" for="activities-aim-#{option.id}">
                   <%= option.name %>
                 </label>
               </li>
@@ -157,13 +157,13 @@
           <ul class="list-unstyled mb-0 px-4 py-2">
             <% @filter_state.options.focuses.each do |option| %>
               <% selected = @filter_state.selected_focuses.include?(option) %>
-              <% option_classes = class_names('form-check activities-hybrid-option py-1 mb-0 rounded pe-3',
+              <% option_classes = class_names('form-check activities-filter-option py-1 mb-0 rounded pe-3',
                                               ('bg-grey-pale' if selected)) %>
               <li class="<%= option_classes %>">
                 <%= check_box_tag 'focus[]', option.id, selected,
-                                  id: "activities-hybrid-focus-#{option.id}",
+                                  id: "activities-focus-#{option.id}",
                                   class: 'form-check-input' %>
-                <label class="form-check-label f7" for="activities-hybrid-focus-#{option.id}">
+                <label class="form-check-label f7" for="activities-focus-#{option.id}">
                   <%= option.name %>
                 </label>
               </li>

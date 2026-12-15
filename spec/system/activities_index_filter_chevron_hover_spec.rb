@@ -4,7 +4,7 @@ require 'rails_helper'
 
 describe 'activities index filter chevron hover' do
   def chevron_transform(target)
-    selector = "#activities-hybrid-filters a[href='##{target}'] .activities-filter-chevron"
+    selector = "#activities-filter-nav a[href='##{target}'] .activities-filter-chevron"
     page.evaluate_script("getComputedStyle(document.querySelector(#{selector.to_json})).transform")
   end
 

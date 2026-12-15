@@ -2,9 +2,9 @@
 
 require 'rails_helper'
 
-# The compact learning stages menu stays open while several stages are ticked,
-# and applies them together with its own Apply button.
-describe 'compact learning stages multi-select', :js do
+# The learning stages menu stays open while several stages are ticked, and
+# applies them together with its own Apply button.
+describe 'learning stages multi-select', :js do
   context 'with the activities index feature', with_feature: :activities_index do
     let(:category) { create(:activity_category) }
     let(:stage_one) do
@@ -20,15 +20,15 @@ describe 'compact learning stages multi-select', :js do
       create(:activity_type, name: 'KS2 activity', activity_category: category,
                              learning_stages: [stage_two])
       visit activities_path
-      find_by_id('activities-compact-stages').click
+      find_by_id('activities-stages').click
     end
 
     it 'lets several stages be picked before applying' do
       page.execute_script('window.__notReloaded = true')
 
-      within('#activities-compact-stages-form') do
-        check "activities-compact-stage-#{stage_one.id}"
-        check "activities-compact-stage-#{stage_two.id}"
+      within('#activities-stages-form') do
+        check "activities-stage-#{stage_one.id}"
+        check "activities-stage-#{stage_two.id}"
 
         expect(page).to have_css('.dropdown-menu.show')
         expect(page).to have_button('Apply', visible: :visible)
@@ -38,9 +38,9 @@ describe 'compact learning stages multi-select', :js do
     end
 
     it 'applies both stages when the menu Apply is used' do
-      within('#activities-compact-stages-form') do
-        check "activities-compact-stage-#{stage_one.id}"
-        check "activities-compact-stage-#{stage_two.id}"
+      within('#activities-stages-form') do
+        check "activities-stage-#{stage_one.id}"
+        check "activities-stage-#{stage_two.id}"
         find('input[type=submit]').click
       end
 

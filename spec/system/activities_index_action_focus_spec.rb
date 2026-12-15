@@ -21,16 +21,16 @@ describe 'activities index action focus filter' do
 
       expect(page).to have_text('2 school actions found')
       expect(page).to have_text('I want to focus on…')
-      expect(page).to have_css('#activities-hybrid-filters a.nav-link', text: 'Focus')
-      expect(page).to have_css("#activities-hybrid-focus-#{heating.id}")
-      expect(page).to have_css("#activities-hybrid-focus-#{lighting.id}")
+      expect(page).to have_css('#activities-filter-nav a.nav-link', text: 'Focus')
+      expect(page).to have_css("#activities-focus-#{heating.id}")
+      expect(page).to have_css("#activities-focus-#{lighting.id}")
     end
 
     it 'does not offer activity classifications' do
       visit activities_path(task_type: 'action')
 
       %w[Duration Subject Topic Aim].each do |heading|
-        expect(page).to have_no_css('#activities-hybrid-filters a.nav-link', text: heading)
+        expect(page).to have_no_css('#activities-filter-nav a.nav-link', text: heading)
       end
       expect(page).to have_no_css('.form-check', text: topic.name)
       expect(page).to have_no_css('.form-check', text: duration.name)
@@ -40,7 +40,7 @@ describe 'activities index action focus filter' do
       visit activities_path(task_type: 'action')
 
       within('#activities-focus-collapse') do
-        find("#activities-hybrid-focus-#{heating.id}").check
+        find("#activities-focus-#{heating.id}").check
         find('input[type=submit]').click
       end
 
@@ -48,7 +48,7 @@ describe 'activities index action focus filter' do
       expect(page).to have_text('Boiler heating upgrade')
       expect(page).to have_no_text('LED lighting swap')
       expect(page).to have_current_path(/focus/)
-      expect(find("#activities-hybrid-focus-#{heating.id}")).to be_checked
+      expect(find("#activities-focus-#{heating.id}")).to be_checked
     end
 
     it 'shows a removable chip for the chosen focus' do

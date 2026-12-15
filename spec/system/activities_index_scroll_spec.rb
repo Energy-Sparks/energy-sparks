@@ -22,7 +22,7 @@ describe 'scroll position after filtering', :js do
       page.execute_script("Object.defineProperty(window, 'scrollY', { value: 742, configurable: true })")
 
       page.execute_script(<<~JS)
-        const form = document.querySelector('#activities-compact-stages-form');
+        const form = document.querySelector('#activities-stages-form');
         form.addEventListener('submit', function(e){ e.preventDefault(); }, { once: true, capture: true });
         form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
       JS
