@@ -26,7 +26,7 @@
 // The card image carries a border, so carry it around the card body too and
 // outline the whole card, except in list and compact views where the card itself
 // is outlined.
-.activities-results-band #tasks:not(.task-list-view):not(.task-compact-view)
+.activities-results-band #tasks:not(.list-view):not(.compact-view)
   .layout-cards-task .card-body {
   border-right: 1px solid $grey-light;
   border-bottom: 1px solid $grey-light;
@@ -57,14 +57,14 @@
 
 // In the wide list card the button floats to the right of the title, on the
 // title's row, so it is positioned against the card rather than the image.
-#tasks.task-list-view .activities-quick-preview {
+#tasks.list-view .activities-quick-preview {
   left: auto !important;
   margin: 0 !important;
   right: 0.875rem !important;
   top: 0.75rem !important;
 }
 
-#tasks.task-list-view .layout-cards-task h6 {
+#tasks.list-view .layout-cards-task h6 {
   padding-right: 8.5rem;
 }
 
@@ -83,20 +83,20 @@
 // Display, flex direction and alignment come from the Bootstrap utilities
 // passed to the card; the thumbnail needs a fixed width and the 12px vertical
 // padding has no Bootstrap utility equivalent.
-#tasks.task-list-view .layout-cards-task {
+#tasks.list-view .layout-cards-task {
   border: 1px solid $grey-light !important;
   padding-bottom: 0.75rem;
   padding-top: 0.75rem;
 }
 
 // Keep the thumbnail at roughly 100-110px wide with its 16:9 ratio.
-#tasks.task-list-view .layout-cards-task .image {
+#tasks.list-view .layout-cards-task .image {
   flex: 0 0 6.5rem;
   max-width: 6.5rem;
 }
 
 @media (max-width: 767.98px) {
-  #tasks.task-list-view .layout-cards-task .image {
+  #tasks.list-view .layout-cards-task .image {
     flex: none;
     max-width: none;
   }
@@ -106,7 +106,7 @@
 // the duration/points footer running across the full width of the card. The
 // grid display, image ratio and alignment utilities come from the markup; the
 // grid template and 12px spacing have no Bootstrap utility equivalents.
-#tasks.task-compact-view .layout-cards-task {
+#tasks.compact-view .layout-cards-task {
   border: 1px solid $grey-light !important;
   column-gap: 0.75rem;
   grid-template-columns: 4.5rem 1fr;
@@ -114,23 +114,23 @@
   padding: 0.75rem;
 }
 
-#tasks.task-compact-view .layout-cards-task .image {
+#tasks.compact-view .layout-cards-task .image {
   grid-column: 1;
   grid-row: 1 / 2;
 }
 
 // Flatten the card body so its header and footer become grid items of the
 // card itself, which lets the footer sit below the image too.
-#tasks.task-compact-view .layout-cards-task .card-body {
+#tasks.compact-view .layout-cards-task .card-body {
   display: contents !important;
 }
 
-#tasks.task-compact-view .layout-cards-task h6 {
+#tasks.compact-view .layout-cards-task h6 {
   grid-column: 2;
   grid-row: 1 / 2;
 }
 
-#tasks.task-compact-view .layout-cards-task .footer {
+#tasks.compact-view .layout-cards-task .footer {
   grid-column: 1 / -1;
   grid-row: 2 / 3;
 }

@@ -52,8 +52,8 @@
               id: 'tasks',
               cols: @filter_state.list_view? ? 1 : 3,
               classes: class_names('pb-4',
-                                   ('task-list-view' if @filter_state.list_view?),
-                                   ('task-compact-view' if @filter_state.compact_view?)),
+                                   ('list-view' if @filter_state.list_view?),
+                                   ('compact-view' if @filter_state.compact_view?)),
               cell_classes: @filter_state.list_view? ? 'mb-2' : 'mb-4',
               component_classes: 'h-100'
             ) do |grid| %>

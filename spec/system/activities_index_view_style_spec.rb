@@ -39,7 +39,7 @@ describe 'activities index card view style' do
     it 'starts in the grid view' do
       visit activities_path
 
-      expect(page).to have_css('#tasks:not(.task-list-view)')
+      expect(page).to have_css('#tasks:not(.list-view)')
       expect(page).to have_css('.activities-view-switch-link.current[title="Grid view"]')
     end
 
@@ -49,7 +49,7 @@ describe 'activities index card view style' do
       find('.activities-view-switch-link[title="List view"]').click
 
       expect(page).to have_current_path(/view_style=list/)
-      expect(page).to have_css('#tasks.task-list-view')
+      expect(page).to have_css('#tasks.list-view')
       expect(page).to have_css('.activities-view-switch-link.current[title="List view"]')
     end
 
@@ -58,7 +58,7 @@ describe 'activities index card view style' do
 
       find('.activities-view-switch-link[title="Grid view"]').click
 
-      expect(page).to have_css('#tasks:not(.task-list-view)')
+      expect(page).to have_css('#tasks:not(.list-view)')
     end
 
     it 'matches the sort control height with square buttons', :js do
@@ -96,7 +96,7 @@ describe 'activities index card view style' do
       find('.activities-view-switch-link[title="Compact view"]').click
 
       expect(page).to have_current_path(/view_style=compact/)
-      expect(page).to have_css('#tasks.task-compact-view')
+      expect(page).to have_css('#tasks.compact-view')
       expect(page).to have_css('.activities-view-switch-link.current[title="Compact view"]')
     end
 
@@ -130,7 +130,7 @@ describe 'activities index card view style' do
         end
 
         expect(page).to have_current_path(/view_style=list/)
-        expect(page).to have_css('#tasks.task-list-view')
+        expect(page).to have_css('#tasks.list-view')
       end
     end
   end
