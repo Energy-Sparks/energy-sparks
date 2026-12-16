@@ -83,16 +83,7 @@
       max-width: 6.5rem;
     }
 
-    // Float the button to the right of the title, on the title's row, so it is
-    // positioned against the card rather than the image.
-    .activities-quick-preview {
-      left: auto !important;
-      margin: 0 !important;
-      right: 0.875rem !important;
-      top: 0.75rem !important;
-    }
-
-    @media (max-width: 767.98px) {
+    @include media-breakpoint-down(md) {
       .image {
         flex: none;
         max-width: none;

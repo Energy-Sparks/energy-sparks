@@ -172,7 +172,7 @@ img.activity-card-img-thumbnail {
   grid-template-columns: 1fr 1.15fr;
 }
 
-@media (max-width: 767.98px) {
+@include media-breakpoint-down(md) {
   .activities-preview-two-columns {
     grid-template-columns: 1fr;
     gap: 0 !important;
