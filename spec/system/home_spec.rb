@@ -151,29 +151,15 @@ RSpec.describe 'home' do
   end
 
   describe 'Enrol button from product page' do
-    context without_feature: :enrol_page_updates do
-      before do
-        create(:commercial_product, :default_product)
-        visit product_path
-        within('#hero') do
-          click_on('Enrol now')
-        end
+    before do
+      create(:commercial_product, :default_product)
+      visit product_path
+      within('#hero') do
+        click_on('Enrol now')
       end
-
-      it { expect(page).to have_current_path(enrol_our_school_path) }
     end
 
-    context with_feature: :enrol_page_updates do
-      before do
-        create(:commercial_product, :default_product)
-        visit product_path
-        within('#hero') do
-          click_on('Enrol now')
-        end
-      end
-
-      it { expect(page).to have_current_path(enrol_path) }
-    end
+    it { expect(page).to have_current_path(enrol_path) }
   end
 
   describe 'Contact page' do

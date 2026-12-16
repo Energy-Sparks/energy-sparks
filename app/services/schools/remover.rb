@@ -51,12 +51,13 @@ module Schools
 
       @school.transaction do
         @school.users.each do |user|
-          next if user.has_other_schools? && @archive
+          next if other_active_schools?(user) && @archive
 
-          if user.has_other_schools?
+          if other_active_schools?(user)
             user.remove_school(@school)
+            switch_to_active_school(user)
           elsif user.confirmed?
-            # Lock account if user is linked to only this school
+            # Lock account if user has no other active schools
             user.contacts.for_school(@school).first&.destroy unless @archive
             user.disable!
           else
@@ -77,6 +78,17 @@ module Schools
     end
 
     private
+
+    def other_active_schools?(user) = user.cluster_schools.active.excluding(user.school).any?
+
+    # remove_school switches the user to their last remaining cluster school, which may be inactive.
+    # If the user still has an active school, make sure that becomes their main school.
+    def switch_to_active_school(user)
+      return if user.school.nil? || user.school.active?
+
+      active_school = user.cluster_schools.active.first
+      user.update!(school: active_school) if active_school
+    end
 
     def all_unlocked_users_are_linked_to_other_schools?
       # Return false if none of the unlocked users have other schools
