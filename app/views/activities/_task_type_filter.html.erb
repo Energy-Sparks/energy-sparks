@@ -1,0 +1,38 @@
+<% unless local_assigns[:heading] == false %>
+  <h4 class="my-2 pb-0"><%= t('activities.index.choose_type') %></h4>
+<% end %>
+<%# One of two, so radio buttons; submitting changes the list %>
+<%= form_with url: activities_path, method: :get, local: true,
+              class: 'activities-filter-form mt-3', id: 'activities-task-type-form' do |form| %>
+  <%= hidden_field_tag :sort, @filter_state.sort, id: nil %>
+  <%= hidden_field_tag :country, @filter_state.country, id: nil %>
+  <%= hidden_field_tag :view_style, @filter_state.view_style, id: nil %>
+
+  <%= render Layout::GridComponent.new(cols: 2, classes: 'pb-3', cell_classes: 'mb-3 mb-lg-0') do |grid| %>
+    <% grid.with_cell do %>
+      <%= render Forms::FilterButton.new(
+            title: t('activities.index.task_types.activity.title'),
+            description: t('activities.index.task_types.activity.description'),
+            icon: 'book-open',
+            name: :task_type,
+            value: 'activity',
+            variant: :activity,
+            selected: @task_type == 'activity'
+          ) %>
+    <% end %>
+
+    <% grid.with_cell do %>
+      <%= render Forms::FilterButton.new(
+            title: t('activities.index.task_types.action.title'),
+            description: t('activities.index.task_types.action.description'),
+            icon: 'school',
+            name: :task_type,
+            value: 'action',
+            variant: :action,
+            selected: @task_type == 'action'
+          ) %>
+    <% end %>
+  <% end %>
+
+  <%= render 'activities/filter_submit' %>
+<% end %>

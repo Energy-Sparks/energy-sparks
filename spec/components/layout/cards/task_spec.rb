@@ -31,9 +31,12 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
       expect(page).to have_no_text(task.summary)
     end
 
+    it 'does not show a quick preview by default' do
+      expect(page).to have_no_css('.activities-quick-preview')
+    end
+
     it 'shows the points' do
-      expect(page).to have_css("[title='#{I18n.t("tasks.points.tooltip.#{task.public_type}", count: task.score)}']",
-                               text: I18n.t('nav.points', count: task.score))
+      expect(page).to have_css('.footer', text: I18n.t('nav.points', count: task.score))
     end
   end
 
@@ -48,15 +51,11 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
     it_behaves_like 'a task card with shared behavior'
 
     it 'links the activity type' do
-      expect(page).to have_css("a.card[href='#{activity_type_path(task)}']")
-    end
-
-    it 'shows the points tooltip' do
-      expect(page).to have_css("[title='#{I18n.t('tasks.points.tooltip.activity', count: task.score)}']")
+      expect(page).to have_css("a.stretched-link[href='#{activity_type_path(task)}']")
     end
 
     it 'shows the duration' do
-      expect(page).to have_css("[title='#{I18n.t('activity_types.duration_tooltip')}']", text: duration.name)
+      expect(page).to have_css('.footer', text: duration.name)
       expect(page).to have_css('.fa-clock')
     end
   end
@@ -69,12 +68,50 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
 
     before { render_inline(component) }
 
-    it 'lists the options in the tooltip' do
-      tooltip = I18n.t('activity_types.duration_tooltip_multiple',
-                       durations: task.durations.by_name.map(&:name).to_sentence)
+    it 'shows the range' do
+      expect(page).to have_css('.footer', text: '1-2 hrs to 30 mins')
+    end
+  end
 
-      expect(page).to have_css("[title='#{tooltip}']",
-                               text: I18n.t('activity_types.duration_various'))
+  context 'with positioned durations attached out of order' do
+    let(:short_duration) { create(:label, label_type: :duration, name: 'Under 30 mins', position: 1) }
+    let(:long_duration) { create(:label, label_type: :duration, name: 'Over 1 hr', position: 3) }
+    let(:task) do
+      create(:activity_type, durations: [long_duration, short_duration])
+    end
+
+    before { render_inline(component) }
+
+    it 'shows the range using the shortened duration names' do
+      expect(page).to have_text('30 mins to 1 hr')
+    end
+  end
+
+  context 'with durations that have long names' do
+    let(:half_day) { create(:label, label_type: :duration, name: 'Half a day', position: 4) }
+    let(:day_or_over) { create(:label, label_type: :duration, name: 'Day or over', position: 5) }
+    let(:task) do
+      create(:activity_type, durations: [day_or_over, half_day])
+    end
+
+    before { render_inline(component) }
+
+    it 'shortens the range' do
+      expect(page).to have_text('½ a day to a day')
+    end
+  end
+
+  context 'when the range starts and ends at the same shortened duration' do
+    let(:under_hour) { create(:label, label_type: :duration, name: 'Under 1 hr', position: 2) }
+    let(:over_hour) { create(:label, label_type: :duration, name: 'Over 1 hr', position: 3) }
+    let(:task) do
+      create(:activity_type, durations: [under_hour, over_hour])
+    end
+
+    before { render_inline(component) }
+
+    it 'says around an hour' do
+      expect(page).to have_text('Around an hour')
     end
   end
 
@@ -93,12 +130,10 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
 
     it 'shows the learning stage' do
       expect(page).to have_css('.badge', text: learning_stage.abbreviation)
-      expect(page).to have_css("[title='#{learning_stage.name}']")
     end
 
     it 'shows the subject area' do
       expect(page).to have_css('.badge', text: subject_area.name)
-      expect(page).to have_css("[title='#{I18n.t('activity_types.subject_area_label.england')}']")
     end
   end
 
@@ -120,6 +155,47 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
     end
   end
 
+  context 'with the quick preview switched on' do
+    before { render_inline(component) }
+
+    let(:params) { super().merge(show_summary: false, quick_preview: true) }
+
+    it 'renders the title and summary in the hidden preview' do
+      expect(page).to have_css('.activities-preview-title', text: task.name, visible: :all)
+      expect(page).to have_css('.activities-preview-summary', text: task.summary, visible: :all)
+    end
+
+    it 'lists each learning stage with its age range' do
+      expect(page).to have_css('.activities-preview-heading', text: 'Key stages', visible: :all)
+      expect(page).to have_css('.activities-preview-chip', text: 'Key Stage 1 · Ages 5–7',
+                                                           visible: :all)
+      expect(page).to have_css('.activities-preview-heading', text: 'Subjects', visible: :all)
+      expect(page).to have_css('.activities-preview-heading', text: 'Duration', visible: :all)
+    end
+
+    it 'shows a quick preview control on the image' do
+      expect(page).to have_css('.image .activities-quick-preview[aria-label="Quick look"]')
+      expect(page).to have_css('.image .activities-quick-preview[data-bs-toggle="modal"]')
+    end
+  end
+
+  context 'with active and inactive programmes in the quick preview' do
+    let(:params) { super().merge(show_summary: false, quick_preview: true) }
+    let(:active_programme) { create(:programme_type, title: 'Active programme') }
+    let(:inactive_programme) { create(:programme_type, title: 'Inactive programme', active: false) }
+
+    before do
+      Todo.create!(task: task, assignable: active_programme)
+      Todo.create!(task: task, assignable: inactive_programme)
+      render_inline(component)
+    end
+
+    it 'links only active programmes' do
+      expect(page).to have_link('Active programme', visible: :all)
+      expect(page).to have_no_link('Inactive programme', visible: :all)
+    end
+  end
+
   context 'with the summary switched on' do
     before { render_inline(component) }
 
@@ -133,21 +209,25 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
   context 'with an action' do
     before { render_inline(component) }
 
-    let(:task_category) { create(:intervention_type_group, name: 'Heating') }
-    let(:task) { create(:intervention_type, score: 30, intervention_type_group: task_category) }
+    let(:task_category) { create(:intervention_type_group, name: 'Building fabric') }
+    let(:focus_label) { create(:label, label_type: :focus, name: 'Heating controls') }
+    let(:task) do
+      create(:intervention_type, score: 30, intervention_type_group: task_category,
+                                 focuses: [focus_label])
+    end
 
     it_behaves_like 'a task card with shared behavior'
 
     it 'links to the intervention type' do
-      expect(page).to have_css("a.card[href='#{intervention_type_path(task)}']")
+      expect(page).to have_css("a.stretched-link[href='#{intervention_type_path(task)}']")
     end
 
-    it 'shows the points tooltip' do
-      expect(page).to have_css("[title='#{I18n.t('tasks.points.tooltip.action', count: task.score)}']")
+    it 'shows the focus' do
+      expect(page).to have_css('.badge.primary', text: focus_label.name)
     end
 
-    it 'shows the category' do
-      expect(page).to have_css('.badge.primary', text: task_category.name)
+    it 'does not show the category' do
+      expect(page).to have_no_css('.badge.primary', text: task_category.name)
     end
 
     it 'does not render activity classifications' do
@@ -178,14 +258,6 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
       expect(page).to have_css('.badge', text: learning_stage.abbreviation)
     end
 
-    it 'has the learning stage tooltip' do
-      expect(page).to have_css("[title='#{learning_stage.name}']")
-    end
-
-    it 'has the curriculum area tooltip' do
-      expect(page).to have_css("[title='Curriculum area']")
-    end
-
     it 'does not show learning stages for other countries' do
       expect(page).to have_no_css('.badge', text: england_learning_stage.abbreviation)
     end
@@ -209,6 +281,13 @@ RSpec.describe Layout::Cards::Task, :include_url_helpers, type: :component do
     context 'with an unsupported country' do
       it 'raises an error' do
         expect { described_class.new(task: task, country: :france) }
+          .to raise_error(ArgumentError, /not a permitted value/)
+      end
+    end
+
+    context 'with an unsupported style' do
+      it 'raises an error' do
+        expect { described_class.new(task: task, style: :unknown) }
           .to raise_error(ArgumentError, /not a permitted value/)
       end
     end

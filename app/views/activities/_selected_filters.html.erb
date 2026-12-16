@@ -1,0 +1,62 @@
+<%# Chips for the filters the user has actually chosen. Task type and country are
+    always set and are shown by their own controls above, so they are not repeated
+    here. Shape, spacing and layout are all Bootstrap utilities. %>
+<% chip_classes = 'btn btn-sm btn-outline-secondary f9 py-0 px-2 ' \
+                  'd-inline-flex align-items-center gap-1' %>
+<div id="activities-selected-filters" class="d-flex flex-wrap align-items-center gap-2 mb-2">
+  <% if @filter_state.search.present? %>
+    <%= link_to activities_filter_path(search: ''),
+                class: chip_classes do %>
+      <%= render Elements::IconComponent.new(name: 'magnifying-glass', size: 'f9') %>
+      <%= @filter_state.search %>
+      <%= render Elements::IconComponent.new(name: 'xmark', size: 'f9') %>
+    <% end %>
+  <% end %>
+
+  <% @filter_state.selected_learning_stages.each do |stage| %>
+    <%= link_to learning_stage_toggled_path(stage),
+                class: chip_classes do %>
+      <%= render Elements::IconComponent.new(name: 'book-open-reader', size: 'f9') %>
+      <%= [learning_stage_age_range(stage), stage.name].compact_blank.join(' · ') %>
+      <%= render Elements::IconComponent.new(name: 'xmark', size: 'f9') %>
+    <% end %>
+  <% end %>
+
+  <% { topic: @filter_state.selected_topics,
+       aim: @filter_state.selected_aims,
+       focus: @filter_state.selected_focuses }.each do |kind, labels| %>
+    <% labels.each do |label| %>
+      <%= link_to explore_toggle_path(kind, label),
+                  class: chip_classes do %>
+        <%= render Elements::IconComponent.new(name: kind == :topic ? 'tag' : 'bullseye',
+                                               size: 'f9') %>
+        <%= label.name %>
+        <%= render Elements::IconComponent.new(name: 'xmark', size: 'f9') %>
+      <% end %>
+    <% end %>
+  <% end %>
+
+  <% @filter_state.selected_durations.each do |duration| %>
+    <%= link_to explore_toggle_path(:duration, duration),
+                class: chip_classes do %>
+      <%= render Elements::IconComponent.new(name: 'clock', size: 'f9') %>
+      <%= duration.name %>
+      <%= render Elements::IconComponent.new(name: 'xmark', size: 'f9') %>
+    <% end %>
+  <% end %>
+
+  <% @filter_state.selected_subjects.each do |subject| %>
+    <%= link_to explore_toggle_path(:subject, subject),
+                class: chip_classes do %>
+      <%= render Elements::IconComponent.new(name: 'book', size: 'f9') %>
+      <%= subject.name %>
+      <%= render Elements::IconComponent.new(name: 'xmark', size: 'f9') %>
+    <% end %>
+  <% end %>
+
+  <% if @filter_state.any_selected? %>
+    <%= link_to t('activities.index.clear_all'),
+                clear_filter_path(:learning_stages, :topic, :duration, :subject, :focus),
+                class: 'ms-2 text-decoration-underline' %>
+  <% end %>
+</div>
