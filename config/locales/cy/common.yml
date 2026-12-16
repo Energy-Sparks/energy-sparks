@@ -6,15 +6,21 @@ cy:
     author_html: gan %{author}
     back_to_top: Yn ôl i'r brig
     bar_charts: Siartiau bar
+    charts: Siartiau
+    clusters: Clystyrau
     confirm: Ydych chi'n siŵr?
     data: data
     electricity: Trydan
     electricity_and_solar_pv: Trydan a Solar Ffotofoltaig
     email_us: e-bostio ni
+    engagement: Ymgysylltiad
+    enter_number: Rhowch rif
+    explore_energy_data: Archwilio data ynni
     exported_solar_pv: Solar ffotofoltaig wedi'i allforio
-    programmes: Rhaglenni
+    feature_not_available: Nid yw'r nodwedd hon ar gael
     gas: Nwy
     labels:
+      action: Gweithred
       actions: Gweithredoedd
       activate: Gweithredu
       active: Gweithredol
@@ -30,6 +36,7 @@ cy:
       continue: Parhau
       create: Creu
       created: Crëwyd
+      data_published_date: Dyddiad cyhoeddi data
       date: Dyddiad
       deactivate: Dadweithredu
       delete: Dileu
@@ -37,34 +44,42 @@ cy:
       download: Lawrlwytho
       edit: Golygu
       enable: Galluogi
+      end_date: Dyddiad gorffen
       energy_saving_actions: Camau gweithredu arbed ynni
       enquire_now: Holwch nawr
       finish: Gorffen
       finished: Wedi gorffen
       home: Hafan
       inactive: Anweithredol
+      last_month: Mis diwethaf
       last_updated: Diweddarwyd ddiwethaf
       last_week: Wythnos ddiwethaf
       last_year: Y llynedd
       learn_more: Dysgu rhagor
       manage: Rheoli
+      more_information: Rhagor o wybodaeth
       next: Nesaf
       no_label: 'Na'
       not_applicable: Amh
       not_set: Heb ei osod
+      onboarded_date: Dyddiad cofrestru
       overview: Trosolwg
       place: Lle
       points: Pwyntiau
       previous: Blaenorol
       prices: Prisiau
+      pricing: Prisio
       pupil_activities: Gweithgareddau disgyblion
       pupil_led_activities: Gweithgareddau dan arweiniad disgyblion
       read_more: Darllen rhagor
       remove: Tynnu
       report: Adrodd
+      request_more_info: Gofyn am ragor o wybodaeth
       restart: Ail-ddechrau
       save: Cadw
+      sign_up: Cofrestru
       start: Dechrau
+      start_date: Dyddiad cychwyn
       starting_from: Gan ddechrau o
       status: Statws
       submit: Cyflwyno
@@ -75,16 +90,21 @@ cy:
       upload: Uwchlwytho
       view: Gweld
       view_alerts: Gweld rhybuddion
+      view_all_potential_savings: Gweld yr holl arbedion posibl
       view_now: Gweld nawr
       view_opportunities: Gweld cyfleoedd
       view_results: Gweld canlyniadau
       welcome: Croeso
       yes_label: 'Ie'
+    last_updated_on_html: Diweddarwyd ddiwethaf ar <strong>%{date}</strong>
     line_graphs: Graffiau llinell
     pie_charts: Siartiau cylch
     points: pwyntiau
     points_html: "%{count} o bwyntiau"
     privacy_policy: polisi preifatrwydd
+    programmes: Rhaglenni
+    pupil_count: "%{count} o ddisgyblion"
+    saved: Cadwyd
     school: Ysgol
     school_types:
       infant: Babanod
@@ -95,6 +115,7 @@ cy:
       secondary: Uwchradd
       special: Darpariaeth Arbennig neu Amgen
     schools: Ysgolion
+    select_date: Dewiswch ddyddiad
     settings: Gosodiadau
     solar_pv: Solar ffotofoltaig
     storage_heater: Stôr-wresogydd
@@ -105,12 +126,20 @@ cy:
         co2_kg: CO2 (kg)
         cost_gbp: Cost (£)
         use_kwh: Defnyddio (kWh)
+    tariffs: Tariffau
     terms_and_conditions: telerau ac amodau
+    timeline: Llinell amser
     units:
       minutes:
         one: '%{count} funud'
         two: '%{count} funud'
         many: '%{count} o funudau'
         other: '%{count} o funudau'
+    view_all_potential_savings: Gweld yr holl arbedion posibl
+    view_analysis: Gweld dadansoddiad
+    view_dashboard: Gweld y dangosfwrdd
+    view_scoreboard: Gweld bwrdd sgorio
+    view_timeline: Gweld y llinell amser
   kwh: kWh
+  usage_co2: kg/CO2
   £: "£"

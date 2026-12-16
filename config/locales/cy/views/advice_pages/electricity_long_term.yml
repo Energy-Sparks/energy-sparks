@@ -2,6 +2,8 @@ cy:
   advice_pages:
     electricity_long_term:
       analysis:
+        academic_year_comparisons:
+          title: Cymariaethau blwyddyn academaidd
         comparison:
           assessment:
             high:
@@ -13,6 +15,13 @@ cy:
               title: Mae eich defnydd trydan yn isel.
           table_explanation: Mae'r tabl canlynol yn amlinellu'r manteision posibl o leihau eich defnydd o drydan i gyfateb ag ysgolion %{school_type}sydd â nifer tebyg o ddisgyblion.
           title: Cymhariaeth ag ysgolion eraill
+        consumption_by_month:
+          change: "Newid %"
+          manual_html: "<sup>m</sup> - defnyddio darlleniad pwrpasol"
+          missing_html: "<sup>i</sup> - darlleniadau anghyflawn"
+          previous_year: Y Flwyddyn Flaenorol
+          this_year: Eleni
+          title: "Defnydd o %{fuel_type} fesul mis am y 12 mis diwethaf"
         long_term_trends:
           summary: Mae'r adran hon yn edrych ar sut mae eich defnydd o drydan yn newid yn ystod y flwyddyn, ac yn cymharu defnydd ar gyfer y 12 mis diwethaf â blynyddoedd blaenorol lle mae gennym ddata.
           title: Tueddiadau hirdymor
@@ -64,16 +73,19 @@ cy:
         comparison:
           callout_footer: defnydd blynyddol o drydan
           how_do_you_compare: Sut mae eich defnydd o drydan ar gyfer y 12 mis diwethaf yn cymharu ag ysgolion %{school_type} eraill ar Sbarcynni, sydd â nifer tebyg o ddisgyblion?
+          how_do_you_compare_heat_pump: Sut mae eich defnydd o drydan dros y 12 mis diwethaf yn cymharu ag ysgolion %{school_type} eraill ar Sbarcynni sydd â phwmp gwres a nifer tebyg o ddisgyblion?
           less_than_a_year: Gan fod gennym llai na blwyddyn o ddata ar gyfer eich ysgol nid ydym eto'n gallu meincnodi eich defnydd o drydan yn erbyn ysgolion eraill. Bydd y gymhariaeth hon ar gael ar %{available_date}.
           less_than_a_year_well_managed: Bydd ysgol a reolir yn dda gyda'r un nifer o ddisgyblion yn defnyddio %{usage}kWh o drydan mewn blwyddyn.
           more_detail_html: Am ragor o fanylion, <a href="%{link}">cymharwch gydag ysgolion eraill yn eich grŵp</a>
           title: Sut ydych chi'n cymharu?
         current_usage:
+          last_full_month: Mis llawn diwethaf
           last_year: Y llynedd
           review_our_analysis: Adolygwch ein dadansoddiad manwl
           title: Eich defnydd o drydan hirdymor
         next_steps: Er mwyn pennu achosion y newidiadau yn eich defnydd o drydan yn llawn, dylech adolygu sut mae defnydd wedi newid o fis i fis ac edrych yn fanylach ar sut mae eich llwyth sylfaenol a'ch defnydd o drydan brig wedi newid.
         title: Beth a olygwn wrth ddefnydd trydan hirdymor?
+      manual_readings_prompt: Nid oes gennym ddigon o ddata i ddangos blwyddyn gyfan.
       page_title: Newidiadau hirdymor yn y defnydd o drydan
       tables:
         columns:
@@ -81,6 +93,7 @@ cy:
           annual_usage_co2: Co2 flynyddol (kg/CO2)
           annual_usage_gbp: Cost blynyddol (£)
           annual_usage_kwh: Defnydd blynyddol (kWh)
+          change: Newid ers y cyfnod blaenorol
           estimated_savings_gbp: Arbediad amcangyfrifedig (£)
           meter: Mesurydd
           name: Enw

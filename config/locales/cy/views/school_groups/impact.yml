@@ -27,7 +27,7 @@ cy:
                 two: Arbediad cost drwy leihau'r defnydd o %{fuel_type} mewn %{count} ysgol dros y 12 mis diwethaf gan ddefnyddio'r tariffau presennol
                 many: Arbediad cost drwy leihau'r defnydd o %{fuel_type} mewn %{count} ysgol dros y 12 mis diwethaf gan ddefnyddio'r tariffau presennol
                 other: Arbediad cost drwy leihau'r defnydd o %{fuel_type} mewn %{count} ysgol dros y 12 mis diwethaf gan ddefnyddio'r tariffau presennol
-              title: Cyfanswm arbedion o  %{fuel_type}
+              title: Cyfanswm arbedion o %{fuel_type}
           baseload:
             subtext: Ysgolion sy'n cyflawni sgôr wedi'i rheoli'n dda neu enghreifftiol ar gyfer rheoli llwyth sylfaenol trydan
             title: Rheoli llwyth sylfaenol da
@@ -76,6 +76,20 @@ cy:
             title: Targedau presennol
         description: Sut mae ysgolion yn y grŵp hwn yn ymgysylltu â rhaglen addysg Sbarcynni?
         featured:
+          actions:
+            one: '%{count} gweithred i oedolion'
+            two: '%{count} weithred i oedolion'
+            many: '%{count} o weithredoedd i oedolion'
+            other: '%{count} o weithredoedd i oedolion'
+          activities:
+            one: '%{count} gweithgaredd i ddisgyblion'
+            two: '%{count} weithgaredd i ddisgyblion'
+            many: '%{count} o weithgareddau i ddisgyblion'
+            other: '%{count} o weithgareddau i ddisgyblion'
+          description:
+            actions: "%{school} yw'r ysgol fwyaf gweithgar yn y grŵp hwn ar hyn o bryd, ar ôl cofnodi %{actions} yn ystod y 12 mis diwethaf"
+            activities: "%{school} yw'r ysgol fwyaf gweithgar yn y grŵp hwn ar hyn o bryd, ar ôl cofnodi %{activities} yn ystod y 12 mis diwethaf"
+            both: "%{school} yw'r ysgol fwyaf gweithgar yn y grŵp hwn ar hyn o bryd, ar ôl cofnodi %{activities} a %{actions}yn ystod y 12 mis diwethaf"
           title: Ysgol dan sylw
         looking_for_more_detail: Chwilio am ragor o fanylion?
         title: Ymgysylltiad

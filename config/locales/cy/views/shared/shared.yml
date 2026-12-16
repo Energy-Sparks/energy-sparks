@@ -8,6 +8,7 @@ cy:
     funders: Ein cyllidwyr
     jobs: Swyddi
     open_data: Agor data
+    our_impact: Ein heffaith
     privacy_policy: Polisi preifatrwydd
     school_statistics: Ystadegau ysgolion
     team: Tîm
@@ -23,6 +24,7 @@ cy:
   common_nav_bar_menus:
     actions: Gweithredoedd
     activities: Gweithgareddau
+    help: Help
   contact_explainer:
     alerts_message: Anfonir rhybuddion newid defnydd tymor byr yn wythnosol. Anfonir rhybuddion sy'n dweud wrthych am eich defnydd ynni hirdymor bob tymor.
     list_html: |-
@@ -34,6 +36,7 @@ cy:
     title: 'Rhybuddion Sbarcynni:'
   dashboards:
     adult_dashboard: Dangosfwrdd oedolion
+    group_dashboard: Dangosfwrdd grŵp
     pupil_dashboard: Dangosfwrdd disgyblion
   errors:
     '404':
@@ -61,9 +64,10 @@ cy:
     title: Mae Sbarcynni i lawr ar gyfer gwaith cynnal a chadw ar hyn o bryd
     unavailable: Mae'n ddrwg gennym ond nid yw Sbarcynni ar gael ar hyn o bryd tra byddwn yn gwneud gwaith cynnal a chadw hanfodol
   manage_menu:
-    admin: Gweinyddwr
+    admin: Hafan Gweinyddol
     manage: Rheoli
-    reports: Adroddiadau
+    my_dashboard: Fy Nangosfwrdd
+    reports: Pob Adroddiad
   manage_school_menu:
     batch_reports: Adroddiadau swp
     digital_signage: Arwyddion digidol
@@ -74,6 +78,7 @@ cy:
     manage_audits: Rheoli Archwiliadau
     manage_cads: Rheoli CADs
     manage_issues: Rheoli problemau
+    manage_manual_readings: Rhoi darlleniadau pwrpasol hanesyddol
     manage_meters: Rheoli mesuryddion
     manage_partners: Rheoli partneriaid
     manage_school: Rheoli'r Ysgol
@@ -105,10 +110,15 @@ cy:
     scoreboard: Bwrdd sgorio
     storage_heater_usage: Defnydd stôr-wresogyddion
   nav:
+    back_to_dashboard: Yn ôl i'r dangosfwrdd
     enrol: Cofrestru
     my_account: Fy nghyfrif
     my_schools: Fy ysgolion
-    points: "%{count} o bwyntiau"
+    points:
+      one: '%{count} pwynt'
+      two: '%{count} bwynt'
+      many: '%{count} o bwyntiau'
+      other: '%{count} o bwyntiau'
     sign_in: Mewngofnodi
     sign_out: Allgofnodi
   our_schools_menu:
@@ -120,6 +130,7 @@ cy:
     case_studies: Astudiaethau achos
     educational_workshops: Gweithdai addysg
     energy_audits: Archwiliadau ynni
+    energy_management_tool: Offeryn rheoli ynni
     newsletters: Cylchlythyrau
     our_services: Ein gwasanaethau
     training: Hyfforddiant

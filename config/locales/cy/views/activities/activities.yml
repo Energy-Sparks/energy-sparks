@@ -8,12 +8,12 @@ cy:
       page_title: Diweddaru gweithgaredd
       update_your_activity: Diweddaru eich gweithgaredd
     form:
-      bonus_points_message: Gall ychwanegu llun i ddogfennu eich gweithgaredd sgorio
       bonus_points:
         one: pwynt bonws
         two: pwyntiau bonws
         many: pwyntiau bonws
         other: pwyntiau bonws
+      bonus_points_message: Gall ychwanegu llun i ddogfennu eich gweithgaredd sgorio
       build_a_record_message: Gallwch gofnodi gweithgaredd diweddar a gweithgareddau hŷn i adeiladu cofnod o'r holl weithgareddau arbed ynni rydych wedi'u cyflawni fel ysgol
       completing_this_activity:
         one: Bydd cwblhau'r gweithgaredd hwn hyd at %{maximum} waith y flwyddyn academaidd hon yn ennill 1 pwynt i chi
@@ -27,13 +27,17 @@ cy:
       other: Arall
       previous_years: Nid yw gweithgareddau a gofnodwyd mewn blynyddoedd academaidd blaenorol yn sgorio pwyntiau
       save_activity: Cadw'r gweithgaredd
+      tell_us_more_formatting_message: Gallwch ychwanegu fformatio, dolenni i wefan eich ysgol ac atodi delweddau gan ddefnyddio'r bar offer isod. Gallwch hofran dros bob eicon i ddysgu beth mae'n ei wneud
+      tell_us_more_label: Dywedwch ragor wrthym am yr hyn a wnaethoch
       tell_us_more_message: Dywedwch ychydig mwy wrthym am ecih gweithgaredd. Beth wnaethoch chi? Beth wnaethoch chi ddysgu? Beth allech chi ei wneud nesaf i adeiladu ar y dasg hon?
-      record_activity: Cofnodi gweithgaredd
       update_activity: Diweddaru gweithgaredd
       when_did_you_complete_this_activity: Pryd wnaethoch chi gwblhau'r gweithgaredd hwn?
     new:
       page_title: Cofnodi gweithgaredd
       record_a_new_activity: Cofnodi gweithgaredd arbed ynni newydd ar gyfer eich ysgol
+    notices:
+      removed: Cafodd y gweithgaredd ei ddileu yn llwyddiannus
+      updated: Cafodd y gweithgaredd ei ddiweddaru yn llwyddiannus
     show:
       activity_description: Disgrifiad o'r gweithgaredd
       all_activities: Pob gweithgaredd

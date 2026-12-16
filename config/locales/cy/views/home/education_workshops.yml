@@ -10,6 +10,12 @@ cy:
         </ul>
       title: Gweithdai ysgogol i ddisgyblion a staff
     book: Archebu gweithdy
+    details:
+      description_html: |-
+        <p>Gweithdy hanner diwrnod yn yr ysgol - £550+TAW</p>
+        <p>Gweithdy diwrnod cyfan yn yr ysgol - £765+TAW</p>
+        <p>Gweithdy ar-lein awr o hyd i ddisgyblion neu sesiwn hyfforddi bwrpasol i staff - £150+TAW</p>
+      title: Prisiau gweithdai
     feature:
       description: P'un a ydych chi'n awyddus i ysbrydoli'r genhedlaeth nesaf o hyrwyddwyr arbed ynni, neu eisiau annog eich staff i dorri costau ac allyriadau, gall ein gweithdai eich helpu chi.
       title: 'Gweithdai arbed ynni: ysgogi eich disgyblion a''ch staff'
