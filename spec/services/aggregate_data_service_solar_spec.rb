@@ -25,6 +25,84 @@ describe AggregateDataServiceSolar do
     meters.each { |meter| meter_collection.add_electricity_meter(meter) }
   end
 
+  shared_examples 'a correctly aggregated solar setup' do
+    it 'returns a single new mains + self consume electricity meter' do
+      expect(processed_meters.length).to eq(1)
+      expect(processed_meters.first).not_to eq(electricity_meter)
+      expect(processed_meters.first).to have_attributes(
+        mpan_mprn: electricity_meter.mpan_mprn,
+        meter_type: :electricity
+      )
+    end
+
+    it 'has correctly assigns the sub meters' do
+      expect(sub_meters[:mains_consume]).to eq(electricity_meter)
+      expect(sub_meters[:generation]).not_to be_nil
+      expect(sub_meters[:self_consume]).not_to be_nil
+      expect(sub_meters[:export]).not_to be_nil
+    end
+
+    it 'aligns the sub meter date ranges with original electricity meter' do
+      sub_meters.each_value do |meter|
+        expect(meter.amr_data.start_date).to eq(electricity_meter.amr_data.start_date)
+        expect(meter.amr_data.end_date).to eq(electricity_meter.amr_data.end_date)
+      end
+    end
+  end
+
+  shared_examples 'a correctly aggregated metered solar setup for a single array' do
+    it 'configures the generation meter as the sub meter' do
+      expect(sub_meters[:generation]).to eq(solar_production_meter)
+    end
+
+    context 'with lagging electricity data' do
+      let(:electricity_meter) do
+        amr_data = build(:amr_data,
+                         :with_date_range,
+                         start_date: Date.new(2025, 5, 1),
+                         end_date: Date.new(2025, 5, 10),
+                         kwh_data_x48: Array.new(48, 1))
+        build(:meter, meter_collection:, type: :electricity, meter_attributes:, amr_data:)
+      end
+
+      it_behaves_like 'a correctly aggregated solar setup'
+
+      it 'configures the generation meter as the sub meter' do
+        expect(sub_meters[:generation]).to eq(solar_production_meter)
+      end
+    end
+
+    context 'with lagging generation data' do
+      let(:solar_production_meter) do
+        amr_data = build(:amr_data,
+                         :with_date_range,
+                         start_date: Date.new(2025, 5, 21),
+                         end_date: Date.new(2025, 5, 23),
+                         kwh_data_x48: Array.new(48, 1))
+        build(:meter, meter_collection:, type: :solar_pv, amr_data:)
+      end
+
+      it 'aligns the sub meter date ranges, without extending the generation data' do
+        sub_meters.each_value do |meter|
+          expect(meter.amr_data.start_date).to eq(electricity_meter.amr_data.start_date)
+          expect(meter.amr_data.end_date).to eq(Date.new(2025, 5, 23))
+        end
+      end
+    end
+
+    context 'with faulty zero production' do
+      let(:solar_production_meter) do
+        build(:meter, meter_collection:, type: :solar_pv,
+                      amr_data: build(:amr_data, :with_days, day_count: 30, kwh_data_x48: Array.new(48, 0.0)))
+      end
+
+      it 'zeros negative data' do
+        reading = processed_meters.first.sub_meters[:self_consume].amr_data.values.first
+        expect(reading.kwh_data_x48).to eq(Array.new(48, 0.0))
+      end
+    end
+  end
+
   context 'when school does not have solar' do
     it 'returns the existing electricity meter' do
       expect(processed_meters).to eq([electricity_meter])
@@ -38,21 +116,7 @@ describe AggregateDataServiceSolar do
       { solar_pv: [{ start_date: Date.new(2023, 1, 1), kwp: 10.0 }] }
     end
 
-    it 'returns a single new electricity meter' do
-      expect(processed_meters.length).to eq(1)
-      expect(processed_meters.first.mpan_mprn).to eq(electricity_meter.mpan_mprn)
-      expect(processed_meters.first.meter_type).to eq(:electricity)
-    end
-
-    it 'configures the electricity meter as a sub meter' do
-      expect(sub_meters[:mains_consume]).to eq(electricity_meter)
-    end
-
-    it 'creates new generation, self consumption and export meters' do
-      expect(sub_meters[:generation]).not_to be_nil
-      expect(sub_meters[:self_consume]).not_to be_nil
-      expect(sub_meters[:export]).not_to be_nil
-    end
+    it_behaves_like 'a correctly aggregated solar setup'
   end
 
   context 'when school has metered solar' do
@@ -66,22 +130,36 @@ describe AggregateDataServiceSolar do
     end
 
     context 'with only production meter' do
-      it 'returns a single new electricity meter' do
-        expect(processed_meters.length).to eq(1)
-        expect(processed_meters.first.mpan_mprn).to eq(electricity_meter.mpan_mprn)
-        expect(processed_meters.first.meter_type).to eq(:electricity)
-      end
+      it_behaves_like 'a correctly aggregated solar setup'
+      it_behaves_like 'a correctly aggregated metered solar setup for a single array'
 
-      it 'configures the electricity and production meters as sub meters' do
-        sub_meters = processed_meters.first.sub_meters
-        expect(sub_meters[:mains_consume]).to eq(electricity_meter)
-        expect(sub_meters[:generation]).to eq(solar_production_meter)
-      end
-
-      it 'creates new self consumption and export meters' do
-        sub_meters = processed_meters.first.sub_meters
-        expect(sub_meters[:self_consume]).not_to be_nil
+      it 'calculates an export meter' do
         expect(sub_meters[:export].amr_data.values.map(&:one_day_kwh)).to eq(Array.new(8, 0))
+      end
+
+      context 'with generation data ending before the electricity data starts' do
+        let(:solar_production_meter) do
+          amr_data = build(:amr_data,
+                           :with_date_range,
+                           start_date: Date.new(2025, 5, 1),
+                           end_date: Date.new(2025, 5, 10),
+                           kwh_data_x48: Array.new(48, 1))
+          build(:meter, meter_collection:, type: :solar_pv, amr_data:)
+        end
+
+        it 'throws an exception' do
+          expect { processed_meters }.to raise_error(EnergySparksUnexpectedStateException)
+        end
+
+        context 'and there is an override' do # rubocop:disable RSpec/NestedGroups
+          let(:meter_attributes) do
+            super().merge({ solar_pv_override: [{ start_date: Date.new(2025, 5, 10), kwp: 10.0,
+                                                  override_generation: true, override_self_consume: true,
+                                                  override_export: true }] })
+          end
+
+          it_behaves_like 'a correctly aggregated solar setup'
+        end
       end
     end
 
@@ -93,32 +171,11 @@ describe AggregateDataServiceSolar do
         build(:meter, meter_collection:, type: :exported_solar_pv, kwh_data_x48: Array.new(48, 1))
       end
 
-      it 'returns a single new electricity meter' do
-        expect(processed_meters.length).to eq(1)
-        expect(processed_meters.first.mpan_mprn).to eq(electricity_meter.mpan_mprn)
-        expect(processed_meters.first.meter_type).to eq(:electricity)
-      end
+      it_behaves_like 'a correctly aggregated solar setup'
+      it_behaves_like 'a correctly aggregated metered solar setup for a single array'
 
-      it 'configures the electricity, export and production meters as sub meters' do
-        expect(sub_meters[:mains_consume]).to eq(electricity_meter)
-        expect(sub_meters[:generation]).to eq(solar_production_meter)
+      it 'configures the original export meter as a sub meter' do
         expect(sub_meters[:export]).to eq(solar_export_meter)
-      end
-
-      it 'creates a new self consumption meter' do
-        expect(sub_meters[:self_consume]).not_to be_nil
-      end
-
-      context 'with faulty zero production' do
-        let(:solar_production_meter) do
-          build(:meter, meter_collection:, type: :solar_pv,
-                        amr_data: build(:amr_data, :with_days, day_count: 30, kwh_data_x48: Array.new(48, 0.0)))
-        end
-
-        it 'zeros negative data' do
-          reading = processed_meters.first.sub_meters[:self_consume].amr_data.values.first
-          expect(reading.kwh_data_x48).to eq(Array.new(48, 0.0))
-        end
       end
 
       context 'with export override' do
@@ -167,22 +224,7 @@ describe AggregateDataServiceSolar do
       end
       let(:meters) { solar_production_meters + [electricity_meter] }
 
-      it 'returns a single new electricity meter' do
-        expect(processed_meters.length).to eq(1)
-        expect(processed_meters.first.mpan_mprn).to eq(electricity_meter.mpan_mprn)
-        expect(processed_meters.first.meter_type).to eq(:electricity)
-      end
-
-      it 'configures the electricity meter as a sub meter' do
-        sub_meters = processed_meters.first.sub_meters
-        expect(sub_meters[:mains_consume]).to eq(electricity_meter)
-      end
-
-      it 'creates new self consumption and export meters' do
-        sub_meters = processed_meters.first.sub_meters
-        expect(sub_meters[:self_consume]).not_to be_nil
-        expect(sub_meters[:export]).not_to be_nil
-      end
+      it_behaves_like 'a correctly aggregated solar setup'
 
       it 'creates a new generation meter from the 5 actual meters' do
         sub_meters = processed_meters.first.sub_meters
