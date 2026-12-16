@@ -3,7 +3,7 @@
 class ActivitiesController < ApplicationController
   include Pagy::Method
 
-  SORTS = %w[name_asc name_desc score_desc score_asc].freeze
+  SORTS = %w[name_asc score_desc score_asc].freeze
   COUNTRIES = Enums::Country::ENUM_COUNTRY.keys.map(&:to_s).freeze
   PER_PAGE = 24
 
@@ -56,7 +56,6 @@ class ActivitiesController < ApplicationController
 
   def sort_tasks(tasks)
     case @sort
-    when 'name_desc' then tasks.reorder(Arel.sql('LOWER(name) DESC'))
     when 'score_desc' then tasks.reorder(score: :desc).order(Arel.sql('LOWER(name) ASC'))
     when 'score_asc' then tasks.reorder(score: :asc).order(Arel.sql('LOWER(name) ASC'))
     else tasks.reorder(Arel.sql('LOWER(name) ASC'))

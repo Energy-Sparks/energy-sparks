@@ -79,8 +79,7 @@ en:
           activity: Try ‘solar panels’, ‘electricity’ or ‘climate change’
       sort_by_short: Sort
       sorts:
-        name_asc: A–Z
-        name_desc: Z–A
+        name_asc: Alphabetical
         score_asc: Lowest points first
         score_desc: Highest points first
       task_types:
