@@ -332,17 +332,17 @@ class AggregateDataServiceSolar
   end
 
   def validate_sub_meter_ranges(meters, start_date, end_date)
-    invalid = meters.select { |m| start_date > m.amr_data.end_date }.map(&:meter_type)
+    invalid = meters.select { |m| m.amr_data.end_date < start_date }.map(&:meter_type)
     if invalid.any?
       raise EnergySparksUnexpectedStateException, "Cannot normalise submeters: start date (#{start_date}) is " \
                                                   "after end date for #{invalid.join(',')} meters"
     end
 
-    invalid = meters.select { |m| start_date > m.amr_data.end_date }.map(&:meter_type)
+    invalid = meters.select { |m| m.amr_data.start_date > end_date }.map(&:meter_type)
     return unless invalid.any?
 
     raise EnergySparksUnexpectedStateException, "Cannot normalise submeters: end date (#{end_date}) is " \
-                                                "after end date for #{invalid.join(',')} meters"
+                                                "after start date for #{invalid.join(',')} meters"
   end
 
   def assign_meters_and_sub_meters(pv_meter_map)
