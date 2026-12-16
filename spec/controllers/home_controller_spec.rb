@@ -24,34 +24,9 @@ RSpec.describe HomeController do
   end
 
   describe 'GET #enrol' do
-    context with_feature: :enrol_page_updates do
-      it 'renders the enrol page' do
-        get :enrol
-        expect(response).to render_template(:enrol)
-      end
-    end
-
-    context without_feature: :enrol_page_updates do
-      it 'redirects to the product page' do
-        get :enrol
-        expect(response).to redirect_to(product_path)
-      end
-    end
-  end
-
-  describe 'GET #enrol_our_school' do
-    context with_feature: :enrol_page_updates do
-      it 'redirects to the enrol page' do
-        get :enrol_our_school
-        expect(response).to redirect_to(enrol_path)
-      end
-    end
-
-    context without_feature: :enrol_page_updates do
-      it 'renders the enrol our school page' do
-        get :enrol_our_school
-        expect(response).to render_template(:enrol_our_school)
-      end
+    it 'renders the enrol page' do
+      get :enrol
+      expect(response).to render_template(:enrol)
     end
   end
 end

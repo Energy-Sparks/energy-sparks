@@ -82,7 +82,7 @@ RSpec.shared_examples 'a school info page' do
       expect(page).to have_link(href: introductory_video_campaigns_path)
       expect(page).to have_link(href: impact_report_campaigns_path)
       expect(page).to have_link(href: new_mailchimp_signup_path)
-      expect(page).to have_link('complete our enrolment form', href: enrol_our_school_path)
+      expect(page).to have_link('complete our enrolment form', href: enrol_path)
     end
   end
 
