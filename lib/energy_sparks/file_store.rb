@@ -12,5 +12,18 @@ module EnergySparks
       internal_key = normalize_key(cache_key, merged_options(nil))
       File.exist?(internal_key)
     end
+
+    # A cheap validity signal for a cached entry: the file's mtime and size.
+    #
+    # Lets an in-process cache detect that an entry has been re-written (e.g. a
+    # school re-aggregated) or deleted by another process, without reading and
+    # deserialising the (potentially very large) entry. Returns nil if absent.
+    def disk_signature(cache_key)
+      internal_key = normalize_key(cache_key, merged_options(nil))
+      stat = File.stat(internal_key)
+      [stat.mtime, stat.size]
+    rescue Errno::ENOENT
+      nil
+    end
   end
 end
