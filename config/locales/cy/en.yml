@@ -9,6 +9,7 @@ cy:
       - Gwe
       - Sad
     abbr_month_names:
+      - ''
       - Ion
       - Chwe
       - Maw
@@ -34,6 +35,7 @@ cy:
       - Dydd Gwener
       - Dydd Sadwrn
     month_names:
+      - ''
       - Ionawr
       - Chwefror
       - Mawrth
