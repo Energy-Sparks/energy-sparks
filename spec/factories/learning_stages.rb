@@ -5,5 +5,7 @@ FactoryBot.define do
     sequence(:name) { |n| "Learning Stage #{n}" }
     sequence(:abbreviation) { |n| "LS#{n}" }
     country { :england }
+    lower_age { 5 }
+    upper_age { 7 }
   end
 end
