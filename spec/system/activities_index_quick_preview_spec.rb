@@ -29,11 +29,13 @@ describe 'activities index card quick preview', :js do
     let(:action) { create(:intervention_type, name: 'An action') }
 
     let(:view_style) { 'list' }
+    let(:extra_topics) { [] }
 
     before do
       Todo.create!(task: activity, assignable: programme_type)
       Todo.create!(task: action, assignable: programme_type)
       Todo.create!(task: activity, assignable: activity_only_programme)
+      activity.topics.concat(extra_topics)
       visit activities_path(view_style: view_style)
     end
 
@@ -132,6 +134,38 @@ describe 'activities index card quick preview', :js do
 
         expect(page).to have_css('.modal.show')
         expect(page).to have_text('This is the activity summary')
+      end
+    end
+
+    context 'when the preview content is taller than the viewport' do
+      let(:extra_topics) { create_list(:label, 10, label_type: :topic) }
+      let(:original_window_size) { page.current_window.size }
+
+      before do
+        original_window_size
+        find('.layout-cards-task').hover
+        find('.activities-quick-preview').click
+        find('.modal.show:focus')
+        page.current_window.resize_to(1000, 500)
+        find('.modal.show')
+      end
+
+      after { page.current_window.resize_to(*original_window_size) }
+
+      it 'keeps the footer visible while the middle scrolls' do
+        expect(page.evaluate_script(<<~JS)).to be(true)
+          (() => {
+            const footer = document.querySelector('.modal.show .activities-preview > :last-child');
+            const rect = footer.getBoundingClientRect();
+            return rect.top >= 0 && rect.bottom <= window.innerHeight;
+          })()
+        JS
+        expect(page.evaluate_script(<<~JS)).to be(true)
+          (() => {
+            const scroll = document.querySelector('.modal.show .activities-preview .overflow-y-auto');
+            return scroll.scrollHeight > scroll.clientHeight;
+          })()
+        JS
       end
     end
   end

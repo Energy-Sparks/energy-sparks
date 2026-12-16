@@ -1,5 +1,5 @@
-<div class="activities-preview">
-  <div class="d-flex align-items-start gap-3">
+<div class="activities-preview d-flex flex-column flex-grow-1 overflow-hidden">
+  <div class="d-flex align-items-start gap-3 flex-shrink-0">
     <div class="activities-preview-image ratio ratio-16x9 flex-shrink-0 overflow-hidden rounded-3 bg-white border">
       <%= render Elements::ImageComponent.new(
             src: helpers.cdn_link_url(task.t_attached_or_default(:image, placeholder: 'placeholder300x200.png')),
@@ -26,10 +26,11 @@
     </div>
   </div>
 
-  <hr class="activities-preview-divider my-3 opacity-100">
+  <hr class="activities-preview-divider my-3 opacity-100 flex-shrink-0">
 
-  <% two_columns = topics.any? || aims.any? %>
-  <div class="<%= 'activities-preview-two-columns d-grid gap-4' if two_columns %>">
+  <div class="flex-grow-1 overflow-y-auto">
+    <% two_columns = topics.any? || aims.any? %>
+    <div class="<%= 'activities-preview-two-columns d-grid gap-4' if two_columns %>">
     <div class="d-flex flex-column gap-3">
       <% if durations.any? %>
         <div>
@@ -128,37 +129,38 @@
     <% end %>
   </div>
 
-  <% if programmes.any? %>
-    <hr class="activities-preview-divider my-3 opacity-100">
-    <div>
-      <div class="activities-preview-heading d-flex align-items-center gap-2 fw-semibold text-blue-very-dark f7 mb-2">
-        <%= render Elements::IconComponent.new(name: 'layer-group', size: 'f8', classes: preview_icon_classes) %>
-        <%= t('common.programmes') %>
+    <% if programmes.any? %>
+      <hr class="activities-preview-divider my-3 opacity-100">
+      <div>
+        <div class="activities-preview-heading d-flex align-items-center gap-2 fw-semibold text-blue-very-dark f7 mb-2">
+          <%= render Elements::IconComponent.new(name: 'layer-group', size: 'f8', classes: preview_icon_classes) %>
+          <%= t('common.programmes') %>
+        </div>
+        <%# i18n-tasks-use t('tasks.preview.programmes_description.activity') %>
+        <%# i18n-tasks-use t('tasks.preview.programmes_description.action') %>
+        <p class="text-muted f7 lh-base mb-1">
+          <%= t("tasks.preview.programmes_description.#{task.public_type}") %>
+        </p>
+        <ul class="activities-preview-list text-blue-dark f7 lh-base m-0">
+          <% programmes.each do |programme, activity_count, action_count| %>
+            <% count_parts = [] %>
+            <% count_parts << t('tasks.preview.activity_count', count: activity_count) if activity_count.positive? %>
+            <% count_parts << t('tasks.preview.action_count', count: action_count) if action_count.positive? %>
+            <li>
+              <%= link_to programme.title, helpers.programme_type_path(programme) %>
+              <% if count_parts.any? %>
+                <span class="activities-preview-count text-muted f8">(<%= count_parts.join(' · ') %>)</span>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
       </div>
-      <%# i18n-tasks-use t('tasks.preview.programmes_description.activity') %>
-      <%# i18n-tasks-use t('tasks.preview.programmes_description.action') %>
-      <p class="text-muted f7 lh-base mb-1">
-        <%= t("tasks.preview.programmes_description.#{task.public_type}") %>
-      </p>
-      <ul class="activities-preview-list text-blue-dark f7 lh-base m-0">
-        <% programmes.each do |programme, activity_count, action_count| %>
-          <% count_parts = [] %>
-          <% count_parts << t('tasks.preview.activity_count', count: activity_count) if activity_count.positive? %>
-          <% count_parts << t('tasks.preview.action_count', count: action_count) if action_count.positive? %>
-          <li>
-            <%= link_to programme.title, helpers.programme_type_path(programme) %>
-            <% if count_parts.any? %>
-              <span class="activities-preview-count text-muted f8">(<%= count_parts.join(' · ') %>)</span>
-            <% end %>
-          </li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+    <% end %>
+  </div>
 
-  <hr class="activities-preview-divider my-3 opacity-100">
+  <hr class="activities-preview-divider my-3 opacity-100 flex-shrink-0">
 
-  <div class="d-flex align-items-center justify-content-between gap-3">
+  <div class="d-flex align-items-center justify-content-between gap-3 flex-shrink-0">
     <span class="text-muted f8 d-flex align-items-center gap-2 flex-shrink-0">
       <%= render Elements::IconComponent.new(name: 'pen-to-square', size: 'f8') %>
       <%= t('nav.points', count: task.score) %>

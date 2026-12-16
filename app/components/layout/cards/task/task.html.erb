@@ -72,7 +72,7 @@
        tabindex="-1" role="dialog" aria-modal="true" aria-label="<%= task.name %>" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
-        <div class="modal-body">
+        <div class="modal-body d-flex flex-column overflow-hidden">
           <%= render QuickPreviewContentComponent.new(
                 task:, country:, stages: preview_stages, subjects: preview_subjects,
                 durations: preview_durations, topics: preview_topics, aims: preview_aims,
