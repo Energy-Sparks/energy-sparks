@@ -66,26 +66,26 @@
 
 <h3>School metering defaults</h3>
 
-<% { electricity: 'Electricity', gas: 'Gas', solar_pv: 'Solar PV' }.each do |fuel, label| %>
+<% admin_form_fuel_types.each do |fuel, label| %>
   <%= f.input "admin_meter_statuses_#{fuel}_id",
               label: "Default admin meter status for #{label}",
               collection: AdminMeterStatus.all.order(:label).collect { |d| [d.label, d.id] }, include_blank: true %>
 <% end %>
 
-<% { electricity: 'Electricity', gas: 'Gas', solar_pv: 'Solar PV' }.each do |fuel, label| %>
+<% admin_form_fuel_types.each do |fuel, label| %>
   <%= f.input "default_data_source_#{fuel}_id",
               label: "Default data source for #{label}",
               collection: DataSource.all.order(:name).collect { |d| [d.name, d.id] }, include_blank: true %>
 <% end %>
 
-<% { electricity: 'Electricity', gas: 'Gas', solar_pv: 'Solar PV' }.each do |fuel, label| %>
+<% admin_form_fuel_types.each do |fuel, label| %>
   <%= f.input "default_procurement_route_#{fuel}_id",
               label: "Default procurement route for #{label}",
               collection: ProcurementRoute.all.order(:organisation_name).collect { |d| [d.organisation_name, d.id] },
               include_blank: true %>
 <% end %>
 
-<% { electricity: 'Electricity', gas: 'Gas', solar_pv: 'Solar PV' }.each do |fuel, label| %>
+<% admin_form_fuel_types.each do |fuel, label| %>
   <%= f.input "default_supplier_#{fuel}_id",
               label: "Default supplier for #{label}",
               collection: Supplier.by_name.collect { |supplier| [supplier.name, supplier.id] },
