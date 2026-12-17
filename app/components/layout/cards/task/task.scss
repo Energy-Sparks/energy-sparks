@@ -1,4 +1,6 @@
 .layout-cards-task {
+  transition: box-shadow 0.15s ease-in-out;
+
   .badge {
     font-size: $f9;
     @extend .fw-normal;
@@ -9,8 +11,117 @@
     background-color: $yellow-light;
     border-color: $yellow-light;
   }
+
   &.task-action .badge.primary {
     background-color: $blue-light;
     border-color: $blue-medium;
+  }
+
+  &.task-activity .footer {
+    border-top-color: $yellow-light !important;
+  }
+
+  &.task-action .footer {
+    border-top-color: $blue-medium !important;
+  }
+
+  &:hover,
+  &:focus-visible {
+    box-shadow: var(--bs-box-shadow);
+  }
+
+  // Quick-preview pill in the top right of the card image. It appears when the
+  // card is hovered or focused, and is always visible on touch devices.
+  .activities-quick-preview {
+    // btn-xs is 12px; the pill label uses the site's f8 size instead.
+    font-size: $f8;
+    opacity: 0;
+    transition: opacity 0.15s ease-in-out;
+  }
+
+  &:hover .activities-quick-preview,
+  &:focus-within .activities-quick-preview {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    .activities-quick-preview {
+      opacity: 1;
+    }
+  }
+
+  // Regular style: outline the image and card body with the same site border
+  // colour so the whole card has one consistent outline.
+  &.style-regular .card-img-top {
+    border-top: 1px solid $grey-light;
+    border-right: 1px solid $grey-light;
+    border-left: 1px solid $grey-light;
+  }
+
+  &.style-regular .card-body {
+    border-right: 1px solid $grey-light;
+    border-bottom: 1px solid $grey-light;
+    border-left: 1px solid $grey-light;
+  }
+
+  // List style: one card per row with a small thumbnail beside the content.
+  // Display, flex direction and alignment come from the Bootstrap utilities
+  // passed to the card; the thumbnail needs a fixed width and the 12px vertical
+  // padding has no Bootstrap utility equivalent.
+  &.style-list {
+    border: 1px solid $grey-light !important;
+    padding-bottom: 0.75rem;
+    padding-top: 0.75rem;
+
+    h6 {
+      padding-right: 8.5rem;
+    }
+
+    // Keep the thumbnail at roughly 100-110px wide with its 16:9 ratio.
+    .image {
+      flex: 0 0 6.5rem;
+      max-width: 6.5rem;
+    }
+
+    @include media-breakpoint-down(md) {
+      .image {
+        flex: none;
+        max-width: none;
+      }
+    }
+  }
+
+  // Compact style: a dense grid of short cards with the image beside the title
+  // and the duration/points footer running across the full width of the card.
+  // The grid display, image ratio and alignment utilities come from the
+  // markup; the grid template and 12px spacing have no Bootstrap utility
+  // equivalents.
+  &.style-compact {
+    border: 1px solid $grey-light !important;
+    column-gap: 0.75rem;
+    grid-template-columns: 4.5rem 1fr;
+    grid-template-rows: auto 1fr;
+    padding: 0.75rem;
+
+    .image {
+      grid-column: 1;
+      grid-row: 1 / 2;
+    }
+
+    // Flatten the card body so its header and footer become grid items of the
+    // card itself, which lets the footer sit below the image too.
+    .card-body {
+      display: contents !important;
+    }
+
+    h6 {
+      grid-column: 2;
+      grid-row: 1 / 2;
+    }
+
+    .footer {
+      grid-column: 1 / -1;
+      grid-row: 2 / 3;
+    }
   }
 }

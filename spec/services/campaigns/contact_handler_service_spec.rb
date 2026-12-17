@@ -205,6 +205,13 @@ describe Campaigns::ContactHandlerService do
       service.send(:create_opportunity_for_party, party)
     end
 
+    let(:contact) do
+      {
+        organisation: 'Fake MAT',
+        org_type: 'multi_academy_trust'
+      }
+    end
+
     let(:party) do
       {
         'party' => {
@@ -217,13 +224,13 @@ describe Campaigns::ContactHandlerService do
       expect(capsule_data).to eq({
                                    opportunity: {
                                      party: { id: 12_345 },
-                                     name: 'Fake Academies',
+                                     name: 'Fake MAT',
                                      description: 'Auto-generated opportunity from campaign contact form',
                                      milestone: { id: described_class::NEW_MILESTONE_ID },
                                      tags: [
                                        { name: 'Campaign' },
                                        { name: 'School demo' },
-                                       { name: 'Primary' }
+                                       { name: 'MAT' }
                                      ]
                                    }
                                  })

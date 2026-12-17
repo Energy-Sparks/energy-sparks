@@ -17,13 +17,17 @@ module Aggregation
 
     def create_generation_amr_data(mains_amr_data, pv_amr_data, _mpan)
       mains_amr_data.date_range.each do |date|
-        next if pv_amr_data.date_exists?(date)
+        next if pv_amr_data.date_exists?(date) || skip_date?(pv_amr_data, date)
 
         # pad out generation data to that of mains electric meter
         # so downstream analysis doesn't need to continually test
         # for its existence
         pv_amr_data.add(date, OneDayAMRReading.zero_reading(date, 'SOL0'))
       end
+    end
+
+    def skip_date?(pv_amr, date)
+      date > pv_amr.end_date
     end
 
     def synthetic_data?(_date, _type)

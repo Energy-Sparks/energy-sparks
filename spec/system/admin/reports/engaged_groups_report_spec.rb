@@ -7,8 +7,10 @@ describe 'Engaged Groups Report' do
     admin = create(:admin)
     create(:school, :with_points,
            school_group: create(:school_group, name: 'Group 1', default_issues_admin_user: admin))
+    create(:school,
+           school_group: create(:school_group, name: 'Group 2', default_issues_admin_user: admin))
     create(:school, active: false,
-                    school_group: create(:school_group, name: 'Group 2', default_issues_admin_user: admin))
+                    school_group: create(:school_group, name: 'Group 3', default_issues_admin_user: admin))
     sign_in(admin)
     visit admin_reports_engaged_groups_path
   end
@@ -21,7 +23,7 @@ describe 'Engaged Groups Report' do
       expect(all('tr').map { |tr| tr.all('td').map(&:text) }).to \
         eq([[],
             ['Group 1', 'General', 'Admin', '1', '1', '100%', ''],
-            ['Group 2', 'General', 'Admin', '0', '0', '', '']])
+            ['Group 2', 'General', 'Admin', '1', '0', '0%', '']])
     end
   end
 end
