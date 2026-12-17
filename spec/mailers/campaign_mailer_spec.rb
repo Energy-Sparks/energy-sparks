@@ -110,7 +110,7 @@ RSpec.describe CampaignMailer do
     end
 
     it 'includes links to next steps' do
-      expect(body).to have_link(href: enrol_our_school_url)
+      expect(body).to have_link(href: enrol_url)
       expect(body).to have_link(href: school_pack_campaigns_url)
       expect(body).to have_link(href: schools_url)
       expect(body).to have_link(href: newsletters_url)
@@ -152,7 +152,7 @@ RSpec.describe CampaignMailer do
       expect(body).to have_link(href: introductory_video_campaigns_url)
       expect(body).to have_link(href: impact_report_campaigns_url)
       expect(body).to have_link(href: new_mailchimp_signup_url)
-      expect(body).to have_link('complete our enrolment form', href: enrol_our_school_url)
+      expect(body).to have_link('complete our enrolment form', href: enrol_url)
     end
   end
 

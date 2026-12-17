@@ -1,0 +1,178 @@
+<div class="activities-preview d-flex flex-column flex-grow-1 overflow-hidden">
+  <div class="d-flex align-items-start gap-3 flex-shrink-0">
+    <div class="activities-preview-image ratio ratio-16x9 flex-shrink-0 overflow-hidden rounded-3 bg-white border">
+      <%= render Elements::ImageComponent.new(
+            src: helpers.cdn_link_url(task.t_attached_or_default(:image, placeholder: 'placeholder300x200.png')),
+            rounded: false
+          ) %>
+    </div>
+    <div class="flex-grow-1">
+      <div class="d-flex justify-content-between align-items-start gap-2">
+        <h6 class="activities-preview-title f5 py-0 mb-0"><%= task.name %></h6>
+        <button type="button" class="btn-close activities-preview-close"
+                aria-label="<%= t('common.labels.close') %>"
+                data-dismiss="modal" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="activities-preview-summary text-blue-dark f7 mt-2">
+        <% if task.summary.present? %>
+          <%= task.summary %>
+        <% end %>
+        <%# i18n-tasks-use t('tasks.view.activity') %>
+        <%# i18n-tasks-use t('tasks.view.action') %>
+        <%= link_to t("tasks.view.#{task.public_type}"), helpers.url_for(task),
+                    class: 'activities-preview-view-link text-blue-dark f8 ms-1 text-nowrap' %>
+      </div>
+    </div>
+  </div>
+
+  <hr class="activities-preview-divider my-3 opacity-100 flex-shrink-0">
+
+  <div class="flex-grow-1 overflow-y-auto">
+    <% two_columns = topics.any? || aims.any? %>
+    <div class="<%= 'activities-preview-two-columns d-grid gap-4' if two_columns %>">
+    <div class="d-flex flex-column gap-3">
+      <% if durations.any? %>
+        <div>
+          <div class="activities-preview-heading d-flex align-items-center gap-2 fw-semibold text-blue-very-dark f7 mb-2">
+            <%= render Elements::IconComponent.new(name: 'clock', size: 'f8', classes: preview_icon_classes) %>
+            <%= t('tasks.preview.duration_options') %>
+          </div>
+          <div class="d-flex flex-wrap gap-1">
+            <% durations.each do |duration| %>
+              <%= render Elements::BadgeComponent.new(duration, colour: :light,
+                                                                classes: 'fw-normal activities-preview-chip') %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+      <% if subjects.any? %>
+        <div>
+          <div class="activities-preview-heading d-flex align-items-center gap-2 fw-semibold text-blue-very-dark f7 mb-2">
+            <%= render Elements::IconComponent.new(name: 'book', size: 'f8', classes: preview_icon_classes) %>
+            <%= t('activity_types.subjects') %>
+          </div>
+          <div class="d-flex flex-wrap gap-1">
+            <% subjects.each do |subject| %>
+              <%= render Elements::BadgeComponent.new(subject, colour: :light,
+                                                               classes: 'fw-normal activities-preview-chip') %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+      <% if stages.any? %>
+        <div>
+          <div class="activities-preview-heading d-flex align-items-center gap-2 fw-semibold text-blue-very-dark f7 mb-2">
+            <%= render Elements::IconComponent.new(name: 'book-open-reader', size: 'f8', classes: preview_icon_classes) %>
+            <%# i18n-tasks-use t('activities.index.learning_stages.titles.england') %>
+            <%# i18n-tasks-use t('activities.index.learning_stages.titles.scotland') %>
+            <%# i18n-tasks-use t('activities.index.learning_stages.titles.wales') %>
+            <%= t("activities.index.learning_stages.titles.#{country}") %>
+          </div>
+          <div class="d-flex flex-column align-items-start gap-1">
+            <% stages.each do |stage| %>
+              <%= render Elements::BadgeComponent.new(stage, colour: :light,
+                                                             classes: 'fw-normal activities-preview-chip') %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+      <% if focuses.any? %>
+        <div>
+          <div class="activities-preview-heading d-flex align-items-center gap-2 fw-semibold text-blue-very-dark f7 mb-2">
+            <%= render Elements::IconComponent.new(name: 'bullseye', size: 'f8', classes: preview_icon_classes) %>
+            <%= t('tasks.preview.focus') %>
+          </div>
+          <div class="d-flex flex-wrap gap-1">
+            <% focuses.each do |focus| %>
+              <%= render Elements::BadgeComponent.new(focus, colour: :light,
+                                                             classes: 'fw-normal activities-preview-chip') %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <% if two_columns %>
+      <div class="d-flex flex-column gap-3">
+        <% if topics.any? %>
+          <div>
+            <div class="activities-preview-heading d-flex align-items-center gap-2 fw-semibold text-blue-very-dark f7 mb-2">
+              <%= render Elements::IconComponent.new(name: 'tag', size: 'f8', classes: preview_icon_classes) %>
+              <%= t('tasks.preview.topics') %>
+            </div>
+            <ul class="activities-preview-list text-blue-dark f7 lh-base m-0">
+              <% topics.each do |topic| %>
+                <li><%= topic %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <% if aims.any? %>
+          <div>
+            <div class="activities-preview-heading d-flex align-items-center gap-2 fw-semibold text-blue-very-dark f7 mb-2">
+              <%= render Elements::IconComponent.new(name: 'bullseye', size: 'f8', classes: preview_icon_classes) %>
+              <%= t('tasks.preview.aims') %>
+            </div>
+            <ul class="activities-preview-list text-blue-dark f7 lh-base m-0">
+              <% aims.each do |aim| %>
+                <li><%= aim %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+    <% if programmes.any? %>
+      <hr class="activities-preview-divider my-3 opacity-100">
+      <div>
+        <div class="activities-preview-heading d-flex align-items-center gap-2 fw-semibold text-blue-very-dark f7 mb-2">
+          <%= render Elements::IconComponent.new(name: 'layer-group', size: 'f8', classes: preview_icon_classes) %>
+          <%= t('common.programmes') %>
+        </div>
+        <%# i18n-tasks-use t('tasks.preview.programmes_description.activity') %>
+        <%# i18n-tasks-use t('tasks.preview.programmes_description.action') %>
+        <p class="text-muted f7 lh-base mb-1">
+          <%= t("tasks.preview.programmes_description.#{task.public_type}") %>
+        </p>
+        <ul class="activities-preview-list text-blue-dark f7 lh-base m-0">
+          <% programmes.each do |programme, activity_count, action_count| %>
+            <% count_parts = [] %>
+            <% count_parts << t('tasks.preview.activity_count', count: activity_count) if activity_count.positive? %>
+            <% count_parts << t('tasks.preview.action_count', count: action_count) if action_count.positive? %>
+            <li>
+              <%= link_to programme.title, helpers.programme_type_path(programme) %>
+              <% if count_parts.any? %>
+                <span class="activities-preview-count text-muted f8">(<%= count_parts.join(' · ') %>)</span>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+  </div>
+
+  <hr class="activities-preview-divider my-3 opacity-100 flex-shrink-0">
+
+  <div class="d-flex align-items-center justify-content-between gap-3 flex-shrink-0">
+    <span class="text-muted f8 d-flex align-items-center gap-2 flex-shrink-0">
+      <%= render Elements::IconComponent.new(name: 'pen-to-square', size: 'f8') %>
+      <%= t('nav.points', count: task.score) %>
+    </span>
+    <%# i18n-tasks-use t('tasks.preview.points_description.activity') %>
+    <%# i18n-tasks-use t('tasks.preview.points_description.action') %>
+    <p class="border-start ps-3 flex-grow-1 text-muted f8 lh-base m-0">
+      <%= t("tasks.preview.points_description.#{task.public_type}") %>
+    </p>
+    <%# i18n-tasks-use t('tasks.view.activity') %>
+    <%# i18n-tasks-use t('tasks.view.action') %>
+    <%= link_to t("tasks.view.#{task.public_type}"), helpers.url_for(task),
+                class: 'btn btn-primary btn-sm flex-shrink-0 text-nowrap' %>
+  </div>
+</div>

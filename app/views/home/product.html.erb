@@ -6,7 +6,7 @@
       <% grid.with_feature_card size: :xl do |feature| %>
         <%= feature.with_header title: t('product.feature.title') %>
         <%= feature.with_description { t('product.feature.description') } %>
-        <%= feature.with_button t('enrol.enrol_now'), enrol_our_school_path, style: :primary %>
+        <%= feature.with_button t('enrol.enrol_now'), enrol_path, style: :primary %>
       <% end %>
       <%= grid.with_image src: 'pupil-screen.jpg' %>
     <% end %>
@@ -98,7 +98,7 @@
               classes: 'mt-auto'
             ) %>
         <%= feature.with_button t('enrol.enrol_now'),
-                                enrol_our_school_path, style: :primary, classes: 'mt-4' %>
+                                enrol_path, style: :primary, classes: 'mt-4' %>
       <% end %>
       <%= grid.with_feature_card(theme: :dark, size: :sm) do |feature| %>
         <%= feature.with_header(title: t('product.prices.large.title')) %>
@@ -109,7 +109,7 @@
               classes: 'mt-auto'
             ) %>
         <%= feature.with_button t('enrol.enrol_now'),
-                                enrol_our_school_path, style: :primary, classes: 'mt-4' %>
+                                enrol_path, style: :primary, classes: 'mt-4' %>
       <% end %>
       <%= grid.with_feature_card(theme: :dark, size: :sm) do |feature| %>
         <%= feature.with_header(title: t('product.prices.mat_and_la.title')) %>
@@ -190,7 +190,7 @@
       <%= grid.with_feature_card(classes: '', size: :md) do |feature| %>
         <%= feature.with_header(title: t('product.call_to_action.title')) %>
         <%= feature.with_description { t('product.call_to_action.description_html', count: schools_count) } %>
-        <%= feature.with_button t('enrol.enrol_now'), enrol_our_school_path, style: :primary %>
+        <%= feature.with_button t('enrol.enrol_now'), enrol_path, style: :primary %>
         <%= feature.with_button(t('about_menu.our_impact'),
                                 our_impact_path, style: :secondary) %>
         <%= feature.with_button(t('common.labels.request_more_info'),

@@ -7,7 +7,7 @@ module Admin
 
     load_and_authorize_resource
 
-    before_action :enable_bootstrap5, only: [:show]
+    before_action :enable_bootstrap5, except: [:index]
 
     def index
       @group_type = group_type
@@ -17,7 +17,7 @@ module Admin
         format.html { @school_groups = @school_groups.by_name }
         format.csv do
           send_data ::SchoolGroups::CsvGenerator.new(@school_groups.by_name, include_total: @organisation_group).export_detail,
-          filename: ::SchoolGroups::CsvGenerator.filename
+                    filename: ::SchoolGroups::CsvGenerator.filename
         end
       end
     end
@@ -27,7 +27,8 @@ module Admin
     end
 
     def new
-      redirect_to admin_path and return if ['diocese', 'local_authority_area'].include?(group_type)
+      redirect_to admin_path and return if %w[diocese local_authority_area].include?(group_type)
+
       @school_group = SchoolGroup.build(group_type: group_type)
     end
 
@@ -39,7 +40,8 @@ module Admin
 
     def create
       if @school_group.save
-        redirect_to admin_school_groups_path(group_type: @school_group.group_type), notice: 'School group was successfully created.'
+        redirect_to admin_school_groups_path(group_type: @school_group.group_type),
+                    notice: 'School group was successfully created.'
       else
         render :new
       end
@@ -49,18 +51,20 @@ module Admin
       if @school_group.update(school_group_params)
         redirect_to admin_school_group_path(@school_group), notice: 'School group was successfully updated.'
       else
-        render :edit
+        @schools = @school_group.assigned_schools.by_name
+        group_settings_breadcrumbs('edit')
+        render :edit, layout: 'group_settings'
       end
     end
 
     def destroy
       @school_group.safe_destroy
       redirect_to admin_school_groups_path, notice: 'School group deleted'
-    rescue EnergySparks::SafeDestroyError => error
-      redirect_to admin_school_groups_path, alert: "Delete failed: #{error.message}"
+    rescue EnergySparks::SafeDestroyError => e
+      redirect_to admin_school_groups_path, alert: "Delete failed: #{e.message}"
     end
 
-  private
+    private
 
     def school_group_params
       params.require(:school_group).permit(
@@ -73,6 +77,7 @@ module Admin
         :default_weather_station_id,
         :default_chart_preference,
         :default_issues_admin_user_id,
+        :invoiced_as,
         :public,
         :admin_meter_statuses_electricity_id,
         :admin_meter_statuses_gas_id,

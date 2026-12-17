@@ -6,7 +6,9 @@
 #
 #  id         :bigint(8)        not null, primary key
 #  country    :enum             default("england"), not null, enum_type: country
+#  lower_age  :integer
 #  position   :integer          default(0), not null
+#  upper_age  :integer
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #
@@ -31,6 +33,9 @@ class LearningStage < ApplicationRecord
   validates :name, presence: true, uniqueness: { scope: :country }
   validates :abbreviation, presence: true, uniqueness: { scope: :country }
   validates :position, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
+  validates :lower_age, :upper_age,
+            numericality: { only_integer: true, greater_than_or_equal_to: 0 }, allow_nil: true
+  validate :upper_age_not_less_than_lower_age
 
   scope :by_name, -> { i18n.order(name: :asc) }
   scope :by_position, -> { i18n.order(:position).order(name: :asc) }
@@ -48,6 +53,12 @@ class LearningStage < ApplicationRecord
   end
 
   private
+
+  def upper_age_not_less_than_lower_age
+    return if lower_age.nil? || upper_age.nil? || upper_age >= lower_age
+
+    errors.add(:upper_age, 'must be greater than or equal to the lower age')
+  end
 
   def destroy_error_message
     'This learning stage is used by activity types and cannot be deleted'
