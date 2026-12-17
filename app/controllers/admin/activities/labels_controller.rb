@@ -10,7 +10,8 @@ module Admin
       before_action :add_breadcrumbs
 
       def index
-        @labels = @labels.of_type(@label_type).by_name
+        scope = @labels.of_type(@label_type)
+        @labels = @label_type == 'duration' ? scope.by_position : scope.by_name
       end
 
       def create
@@ -59,7 +60,9 @@ module Admin
       end
 
       def label_params
-        params.expect(task_label: [*t_params(Task::Label.mobility_attributes)])
+        permitted = t_params(Task::Label.mobility_attributes)
+        permitted << :position if @label_type == 'duration'
+        params.expect(task_label: permitted)
       end
 
       def add_breadcrumbs
