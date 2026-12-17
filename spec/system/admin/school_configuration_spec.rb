@@ -27,16 +27,26 @@ RSpec.describe 'editing school configuration', type: :system do
       end
     end
 
-    it 'allows school group to be updated' do
-      select school_group.name, from: 'School group'
-      click_on('Update configuration')
-      expect(school.reload.school_group).to eq school_group
+    context 'when updating school group' do
+      before do
+        select school_group.name, from: 'School group'
+        click_on('Update configuration')
+      end
+
+      it 'allows school group to be updated' do
+        expect(school.reload.school_group).to eq school_group
+      end
     end
 
-    it 'allows invoiced as to be updated' do
-      fill_in 'Invoiced as', with: 'School plc'
-      click_on('Update configuration')
-      expect(school.reload.invoiced_as).to eq('School plc')
+    context 'when updating invoiced as' do
+      before do
+        fill_in 'Invoiced as', with: 'School plc'
+        click_on('Update configuration')
+      end
+
+      it 'allows invoiced as to be updated' do
+        expect(school.reload.invoiced_as).to eq('School plc')
+      end
     end
 
     context 'with diocese' do
