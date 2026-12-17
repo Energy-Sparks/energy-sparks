@@ -5,6 +5,7 @@ module Admin::Commercial
       @contract = find_contract(pricing_params[:contract_id])
 
       @price = calculate_price(@product, @contract)
+      @start_date = start_date
     end
 
     def pro_rata
