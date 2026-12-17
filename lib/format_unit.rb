@@ -16,6 +16,9 @@ class FormatUnit
 
   ZERO = '0'
 
+  BLANK_UNITS = %i[date date_mmm_yyyy datetime fuel_type r2 school_name short_school_name timeofday].freeze
+  private_constant :BLANK_UNITS
+
   def self.percent_to_1_dp(val, medium = :html)
     I18n.t(key_for_unit(:percent, medium), value: Kernel.format('%.1f', val * 100.0))
   end
@@ -54,33 +57,34 @@ class FormatUnit
 
     check_units(unit)
 
-    if %i[£ £_0dp £_per_kwh £_per_kva £current £_per_kw].include?(unit)
+    case unit
+    when :£, :£_0dp, :£_per_kwh, :£_per_kva, :£current, :£_per_kw
       format_pounds(unit, value, medium, user_numeric_comprehension_level, unit == :£_0dp)
-    elsif unit == :£_range
+    when :£_range
       format_pound_range(value, medium, user_numeric_comprehension_level)
-    elsif unit == :r2
+    when :r2
       Kernel.format('%.2f', value)
-    elsif unit == :temperature
+    when :temperature
       format_temperature(value)
-    elsif unit == :school_name
+    when :school_name, :short_school_name
       value
-    elsif %i[percent percent_0dp relative_percent relative_percent_0dp].include?(unit)
+    when :percent, :percent_0dp, :relative_percent, :relative_percent_0dp
       format_percent(value, unit, user_numeric_comprehension_level, medium, unit_options)
-    elsif unit == :comparison_percent
+    when :comparison_percent
       format_comparison_percent(value, medium)
-    elsif unit == :years_range
+    when :years_range
       format_years_range(value)
-    elsif unit == :years
+    when :years
       format_time(value)
-    elsif unit == :days
+    when :days
       format_days(value)
-    elsif unit == :date
+    when :date
       format_date(value, '%A %e %b %Y')
-    elsif unit == :date_mmm_yyyy
+    when :date_mmm_yyyy
       format_date(value, '%b %Y')
-    elsif unit == :datetime
+    when :datetime
       format_date(value, '%A %e %b %Y %H:%M')
-    elsif %i[timeofday fuel_type].include?(unit)
+    when :timeofday, :fuel_type
       value.to_s
     else
       default_format(unit, value, medium, in_table, user_numeric_comprehension_level)
@@ -220,10 +224,7 @@ class FormatUnit
   end
 
   def self.known_unit?(unit)
-    # originally used a hash of units (symbol) => unit label
-    # now validate using the translation keys. This achieves same
-    # goal whilst also ensuring we have added the unit to common.yml
-    I18n.t(ENERGY_UNITS).key?(unit)
+    BLANK_UNITS.include?(unit) || I18n.t(ENERGY_UNITS).key?(unit)
   end
 
   private_class_method def self.check_units(unit)

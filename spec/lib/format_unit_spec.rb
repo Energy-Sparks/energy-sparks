@@ -262,6 +262,53 @@ describe FormatUnit, :aggregate_failures do
     end
   end
 
+  context 'when the locale lacks placeholder unit keys' do
+    # Transifex strips empty-valued keys (date, r2, ...) from cy, so unit
+    # validation must not depend on their presence in the current locale.
+    around do |example|
+      I18n.with_locale(:cy) { example.run }
+    end
+
+    it 'identifies placeholder units as known' do
+      %i[date date_mmm_yyyy datetime fuel_type r2 school_name short_school_name timeofday].each do |unit|
+        expect(described_class.known_unit?(unit)).to be true
+      end
+    end
+
+    it 'validates labelled units against the default locale, not the current locale' do
+      allow(I18n).to receive(:t).and_call_original
+      allow(I18n).to receive(:t).with(FormatUnit::ENERGY_UNITS).and_return({})
+      expect(described_class.known_unit?(:kwh)).to be true
+    end
+
+    it 'knows blank units even when no translation keys exist' do
+      allow(I18n).to receive(:t).and_call_original
+      allow(I18n).to receive(:t).with(FormatUnit::ENERGY_UNITS, any_args).and_return({})
+      expect(described_class.known_unit?(:r2)).to be true
+    end
+
+    it 'formats dates and times' do
+      date = Date.new(2000, 1, 1)
+      expect(described_class.format(:date, date, :text)).to eq 'Dydd Sadwrn  1 Ion 2000'
+      expect(described_class.format(:date_mmm_yyyy, date, :text)).to eq 'Ion 2000'
+      expect(described_class.format(:datetime, DateTime.new(2000, 1, 1, 14, 40), :text))
+        .to eq 'Dydd Sadwrn  1 Ion 2000 14:40'
+    end
+
+    it 'formats locale-independent units' do
+      expect(described_class.format(:r2, 2)).to eq '2.00'
+      expect(described_class.format(:timeofday, '01:00')).to eq '01:00'
+      expect(described_class.format(:fuel_type, 2)).to eq '2'
+      expect(described_class.format(:school_name, 'Ysgol Gynradd')).to eq 'Ysgol Gynradd'
+    end
+
+    it 'still raises for unknown units' do
+      expect do
+        described_class.format(:unknown, 10, :text, false)
+      end.to raise_exception EnergySparksUnexpectedStateException
+    end
+  end
+
   describe '#percent_to_1_dp' do
     it 'returns expected results' do
       expect(described_class.percent_to_1_dp(0.25, :text)).to eq('25.0%')
