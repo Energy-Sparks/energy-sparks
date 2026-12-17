@@ -36,7 +36,7 @@ cy:
           <li>15.1 Bydd y Telerau ac Amodau hyn yn cael eu llywodraethu a’u dehongli yn unol â chyfraith Cymru a Lloegr a bydd pob anghydfod sy’n codi o dan y Cytundeb (gan gynnwys anghydfodau neu hawliadau anghytundebol) yn ddarostyngedig i awdurdodaeth unigryw llysoedd Cymru a Lloegr.</li>
         </ul>
       five_html: |-
-        <h2>5. Ffioedd
+        <h2>5. Ffioedd</h2>
         <ul>
           <li> 5.1 Mae cyllid gan ymddiriedolaethau a sefydliadau elusennol, cwmnïau ynni cymunedol a phartneriaid corfforaethol yn caniatáu i Sbarcynni ddarparu ei wasanaethau am ddim, neu ar gyfradd â chymhorthdal, i nifer cyfyngedig o ysgolion mewn rhai rhanbarthau yn y DU. Mae Sbarcynni yn chwilio am arianwyr newydd i'n galluogi i gynnal ac ymestyn ein cynnig am ddim i fwy o ysgolion gwladol. Disgwylir i ysgolion sy’n cael mynediad wedi’i ariannu i’n gwasanaethau fodloni ein disgwyliadau ymgysylltu a nodir yn adran 4.<br>Bydd angen i ysgolion nad ydynt yn gymwys ar gyfer cyfrifon a ariennir dalu am ein gwasanaethau. Mae'r ffioedd blynyddol cyfredol ar gael yn <a href=%{pricing_url}>%{pricing_url}</a>.</li>
           <li> 5.2 Gall cyflenwr ynni neu weithredwr mesurydd ysgol sy’n cymryd rhan godi ffi atodol ar yr ysgol am gyflenwi data bob hanner awr a fydd yn cael ei ychwanegu at fil ynni’r ysgol. Bydd rheolwr contract ynni neu gyflenwr yr ysgol yn gallu darparu rhagor o wybodaeth</li>
@@ -68,7 +68,7 @@ cy:
         <ul>
           <li>9.1 Gall gwefan Sbarcynni gynnwys hyperddolenni neu gyfeiriadau at wefannau trydydd parti heblaw ein gwefan. Darperir unrhyw hyperddolenni neu eirdaon o'r fath er hwylustod i chi yn unig. Nid oes gennym unrhyw reolaeth dros wefannau trydydd parti ac nid ydym yn derbyn unrhyw gyfrifoldeb cyfreithiol am unrhyw gynnwys, deunydd neu wybodaeth sydd ynddynt. Nid yw arddangos unrhyw hyperddolen a chyfeiriad at unrhyw wefan trydydd parti yn golygu ein bod yn cymeradwyo gwefan, cynhyrchion neu wasanaethau’r trydydd parti hwnnw. Mae'n bosibl y bydd eich defnydd o wefan trydydd parti yn cael ei reoli gan delerau ac amodau'r safle trydydd parti hwnnw.</li>
         </ul>
-      one_html: "1. Rydym yn Energy Sparks/Sbarcynni, elusen gofrestredig yng Nghymru a Lloegr, cofrestriad 1189273."
+      one_html: "<h2>1. Rydym yn Energy Sparks/Sbarcynni, elusen gofrestredig yng Nghymru a Lloegr, cofrestriad 1189273.</h2>"
       seven_html: |-
         <h2>7. Casglu, prosesu a rheoli data ynni a data cysylltiedig</h2>
         <ul>
@@ -110,7 +110,7 @@ cy:
           <li>Ni fydd cyfrif ysgol wedi’i archifo yn weladwy i'r cyhoedd nac i ddefnyddwyr ysgol sydd wedi mewngofnodi, ond bydd Sbarcynni yn cadw manylion cyfrif yr ysgol gan gynnwys rhifau mesuryddion, data hanesyddol a manylion defnyddwyr a gadarnhawyd. Bydd unrhyw wahoddiadau i ddefnyddwyr sydd heb eu cadarnhau yn cael eu dileu o gofnodion yr ysgol pan gaiff y cyfrif ei archifo. Pan gaiff cyfrif ysgol ei ddileu, caiff rhifau mesuryddion, data hanesyddol a gwybodaeth defnyddwyr yr ysgol eu dileu hefyd.</li>
         </ul>
       ten_html: |-
-        <h2>10. Diogelu
+        <h2>10. Diogelu</h2>
         <ul>
           <li>10.1 Mae gan Sbarcynni weithdrefnau ar waith i sicrhau bod ei holl staff a gwirfoddolwyr yn cael eu recriwtio’n fwy diogel, gan gynnwys gwiriadau cofnodion troseddol y Gwasanaeth Datgelu a Gwahardd (DBS).</li>
           <li>10.2 Mae polisi Diogelu Plant Sbarcynni ar gael yn <a href='%{child_safeguarding_policy_url}'>%{child_safeguarding_policy_url}</a></li>

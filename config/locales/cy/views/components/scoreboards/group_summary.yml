@@ -11,7 +11,7 @@ cy:
             Gall rhaglen gydlynol helpu i ymgysylltu ag ysgolion ar draws y grŵp.
           </p>
         podium:
-          full_position_html: Mae eich <a href='%{scoreboard_path}'>ysgol sy'n cyflawni'r sgôr uchaf</a> yn dal <strong>safle %{national_position_ordinal}</strong> <a href='%{national_scoreboard_path}'> yn genedlaethol</a>
+          full_position_html: Mae eich <a href='%{scoreboard_path}'>ysgol sy'n cyflawni'r sgôr uchaf</a> yn dal <strong>safle %{national_position_ordinal}</strong> <a href='%{national_scoreboard_path}'>yn genedlaethol</a>
           no_points_this_year: Nid yw eich ysgolion wedi sgorio unrhyw bwyntiau'r flwyddyn academaidd hon eto
           scoreboard_position_html: Mae eich ysgol â'r sgôr uchaf yn y <strong>%{position_ordinal} safle</strong> ymhlith <a href='%{scoreboard_path}'>%{scoreboard} o ysgolion</a>
         timeline:
