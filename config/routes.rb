@@ -712,7 +712,9 @@ Rails.application.routes.draw do
       resources :xero_account_codes, except: [:show]
 
       get 'pricing', to: 'pricing#show'
+      get 'pro_rata_pricing', to: 'pricing#pro_rata'
     end
+
     resource :commercial, only: [:show], controller: :commercial
 
     namespace :comparisons do
