@@ -30,21 +30,7 @@ class HomeController < ApplicationController
 
   def contact; end
 
-  def enrol
-    if Flipper.enabled?(:enrol_page_updates, current_user)
-      render :enrol
-    else
-      redirect_to :product
-    end
-  end
-
-  def enrol_our_school
-    if Flipper.enabled?(:enrol_page_updates, current_user)
-      redirect_to :enrol
-    else
-      render :enrol_our_school
-    end
-  end
+  def enrol; end
 
   def enrol_our_multi_academy_trust
     redirect_to 'https://forms.gle/K1XHu3GAUWJkNwFi6', allow_other_host: true

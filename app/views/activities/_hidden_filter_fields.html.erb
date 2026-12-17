@@ -1,0 +1,43 @@
+<%# Carries the current filter state through a form that changes one list, so the
+    other filters are not lost. The list being changed supplies its own inputs.
+    Pass omit: 'duration' (or an array of names) for the lists that form controls. %>
+<% omit = Array(local_assigns[:omit]).map(&:to_s) %>
+<%= hidden_field_tag :task_type, @filter_state.task_type, id: nil %>
+<% unless omit.include?('sort') %>
+  <%= hidden_field_tag :sort, @filter_state.sort, id: nil %>
+<% end %>
+<%= hidden_field_tag :country, @filter_state.country, id: nil %>
+<%= hidden_field_tag :view_style, @filter_state.view_style, id: nil %>
+
+<% unless omit.include?('search') %>
+  <%= hidden_field_tag :search, @filter_state.search, id: nil if @filter_state.search.present? %>
+<% end %>
+
+<% unless omit.include?('label') %>
+  <% { topic: @filter_state.selected_topics,
+       aim: @filter_state.selected_aims,
+       focus: @filter_state.selected_focuses }.each do |kind, labels| %>
+    <% next if omit.include?(kind.to_s) %>
+    <% labels.each do |label| %>
+      <%= hidden_field_tag "#{kind}[]", label.id, id: nil %>
+    <% end %>
+  <% end %>
+<% end %>
+
+<% unless omit.include?('learning_stages') %>
+  <% @filter_state.selected_learning_stages.each do |stage| %>
+    <%= hidden_field_tag 'learning_stages[]', stage.id, id: nil %>
+  <% end %>
+<% end %>
+
+<% unless omit.include?('duration') %>
+  <% @filter_state.selected_durations.each do |duration| %>
+    <%= hidden_field_tag 'duration[]', duration.id, id: nil %>
+  <% end %>
+<% end %>
+
+<% unless omit.include?('subject') %>
+  <% @filter_state.selected_subjects.each do |subject| %>
+    <%= hidden_field_tag 'subject[]', subject.id, id: nil %>
+  <% end %>
+<% end %>

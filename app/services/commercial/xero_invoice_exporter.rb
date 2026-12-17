@@ -82,7 +82,7 @@ module Commercial
 
     def xero_line_item(invoice, description, price)
       [
-        invoice.contract.contract_holder.name,
+        invoice.contract.contract_holder.invoice_name,
         invoice.invoice_number,
         invoice.purchase_order_number,
         invoice.date.strftime('%d/%m/%Y'),

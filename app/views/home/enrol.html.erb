@@ -20,12 +20,13 @@
   <% end %>
 
 <!-- SINGLE SCHOOL ENROLMENT -->
-<div id="enrol-our-school" class="enrol-section-heading my-5">
+<div id="enrol-our-school" class="enrol-section-heading my-3 text-center">
   <%= render(Elements::HeaderComponent.new(title: t('enrol.enrol_our_school'), level: 2)) %>
 
   <%= render(Elements::ButtonComponent.new(t('enrol.start_enrolment'), 'https://forms.gle/9seTjC4HaaGJCL3CA', style: :primary, classes: 'mb-3')) %>
   <%= render(Elements::ButtonComponent.new(t('common.labels.request_more_info'),more_information_campaigns_path, style: :secondary, classes: 'mb-3')) %>
-
+</div>
+<div class="container-fluid adult p-4 mb-5">
   <%= render(Elements::HeaderComponent.new(title: t('enrol.what_to_expect'), level: 4)) %>
 
   <dl>
@@ -50,15 +51,15 @@
 </div>
 
 <!-- MULTI-ACADEMY TRUST ENROLMENT -->
-<div id="enrol-our-mat" class="enrol-section-heading mb-5">
+<div id="enrol-our-mat" class="enrol-section-heading mb-3 text-center">
   <%= render(Elements::HeaderComponent.new(title: t('enrol.enrol_mat'), level: 2)) %>
 
   <%= render(Elements::ButtonComponent.new(t('enrol.start_enrolment'), 'https://forms.gle/c2NPkFHUPi6EuyGb8', style: :primary, classes: 'mb-3')) %>
   <%= render(Elements::ButtonComponent.new(t('common.labels.request_more_info'), more_information_campaigns_path, style: :secondary, classes: 'mb-3')) %>
   <%= render(Elements::ButtonComponent.new(t('enrol.book_a_call'), 'https://calendly.com/energy-sparks/mat-demo', style: :secondary, classes: 'mb-3')) %>
-
+</div>
+<div class="container-fluid adult p-4 mb-5">
   <%= render(Elements::HeaderComponent.new(title: t('enrol.what_to_expect'), level: 4)) %>
-
   <dl>
     <dt><%= t('enrol.step_1_mat') %></dt>
     <dd><%= t('enrol.step_1_mat_description_html', link: 'https://forms.gle/c2NPkFHUPi6EuyGb8') %></dd>
@@ -80,10 +81,10 @@
 </div>
 
 <!-- OTHER SCHOOL GROUPS ENROLMENT -->
-<div id="enrol-other-school-groups" class="enrol-section-heading mb-5">
+<div id="enrol-other-school-groups" class="enrol-section-heading mb-3 text-center">
   <%= render(Elements::HeaderComponent.new(title: t('enrol.enrol_group'), level: 2)) %>
-  <p><%= t('enrol.enrol_group_description_html', email: 'hello@energysparks.uk', link: 'https://calendly.com/energy-sparks/mat-demo') %></p>
-  <%= render(Elements::ButtonComponent.new(t('enrol.book_a_call'), 'https://calendly.com/energy-sparks/mat-demo', style: :secondary)) %>
+  <%= render(Elements::ButtonComponent.new(t('enrol.book_a_call'), 'https://calendly.com/energy-sparks/mat-demo', style: :primary)) %>
 </div>
-
-
+<div class="container-fluid adult p-4 mb-5">
+  <p><%= t('enrol.enrol_group_description_html', email: 'hello@energysparks.uk', link: 'https://calendly.com/energy-sparks/mat-demo') %></p>
+</div>
