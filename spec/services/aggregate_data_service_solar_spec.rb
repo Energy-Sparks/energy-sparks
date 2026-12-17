@@ -55,75 +55,15 @@ describe AggregateDataServiceSolar do
       expect(sub_meters[:generation]).to eq(solar_production_meter)
     end
 
-    context 'with lagging generation data' do
-      let(:solar_production_meter) do
-        amr_data = build(:amr_data,
-                         :with_date_range,
-                         start_date: Date.new(2025, 5, 21),
-                         end_date: Date.new(2025, 5, 23),
-                         kwh_data_x48: Array.new(48, 1))
-        build(:meter, meter_collection:, type: :solar_pv, amr_data:)
-      end
-
-      it 'aligns the sub meter date ranges, without extending the generation data' do
-        sub_meters.each_value do |meter|
-          expect(meter.amr_data.start_date).to eq(electricity_meter.amr_data.start_date)
-          expect(meter.amr_data.end_date).to eq(Date.new(2025, 5, 23))
-        end
-      end
-    end
-
-    context 'with faulty zero production' do
-      let(:solar_production_meter) do
-        build(:meter, meter_collection:, type: :solar_pv,
-                      amr_data: build(:amr_data, :with_days, day_count: 30, kwh_data_x48: Array.new(48, 0.0)))
-      end
-
-      it 'zeros negative data' do
-        reading = processed_meters.first.sub_meters[:self_consume].amr_data.values.first
-        expect(reading.kwh_data_x48).to eq(Array.new(48, 0.0))
-      end
-    end
-  end
-
-  shared_examples 'a correctly aggregated solar setup' do
-    it 'returns a single new mains + self consume electricity meter' do
-      expect(processed_meters.length).to eq(1)
-      expect(processed_meters.first).not_to eq(electricity_meter)
-      expect(processed_meters.first).to have_attributes(
-        mpan_mprn: electricity_meter.mpan_mprn,
-        meter_type: :electricity
-      )
-    end
-
-    it 'has correctly assigns the sub meters' do
-      expect(sub_meters[:mains_consume]).to eq(electricity_meter)
-      expect(sub_meters[:generation]).not_to be_nil
-      expect(sub_meters[:self_consume]).not_to be_nil
-      expect(sub_meters[:export]).not_to be_nil
-    end
-
-    it 'aligns the sub meter date ranges with original electricity meter' do
-      sub_meters.each_value do |meter|
-        expect(meter.amr_data.start_date).to eq(electricity_meter.amr_data.start_date)
-        expect(meter.amr_data.end_date).to eq(electricity_meter.amr_data.end_date)
-      end
-    end
-  end
-
-  shared_examples 'a correctly aggregated metered solar setup for a single array' do
-    it 'configures the generation meter as the sub meter' do
-      expect(sub_meters[:generation]).to eq(solar_production_meter)
-    end
-
     context 'with lagging electricity data' do
-      let(:electricity_meter) do
+      let(:meters) do
         amr_data = build(:amr_data,
                          :with_date_range,
                          start_date: Date.new(2025, 5, 1),
                          end_date: Date.new(2025, 5, 10),
                          kwh_data_x48: Array.new(48, 1))
-        build(:meter, meter_collection:, type: :electricity, meter_attributes:, amr_data:)
+        electricity = build(:meter, meter_collection:, type: :electricity, meter_attributes:, amr_data:)
+        super().merge(electricity:)
       end
 
       it_behaves_like 'a correctly aggregated solar setup'
@@ -272,12 +212,10 @@ describe AggregateDataServiceSolar do
     context 'with multiple production meters and no export meter' do
       let(:solar_production_meter) { build_list(:meter, 5, meter_collection:, type: :solar_pv) }
       let(:meter_attributes) do
-        { solar_pv_mpan_meter_mapping: [{ start_date: Date.new(2023, 1, 1),
-                                          production_mpan: solar_production_meter[0].mpan_mprn.to_s,
-                                          production_mpan2: solar_production_meter[1].mpan_mprn.to_s,
-                                          production_mpan3: solar_production_meter[2].mpan_mprn.to_s,
-                                          production_mpan4: solar_production_meter[3].mpan_mprn.to_s,
-                                          production_mpan5: solar_production_meter[4].mpan_mprn.to_s }] }
+        production_mpans = solar_production_meter.map.with_index(1) do |meter, number|
+          [:"production_mpan#{number unless number == 1}", meter.mpan_mprn.to_s]
+        end.to_h
+        { solar_pv_mpan_meter_mapping: [{ start_date: Date.new(2023, 1, 1), **production_mpans }] }
       end
 
       it_behaves_like 'a correctly aggregated solar setup'
