@@ -96,4 +96,4 @@ cy:
       description: Arbedion a wnaed gan yr ysgol uwchradd gyffredin yn defnyddio Sbarcynni yn y flwyddyn academaidd %{academic_year}
       title: Arbedion ysgol uwchradd
     title: Ein heffaith
-    tonnes_of_carbon: "%{volume} o dunelli CO2"
+    tonnes_of_carbon: "%{volume} o dunelli CO₂"

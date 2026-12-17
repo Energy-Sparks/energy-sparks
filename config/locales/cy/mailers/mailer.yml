@@ -92,11 +92,6 @@ cy:
       message: Rhaid i'ch ysgol ddiweddaru ei chaniatâd i ganiatáu i Sbarcynni barhau i gasglu, prosesu ac arddangos eich data ynni.
       subject: Mae angen caniatâd arnom i gael mynediad at ddata ynni eich ysgol
       view_school_account: gweld eich cyfrif ysgol
-  energy_tariffs_mailer:
-    group_admin_review_group_tariffs_reminder:
-      subject: Mae'n bryd adolygu'r tariffau ynni ar gyfer %{school_group_name} ar Sbarcynni
-    school_admin_review_school_tariffs_reminder:
-      subject: Mae'n bryd adolygu'r tariffau ynni ar gyfer %{school_name} ar Sbarcynni
   mailer:
     get_in_touch: Cysylltwch
   onboarding_mailer:
