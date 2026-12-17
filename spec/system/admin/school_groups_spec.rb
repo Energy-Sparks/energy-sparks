@@ -44,7 +44,9 @@ RSpec.describe 'Managing school groups', :include_application_helper, :school_gr
 
         let(:reviewable_school_group) { create(:school_group) }
 
-        let!(:issue) { create(:issue, :with_group_review, issueable: reviewable_school_group, review_date: 1.day.from_now) }
+        let!(:issue) do
+          create(:issue, :with_group_review, issueable: reviewable_school_group, review_date: 1.day.from_now)
+        end
 
         before do
           create_data_for_school_groups(school_groups)

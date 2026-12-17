@@ -8,6 +8,7 @@
 #  description                              :string
 #  dfe_code                                 :string
 #  group_type                               :integer          default("general")
+#  invoiced_as                              :string
 #  mailchimp_fields_changed_at              :datetime
 #  name                                     :string           not null
 #  public                                   :boolean          default(TRUE)

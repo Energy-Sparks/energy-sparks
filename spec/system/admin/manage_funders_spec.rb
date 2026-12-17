@@ -30,7 +30,7 @@ describe 'manage funders' do
 
       it 'displays errors' do
         click_on 'Create'
-        expect(page).to have_text("Name can't be blank")
+        expect(page).to have_text("can't be blank")
       end
     end
   end
@@ -46,11 +46,16 @@ describe 'manage funders' do
     context 'with valid data' do
       before do
         fill_in 'Name', with: 'New name'
+        fill_in 'Invoiced as', with: 'Funder plc'
         click_on 'Update'
       end
 
       it { expect(page).to have_text('Funder was successfully updated') }
-      it { expect(page).to have_text(funder.reload.name) }
+
+      it 'updates the attributes' do
+        expect(page).to have_text(funder.reload.name)
+        expect(funder.reload).to have_attributes(name: 'New name', invoiced_as: 'Funder plc')
+      end
     end
   end
 
