@@ -46,8 +46,9 @@ describe 'pricing calculator', :include_application_helper do
 
       it { expect(page).to have_text('Price Calculator') }
       it { expect(page).to have_select('Product', selected: product.name) }
+      it { expect(page).to have_no_field('Start date') }
 
-      context 'when the contract is selected' do
+      context 'when the contract is selected', :js do
         before do
           select contract.name, from: 'Contract'
           click_on 'Calculate'
@@ -56,6 +57,8 @@ describe 'pricing calculator', :include_application_helper do
         it {
           expect(page).to have_text("Calculation based on pricing defined in #{contract.name} for the #{contract.product.name} product")
         }
+
+        it { expect(page).to have_no_field('Start date') }
 
         it_behaves_like 'it contains the expected data table', sortable: false, aligned: false do
           let(:table_id) { '#pricing-table' }
@@ -81,6 +84,48 @@ describe 'pricing calculator', :include_application_helper do
           end
 
           it { expect(page).to have_text('Custom contract') }
+        end
+      end
+
+      context 'when selecting a pro rata contract that has been invoiced', :js do
+        let!(:contract) do
+          created = create(:commercial_contract, invoice_terms: :pro_rata, agreed_school_price: 500.0)
+          create(:commercial_invoice, contract: created)
+          created
+        end
+
+        before do
+          select contract.name, from: 'Contract'
+        end
+
+        it 'displays the additional field and text' do
+          expect(page).to have_text('this contract is specified as being pro-rata')
+          expect(page).to have_field('Start date')
+        end
+
+        # rubocop:disable-next RSpec/NestedGroups
+        context 'when setting a date' do
+          before do
+            set_date('#pricing_start_date', contract.end_date.strftime('%d/%m/%Y'))
+            click_on 'Calculate'
+          end
+
+          it_behaves_like 'it contains the expected data table', sortable: false, aligned: false do
+            let(:table_id) { '#pricing-table' }
+            let(:expected_header) do
+              [
+                ['', 'Cost']
+              ]
+            end
+            let(:expected_rows) do
+              [
+                ['Base Price', format_price(contract.agreed_school_price / 365)],
+                ['Metering Fee', format_price(0.0)],
+                ['Private Account Fee', format_price(0.0)],
+                ['Total Price', format_price(contract.agreed_school_price / 365)]
+              ]
+            end
+          end
         end
       end
     end
