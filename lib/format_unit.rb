@@ -16,9 +16,6 @@ class FormatUnit
 
   ZERO = '0'
 
-  BLANK_UNITS = %i[date date_mmm_yyyy datetime fuel_type r2 school_name short_school_name timeofday].freeze
-  private_constant :BLANK_UNITS
-
   def self.percent_to_1_dp(val, medium = :html)
     I18n.t(key_for_unit(:percent, medium), value: Kernel.format('%.1f', val * 100.0))
   end
@@ -223,8 +220,11 @@ class FormatUnit
     :"#{unit}_html"
   end
 
+  NO_TRANSLATION_UNITS = %i[date date_mmm_yyyy datetime fuel_type r2 school_name short_school_name timeofday].freeze
+  private_constant :NO_TRANSLATION_UNITS
+
   def self.known_unit?(unit)
-    BLANK_UNITS.include?(unit) || I18n.t(ENERGY_UNITS).key?(unit)
+    NO_TRANSLATION_UNITS.include?(unit) || I18n.t(ENERGY_UNITS, locale: I18n.default_locale).key?(unit)
   end
 
   private_class_method def self.check_units(unit)
