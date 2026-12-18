@@ -1,3 +1,4 @@
+---
 cy:
   about_menu:
     about_us: Amdanom ni
@@ -115,10 +116,10 @@ cy:
     my_account: Fy nghyfrif
     my_schools: Fy ysgolion
     points:
-      one: '%{count} pwynt'
-      two: '%{count} bwynt'
-      many: '%{count} o bwyntiau'
-      other: '%{count} o bwyntiau'
+      many: "%{count} o bwyntiau"
+      one: "%{count} pwynt"
+      other: "%{count} o bwyntiau"
+      two: "%{count} bwynt"
     sign_in: Mewngofnodi
     sign_out: Allgofnodi
   our_schools_menu:

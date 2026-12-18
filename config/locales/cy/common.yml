@@ -1,3 +1,4 @@
+---
 cy:
   co2: CO2
   common:
@@ -59,7 +60,7 @@ cy:
       manage: Rheoli
       more_information: Rhagor o wybodaeth
       next: Nesaf
-      no_label: 'Na'
+      no_label: Na
       not_applicable: Amh
       not_set: Heb ei osod
       onboarded_date: Dyddiad cofrestru
@@ -95,7 +96,7 @@ cy:
       view_opportunities: Gweld cyfleoedd
       view_results: Gweld canlyniadau
       welcome: Croeso
-      yes_label: 'Ie'
+      yes_label: Ie
     last_updated_on_html: Diweddarwyd ddiwethaf ar <strong>%{date}</strong>
     line_graphs: Graffiau llinell
     pie_charts: Siartiau cylch
@@ -131,10 +132,10 @@ cy:
     timeline: Llinell amser
     units:
       minutes:
-        one: '%{count} funud'
-        two: '%{count} funud'
-        many: '%{count} o funudau'
-        other: '%{count} o funudau'
+        many: "%{count} o funudau"
+        one: "%{count} funud"
+        other: "%{count} o funudau"
+        two: "%{count} funud"
     view_all_potential_savings: Gweld yr holl arbedion posibl
     view_analysis: Gweld dadansoddiad
     view_dashboard: Gweld y dangosfwrdd
@@ -142,4 +143,4 @@ cy:
     view_timeline: Gweld y llinell amser
   kwh: kWh
   usage_co2: kg/CO2
-  £: "£"
+  "£": "£"

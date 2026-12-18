@@ -1,3 +1,4 @@
+---
 cy:
   advice_pages:
     electricity_long_term:
@@ -16,12 +17,12 @@ cy:
           table_explanation: Mae'r tabl canlynol yn amlinellu'r manteision posibl o leihau eich defnydd o drydan i gyfateb ag ysgolion %{school_type}sydd â nifer tebyg o ddisgyblion.
           title: Cymhariaeth ag ysgolion eraill
         consumption_by_month:
-          change: "Newid %"
+          change: Newid %
           manual_html: "<sup>m</sup> - defnyddio darlleniad pwrpasol"
           missing_html: "<sup>i</sup> - darlleniadau anghyflawn"
           previous_year: Y Flwyddyn Flaenorol
           this_year: Eleni
-          title: "Defnydd o %{fuel_type} fesul mis am y 12 mis diwethaf"
+          title: Defnydd o %{fuel_type} fesul mis am y 12 mis diwethaf
         long_term_trends:
           summary: Mae'r adran hon yn edrych ar sut mae eich defnydd o drydan yn newid yn ystod y flwyddyn, ac yn cymharu defnydd ar gyfer y 12 mis diwethaf â blynyddoedd blaenorol lle mae gennym ddata.
           title: Tueddiadau hirdymor

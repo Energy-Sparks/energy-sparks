@@ -1,49 +1,50 @@
+---
 cy:
   tasks:
     action:
       complete_this_for_group_html:
-        one: Cwblhewch y weithred hon ar ran ysgol i sgorio <strong>1</strong> pwynt!
-        two: Cwblhewch y weithred hon ar ran ysgol i sgorio <strong>%{count}</strong> bwynt!
         many: Cwblhewch y weithred hon ar ran ysgol i sgorio <strong>%{count}</strong> o bwyntiau!
+        one: Cwblhewch y weithred hon ar ran ysgol i sgorio <strong>1</strong> pwynt!
         other: Cwblhewch y weithred hon ar ran ysgol i sgorio <strong>%{count}</strong> o bwyntiau!
+        two: Cwblhewch y weithred hon ar ran ysgol i sgorio <strong>%{count}</strong> bwynt!
       complete_this_html:
-        one: Cwblhewch y weithred hon i sgorio <strong>1</strong> pwynt i'ch ysgol!
-        two: Cwblhewch y weithred hon i sgorio <strong>%{count}</strong> bwynt i'ch ysgol!
         many: Cwblhewch y weithred hon i sgorio <strong>%{count}</strong> o bwyntiau i'ch ysgol!
+        one: Cwblhewch y weithred hon i sgorio <strong>1</strong> pwynt i'ch ysgol!
         other: Cwblhewch y weithred hon i sgorio <strong>%{count}</strong> o bwyntiau i'ch ysgol!
+        two: Cwblhewch y weithred hon i sgorio <strong>%{count}</strong> bwynt i'ch ysgol!
       record_this: Cofnodi'r weithred hon
       sign_in_html:
-        one: Mewngofnodwch nawr i gofnodi'r weithred hon ac ennill <strong>1</strong> pwynt i'ch ysgol!
-        two: Mewngofnodwch nawr i gofnodi'r weithred hon ac ennill <strong>%{count}</strong> bwynt i'ch ysgol!
         many: Mewngofnodwch nawr i gofnodi'r weithred hon ac ennill <strong>%{count}</strong> o bwyntiau i'ch ysgol!
+        one: Mewngofnodwch nawr i gofnodi'r weithred hon ac ennill <strong>1</strong> pwynt i'ch ysgol!
         other: Mewngofnodwch nawr i gofnodi'r weithred hon ac ennill <strong>%{count}</strong> o bwyntiau i'ch ysgol!
+        two: Mewngofnodwch nawr i gofnodi'r weithred hon ac ennill <strong>%{count}</strong> bwynt i'ch ysgol!
       view_category_tasks:
-        one: Gweld 1 weithred yn y categori hwn
-        two: Gweld %{count} weithred yn y categori hwn
         many: Gweld %{count} o weithredoedd yn y categori hwn
+        one: Gweld 1 weithred yn y categori hwn
         other: Gweld %{count} o weithredoedd yn y categori hwn
+        two: Gweld %{count} weithred yn y categori hwn
     activity:
       complete_this_for_group_html:
-        one: Cwblhewch y gweithgaredd hwn ar ran ysgol i sgorio <strong>1</strong> pwynt!
-        two: Cwblhewch y gweithgaredd hwn ar ran ysgol i sgorio <strong>%{count}</strong> bwynt!
         many: Cwblhewch y gweithgaredd hwn ar ran ysgol i sgorio <strong>%{count}</strong> o bwyntiau!
+        one: Cwblhewch y gweithgaredd hwn ar ran ysgol i sgorio <strong>1</strong> pwynt!
         other: Cwblhewch y gweithgaredd hwn ar ran ysgol i sgorio <strong>%{count}</strong> o bwyntiau!
+        two: Cwblhewch y gweithgaredd hwn ar ran ysgol i sgorio <strong>%{count}</strong> bwynt!
       complete_this_html:
-        one: Cwblhewch y gweithgaredd hwn i sgorio <strong>1</strong> pwynt!
-        two: Cwblhewch y gweithgaredd hwn i sgorio <strong>%{count}</strong> bwynt!
         many: Cwblhewch y gweithgaredd hwn i sgorio <strong>%{count}</strong> o bwyntiau!
+        one: Cwblhewch y gweithgaredd hwn i sgorio <strong>1</strong> pwynt!
         other: Cwblhewch y gweithgaredd hwn i sgorio <strong>%{count}</strong> o bwyntiau!
+        two: Cwblhewch y gweithgaredd hwn i sgorio <strong>%{count}</strong> bwynt!
       record_this: Cofnodi'r gweithgaredd hwn
       sign_in_html:
-        one: Mewngofnodwch nawr i gofnodi'r weithred hon ac ennill <strong>1</strong> pwynt i'ch ysgol!
-        two: Mewngofnodwch nawr i gofnodi'r weithred hon ac ennill <strong>%{count}</strong> bwynt i'ch ysgol!
         many: Mewngofnodwch nawr i gofnodi'r weithred hon ac ennill <strong>%{count}</strong> o bwyntiau i'ch ysgol!
+        one: Mewngofnodwch nawr i gofnodi'r weithred hon ac ennill <strong>1</strong> pwynt i'ch ysgol!
         other: Mewngofnodwch nawr i gofnodi'r weithred hon ac ennill <strong>%{count}</strong> o bwyntiau i'ch ysgol!
+        two: Mewngofnodwch nawr i gofnodi'r weithred hon ac ennill <strong>%{count}</strong> bwynt i'ch ysgol!
       view_category_tasks:
-        one: Gweld 1 gweithgaredd yn y categori hwn
-        two: Gweld %{count} weithgaredd yn y categori hwn
         many: Gweld %{count} o weithgareddau yn y categori hwn
+        one: Gweld 1 gweithgaredd yn y categori hwn
         other: Gweld %{count} o weithgareddau yn y categori hwn
+        two: Gweld %{count} weithgaredd yn y categori hwn
     category: "%{category} o gategorïau"
     complete:
       action: Cwblhau gweithred
@@ -51,11 +52,11 @@ cy:
     completed:
       action:
         no_points: Rydym wedi cofnodi eich gweithred
-        page_title: "Gweithred %{school} "
+        page_title: 'Gweithred %{school} '
         view_link: Gweld eich gweithred
       activity:
         no_points: Rydym wedi cofnodi eich gweithgaredd
-        page_title: "Gweithgaredd %{school}"
+        page_title: Gweithgaredd %{school}
         view_link: Gweld eich gweithgarwch
       congratulations: Llongyfarchiadau!
       points: Rydych chi newydd sgorio %{points} o bwyntiau
@@ -71,7 +72,7 @@ cy:
       activity: Pwyntiau ar gyfer y gweithgaredd hwn
     previous_records:
       completed_most_recently_on: yn fwyaf diweddar ar
-      completed_on: 'ar'
+      completed_on: ar
       previously_completed: "%{label} wedi'i gwblhau o'r blaen"
     related_programmes: Rhaglenni cysylltiedig
     score:

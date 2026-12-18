@@ -1,11 +1,12 @@
+---
 cy:
   pagy:
     aria_label:
       nav:
-        one: Tudalen
-        two: Tudalennau
         many: Tudalennau
+        one: Tudalen
         other: Tudalennau
+        two: Tudalennau
       next: Nesaf
       previous: Blaenorol
     info_tag:
