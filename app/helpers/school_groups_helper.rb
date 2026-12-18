@@ -4,7 +4,7 @@ module SchoolGroupsHelper
   #
   # Sorts them by school name
   def sort_priority_actions(list_of_savings)
-    list_of_savings.sort {|a, b| a.school.name <=> b.school.name }
+    list_of_savings.sort { |a, b| a.school.name <=> b.school.name }
   end
 
   def radio_button_checked_for(selected_metric, metric)
@@ -17,6 +17,7 @@ module SchoolGroupsHelper
 
   def value_for(recent_usage, formatted: true)
     return nil unless recent_usage
+
     case params['metric']
     when 'usage' then formatted ? recent_usage.usage : recent_usage.usage_text
     when 'co2' then formatted ? recent_usage.co2 : recent_usage.co2_text
@@ -49,6 +50,7 @@ module SchoolGroupsHelper
   # dont cache the content.
   def can_cache_group_advice?(schools)
     return false unless Rails.env.production?
+
     schools.all?(&:data_sharing_public?)
   end
 
@@ -66,5 +68,9 @@ module SchoolGroupsHelper
 
   def admin_form_label(school_group)
     school_group.organisation? ? 'School group' : "#{school_group.group_type.humanize} group"
+  end
+
+  def admin_form_fuel_types
+    %i[electricity gas solar_pv].index_with { |fuel_type| I18n.t(fuel_type, scope: :common) }
   end
 end

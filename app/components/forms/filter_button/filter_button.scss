@@ -1,13 +1,46 @@
 .forms-filter-button {
-  transition: border-color .15s ease-in-out, background-color .15s ease-in-out;
 
-  &:hover,
-  &:focus {
-    border-color: $teal-dark;
-    background-color: $teal-pale;
+  // A button sets the header font; the description is body copy.
+  p {
+    font-family: $default-font-family;
+    font-weight: $default-font-weight;
   }
 
-  &.selected {
-    background-color: $teal-pale;
+  // The title follows the button colour, so it turns navy when the card is
+  // hovered even from the selected navy state.
+  h5 {
+    color: inherit;
+  }
+
+  // Bootstrap has no 44px sizing utility
+  .icon-wrap {
+    width: 44px;
+    height: 44px;
+  }
+
+  // Unselected cards hover in the task type's light colour; selected cards are
+  // already navy and keep their state.
+  &.btn-secondary {
+    &.activity:hover {
+      background-color: $yellow-pale;
+    }
+
+    &.action:hover {
+      background-color: $blue-light;
+    }
+  }
+
+  // The checked/active unselected card must use the type colour too, rather
+  // than Bootstrap's light blue.
+  &.activity.btn-secondary {
+    --bs-btn-active-bg: #{$yellow-pale};
+    --bs-btn-active-color: #{$blue-very-dark};
+    --bs-btn-active-border-color: #{$blue-very-dark};
+  }
+
+  &.action.btn-secondary {
+    --bs-btn-active-bg: #{$blue-light};
+    --bs-btn-active-color: #{$blue-very-dark};
+    --bs-btn-active-border-color: #{$blue-very-dark};
   }
 }

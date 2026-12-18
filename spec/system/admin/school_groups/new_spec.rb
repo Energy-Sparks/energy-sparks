@@ -37,11 +37,11 @@ RSpec.describe 'Adding a new school group', :include_application_helper, :school
 
   context 'when creating an organisation group' do
     let(:scoreboard) { create(:scoreboard, name: 'BANES and Frome') }
-    let(:dark_sky_weather_area) { create(:dark_sky_area, title: 'BANES dark sky weather') }
+    let(:weather_station) { create(:weather_station, title: 'BANES weather') }
 
     before do
       scoreboard
-      dark_sky_weather_area
+      weather_station
       visit new_admin_school_group_path
     end
 
@@ -52,7 +52,7 @@ RSpec.describe 'Adding a new school group', :include_application_helper, :school
       before { click_on 'Create School group' }
 
       it { expect(page).to have_text('New School group') }
-      it { expect(page).to have_text("Name can't be blank") }
+      it { expect(page).to have_text("can't be blank") }
     end
 
     context 'when required data have been entered' do
@@ -66,8 +66,10 @@ RSpec.describe 'Adding a new school group', :include_application_helper, :school
 
       it 'creates the group with the expected defaults', :aggregate_failures do
         click_on 'Create School group'
-        attributes = { name: 'A group', description: '', group_type: 'multi_academy_trust', public: true,
-                       default_template_calendar: nil, default_dark_sky_area: nil, default_weather_station: nil,
+        attributes = { name: 'A group', description: '', group_type: 'multi_academy_trust',
+                       invoiced_as: '', public: true,
+                       default_template_calendar: nil, default_dark_sky_area: nil,
+                       default_weather_station: nil,
                        default_scoreboard: nil, default_issues_admin_user: nil, default_country: 'england',
                        default_chart_preference: 'default' }
         group = SchoolGroup.last
@@ -96,13 +98,13 @@ RSpec.describe 'Adding a new school group', :include_application_helper, :school
 
         fill_in 'Name', with: 'A Group'
         fill_in 'Description', with: 'a description'
+        fill_in 'Invoiced as', with: 'Group plc'
         select 'Local authority', from: 'Group type'
         uncheck 'Public'
         select calendar.title, from: 'Default Template Calendar'
         select scoreboard.name, from: 'Default scoreboard'
-        select dark_sky_weather_area.title, from: 'Default Dark Sky Weather Data Feed Area'
         select weather_station.title, from: 'Default Weather Station'
-        select 'Admin', from: 'Default issues admin user'
+        select 'Admin', from: 'Admin user'
         select 'Wales', from: 'Default country'
         choose 'Display chart data in kwh, where available'
         fuels.each do |fuel, label|
@@ -117,9 +119,10 @@ RSpec.describe 'Adding a new school group', :include_application_helper, :school
 
       it 'saves all the submitted group fields', :aggregate_failures do
         expect(group).to have_attributes(
-          description: 'a description', group_type: 'local_authority', public: false,
+          description: 'a description', group_type: 'local_authority',
+          invoiced_as: 'Group plc', public: false,
           default_template_calendar: calendar, default_scoreboard: scoreboard,
-          default_dark_sky_area: dark_sky_weather_area, default_weather_station: weather_station,
+          default_dark_sky_area: nil, default_weather_station: weather_station,
           default_issues_admin_user: admin, default_country: 'wales', default_chart_preference: 'usage',
           **meter_defaults.flat_map do |fuel, defaults|
             [["admin_meter_status_#{fuel}", defaults[:status]],
@@ -145,7 +148,7 @@ RSpec.describe 'Adding a new school group', :include_application_helper, :school
       before { click_on 'Create School group' }
 
       it { expect(page).to have_text('New Project group') }
-      it { expect(page).to have_text("Name can't be blank") }
+      it { expect(page).to have_text("can't be blank") }
     end
 
     context 'when all data has been entered' do

@@ -10,6 +10,7 @@ module Admin
           .by_name
           .count_active_schools
           .count_engaged_schools
+          .where('COALESCE(active.count, 0) > 0')
           .left_joins(:default_issues_admin_user)
           .select('school_groups.*',
                   'COALESCE(active.count, 0) AS active_count',
