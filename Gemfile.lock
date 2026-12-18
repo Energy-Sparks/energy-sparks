@@ -1058,8 +1058,11 @@ CONTENT ADDRESSES
   rubydex (0.4.4-x86_64-darwin) 9b74e92d abi=3.4
   rubydex (0.4.4-x86_64-linux) aff68219 abi=3.4
 
+RUBY ABIS
+  3.4
+
 RUBY VERSION
   ruby 3.4.13
 
 BUNDLED WITH
-  4.1.1
+  4.1.2
