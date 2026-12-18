@@ -10,12 +10,8 @@ en:
       co2t: "%{value} tonnes CO2"
       comparison_percent: "%"
       computer_console: "%{value} computer consoles"
-      date: ''
-      date_mmm_yyyy: ''
-      datetime: ''
       days: days
       electricity: "%{value} electricity"
-      fuel_type: ''
       gas: "%{value} gas"
       home: "%{value} homes"
       homes_electricity: "%{value} homes (electricity usage)"
@@ -52,13 +48,10 @@ en:
       percent_0dp_html: "%{value}&percnt;"
       percent_html: "%{value}&percnt;"
       pupils: "%{value} pupils"
-      r2: ''
       relative_percent: "%{sign}%{value}%"
       relative_percent_0dp: "%{sign}%{value}%"
       relative_percent_0dp_html: "%{sign}%{value}&percnt;"
       relative_percent_html: "%{sign}%{value}&percnt;"
-      school_name: ''
-      short_school_name: ''
       shower: "%{value} showers"
       smartphone: "%{value} smartphone charges"
       solar_panels: "%{value} solar panels"
@@ -66,7 +59,6 @@ en:
       teaching_assistant: "%{value} teaching assistant"
       teaching_assistant_hours: "%{value} teaching assistant (hours)"
       temperature: "%{value}C"
-      timeofday: ''
       tree: "%{value} trees"
       tv: "%{value} tvs"
       vegetarian_dinner: "%{value} dinners"
