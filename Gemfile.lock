@@ -499,7 +499,6 @@ GEM
     mini_magick (5.4.1)
       logger
     mini_mime (1.1.5)
-    mini_portile2 (2.8.9)
     minimization (0.2.5)
       text-table (~> 1.2)
     minitest (6.1.0)
@@ -544,9 +543,6 @@ GEM
       logger
     nio4r (2.7.5)
     nkf (0.3.0)
-    nokogiri (1.19.7)
-      mini_portile2 (~> 2.8.2)
-      racc (~> 1.4)
     nokogiri (1.19.7-aarch64-linux-gnu)
       racc (~> 1.4)
     nokogiri (1.19.7-arm64-darwin)
@@ -855,8 +851,6 @@ GEM
       actionpack (>= 6.1)
       activesupport (>= 6.1)
       sprockets (>= 3.0.0)
-    sqlite3 (2.10.2)
-      mini_portile2 (~> 2.8.0)
     sqlite3 (2.10.2-aarch64-linux-gnu)
     sqlite3 (2.10.2-arm64-darwin)
     sqlite3 (2.10.2-x86_64-darwin)
@@ -1057,6 +1051,9 @@ CONTENT ADDRESSES
   rubydex (0.4.4-arm64-darwin) 65c9c50c abi=3.4
   rubydex (0.4.4-x86_64-darwin) 9b74e92d abi=3.4
   rubydex (0.4.4-x86_64-linux) aff68219 abi=3.4
+
+RUBY ABIS
+  3.4
 
 RUBY VERSION
   ruby 3.4.13
