@@ -67,7 +67,7 @@ module Schools
 
     def log_error(message, exception)
       case exception
-      when AggregationMixin::MeterDateRangeException
+      when AggregationMixin::MeterDateRangeException, EnergySparksMeterSpecification
         @school.regeneration_errors.create(raised_at: Time.current, message: exception.message) if @regeneration_errors
       else
         @logger.error "Exception: #{message} #{@school.name}: #{exception.class} #{exception.message}"
