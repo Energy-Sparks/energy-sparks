@@ -13,13 +13,18 @@ en:
       description: Take a look at our blog for the latest updates and insights from our experts. You can also sign up for our newsletters to get ideas and inspiration delivered right to your inbox.
       header: Latest updates from our blog
     buttons:
+      audits: Audits
+      explore_tool: Explore tool features
       find_out_more: Find out more
       get_quote: Get quote
       newsletter_signup: Sign up to our newsletter
+      our_mission: Our mission
       our_tool: Our energy management tool
       read_case_studies: Read case studies
+      view_a_real_school: View a real school
       view_blog: View our blog
       watch_a_demo: Watch a demo
+      workshops: Workshops
     feature:
       description_html: Save up to 40% on energy bills with our unique school-specific energy management tool and education programme.
       header: Helping schools cut energy costs and fight climate change
@@ -38,9 +43,16 @@ en:
       - badge: Climate community
         statement: Share energy saving ideas and compete against other schools
       description: Energy Sparks provides near real-time energy data and school-specific insights to help you cut costs and carbon, as well as a range of resources and activities designed to inspire your pupils
+      description_new_html: |-
+        <p>Our <strong>energy management tool</strong> analyses schools' half-hourly energy use data to identify where you can make the biggest savings, providing tailored recommendations to help you cut energy costs and carbon emissions.</p>
+        <p>Our accompanying <strong>programme of educational resources</strong> and activities engages pupils and staff in taking practical action, embedding energy saving into everyday school life.</p>
       header: Data-driven tools that will change your school
+      header_new: We offer data-driven tools that will change your school
     general:
       description_html: Signing up to Energy Sparks is just the first step. We support our network of <strong>%{count}</strong> schools on their energy saving journey - from helping them to get set up, to providing a range of free training and 1:1 support. We also offer educational workshops and on-site energy audits.
+      description_new_html: |-
+        <p>As a charity, our vision is a sustainable future in which the school community is at the heart of measurable action to tackle climate change.</p>
+        <p>We support our network of <strong>%{count}</strong> schools on their energy saving journey - from helping them to get set up, to providing a range of free training and 1:1 support. We also offer educational workshops and on-site energy audits.</p>
       title: With you on your journey
     organisations:
       cards:
@@ -54,7 +66,41 @@ en:
           description: Find out how Energy Sparks can support your school
           title: For Schools
       description: We work with primary, secondary, special and independent schools to help them lower their energy consumption, cut costs and reduce their impact on the environment
+      description_new: We work with primary, secondary, special and independent schools. We also offer dedicated tools and insights for Multi-Academy Trusts, Local Authorities and other groups.
       header: Working with schools of all types and sizes
+      header_new: We work with schools of all types and sizes
+    product:
+      description_1_html: |-
+        <p>Interactive charts bring your gas and electricity use to life, helping you spot patterns and identify problems.</p>
+        <p>Colour-coded graphics allow you to see when energy is used during and outside school hours.</p>
+        <p>Zoom in from annual trends to weekly, daily and half-hourly data.</p>
+        <p>Switch between energy, cost and CO₂ emissions.</p>
+        <p>Track solar generation, self-consumption and export.</p>
+        <p>See the impact of energy-saving activities overlaid on your charts.</p>
+      description_2_html: |-
+        <p>Weekly emailed and dashboard alerts flag problems early, celebrate successes and highlight where action is needed.</p>
+        <p>Prioritised recommendations show where you can make the biggest energy, cost and carbon savings, with practical advice and resources to help you take action.</p>
+        <p>Set energy-saving targets and track your progress month-by-month.</p>
+      description_3_html: "<p>Our adult dashboards bring key information together in one place – giving you an at-a-glance view of weekly and annual energy trends, alerts, scoreboard rankings, recently recorded energy-saving actions and progress with pupil engagement activities.</p>"
+      description_4_html: |-
+        <p>Pupil-friendly dashboards, curriculum-linked activities, lesson plans, and eco-team projects help pupils explore their school's real energy data, identify savings and measure the impact of their actions.</p>
+        <p>Pupil activities can be recorded on the school's dashboard, providing a record of engagement and impact at the school.</p>
+        <p>Recording activities earn your school points on the Energy Sparks scoreboard, with prizes awarded each year.</p>
+      description_5_html: |-
+        <p>Our tool analyses your energy use across key areas, including out-of-hours consumption, heating control and long-term trends. We present insights in easy-to-understand charts and tables, alongside recommended actions for your pupils and staff.</p>
+        <p>We also benchmark your energy performance against other similar schools.</p>
+        <p>This helps you understand your energy use, identify where to make savings and track the impact of your actions. Simple to use - yet detailed enough to support facilities managers and energy experts.</p>
+      description_6_html: |-
+        <p>Dedicated group dashboards allow Multi-Academy Trusts, Dioceses, Local Authorities and other groups to see prioritised energy saving opportunities and alerts across all your schools, helping you understand where you can make the biggest savings and which schools need to take action.</p>
+        <p>Our comparison tool allows you to find out how different schools are performing across a range of key energy saving metrics.</p>
+        <p>We also offer a <a href="https://www.gov.uk/government/publications/streamlined-energy-and-carbon-reporting-secr-for-academy-trusts/streamlined-energy-and-carbon-reporting-secr-for-academy-trusts" target="_blank">Streamlined Energy and Carbon Reporting (SECR)</a> tool to make reporting easier for MATs.</p>
+      header: Discover our energy management tool
+      title_1: Your energy use at a glance
+      title_2: Alerts, targets and recommendations
+      title_3: Dashboards for school staff and governors
+      title_4: Pupil dashboards and activities
+      title_5: Detailed analysis... made easy
+      title_6: Simplifying energy management across a group of schools
     stats:
       card_1:
         figure: 10%
@@ -75,6 +121,8 @@ en:
         subtext: Eco-team and curriculum-linked energy saving activities related to energy use data to maximise impact
       description: We provide data insights, action prompts and educational resources to help schools develop their climate action plans, make big energy and carbon savings, and develop pupils' sustainability skills
       header: Are you looking to cut energy bills and take action on climate change?
+    testimonials:
+      header: What our schools and MATs say
   mailchimp:
     example: 'eg: hello@example.com'
     latest_news_title: Get the latest news from Energy Sparks in your inbox

@@ -12,13 +12,18 @@ cy:
       description: Cymerwch olwg ar ein blog am y diweddariadau a'r mewnwelediadau diweddaraf gan ein harbenigwyr. Gallwch hefyd gofrestru ar gyfer ein cylchlythyrau i gael syniadau ac ysbrydoliaeth yn syth i'ch blwch derbyn.
       header: Diweddariadau diweddaraf o'n blog
     buttons:
+      audits:
+      explore_tool:
       find_out_more: Dysgu rhagor
       get_quote: Cael dyfynbris
       newsletter_signup: Cofrestru i'n cylchlythyr
+      our_mission:
       our_tool: Ein hofferyn rheoli ynni
       read_case_studies: Darllen astudiaethau achos
+      view_a_real_school:
       view_blog: Edrych ar ein blog
       watch_a_demo: Gwyliwch demo
+      workshops:
     feature:
       description_html: Gallwch arbed hyd at 40% ar filiau ynni gyda'n hofferyn rheoli ynni a'n rhaglen addysg unigryw sy'n benodol i ysgolion.
       header: Helpu ysgolion i dorri costau ynni a brwydro yn erbyn newid hinsawdd
@@ -37,9 +42,12 @@ cy:
         - badge: Cymuned hinsawdd
           statement: Rhannwch syniadau arbed ynni a chystadlwch yn erbyn ysgolion eraill
       description: Mae Sbarcynni yn darparu data ynni bron mewn amser real a mewnwelediadau penodol i'r ysgol i'ch helpu i dorri costau a charbon, yn ogystal ag amrywiaeth o adnoddau a gweithgareddau a gynlluniwyd i ysbrydoli eich disgyblion.
+      description_new_html:
       header: Offer sy'n cael eu gyrru gan ddata a fydd yn newid eich ysgol
+      header_new:
     general:
       description_html: Dim ond y cam cyntaf yw cofrestru gyda Sbarcynni. Rydym yn cefnogi ein rhwydwaith o <strong>%{count}</strong> o ysgolion ar eu taith arbed ynni - o'u helpu i sefydlu, i ddarparu ystod o hyfforddiant am ddim a chymorth 1:1. Rydym hefyd yn cynnig gweithdai addysgol ac archwiliadau ynni ar y safle.
+      description_new_html:
       title: Gyda chi ar eich taith
     organisations:
       cards:
@@ -53,7 +61,23 @@ cy:
           description: Darganfyddwch sut y gall Sbarcynni gefnogi eich ysgol
           title: I Ysgolion
       description: Rydym yn gweithio gydag ysgolion cynradd, uwchradd, arbennig ac annibynnol i'w helpu i leihau eu defnydd o ynni, torri costau a lleihau eu heffaith ar yr amgylchedd
+      description_new:
       header: Gweithio gydag ysgolion o bob math a maint
+      header_new:
+    product:
+      description_1_html:
+      description_2_html:
+      description_3_html:
+      description_4_html:
+      description_5_html:
+      description_6_html:
+      header:
+      title_1:
+      title_2:
+      title_3:
+      title_4:
+      title_5:
+      title_6:
     stats:
       card_1:
         figure: 10%
@@ -72,6 +96,8 @@ cy:
         subtext: Gweithgareddau arbed ynni sy'n gysylltiedig â'r tîm eco a'r cwricwlwm sy'n gysylltiedig â data defnydd ynni i gael yr effaith fwyaf
       description: Rydym yn darparu mewnwelediadau data, awgrymiadau gweithredu ac adnoddau addysgol i helpu ysgolion i ddatblygu eu cynlluniau gweithredu hinsawdd, gwneud arbedion ynni a charbon mawr, a datblygu sgiliau cynaliadwyedd disgyblion.
       header: Ydych chi am dorri biliau ynni a chymryd camau gweithredu ar newid hinsawdd?
+    testimonials:
+      header:
   mailchimp:
     example: 'ee: hello@example.com'
     latest_news_title: Cael y newyddion diweddaraf gan Sbarcynni yn eich mewnflwch
