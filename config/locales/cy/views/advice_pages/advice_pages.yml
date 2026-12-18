@@ -58,6 +58,7 @@ cy:
           value: Gwerth
         rows:
           floor_area: Arwynebedd llawr
+          heat_pump: Pwmp gwres
           location: Lleoliad
           pupils: Disgyblion
           type: Math

@@ -210,6 +210,20 @@ cy:
       title: Ysgol wedi'i harchifo
       we_would_love_html: Byddem wrth ein bodd yn cefnogi eich ysgol eto yn y dyfodol. Gallwch weld ein gwasanaethau a'n prisiau cyfredol <a href="%{url}">yma</a> neu ofyn i ail-gofrestru eich ysgol drwy e-bostio <a href="mailto:hello@energysparks.uk">hello@energysparks.uk</a>.
       your_account: Efallai bod eich cyfrif wedi'i archifo oherwydd bod defnydd yr ysgol o Sbarcynni wedi dod i ben ac rydych chi wedi dewis peidio â thalu am ein gwasanaethau o hyn ymlaen. Gallai hefyd fod oherwydd nad ydych wedi adnewyddu contract â thâl i ddefnyddio ein hofferyn rheoli ynni ar-lein.
+  solar_edge_mailer:
+    request_connection:
+      about_the_link: Mae'r ddolen hon yn benodol ar gyfer darparu mynediad at ddata ar gyfer paneli solar yn %{school_name} yn unig.
+      introduction_html: |-
+        Mae <a href="https://energysparks.uk">Sbarcynni</a> yn darparu dadansoddiad ynni ar gyfer %{school_name}. Lle
+        bo modd, rydym yn anelu at integreiddio data cynhyrchu ac allforio ynni solar ar gyfer paneli solar sydd wedi'u gosod yn yr ysgol.
+      link: Rhoi mynediad
+      no_account: Nid oes angen cyfrif Sbarcynni arnoch i gwblhau'r broses hon. Dim ond mynediad at y system fonitro SolarEdge berthnasol sydd ei angen arnoch.
+      questions_html: Os oes gennych unrhyw gwestiynau am y broses hon neu'r e-bost hwn, cysylltwch â ni yn <a href="mailto:support@energysparks.uk">support@energysparks.uk</a>.
+      request: Credwn fod gan yr ysgol hon system fonitro SolarEdge sy'n gallu rhoi mynediad i ni at y data angenrheidiol. Rydym yn cysylltu â chi i ofyn am ganiatâd i gael mynediad at y data hwnnw.
+      subject: Cais am fynediad at ddata o'ch system fonitro SolarEdge
+      title: Cais am fynediad at ddata SolarEdge
+      with_login: Os oes gennych fanylion mewngofnodi ar gyfer system fonitro SolarEdge, dylech allu rhoi eich caniatâd i ni drwy glicio ar y ddolen isod. Gofynnir i chi fewngofnodi i wefan SolarEdge ac yna cymeradwyo ein mynediad gydag un clic.
+      without_login: Os nad oes gennych fanylion mewngofnodi ar gyfer system fonitro SolarEdge ar gyfer %{school_name}, gallwch anfon yr e-bost hwn ymlaen at rywun sydd â'r manylion.
   target_mailer:
     first_target:
       subject: Gosodwch eich targed arbed ynni cyntaf

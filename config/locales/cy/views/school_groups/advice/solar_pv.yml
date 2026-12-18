@@ -1,0 +1,50 @@
+cy:
+  school_groups:
+    advice_pages:
+      solar_pv:
+        analysis:
+          comparisons:
+            chart:
+              header: Mae'r siart canlynol yn dangos faint o drydan prif gyflenwad y mae pob ysgol yn ei ddefnyddio, ynghyd â faint o drydan sy'n cael ei ddefnyddio o baneli a'i allforio i'r grid.
+              subtitle: Crynodeb o gynhyrchu ynni solar yn seiliedig ar y data ar gyfer y 12 mis diweddaraf ar gyfer pob ysgol
+              title: Crynodeb cynhyrchiad solar
+            table:
+              header_html: |-
+                <p>
+                Mae'r tabl canlynol yn rhoi dadansoddiad manylach o'r data ar gyfer cynhyrchu ynni solar ar y safle ym mhob ysgol. Mae'r dadansoddiad yn seiliedig ar y data ar gyfer y 12 mis diweddaraf ym mhob ysgol.
+                </p>
+                <p>
+                Mae'r tabl yn dangos faint o drydan sy'n cael ei gynhyrchu ar y safle ar draws yr holl araeau, a faint o'r trydan hwn sy'n cael ei ddefnyddio ar y safle neu
+                ei allforio i'r grid cenedlaethol, ynghyd â chymhariaeth â'r defnydd cyffredinol o'r grid.
+                </p>
+            title: Cymhariaeth ysgolion
+          potential_benefits:
+            summary_html: "<p>\n  Mae'r tabl isod yn crynhoi manteision posibl gosod systemau solar mewn ysgolion nad oes ganddynt\n  systemau solar eisoes.\n</p>\n<p>\n  Mae ein dadansoddiad yn cyfuno data trydan hanner-awr ar gyfer pob ysgol dros y 12 mis diwethaf â \n  data lleol ar gynhyrchu ynni solar ar sail hanner-awr, er mwyn amcangyfrif y manteision posibl o osod paneli solar.\n</p>\n<p>\n  Mae capasiti'r paneli yn seiliedig ar ddata arwynebedd llawr ar gyfer pob ysgol. Gall y gofod to gwirioneddol sydd ar gael amrywio.\n</p>\n<p>\n  Cyfrifir arbedion cost a chyfnodau ad-dalu gan ddefnyddio'r data tariff trydan diweddaraf sydd ar gael ar gyfer\n  pob ysgol, a'n hamcangyfrifon mewnol o gostau gosod solar fesul kWp. Mae'r arbedion yn tybio gosod\n  meintiau paneli amcangyfrifedig. Gweler y dadansoddiad ar gyfer ysgolion unigol am fwy o fanylion a senarios.\n</p>"
+            title: Buddion posibl
+          summary: Mae'r dudalen hon yn rhoi trosolwg o sut mae ysgolion yn elwa ar baneli solar sydd wedi'u gosod, ac amcangyfrifon o'r manteision posibl o osod paneli solar mewn ysgolion ychwanegol.
+        insights:
+          current_benefits:
+            summary_html: |-
+              <p>
+              Mae'r tabl canlynol yn crynhoi'r data cynhyrchu ynni solar ar gyfer ysgolion yn y grŵp hwn lle mae gennym fynediad
+              at ddata o'r system fonitro solar, neu lle gallwn amcangyfrif y cynhyrchiad a'r defnydd ar y safle.
+              </p>
+              <p>
+              Mae <a href="%{link}">tabl a siart mwy manwl</a> ar gael hefyd. Mae hyn yn cynnwys cymhariaeth rhwng
+              y trydan a gynhyrchir gan ynni'r haul a'r defnydd o'r prif gyflenwad ym mhob ysgol.
+              </p>
+            title: Buddion presennol
+          potential_benefits:
+            summary_html: |-
+              <p>
+              Mae'r tabl isod yn crynhoi'r manteision posibl o osod systemau solar mewn ysgolion nad oes
+              ganddynt systemau solar eisoes.
+              </p>
+              <p>
+              Mae <a href="%{link}">tabl mwy manwl</a> gyda rhagor o nodiadau ar ein dadansoddiad hefyd ar gael.
+              </p>
+            title: Buddion posibl
+          summary_html: |-
+            <p>Mae paneli solar yn gweithio'n dda i ysgolion, gan eu bod yn cynhyrchu'r rhan fwyaf o'u hegni tua hanner dydd – sef yr amser y mae ysgol fel arfer yn defnyddio'r mwyaf o egni.</p>
+            <p>Mae'r paneli yn lleihau defnydd ysgol o drydan o'r grid cenedlaethol a'i hallyriadau carbon. Ychydig iawn o garbon a gynhyrchir gan drydan o baneli solar.</p>
+        page_title: Trosolwg o gynhyrchu ynni solar

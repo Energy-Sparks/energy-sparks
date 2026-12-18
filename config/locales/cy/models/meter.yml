@@ -1,5 +1,9 @@
 cy:
   meter:
+    dcc_meter:
+      'no': 'na'
+      other: arall
+      smets2: SMETS2
     meter_system:
       hh: HH
       nhh: NHH
