@@ -14,10 +14,6 @@ namespace :i18n do
       f.puts '[main]'
       f.puts 'host = https://www.transifex.com'
       f.puts
-<<<<<<< HEAD
-      yaml = Dir["**/*.yml", base: Rails.root.join("config", "locales", "en")].sort
-=======
->>>>>>> 20261210-transifex
       yaml.each do |yml|
         slug = yml.gsub(%r{\.|/}, '-')
         f.puts "[o:energy-sparks:p:#{project}:r:#{slug}]"
