@@ -673,13 +673,6 @@ source_lang  = en
 type         = YML
 minimum_perc = 100
 
-[o:energy-sparks:p:energy-sparks:r:views-home-enrol_our_school-yml]
-file_filter  = config/locales/<lang>/views/home/enrol_our_school.yml
-source_file  = config/locales/en/views/home/enrol_our_school.yml
-source_lang  = en
-type         = YML
-minimum_perc = 100
-
 [o:energy-sparks:p:energy-sparks:r:views-home-funders-yml]
 file_filter  = config/locales/<lang>/views/home/funders.yml
 source_file  = config/locales/en/views/home/funders.yml

@@ -7,7 +7,7 @@ namespace :i18n do
     dest = args.dir
     test = ActiveModel::Type::Boolean.new.cast(args.test)
     project = test ? 'es-development' : 'energy-sparks'
-    yaml = Dir['**/*.yml', base: Rails.root.join('config/locales')].reject { |f| f.match(/^cy/) }.sort
+    yaml = Dir['**/*.yml', base: Rails.root.join('config/locales/en')].sort
     yaml = ['analytics/dates.yml'] if test
     FileUtils.mkdir_p(dest)
     File.open(File.join(dest, 'config'), 'w') do |f|
