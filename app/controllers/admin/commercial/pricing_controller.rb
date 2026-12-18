@@ -4,8 +4,8 @@ module Admin::Commercial
       @product  = find_product(pricing_params[:product_id])
       @contract = find_contract(pricing_params[:contract_id])
 
-      @price = calculate_price(@product, @contract)
       @start_date = start_date
+      @price = calculate_price(@product, @contract, @start_date)
     end
 
     def pro_rata
@@ -24,7 +24,7 @@ module Admin::Commercial
 
     private
 
-    def calculate_price(product, contract)
+    def calculate_price(product, contract, licence_start_date = nil)
       @number_of_pupils = cast_param_or_default(pricing_params[:number_of_pupils], default: 1)
       @number_of_meters = cast_param_or_default(pricing_params[:number_of_meters], default: 1)
       @private_account  = boolean_param(pricing_params[:private_account])
@@ -34,7 +34,8 @@ module Admin::Commercial
         contract:,
         number_of_pupils: @number_of_pupils,
         number_of_meters: @number_of_meters,
-        private_account: @private_account
+        private_account: @private_account,
+        licence_start_date:
       )
     end
 
@@ -55,11 +56,15 @@ module Admin::Commercial
     end
 
     def start_date
-      param_or_default(pricing_params[:start_date], default: Time.zone.tomorrow)
+      return Time.zone.tomorrow if pricing_params[:start_date].blank?
+
+      Date.parse(pricing_params[:start_date])
     end
 
     def end_date
-      param_or_default(pricing_params[:end_date], default: Time.zone.today.next_year)
+      return Time.zone.today.next_year if pricing_params[:end_date].blank?
+
+      Date.parse(pricing_params[:end_date])
     end
 
     def cast_param_or_default(value, default:, type: :to_i)

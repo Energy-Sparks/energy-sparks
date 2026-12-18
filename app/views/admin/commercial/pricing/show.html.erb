@@ -36,14 +36,20 @@
 
       <% if @contract&.invoiced? && @contract&.pro_rata? %>
         <p>
-          <strong>Note</strong>: New schools joining this contract will be charged a pro rata price based on
-          when they become data enabled. You can set their estimated start date below. The school is assumed to
-          remain with us for the rest of the contracted period (<%= @contract.end_date.to_fs(:es_short) %>).
+          <strong>Pro-rata contract</strong>: this contract is specified as being pro-rata so new schools joining the
+          contract will only be charged based on the period for which they are data visible during the contract.
+        </p>
+
+        <p>
+          You can set their estimated start date below. The school is assumed to remain with us for the
+          rest of the contracted period (<%= @contract.end_date.to_fs(:es_short) %>).
         </p>
         <%= f.input :start_date,
                     as: :tempus_dominus_date,
                     default_date: @start_date,
                     hint: 'Date school will be made data enabled' %>
+      <% else %>
+        <%= f.input :start_date, as: :hidden, input_html: { value: '' } %>
       <% end %>
 
       <%= f.input :number_of_pupils,
