@@ -34,9 +34,73 @@ en:
       update_duplicate_activity: Update duplicate activity
       when_did_you_complete_this_activity: When did you complete this activity?
     index:
-      description: Energy Sparks provides extensive support to teachers and pupils when learning about energy and climate change within the context of your own school
-      description_action_html: Use the links below to explore <strong>%{count}</strong> freely available activities
-      title: Explore energy saving activities
+      activities_and_actions: Activities and actions
+      choose_type: What are you looking for?
+      clear_all: Clear all
+      country:
+        england: England
+        scotland: Scotland
+        title: Our school is in
+        wales: Wales
+      explore:
+        aim: Aim
+        apply: Apply
+        clear: Clear my choices
+        duration: Duration
+        focus: Focus
+        focus_on: I want to focus on…
+        selected:
+          one: 1 selected
+          other: "%{count} selected"
+          zero: Any
+        subject: Subject
+        topic: Topic
+        view_by: I want to explore by…
+      intro_html: Choose from <strong>%{activities}</strong> educational activities and <strong>%{actions}</strong> school actions to save energy, save money, tackle climate change and earn points for your school
+      intro_select: Select the type of resource you are looking for below.
+      learning_stages:
+        age_range: Ages %{range}
+        any_age: Any age
+        looking_for: Suitable for…
+        titles:
+          england: Key stages
+          scotland: Curriculum for Excellence (CfE) levels
+          wales: Progression steps
+      no_results:
+        action: No matching actions. Try changing your filters or search terms.
+        activity: No matching activities. Try changing your filters or search terms.
+      page_title: Activities and actions
+      search:
+        actions: Search actions
+        activities: Search activities
+        label: Search
+        placeholders:
+          action: Try ‘heating’, ‘lighting’ or ‘insulation’
+          activity: Try ‘solar panels’, ‘electricity’ or ‘climate change’
+      sort_by_short: Sort
+      sorts:
+        name_asc: Alphabetical
+        score_asc: Lowest points first
+        score_desc: Highest points first
+      task_types:
+        action:
+          description: Practical changes to buildings, systems and operations.
+          results_found:
+            one: 1 school action found
+            other: "%{count} school actions found"
+          title: School actions
+        activity:
+          description: For students to learn, and take action.
+          results_found:
+            one: 1 educational activity found
+            other: "%{count} educational activities found"
+          title: Educational activities
+      title: Find an activity or action
+      view_style:
+        compact: Compact view
+        grid: Grid view
+        label: Card view
+        list: List view
     new:
       page_title: Record activity
       record_a_new_activity: Record a new energy saving activity for your school

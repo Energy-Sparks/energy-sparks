@@ -1,18 +1,23 @@
 RSpec.shared_examples 'an advice page' do
-  it 'shows advice breadcrumbs' do
+  def expect_advice_breadcrumbs
     within '.page-breadcrumb' do
-      expect(page).to have_link('Schools')
-      expect(page).to have_link(school.name)
-      expect(page).to have_link(school.school_group.name) if school.school_group
+      ['Schools', school.name, school.school_group&.name].compact.each do |name|
+        expect(page).to have_link(name)
+      end
       expect(page).to have_text('Advice')
     end
   end
 
-  it 'shows the page nav' do
+  def expect_advice_page_nav
     within '.advice-page-nav' do
       expect(page).to have_content(I18n.t('advice_pages.nav.overview'))
       expect(page).to have_content(I18n.t("advice_pages.nav.pages.#{key}"))
     end
+  end
+
+  it 'shows advice breadcrumbs and navigation', :aggregate_failures do
+    expect_advice_breadcrumbs
+    expect_advice_page_nav
   end
 end
 
@@ -28,25 +33,46 @@ end
 RSpec.shared_examples 'an advice page tab' do |tab:|
   it_behaves_like 'an advice page'
 
-  it 'shows the page title' do
+  def expect_advice_tab_title
     expect(page).to have_content(expected_page_title)
   end
 
-  it 'shows page breadcrumb' do
+  def expect_advice_tab_breadcrumb
     within '.page-breadcrumb' do
       expect(page).to have_link('Advice')
       expect(page).to have_text(expected_page_title)
     end
   end
 
-  it "has an active #{tab} tab" do
+  def expect_advice_tab_active(tab)
     expect(page).to have_link(tab, class: 'active')
   end
 
-  it "all tabs except #{tab} are inactive" do
+  def expect_other_advice_tabs_inactive(tab)
     ['Insights', 'Analysis', 'Learn More'].excluding(tab).each do |option|
       expect(page).not_to have_link(option, class: 'active')
     end
+  end
+
+  def expect_learn_more_content
+    within '.advice-page-tabs' do
+      expect(page).to have_text(advice_page.learn_more.body.to_html)
+    end
+  end
+
+  def expect_insights_recommendations
+    within '.advice-page-tabs' do
+      expect(page).to have_text('What should you do next?')
+    end
+  end
+
+  it 'shows the expected tab content and navigation', :aggregate_failures do
+    expect_advice_tab_title
+    expect_advice_tab_breadcrumb
+    expect_advice_tab_active(tab)
+    expect_other_advice_tabs_inactive(tab)
+    expect_learn_more_content if tab == 'Learn More'
+    expect_insights_recommendations if tab == 'Insights'
   end
 
   it 'shows 410 for an inactive school' do
@@ -63,22 +89,6 @@ RSpec.shared_examples 'an advice page tab' do |tab:|
 
     it 'still shows the analysis' do
       expect(page).to have_content(expected_page_title)
-    end
-  end
-
-  context 'Learn More', if: tab == 'Learn More' do
-    it 'shows learn more content' do
-      within '.advice-page-tabs' do
-        expect(page).to have_content(advice_page.learn_more.body.to_html)
-      end
-    end
-  end
-
-  context 'Insights', if: tab == 'Insights' do
-    it 'shows recommendations' do
-      within '.advice-page-tabs' do
-        expect(page).to have_content('What should you do next?')
-      end
     end
   end
 end

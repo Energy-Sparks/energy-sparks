@@ -1,0 +1,38 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+  <h6 class="py-0 mb-0 d-flex align-items-center gap-2" id="activities-results-count">
+    <%= render Elements::IconComponent.new(name: @task_type == 'action' ? 'school' : 'book-open',
+                                           size: 'f7') %>
+    <%# i18n-tasks-use t('activities.index.task_types.action.results_found') %>
+    <%# i18n-tasks-use t('activities.index.task_types.activity.results_found') %>
+    <%= t("activities.index.task_types.#{@task_type}.results_found",
+          count: local_assigns.fetch(:count, @tasks.size)) %>
+  </h6>
+
+  <div class="d-flex flex-wrap align-items-center gap-2">
+    <%# The sort control sets the height and the view switch stretches to match it. %>
+    <div class="activities-controls">
+      <%= form_with url: activities_path,
+                    method: :get,
+                    local: true,
+                    class: class_names(
+                      'activities-sort-form d-flex align-items-center gap-2 border rounded px-2 py-1 bg-white',
+                      "activities-theme-#{@task_type}"
+                    ) do |form| %>
+      <%= render 'activities/hidden_filter_fields', omit: 'sort' %>
+      <%= form.label :sort, t('activities.index.sort_by_short'),
+                     class: 'form-label mb-0 text-nowrap small text-muted' %>
+      <%= form.select :sort,
+                      options_for_select([
+                                           [t('activities.index.sorts.name_asc'), 'name_asc'],
+                                           [t('activities.index.sorts.score_desc'), 'score_desc'],
+                                           [t('activities.index.sorts.score_asc'), 'score_asc']
+                                         ], @sort),
+                      {},
+                      class: 'form-select form-select-sm border-0 bg-transparent ps-1',
+                      onchange: 'this.form.requestSubmit()' %>
+      <% end %>
+
+      <%= render 'activities/view_style_switch' %>
+    </div>
+  </div>
+</div>

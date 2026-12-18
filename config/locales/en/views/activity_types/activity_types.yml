@@ -1,6 +1,8 @@
 ---
 en:
   activity_types:
+    duration_about_an_hour: Around an hour
+    duration_range: "%{from} to %{to}"
     errors:
       invalid_fuel_type:
         one: 'invalid fuel type: '

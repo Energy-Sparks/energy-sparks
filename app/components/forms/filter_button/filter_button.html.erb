@@ -1,0 +1,28 @@
+<%# Single choice, so a radio button beside its label, using the documented
+    Bootstrap .btn-check + .btn pattern. A url is still supported for callers
+    that are not part of a form. %>
+<% body = capture do %>
+  <span class="icon-wrap d-flex flex-shrink-0 align-items-center
+               justify-content-center rounded-circle <%= icon_wrap_classes %>">
+    <%# Solid is the only style Font Awesome Free has for these glyphs %>
+    <%= render Elements::IconComponent.new(name: icon, size: 'f4') %>
+  </span>
+
+  <div class="flex-grow-1">
+    <h5 class="mb-1 lh-sm"><%= title %></h5>
+    <p class="<%= selected? ? 'opacity-75' : 'text-muted' %> mb-0 f8 lh-sm">
+      <%= description %>
+    </p>
+  </div>
+<% end %>
+
+<% if radio? %>
+  <%= radio_button_tag name, value, selected?, id: input_id, class: 'btn-check' %>
+  <label class="<%= classes %>" for="<%= input_id %>">
+    <%= body %>
+  </label>
+<% else %>
+  <%= link_to url, class: classes do %>
+    <%= body %>
+  <% end %>
+<% end %>

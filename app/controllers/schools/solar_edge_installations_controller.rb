@@ -14,10 +14,19 @@ module Schools
 
     def update
       if @installation.update(solar_edge_installation_params)
-        Solar::SolarEdgeService.new(@installation).update_information
         redirect_to school_solar_feeds_configuration_index_path(@school), notice: "#{NAME} was updated"
       else
         render :edit
+      end
+    end
+
+    def refresh
+      if @installation.consented?
+        success = Solar::SolarEdgeService.new(@installation).update_information
+        notice = success ? "#{NAME} was refreshed successfully" : "#{NAME} failed to refresh"
+        redirect_to school_solar_edge_installation_path(@school, @installation), notice:
+      else
+        redirect_to school_solar_feeds_configuration_index_path(@school), notice: "#{NAME} is not consented"
       end
     end
 

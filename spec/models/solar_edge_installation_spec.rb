@@ -325,7 +325,7 @@ describe SolarEdgeInstallation do
   end
 
   describe '#site_api!' do
-    let(:installation) { create(:solar_edge_installation, access_token_expires_at: 1.minute.from_now) }
+    let(:installation) { create(:solar_edge_installation, access_token_expires_at: 2.minutes.from_now) }
     let(:from_date) { Date.new(2026) }
     let(:energy_response) { { headers:, body: { values: [] }.to_json } }
     let(:response_wait) { 0.minutes }
@@ -353,11 +353,11 @@ describe SolarEdgeInstallation do
     it 'reuses a current token across windows without refreshing it' do
       installation.site_api!.production(start_date: from_date, end_date: from_date)
       expect(a_request(:any, /.*/)).to have_been_made.times(2) # 2 window calls
-      expect(installation.access_token_expires_at).to eq(1.minute.from_now)
+      expect(installation.access_token_expires_at).to eq(2.minutes.from_now)
     end
 
     context 'when the token expires after the first window' do
-      let(:response_wait) { 2.minutes }
+      let(:response_wait) { 3.minutes }
       let(:replacement_tokens) do
         { access_token: 'replacement-access-token', refresh_token: 'replacement-refresh-token', expires_in: 7200 }
       end

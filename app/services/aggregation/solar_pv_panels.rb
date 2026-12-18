@@ -158,6 +158,8 @@ module Aggregation
     # @param [String] mpan the mpan of the mains consumption meter
     def override_export_data_detail(mains_amr, pv_amr, export_amr, meter_collection, mpan)
       mains_amr.date_range.each do |date|
+        next if skip_date?(pv_amr, date)
+
         if synthetic_data?(date, :override_export) # set only where config says so
           export_x48 = calculate_days_exported_days_data(date, meter_collection, mains_amr, pv_amr)
           export_amr.add(date, one_day_reading(mpan, date, 'SOLE', export_x48)) unless export_x48.nil?
@@ -227,6 +229,7 @@ module Aggregation
     # @param [String] mpan the mpan of the mains consumption meter
     def calculate_self_consumption_data(mains_amr, pv_amr, export_amr, self_consumption_amr, meter_collection, mpan)
       mains_amr.date_range.each do |date|
+        next if skip_date?(pv_amr, date)
         next unless synthetic_data?(date, :override_self_consume) # set only where config says so
 
         self_consume_x48 = calculate_days_self_consumption_days_data(date, meter_collection, mains_amr, pv_amr)
@@ -424,6 +427,12 @@ module Aggregation
     # Used to decide whether to use synthetic data or not.
     def synthetic_data?(date, type)
       !@solar_pv_panel_config.nil? && !degraded_kwp(date, type).nil?
+    end
+
+    # Return true to skip creating a day of export or self consumption data.
+    # Allows sub-class to customise date ranges.
+    def skip_date?(_pv_amr, _date)
+      false
     end
 
     def debug_date?(date)

@@ -9,10 +9,10 @@
                           school_group: @school_group %>
   </div>
   <div class="row">
-    <%= render 'section', field: :supplier, collection: Supplier.by_name, label_method: 'name', default_field: nil,
-                          school_group: @school_group %>
     <%= render 'section', field: :admin_meter_status, collection: AdminMeterStatus.by_label, label_method: 'label',
                           attribute: :admin_meter_statuses_id, default_field: 'admin_meter_statuses',
                           school_group: @school_group %>
+    <%= render 'section', field: :supplier, collection: Supplier.by_name, label_method: 'name',
+                          default_field: 'default_supplier', school_group: @school_group %>
   </div>
 </div>

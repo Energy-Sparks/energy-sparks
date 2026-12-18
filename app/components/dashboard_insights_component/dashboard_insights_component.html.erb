@@ -34,14 +34,6 @@
               <% end %>
             <% end %>
           <% end %>
-          <% if manual_readings_required? %>
-            <%= c.with_prompt icon: 'tasks', status: :negative do |prompt| %>
-              <p><%= t('schools.show.manual_readings') %></p>
-              <% prompt.with_link do %>
-                <%= link_to t('manage_school_menu.manage_manual_readings'), school_manual_readings_path(school) %>
-              <% end %>
-            <% end %>
-          <% end %>
         <% end %>
       </div>
     <% end %>

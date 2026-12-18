@@ -186,6 +186,17 @@ cy:
       timeout_modal:
         still_watching_your_live_data_usage: Dal i wylio eich defnydd data byw?
         temporarily_paused_message_html: Rydych chi wedi bod yn edrych ar eich data byw ers %{timeout_interval} munud. Rydym wedi seibio diweddariadau dros dro. Cliciwch Ailgychwyn i barhau i wylio
+    manual_readings:
+      details_html: |-
+        <p>Bydd angen i chi ddod o hyd i ddata defnydd misol o'ch biliau misol, porth y cyflenwr ynni neu'ch cofnodion eich hun. Dylid nodi'r rhain isod mewn kWh. Yn y dyfodol, os byddwn yn gallu cael mynediad at ddarlleniadau hanner awr hanesyddol gan eich cyflenwr ynni, yna byddwn yn defnyddio'r rhain yn awtomatig yn lle hynny.</p>
+        <p>Mae'r meysydd a ddangosir mewn llwyd yn dangos misoedd rydym eisoes wedi cyflenwi darlleniadau mesurydd yn awtomatig ar eu cyfer ar gyfer yr ysgol. Ni ellir diweddaru'r rhain â llaw ac fe'u dangosir at ddibenion cyfeirio.</p>
+      enough_data: Mae gennym ni ddigon o ddata o'ch mesuryddion felly does dim angen i chi roi unrhyw ddarlleniadau â llaw.
+      limited_data: Mae gennym ddata ynni cyfyngedig ar gyfer eich ysgol. Gallwch roi data defnydd misol yma i ddangos cynnydd yn erbyn unrhyw dargedau a osodwyd neu arsylwi newidiadau mewn defnydd dros gyfnod hirach o amser. I ddangos cynnydd hanesyddol tuag at eich targed defnydd ynni, mae angen o leiaf 13 mis o ddarlleniadau hanesyddol arnom. I weld cynnydd dros ddwy flynedd lawn, nodwch ddarlleniadau ar gyfer pob mis isod.
+      saved:
+        long_term_html: Bydd y darlleniadau rydych wedi'u cyflenwi nawr yn cael eu defnyddio ar eich dadansoddiad hirdymor %{fuel_types} i ddangos eich cynnydd hanesyddol i leihau eich defnydd.
+        target_html: Bydd y data hefyd yn cael ei ddefnyddio i ddangos cynnydd yn erbyn eich targed %{fuel_types} cyfredol.
+        title: Mae eich darlleniadau â llaw wedi'u cadw
+      with_target: Er mwyn cyfrifo cynnydd tuag at eich targed o leihau eich defnydd o ynni erbyn %{target_date} mae angen darlleniadau arnom sy'n mynd yn ôl i %{start_date_month}.
     meters:
       creatable_meter_types:
         electricity: Trydan
@@ -206,6 +217,7 @@ cy:
         name: Enw
         procurement_route: Llwybr caffael
         serial_number: Rhif cyfresol
+        supplier: Cyflenwr
         title: Gelwir y Rhif Pwynt Mesurydd hefyd yn MPAN (ar gyfer mesuryddion trydan) a'r MPRN (ar gyfer mesuryddion nwy).
         type: Math
         update_meter: Diweddaru'r Mesurydd
@@ -213,7 +225,7 @@ cy:
         active_meters: Mesuryddion gweithredol
         active_pseudo_meters: Mesuryddion ffug gweithredol
         add_meter: Ychwanegu mesurydd
-        admin_meter_status: Statws mesurydd
+        admin_meter_status: Statws
         completed_meter_reviews: Adolygiadau mesurydd DCC wedi'u cwblhau
         data_processing_turned_on_message: Rhaid troi prosesu data ymlaen ar gyfer yr ysgol hon cyn y gellir dilysu darlleniadau mesurydd
         data_source: Ffynhonnell
@@ -226,7 +238,7 @@ cy:
         manual_reads: Darlleniadau â llaw?
         meter: Mesurydd
         meter_reviews: Adolygiadau Mesuryddion
-        meter_system: System mesurydd
+        meter_system: Math o fesurydd
         mpan_warning_message: Mae yna fesuryddion trydan gydag MPAN nad yw'n ymddangos bod ganddynt y digid gwirio cywir
         name: Enw
         no_active_meters: Dim mesuryddion gweithredol
@@ -236,6 +248,7 @@ cy:
         report: Adrodd
         review_meters: Wrthi'n aros am adolygiadau mesurydd DCC
         school_downloads: Lawrlwythiadau ysgol
+        supplier: Cyflenwr
         title: Rheoli mesuryddion
         validate_meter_readings: Dilysu darlleniadau mesurydd
         validated: Dilyswyd
@@ -268,6 +281,7 @@ cy:
         not_configured_as_a_dcc_meter: Heb ei ffurfweddu fel mesurydd DCC
         school_meter_management: Rheoli mesuryddion ysgol
         serial_number: Rhif Cyfresol
+        supplier: Cyflenwr
         tariff_report: Adroddiad Tariff
         title: "%{meter_name} (%{meter_mpan_mprn})"
         user_consented: Defnyddiwr wedi cydsynio
@@ -433,6 +447,8 @@ cy:
         work_with_the_pupils: Gweithiwch gyda'r disgyblion
       edit:
         before_changing_your_targets: Cyn newid eich targedau, cymerwch olwg ar ein hargymhellion i weld beth allwch chi ei wneud i leihau costau ac allyriadau
+        cannot_update_expired: Ni ellir golygu targed sydd wedi darfod
+        if_you_do_revise_your_targets: Os byddwch yn addasu eich targedau byddwn yn diweddaru eich adroddiad cynnydd i gymhwyso'r targed hwnnw at eich holl ddefnydd ynni eleni
         page_title: Diweddaru'ch targed arbed ynni
         review_your_targets: Adolygu'ch targedau
         suggestion: Awgrym
@@ -459,19 +475,29 @@ cy:
         school_target: Targed ysgol
         set_this_target: Gosod y targed hwn
         start_date: Dyddiad cychwyn
-        update_our_target: Diweddaru ein targed
+        update_our_target: Diweddarwch eich targed
+        view_progress: Gweld cynnydd
         you_are_currently_aiming_to_achieve_your_target_by_html: Rydych yn anelu at gyrraedd eich targed erbyn <strong>%{target_date}</strong> ar hyn o bryd. Gallwch addasu dechrau'r cyfnod 12 mis
         your_new_target_will_run_for_12_months: Bydd eich targed newydd yn rhedeg am 12 mis o'r dyddiad a nodwch
       fuel_type_note:
-        where_we_have_enough_data_note: Lle mae gennym ddigon o ddata i asesu eich perfformiad byddwch yn gallu gosod targed ar gyfer defnydd trydan, nwy neu stôr-wresogyddion. Os byddwn yn derbyn data ychwanegol, byddwn yn eich annog i adolygu eich targedau
+        where_we_have_enough_data_note: Lle mae gennym ddigon o ddata i asesu eich perfformiad, byddwch yn gallu gosod targed ar gyfer defnyddio trydan, nwy neu stôr-wresogyddion. Os nad oes gennym ddigon o ddata, gofynnir i chi ychwanegu darlleniadau misol â llaw.
+      manual_readings_prompt:
+        enough: Nid oes gennym ddigon o ddata i gyfrifo cynnydd targed.
+        enter_html: Gallwch roi <a href="%{path}">darlleniadau â llaw</a> i gwblhau'r flwyddyn.
       new:
         before_setting_your_new_target: Cyn gosod eich targed newydd, gwiriwch ein hargymhellion i helpu i lywio eich cynllunio
         carried_forward: 'Rydym wedi cario eich targedau o''r llynedd drosodd yn ddiofyn. Gallwch eu haddasu isod '
         page_title: Diweddaru'ch targed arbed ynni
         review_and_set_your_next_energy_saving_target: Adolygu a gosod eich targed arbed ynni nesaf
         review_your_dashboard: Adolygu'ch dangosfwrdd
-        target_date_reached_advice_page: Rydych chi wedi cyrraedd y dyddiad targed ar gyfer eich targed blaenorol. Mae'n amser i adolygu eich cynnydd a gosod targed newydd.
+        target_date_reached_advice_page: Mae dyddiad targed eich targed blaenorol wedi'i gyrraedd. Mae'n bryd adolygu eich cynnydd a gosod targed newydd.
+        tip: Awgrym
         your_new_target: Eich targed newydd
+      progress:
+        current:
+          month: Mis
+      successfully_created: Crëwyd y targed yn llwyddiannus
+      successfully_updated: Diweddarwyd y targed yn llwyddiannus
       target_table:
         current_progress: Cynnydd presennol
         target_reduction: Gostyngiad Targed
@@ -482,6 +508,7 @@ cy:
       metering:
         manage_meters: Gweld a rheoli mesuryddion trydan a nwy eich ysgol
         manage_tariffs: Rheoli tariffau ynni cyfredol a hanesyddol ar gyfer eich ysgol
+        manual_readings: Rhowch ddarlleniadau â llaw hanesyddol i ganiatáu inni olrhain cynnydd ychwanegol tuag at leihau eich defnydd o ynni
         school_downloads: Lawrlwytho copïau o ddata eich mesurydd
       settings:
         add_community_use: Ychwanegu amseroedd defnydd cymunedol
@@ -512,6 +539,7 @@ cy:
       find_out_more: Dysgu rhagor
       find_training: Dod o hyd i hyfforddiant
       making_progress: Da iawn, rydych yn gwneud cynnydd tuag at gyrraedd eich targed i leihau eich defnydd %{fuels}!
+      manual_readings: Mae gennym ddata ynni cyfyngedig ar gyfer eich ysgol. Gallwch roi data defnydd misol i ddangos cynnydd yn erbyn unrhyw dargedau a osodwyd neu arsylwi newidiadau mewn defnydd dros gyfnod hirach o amser.
       more_information: Rhagor o wybodaeth
       not_meeting_target: Yn anffodus nid ydych yn cyrraedd eich targed i leihau eich defnydd %{fuels}
       online_training_signup: Newydd i Sbarcynni? Cofrestrwch ar gyfer un o'n cyrsiau hyfforddi ar-lein rhad ac am ddim sydd ar ddod i'ch helpu i gael y gorau o'r gwasanaeth.
@@ -528,8 +556,15 @@ cy:
       setup_pupil_account: Sefydlwch gyfrif disgybl ar gyfer eich ysgol i roi mynediad uniongyrchol i'ch disgyblion i'r dangosfwrdd disgyblion. Nid oes angen cyfeiriad e-bost ar gyfer cyfrif disgybl.
       upload_energy_bill: Uwchlwytho bil
       view_more_alerts: Gweld rhagor o rybuddion
+    status:
+      data_visible: Cyhoeddwyd data
+      onboarding: Cofrestru
+      visible: Gweladwy
     timeline:
+      activity_in_current_year: Rhestr o'r holl weithgareddau dan arweiniad oedolion a disgyblion yn yr ysgol hon a gofnodwyd yn y flwyddyn ysgol gyfredol
+      activity_in_year: Rhestr o'r holl weithgareddau dan arweiniad oedolion a disgyblion yn yr ysgol hon a gofnodwyd yn y flwyddyn ysgol %{school_year}
       no_events: Dim digwyddiadau i'w dangos
+      summary: Wrthi'n dangos %{from} - %{to} o %{count} o weithgareddau a gofnodwyd rhwng %{start_date} a %{end_date}
       title: Beth sydd wedi bod yn digwydd?
     times:
       closing_time: Amser Cau
@@ -564,6 +599,8 @@ cy:
         energy_sparks_alerts_list_item_2: yn amlygu problemau hirdymor gyda'ch defnydd o ynni gydag argymhellion penodol i arbed ynni
         energy_sparks_alerts_list_item_3: yn rhoi gwybod i chi os ydych yn gwneud yn dda o gymharu ag ysgolion eraill a'ch perfformiad yn y gorffennol
         subscribe_to_school_alerts: Tanysgrifio i rybuddion ysgol
+      create:
+        as_a_group_admin: Fel gweinyddwr grŵp ar gyfer %{school_group}, mae'r defnyddiwr hwn eisoes yn gallu gweinyddu'r ysgol hon
       edit:
         title: Golygu cyfrif %{user_role}
         update_account: Diweddaru cyfrif
@@ -584,24 +621,29 @@ cy:
         new_pupil_account: Cyfrif disgybl newydd
         new_school_admin_account: Cyfrif gweinyddwr ysgol newydd
         new_staff_account: Cyfrif staff newydd
+        new_student_account: Cyfrif myfyriwr newydd
         no_pupil_accounts: Nid oes unrhyw gyfrifon disgyblion ar gyfer yr ysgol hon
         no_school_admin_accounts: Nid oes unrhyw gyfrifon gweinyddol ar gyfer yr ysgol hon
         no_staff_accounts: Nid oes unrhyw gyfrifon staff ar gyfer yr ysgol hon
+        no_student_accounts: Nid oes unrhyw gyfrifon myfyrwyr ar gyfer yr ysgol hon
         password: Cyfrinair
         preferred_locale: Dewis iaith
-        pupil_accounts: Cyfrifon disgyblion
-        pupil_accounts_message_1: Mae cyfrifon disgyblion yn caniatáu i ddisgyblion eich ysgol fewngofnodi i Sbarcynni gan ddefnyddio cyfrinair yn unig, nid oes angen cyfeiriad e-bost
-        pupil_accounts_message_2: Gellir creu’r cyfrifon hyn i’w defnyddio mewn ystafelloedd dosbarth neu gyda thimau eco, un cyfrif fesul dosbarth neu dîm ac yna gellir rhannu’r cyfrineiriau gyda’r disgyblion
+        pupil_accounts: Cyfrifon disgyblion a rennir
+        pupil_accounts_message_1: Mewngofnodi symlach sy'n defnyddio cyfrinair yn unig, nid oes angen cyfeiriad e-bost
+        pupil_accounts_message_2: Gellir creu'r cyfrifon hyn i'w defnyddio mewn ystafelloedd dosbarth neu gyda thimau eco lle gellir rhannu'r cyfrineiriau gyda'r disgyblion. Fodd bynnag, argymhellir eich bod yn defnyddio cyfrifon myfyrwyr unigol lle bo modd.
         receives_alerts: Yn derbyn rhybuddion?
         resend_confirmation: Ailanfon cadarnhad
         role: Rôl
         staff_accounts: Cyfrifon staff
-        staff_accounts_have_access_message: Mae gan gyfrifon staff fynediad at swyddogaethau a rhybuddion Sbarcynni athrawon, rheolwyr a disgyblion ond ni allant reoli cyfrifon eraill
+        staff_accounts_have_access_message: Mae gan gyfrifon staff fynediad at holl swyddogaethau Sbarcynni ar gyfer eu hysgol, ond ni allant reoli cyfrif yr ysgol na defnyddwyr eraill
+        student_accounts: Cyfrifon myfyrwyr unigol
+        student_accounts_have_access_message: Mae gan gyfrifon myfyrwyr fynediad at holl swyddogaethau Sbarcynni ar gyfer eu hysgol, ond ni allant reoli cyfrif yr ysgol na defnyddwyr eraill. Dylent fod wedi cofrestru gan ddefnyddio eu cyfeiriad e-bost unigol. Ni allant reoli cyfrifon eraill.
         title: Cyfrifon gweinyddwr ysgol
         unlock: Datgloi
       new:
         create_account: Creu cyfrif
         introduction: Anfonir e-bost at ddefnyddwyr newydd i gadarnhau eu cyfrif ac yna gofynnir iddynt osod cyfrinair ar gyfer eu cyfrif cyn y gellir ei gyrchu
+        introduction_admin: Rhowch gyfeiriad e-bost gweinyddwr presennol i'w hychwanegu at yr ysgol hon, neu darparwch gyfeiriad e-bost newydd i greu cyfrif gweinyddwr newydd
         title: Ychwanegu cyfrif %{user_role}
     your_school_estates:
       edit:

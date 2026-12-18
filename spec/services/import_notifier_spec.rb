@@ -121,10 +121,10 @@ describe ImportNotifier do
       let(:school_group_a)   { create(:school_group, name: 'AAA') }
       let(:school_group_b)   { create(:school_group, name: 'BBB') }
 
-      let(:meter_1_school)   { create(:school, school_group: school_group_a) }
-      let(:meter_2_school)   { create(:school, name: 'A School', school_group: school_group_b) }
-      let(:meter_3_school)   { create(:school, name: 'B School', school_group: school_group_b) }
-      let(:meter_4_school)   { create(:school) } # no group
+      let(:meter_1_school) { create(:school, school_group: school_group_a) }
+      let(:meter_2_school) { create(:school, name: 'A School', school_group: school_group_b) }
+      let(:meter_3_school) { create(:school, name: 'B School', school_group: school_group_b) }
+      let(:meter_4_school) { create(:school) } # no group
 
       let!(:meter_1) do
         create(:gas_meter_with_validated_reading_dates, :with_unvalidated_readings,
@@ -205,35 +205,68 @@ describe ImportNotifier do
     let(:meters_with_zero_data) { described_class.new.meters_with_zero_data(from: 2.days.ago, to: Time.zone.now) }
 
     before do
-      meter_1.amr_data_feed_readings.last.update!(readings: Array.new(48, 0))
+      meter_1.amr_data_feed_readings.last.update!(readings: readings)
     end
 
-    context 'and the school is inactive' do
-      let(:school) { create(:school, active: false) }
+    context 'when there is an all zero reading' do
+      let(:readings) { Array.new(48, 0) }
+
+      context 'and the school is inactive' do
+        let(:school) { create(:school, active: false) }
+
+        it 'ignores the meter' do
+          expect(meters_with_zero_data).to be_empty
+        end
+      end
+
+      context 'and there is zero data' do
+        it 'returns the meter' do
+          expect(meters_with_zero_data).to contain_exactly(meter_1)
+        end
+      end
+
+      context 'when the meter is solar export' do
+        let!(:meter_1) do
+          create(:exported_solar_pv_meter, :with_unvalidated_readings, start_date: start_date, end_date: end_date)
+        end
+
+        it 'does not include solar export with zero data' do
+          expect(meters_with_zero_data).to be_empty
+        end
+      end
+
+      context 'when zeroes are high precision string' do
+        let(:readings) { Array.new(48, '0.0000') }
+
+        it 'returns the meter' do
+          expect(meters_with_zero_data).to contain_exactly(meter_1)
+        end
+      end
+
+      context 'when mixture of zeroes and nulls' do
+        let(:readings) { [nil] + Array.new(47, '0.0') }
+
+        it 'returns the meter' do
+          expect(meters_with_zero_data).to contain_exactly(meter_1)
+        end
+      end
+    end
+
+    context 'when data is malformed' do
+      let(:readings) { Array.new(48, '-') }
 
       it 'ignores the meter' do
         expect(meters_with_zero_data).to be_empty
       end
     end
 
-    context 'and there is zero data' do
-      it 'returns the meter' do
-        expect(meters_with_zero_data).to contain_exactly(meter_1)
-      end
-    end
+    context 'when data is all missing' do
+      let(:readings) { Array.new(48, nil) }
 
-    context 'when the meter is solar export' do
-      let!(:meter_1) do
-        create(:exported_solar_pv_meter, :with_unvalidated_readings, start_date: start_date, end_date: end_date)
-      end
-
-      it 'does not include solar export with zero data' do
+      it 'ignores the meter' do
         expect(meters_with_zero_data).to be_empty
       end
     end
-
-    # future requirement
-    xit 'does not include gas data in the summer'
   end
 
   describe '#notify' do

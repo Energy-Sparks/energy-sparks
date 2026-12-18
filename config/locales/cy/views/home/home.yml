@@ -64,10 +64,12 @@ cy:
         figure: "£5,000"
         header: Ysgolion cynradd
         subtext: ac arbediad cyfartalog o 7 tunnell o CO₂ - yn 2023/24
+        subtext_with_metric: ac arbediad cyfartalog o %{carbon_saving} o dunelli o CO₂ yn %{academic_year}
       card_3:
         figure: "£21,000"
         header: Ysgolion uwchradd
         subtext: ac arbediad cyfartalog o 26 tunnell o CO₂ - yn 2023/24
+        subtext_with_metric: ac arbediad cyfartalog o %{carbon_saving} o dunelli o CO₂ yn %{academic_year}
       card_4:
         header: Grymuso disgyblion
         subtext: Gweithgareddau arbed ynni sy'n gysylltiedig â'r tîm eco a'r cwricwlwm sy'n gysylltiedig â data defnydd ynni i gael yr effaith fwyaf

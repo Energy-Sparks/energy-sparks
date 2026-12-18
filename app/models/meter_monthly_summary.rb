@@ -113,11 +113,11 @@ class MeterMonthlySummary < ApplicationRecord
       :incomplete
     else
       types = month_readings.to_set(&:type)
-      if %w[ORIG SOLN SOL0 FIXS].to_set.superset?(types)
+      if %w[ORIG SOLN SOL0 FIXS FIXE].to_set.superset?(types)
         :actual
-      elsif types.intersect?(%w[PROB ZMDR E0H1])
+      elsif types.intersect?(%w[PROB ZMDR E0H1 LGAP])
         :incomplete
-      elsif types.intersect?(%w[SOLR SOLO SOLE BKPV])
+      elsif types.intersect?(%w[SOLR SOLO SOLE BKPV SOLC])
         :estimated
       else
         raise "unknown #{types} - #{month_start} #{month_readings}"

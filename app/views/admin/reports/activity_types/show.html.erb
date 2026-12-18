@@ -19,8 +19,8 @@
       "<%= link_to @activity_type.name, admin_activity_type_path(@activity_type) %>"
     </strong>
     has been recorded a total of
-    <strong><%= @recorded %></strong> times by
-    <strong><%= @school_count %></strong> schools.
+    <strong><%= number_with_delimiter(@recorded) %></strong> times by
+    <strong><%= number_with_delimiter(@school_count) %></strong> schools.
     </p>
   </div>
   <div class="col">
@@ -49,7 +49,7 @@
           <% @group_by_school.each do |row| %>
             <tr>
               <td><%= link_to row[0].name, school_path(row[0]) %></td>
-              <td><%= row[1] %></td>
+              <td><%= number_with_delimiter(row[1]) %></td>
             </tr>
           <% end %>
         </tbody>

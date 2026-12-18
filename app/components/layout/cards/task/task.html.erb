@@ -1,0 +1,85 @@
+<%= tag.div(id: id,
+            class: class_names(classes, 'card border-0 h-100 text-decoration-none',
+                               'rounded-3 overflow-hidden position-relative', "task-#{task.public_type}",
+                               "style-#{style}",
+                               compact_view? ? 'd-grid' : 'd-flex flex-column',
+                               ('px-3 align-items-center flex-md-row' if list_view?))) do %>
+  <%= link_to '', helpers.url_for(task), class: 'stretched-link', aria: { label: task.name } %>
+  <div class="<%= class_names('image', ('position-relative' unless list_view? || compact_view?),
+                              ('me-3' if list_view?)) %>">
+    <div class="ratio <%= compact_view? ? 'ratio-1x1' : 'ratio-16x9' %>">
+      <%= image %>
+    </div>
+    <% if recommended %>
+      <div class="position-absolute top-0 start-0 m-2 z-1">
+        <%= render Elements::BadgeComponent.new(
+              t('tasks.recommended'),
+              classes: 'bg-white text-grey-very-dark border shadow-sm'
+            ) %>
+      </div>
+    <% end %>
+    <% if quick_preview? %>
+      <%= render QuickPreviewButtonComponent.new(trigger_id: preview_trigger_id,
+                                                 modal_id: preview_modal_id) %>
+    <% end %>
+  </div>
+  <%= tag.div(class: class_names('card-body bg-white rounded-bottom-3 flex-grow-1 d-flex flex-column',
+                                 ('p-0' if list_view?), ('py-2' unless list_view?))) do %>
+    <% if !hide_tags? && (primary_tags.any? || secondary_tags.any?) %>
+      <div class="<%= class_names('task-card-tags d-flex flex-wrap gap-1 pb-1',
+                                  ('d-none' if compact_view?)) %>">
+        <% primary_tags.each do |label| %>
+          <%= render Elements::BadgeComponent.new(label, classes: 'primary') %>
+        <% end %>
+        <%# may render these somewhere else later (or differenty), so keeping seperate %>
+        <%# also considering displaying them as a range e.g. KS1 - KS4 to reduce clutter %>
+        <% secondary_tags.each do |label| %>
+          <%= render Elements::BadgeComponent.new(
+                label,
+                classes: 'stage bg-white border text-grey-very-dark'
+              ) %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <%= header %>
+    <%= summary if summary && !quick_preview? %>
+
+    <% footer_classes = class_names(
+         'footer', 'd-flex justify-content-between align-items-center gap-2 border-top',
+         list_view? ? 'my-1 pt-2' : 'pt-2',
+         ('mt-auto mb-1' if !list_view? && !compact_view?),
+         ('align-self-end' if compact_view?)
+       ) %>
+    <div class="<%= footer_classes %>">
+      <% if activity_type? && durations.any? %>
+        <span class="text-muted f8 d-flex align-items-center gap-2">
+          <%= render Elements::IconComponent.new(name: 'clock', icon_set: 'far', size: 'f8') %>
+          <%= duration_label %>
+        </span>
+      <% end %>
+
+      <span class="text-muted f8 d-flex align-items-center gap-2 ms-auto">
+        <%= render Elements::IconComponent.new(name: 'pen-to-square', size: 'f8') %>
+        <%= t('nav.points', count: task.score) %>
+      </span>
+    </div>
+  <% end %>
+<% end %>
+
+<% if quick_preview? %>
+  <div id="<%= preview_modal_id %>" class="modal fade activities-preview-<%= task.public_type %>"
+       tabindex="-1" role="dialog" aria-modal="true" aria-label="<%= task.name %>" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-body d-flex flex-column overflow-hidden">
+          <%= render QuickPreviewContentComponent.new(
+                task:, country:, stages: preview_stages, subjects: preview_subjects,
+                durations: preview_durations, topics: preview_topics, aims: preview_aims,
+                focuses: preview_focuses, programmes: preview_programmes
+              ) %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

@@ -92,10 +92,27 @@ RSpec.describe Admin::SchoolStatusButtonsComponent, :include_url_helpers, type: 
       it { expect(page).to have_css('a i.fa-file-contract') }
       it { expect(page).to have_text('Unlicensed') }
 
-      context 'when school is licensed' do
+      context 'when school has provisional licence' do
         let!(:licence) { create(:commercial_licence) }
 
         let(:school) { licence.school }
+
+        it { expect(page).to have_text('Unlicensed') }
+      end
+
+      context 'when school is licensed' do
+        let!(:licence) { create(:commercial_licence, status: :pending_invoice) }
+
+        let(:school) { licence.school }
+
+        it { expect(page).to have_text(licence.end_date.strftime('%d-%m-%Y')) }
+      end
+
+      context 'when school has current and future licence' do
+        let!(:licence) { create(:commercial_licence, :future, status: :confirmed) }
+        let(:school) { licence.school }
+
+        before { create(:commercial_licence, status: :invoiced, school:) }
 
         it { expect(page).to have_text(licence.end_date.strftime('%d-%m-%Y')) }
       end

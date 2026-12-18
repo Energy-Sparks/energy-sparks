@@ -260,7 +260,7 @@ module Amr
 
       context 'when some reading data is returned' do
         let(:readings) do
-          yesterday = Time.zone.today - 1
+          yesterday = Time.zone.yesterday
           {
             meter.meter_type => {
               mpan_mprn: meter.mpan_mprn,
@@ -271,12 +271,35 @@ module Amr
           }
         end
 
-        it 'is inserted into the database' do
+        before do
           allow(downloader).to receive(:readings).and_return(readings)
+        end
 
+        it 'is inserted into the database' do
           expect do
             upserter.perform
           end.to change(AmrDataFeedImportLog, :count).by(1).and change(AmrDataFeedReading, :count).by(1)
+        end
+
+        context 'with estimated readings in database' do
+          let!(:existing_reading) do
+            create(:amr_data_feed_reading,
+                   amr_data_feed_config: config,
+                   meter:,
+                   mpan_mprn: meter.mpan_mprn,
+                   reading_date: Time.zone.yesterday,
+                   estimated: true)
+          end
+
+          it 'updates the data correctly' do
+            expect do
+              upserter.perform
+            end.not_to change(AmrDataFeedReading, :count)
+            expect(existing_reading.reload).to have_attributes(
+              readings: Array.new(48, '0.25'),
+              estimated: false
+            )
+          end
         end
       end
     end

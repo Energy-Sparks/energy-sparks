@@ -80,6 +80,19 @@ module Commercial
                                     .distinct
     }
 
+    scope :lapsing, lambda { |end_date = (Time.zone.today + 1.month).end_of_month|
+      expiring(end_date)
+        .where(<<~SQL.squish, today: Time.zone.today)
+          NOT EXISTS (
+            SELECT 1
+            FROM commercial_contracts future_contracts
+            WHERE future_contracts.contract_holder_type = commercial_contracts.contract_holder_type
+              AND future_contracts.contract_holder_id = commercial_contracts.contract_holder_id
+              AND future_contracts.start_date > :today
+          )
+        SQL
+    }
+
     belongs_to :product, class_name: 'Commercial::Product'
     belongs_to :contract_holder, polymorphic: true
     belongs_to :xero_account_code, optional: true, class_name: 'Commercial::XeroAccountCode'
@@ -218,7 +231,7 @@ module Commercial
       defaults = {
         start_date: Time.zone.today,
         end_date: Time.zone.today.next_year - 1.day,
-        xero_account_code: ::Commercial::XeroAccountCode.find_by(code: DEFAULT_ACCOUNT_CODE)
+        xero_account_code: Commercial::XeroAccountCode.find_by(code: DEFAULT_ACCOUNT_CODE)
       }.merge(attributes)
       new(defaults)
     end

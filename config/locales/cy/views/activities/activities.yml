@@ -29,12 +29,16 @@ cy:
       previous_years: Nid yw gweithgareddau a gofnodwyd mewn blynyddoedd academaidd blaenorol yn sgorio pwyntiau
       record_activity: Cofnodi gweithgaredd
       save_activity: Cadw'r gweithgaredd
+      tell_us_more_label: Dywedwch ragor wrthym am yr hyn a wnaethoch
       tell_us_more_message: Dywedwch ychydig mwy wrthym am ecih gweithgaredd. Beth wnaethoch chi? Beth wnaethoch chi ddysgu? Beth allech chi ei wneud nesaf i adeiladu ar y dasg hon?
       update_activity: Diweddaru gweithgaredd
       when_did_you_complete_this_activity: Pryd wnaethoch chi gwblhau'r gweithgaredd hwn?
     new:
       page_title: Cofnodi gweithgaredd
       record_a_new_activity: Cofnodi gweithgaredd arbed ynni newydd ar gyfer eich ysgol
+    notices:
+      removed: Cafodd y gweithgaredd ei ddileu yn llwyddiannus
+      updated: Cafodd y gweithgaredd ei ddiweddaru yn llwyddiannus
     show:
       activity_description: Disgrifiad o'r gweithgaredd
       all_activities: Pob gweithgaredd

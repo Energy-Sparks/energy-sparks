@@ -11,7 +11,7 @@ cy:
       change_benchmark: Newid meincnod
       change_options: Newid opsiynau
       country: 'Dewiswch wlad:'
-      no_schools: Nid oes unrhyw ysgolion i adrodd eu bod yn defnyddio'r hidlydd hwn
+      no_schools: Nid oes ysgolion i'w hadrodd gan ddefnyddio'r hidlydd hwn
       school_groups: 'Dewiswch grwpiau ysgol:'
       school_type: 'Dewiswch fath o ysgol:'
       school_types_html: 'Gan gynnwys: %{school_types}'

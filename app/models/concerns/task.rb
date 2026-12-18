@@ -22,6 +22,13 @@ module Task
         has_many type.pluralize.to_sym, -> { where(label_type: type) }, through: :label_items, source: :label
       end
     end
+
+    # Matches tasks carrying any of the given labels (topics, aims, focus, durations)
+    def for_labels(labels)
+      where(id: Task::LabelItem
+                .where(task_type: name, label_id: labels.map(&:id))
+                .select(:task_id))
+    end
   end
 
   # Return the point score for an observation for this recordable

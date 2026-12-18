@@ -2,7 +2,6 @@
 en:
   support_us:
     content_html: |-
-      <p>If you are a decision maker in philanthropy, business or government seeking to empower the future generation of climate champions and support low cost energy saving action in UK schools, we want to work with you.</p>
       <h2>Why partner with Energy Sparks?</h2>
       <p>Energy Sparks' vision is a sustainable future in which the school community is at the heart of measurable action to tackle climate change. We equip children and young people with knowledge, skills, and tools to take measurable action in their school and wider community to reduce carbon emissions.</p>
       <p>We enable school leaders, staff and communities to better understand and reduce their school’s energy consumption and introduce wider measures to reduce their carbon footprint.</p>
@@ -17,4 +16,5 @@ en:
       location: Awel Aman Tawe and Egni Co-op
       text: Energy Sparks is a fantastic educational tool. It underpins our climate programme in schools. Children and teachers enjoy seeing tangible change in their energy consumption as a result of their actions. It makes it meaningful. We’ve seen evidence of children applying the learning at homes as well. And they all love the schools’ league table!
       title: Director
+    subtitle: If you are a decision maker in philanthropy, business or government seeking to empower the future generation of climate champions and support low cost energy saving action in UK schools, we want to work with you.
     title: Support us

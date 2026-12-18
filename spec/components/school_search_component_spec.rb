@@ -87,12 +87,12 @@ RSpec.describe SchoolSearchComponent, :include_url_helpers, type: :component do
   end
 
   describe '#schools_count' do
-    it { expect(component.schools_count).to eq(4) }
+    it { expect(component.schools_count).to eq('4') } # string due to `number_with_delimiter`
 
     context 'with alternate scope' do
       let(:schools) { School.all } # all schools, including inactive ones
 
-      it { expect(component.schools_count).to eq(8) }
+      it { expect(component.schools_count).to eq('8') } # string due to `number_with_delimiter`
     end
   end
 

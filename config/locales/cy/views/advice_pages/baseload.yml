@@ -62,6 +62,7 @@ cy:
       comparison:
         callout_footer: llwyth sylfaenol cyfartalog
         how_do_you_compare: 'Sut mae eich llwyth sylfaenol yn cymharu ag ysgolion %{school_type} eraill ar Sbarcynni, sydd â nifer tebyg o ddisgyblion? '
+        how_do_you_compare_heat_pump: Sut mae eich llwyth sylfaenol yn cymharu ag ysgolion %{school_type} eraill ar Sbarcynni sydd â phwmp gwres a nifer tebyg o ddisgyblion?
         more_detail_html: Am ragor o fanylion, <a href="%{link}">cymharwch gydag ysgolion eraill yn eich grŵp</a>
         title: Sut ydych chi'n cymharu?
       current_baseload:

@@ -7,6 +7,7 @@ en:
     author_html: by %{author}
     back_to_top: Back to top
     bar_charts: Bar charts
+    category: Category
     charts: Charts
     clusters: Clusters
     confirm: Are you sure?

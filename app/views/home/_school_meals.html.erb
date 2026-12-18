@@ -20,12 +20,12 @@
                 <%= report.free_school_meals[index-1]['percentage_range_end'].to_i + 1 %> - <%= row['percentage_range_end'].to_i %>
               <% end %>
             </td>
-            <td class="text-right"><%= row['count'] %></td>
+            <td class="text-right"><%= number_with_delimiter(row['count']) %></td>
           </tr>
         <% end %>
         <tr>
           <td><strong><%= t('school_statistics.total') %></strong></td>
-          <td class="text-right"><%= School.visible.count %></td>
+          <td class="text-right"><%= number_with_delimiter(School.visible.count) %></td>
         </tr>
       </tbody>
     </table>

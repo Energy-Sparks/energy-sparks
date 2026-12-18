@@ -20,6 +20,10 @@ RSpec.describe Tasks::Header, :include_url_helpers, type: :component do
     expect(page).to have_text('10 points')
   end
 
+  it 'renders the score tooltip' do
+    expect(page).to have_css("[title='#{I18n.t('tasks.points.activity')}']")
+  end
+
   it 'does not render key stage tags for activity types without key stages' do
     expect(page).to have_no_css('.tag', text: /KS/)
   end
