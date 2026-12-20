@@ -1,3 +1,4 @@
+---
 cy:
   activerecord:
     attributes:
@@ -20,6 +21,8 @@ cy:
         summary: Crynodeb
       intervention_type_todos:
         task: Gweithred
+      meter_z_installation:
+        api_key: Allwedd API
       school:
         activation_date: Dyddiad gweithredu
         address: Cyfeiriad
@@ -30,6 +33,7 @@ cy:
         enable_targets_feature: Galluogi nodwedd targedau
         floor_area: Arwynebedd llawr mewn metrau sgwâr
         funding_status: Statws ariannu
+        has_battery: Mae gan ein hysgol storfa batri
         has_swimming_pool: Mae gan ein hysgol ei phwll nofio ei hun
         heating_air_source_heat_pump: Mae gan ein hysgol bwmp gwres ffynhonnell aer
         heating_biomass: Mae gan ein hysgol foeler biomas
@@ -60,6 +64,9 @@ cy:
         natural_gas_co2e: Nwy naturiol kg CO₂e
         natural_gas_co2e_co2: Nwy naturiol kg CO₂e o CO₂
         transmission_distribution_co2e: Trosglwyddo a dosbarthu kg CO₂e
+      solis_cloud_installation:
+        api_id: ID API
+        api_secret: Cyfrinach API
       transport_survey/response:
         id: Rhif adnabod
         journey_minutes: Munudau taith
@@ -72,7 +79,6 @@ cy:
           rain: Glaw
           snow: Eira
           sun: Haul
-        weather_image: Llun tywydd
         weather_name: Tywydd
       transport_survey/transport_type:
         category:
@@ -85,6 +91,7 @@ cy:
         image: Llun
         name: Enw
       user:
+        climate_action_lead: Arweinydd gweithredu hinsawdd
         email: E-bost
         password: Cyfrinair
         password_confirmation: Cadarnhad cyfrinair
@@ -101,21 +108,15 @@ cy:
             value:
               less_than: Rhaid iddo fod yn llai na £1.00. Mae'n debygol eich bod wedi nodi eich cyfradd mewn ceiniogau. Troswch eich cyfradd i bunnoedd cyn ei nodi yn Sbarcynni.
     models:
+      meter_z_installation: Ffrwd API MeterZ
       secr_co2_equivalence: Cywerthedd CO₂ SECR
+      solis_cloud_installation: Ffrwd API SolisCloud
       transport_survey:
-        one: Arolwg trafnidiaeth
-        two: Arolygon trafnidiaeth
         many: Arolygon trafnidiaeth
+        one: Arolwg trafnidiaeth
         other: Arolygon trafnidiaeth
-      transport_survey_response:
-        one: Ymateb
-        two: Ymatebion
-        many: Ymatebion
-        other: Ymatebion
+        two: Arolygon trafnidiaeth
   errors:
-    attributes:
-      temperature_recording:
-        centigrade: Tymheredd
     format: "%{attribute} %{message}"
     messages:
       accepted: rhaid derbyn
@@ -140,24 +141,24 @@ cy:
       required: rhaid bodoli
       taken: eisoes wedi'i gymryd
       too_long:
-        one: yn rhy hir (uchafswm yw 1 nod)
-        two: yn rhy hir (uchafswm yw %{count} nod)
         many: yn rhy hir (uchafswm yw %{count} nod)
+        one: yn rhy hir (uchafswm yw 1 nod)
         other: yn rhy hir (uchafswm yw %{count} nod)
+        two: yn rhy hir (uchafswm yw %{count} nod)
       too_short:
-        one: yn rhy fyr (lleiafswm yw 1 nod)
-        two: yn rhy fyr (lleiafswm yw %{count} nod)
         many: yn rhy fyr (lleiafswm yw %{count} nod)
+        one: yn rhy fyr (lleiafswm yw 1 nod)
         other: yn rhy fyr (lleiafswm yw %{count} nod)
+        two: yn rhy fyr (lleiafswm yw %{count} nod)
       wrong_length:
-        one: yw'r hyd anghywir (dylai fod yn 1 nod)
-        two: yw'r hyd anghywir (dylai fod yn %{count} nod)
         many: yw'r hyd anghywir (dylai fod yn %{count} nod)
+        one: yw'r hyd anghywir (dylai fod yn 1 nod)
         other: yw'r hyd anghywir (dylai fod yn %{count} nod)
+        two: yw'r hyd anghywir (dylai fod yn %{count} nod)
     template:
       body: 'Roedd problemau gyda’r meysydd canlynol:'
       header:
-        one: Roedd 1 gwall yn gwahardd y %{model} hwn rhag cael ei gadw
-        two: Roedd %{count} wall yn gwahardd y %{model} hwn rhag cael ei gadw
         many: Roedd %{count} gwall yn gwahardd y %{model} hwn rhag cael ei gadw
+        one: Roedd 1 gwall yn gwahardd y %{model} hwn rhag cael ei gadw
         other: Roedd %{count} gwall yn gwahardd y %{model} hwn rhag cael ei gadw
+        two: Roedd %{count} wall yn gwahardd y %{model} hwn rhag cael ei gadw

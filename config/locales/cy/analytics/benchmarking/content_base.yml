@@ -1,3 +1,4 @@
+---
 cy:
   analytics:
     benchmarking:
@@ -88,7 +89,7 @@ cy:
           last_year_gas_kwh_floor_area: Nwy y llynedd kWh/m²
           last_year_gas_kwh_pupil: Nwy y llynedd kWh/disgybl
           last_year_gas_£: Y llynedd Nwy £
-          last_year_out_of_hours_co2: ' Co2 y tu allan i oriau y llynedd'
+          last_year_out_of_hours_co2: " Co2 y tu allan i oriau y llynedd"
           last_year_out_of_hours_cost: Cost y tu allan i oriau y llynedd
           last_year_out_of_hours_cost_ct: Cost y tu allan i oriau y llynedd ar y tariff cyfredol
           last_year_out_of_hours_kwh: Kwh y tu allan i oriau y llynedd
@@ -103,7 +104,7 @@ cy:
           number_of_days_heating_on_in_warm_weather: Nifer y diwrnodau gwres ymlaen mewn tywydd cynnes
           optimum_start_rating: Gradd cychwyn gorau posib
           overnight_charging: Gwefru dros nos
-          payback_years: Talu yn ôl (blynyddoedd)
+          payback_years: Blynyddoedd ad-dalu
           percent_above_or_below_target_since_target_set: Canran uwchlaw neu islaw'r targed ers gosod y targed
           percent_increase_on_winter_baseload_over_summer: Cynnydd canrannol ar lwyth sylfaenol y gaeaf dros yr haf
           percentage_of_annual_heating_consumed_in_warm_weather: Canran y gwres blynyddol a ddefnyddir mewn tywydd cynnes
@@ -117,7 +118,7 @@ cy:
           previous_year_temperature_adjusted: Y flwyddyn flaenorol (wedi addasu o ran tymheredd)
           projected_usage_by_end_of_holiday: Defnydd rhagamcanol erbyn diwedd y gwyliau
           pupils: Disgyblion
-          reduction_in_mains_consumption_pct: Gostyngiad yn y defnydd o brif gyflenwad (%)
+          reduction_in_mains_consumption_pct: Lleihad yn y defnydd o'r prif gyflenwad
           regression_model_optimum_start_r2: Model atchweliad y cychwyn gorau posib r2
           regression_model_optimum_start_sensitivity_to_outside_temperature: Model atchweliad sensitifrwydd cychwyn gorau posib i dymheredd y tu allan
           regression_model_optimum_start_time: Amser cychwyn gorau posib model atchweliad
@@ -127,7 +128,7 @@ cy:
           saving_if_matched_exemplar_school: Arbedion posib
           saving_if_same_all_year_around: Arbediad os yr un peth drwy gydol y flwyddyn (ar y tariff diweddaraf)
           saving_improving_timing: Arbediad gwella amseru
-          saving_optimal_panels: Arbediad blynyddol ar y tariff diweddaraf os gosodir y maint panel gorau posibl
+          saving_optimal_panels: Arbediad blynyddol
           saving_through_improved_thermostatic_control: Arbediad trwy well rheolaeth thermostatig
           saving_through_turning_heating_off_in_warm_weather_kwh: Arbediad trwy ddiffodd y gwres mewn tywydd cynnes (kWh)
           saving_with_pou_electric_hot_water: Arbediad gyda dŵr poeth trydan POU
@@ -135,7 +136,7 @@ cy:
           school: Ysgol
           school_day_closed: Diwrnod Ysgol Ar Gau
           school_day_open: Diwrnod Ysgol Ar Agor
-          size_kwp: 'Maint: kWp'
+          size_kwp: Capasiti (kWp)
           solar_export: Allforio (kWh)
           solar_generation: Cenhedlaeth (kWh)
           solar_mains_consume: Defnydd o'r prif gyflenwad (kWh)
