@@ -1,7 +1,8 @@
+---
 cy:
   meter:
     dcc_meter:
-      'no': 'na'
+      'no': na
       other: arall
       smets2: SMETS2
     meter_system:

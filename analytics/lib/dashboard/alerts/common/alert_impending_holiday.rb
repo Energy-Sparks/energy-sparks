@@ -25,10 +25,11 @@ class AlertImpendingHoliday < AlertGasOnlyBase
 
   def timescale
     if @holiday.nil?
+      # i18n-tasks-use I18n.t('analytics.alert_impending_holiday.timescale_unknown')
       I18n.t("#{i18n_prefix}.timescale_unknown")
     else
-      I18n.t("#{i18n_prefix}.timescale",
-             count: @holiday_length_weeks)
+      # i18n-tasks-use I18n.t('analytics.alert_impending_holiday.timescale')
+      I18n.t("#{i18n_prefix}.timescale", count: @holiday_length_weeks)
     end
   end
 
