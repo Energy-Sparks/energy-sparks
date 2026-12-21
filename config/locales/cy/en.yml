@@ -25,8 +25,8 @@ cy:
     - Rhag
     calendar_period:
       all_year: Trwy'r Flwyddyn
-      only_holidays: Gwyliau yn unig
-      term_times: Yn Ystod y Tmhorau
+      only_holidays: Gwyliau yn Unig
+      term_times: Yn Ystod y Tymhorau
     day_names:
     - Dydd Sul
     - Dydd Llun

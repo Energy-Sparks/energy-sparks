@@ -1,3 +1,4 @@
+---
 cy:
   school_groups:
     advice:
@@ -46,11 +47,11 @@ cy:
           solar: Solar
           total: Cyfanswm y defnydd o ynni
         page_heading: Dewiswch adroddiad
-        title: "Cymhariaethau ysgol %{name}"
+        title: Cymhariaethau ysgol %{name}
       priorities:
         title: Cyfleoedd arbed ynni
       scores:
-        title: "Sgorfwrdd %{name} "
+        title: 'Sgorfwrdd %{name} '
       show:
         recent_energy_use:
           title: Defnydd diweddar o ynni
@@ -59,10 +60,10 @@ cy:
     chart_updates:
       bulk_update_charts:
         notice:
-          one: Llwyddwyd i ddiweddaru'r dewis siart diofyn ar gyfer %{school_group_name} ac 1 ysgol yn y grŵp hwn.
-          two: Llwyddwyd i ddiweddaru'r dewis siart diofyn ar gyfer %{school_group_name} a %{count} ysgol yn y grŵp hwn.
           many: Llwyddwyd i ddiweddaru'r dewis siart diofyn ar gyfer %{school_group_name} a %{count} o ysgolion yn y grŵp hwn.
+          one: Llwyddwyd i ddiweddaru'r dewis siart diofyn ar gyfer %{school_group_name} ac 1 ysgol yn y grŵp hwn.
           other: Llwyddwyd i ddiweddaru'r dewis siart diofyn ar gyfer %{school_group_name} a %{count} o ysgolion yn y grŵp hwn.
+          two: Llwyddwyd i ddiweddaru'r dewis siart diofyn ar gyfer %{school_group_name} a %{count} ysgol yn y grŵp hwn.
       index:
         default_chart_preference:
           carbon: Arddangos data siart mewn kg CO2, lle bo ar gael
@@ -85,7 +86,7 @@ cy:
         project: Prosiect
       index:
         all_schools: Mae pob ysgol mewn clwstwr
-        cluster: "Clwstwr %{cluster}"
+        cluster: Clwstwr %{cluster}
         create_new: Creu clwstwr newydd
         move: Symud
         move_selected: Symud yr hyn a ddewiswyd i glwstwr
@@ -102,26 +103,26 @@ cy:
         new: Newydd
       messages:
         assigned:
-          one: Mae %{count} ysgol wedi'i haseinio i %{cluster}
-          two: Mae %{count} ysgol wedi'u haseinio i %{cluster}
           many: Mae %{count} o ysgolion wedi'u haseinio i %{cluster}
+          one: Mae %{count} ysgol wedi'i haseinio i %{cluster}
           other: Mae %{count} o ysgolion wedi'u haseinio i %{cluster}
+          two: Mae %{count} ysgol wedi'u haseinio i %{cluster}
         created: Clwstwr wedi'i greu
         deleted: Clwstwr wedi'i ddileu
         select_cluster: Dewiswch glwstwr
         unassigned:
-          one: Mae %{count} ysgol wedi'u dad-aseinio o %{cluster}
-          two: Mae %{count} ysgol wedi'u dad-aseinio o %{cluster}
           many: Mae %{count} o ysgolion wedi'u dad-aseinio o %{cluster}
+          one: Mae %{count} ysgol wedi'u dad-aseinio o %{cluster}
           other: Mae %{count} o ysgolion wedi'u dad-aseinio o %{cluster}
+          two: Mae %{count} ysgol wedi'u dad-aseinio o %{cluster}
         updated: Clwstwr wedi'i ddiweddaru
       new:
         title: Creu clwstwr
       schools:
+        many: "%{count} ysgol"
         one: 1 ysgol
-        two: '%{count} ysgol'
-        many: '%{count} ysgol'
-        other: '%{count} ysgol'
+        other: "%{count} ysgol"
+        two: "%{count} ysgol"
     comparisons:
       category: Categori
       how_does_it_compare:
@@ -146,7 +147,7 @@ cy:
       floor_area: Arwynebedd llawr (m2)
     login_prompt:
       login: Mewngofnodwch fel defnyddiwr grŵp neu ysgol ar gyfer y grŵp hwn i weld y dangosfwrdd a'r dadansoddiad ynni
-      restricted_html: <a href='%{href}'>Archwiliwch grwpiau ysgol eraill</a> sydd ar gael yn gyhoeddus
+      restricted_html: "<a href='%{href}'>Archwiliwch grwpiau ysgol eraill</a> sydd ar gael yn gyhoeddus"
       title: Mae mynediad at %{school_group} wedi'i gyfyngu
     meters_as_csv: Lawrlwytho mesuryddion fel CSV
     priority_actions:
@@ -277,7 +278,7 @@ cy:
           <p>Daw'r ffactorau allyriadau yn y tabl uchod o
           <a href='https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting'>
           ffactorau trosi'r Llywodraeth ar gyfer adrodd cwmnïau ar allyriadau nwyon tŷ gwydr</a>. Rydym wedi defnyddio'r dull
-          'Mwyafrif' - gan ddefnyddio'r ffactorau o'r flwyddyn galendr y mae'r gyfran fwyaf o'ch
+          "Mwyafrif" - gan ddefnyddio'r ffactorau o'r flwyddyn galendr y mae'r gyfran fwyaf o'ch
           data ynddi. Er enghraifft, ar gyfer y flwyddyn academaidd 2023/24, rydym wedi defnyddio ffactorau trosi 2024.</p>
         current_table_title: Blwyddyn academaidd bresennol (%{start_date} i %{end_date})
         data_quality_html: |-
@@ -370,8 +371,8 @@ cy:
         purpose_of_this_tool_html: |-
           <h3>Pwrpas yr offeryn hwn</h3>
           <p>
-          Mae'n ofynnol i Ymddiriedolaethau Aml-Academi sy'n defnyddio mwy na swm penodol o ynni adrodd ar eu defnydd o ynni ac allyriadau nwyon tŷ gwydr cysylltiedig. Am ragor o fanylion, gweler <a href=\"https://www.gov.uk/government/publications/streamlined-energy-and-carbon-reporting-secr-for-academy-trusts/streamlined-energy-and-carbon-reporting-secr-for-academy-trusts\">Adroddiadau Ynni a Charbon Syml (SECR)
-          ar gyfer ymddiriedolaethau academi - GOV.UK</a>.
+          Mae'n ofynnol i Ymddiriedolaethau Aml-Academi sy'n defnyddio mwy na swm penodol o ynni adrodd ar eu defnydd o ynni ac allyriadau nwyon tŷ gwydr cysylltiedig. Am ragor o fanylion, gweler <a href="https://www.gov.uk/government/publications/streamlined-energy-and-carbon-reporting-secr-for-academy-trusts/streamlined-energy-and-carbon-reporting-secr-for-academy-trusts">Adroddiadau Ynni a Charbon Syml (SECR)
+          ar gyfer ymddiriedolaethau academi</a>.
           </p>
           <p>
           Mae Sbarcynni yn darparu storfa unigryw o ddata ynni ar gyfer MATs, ac yn cyflwyno cyfle i leihau'r ymdrech sydd ei hangen ar staff MAT wrth lunio eu hadroddiadau SECR. Fodd bynnag, ni fydd eich set ddata Sbarcynni bob amser yn cwmpasu'r holl ddata ynni sydd ei angen. Er enghraifft, efallai na fyddwn yn cynnwys eich holl ysgolion; efallai bod gan rai ysgolion fesuryddion nad ydynt yn gallu anfon data atom; neu efallai bod bylchau yn rhywfaint o'r data ynni a
@@ -408,15 +409,15 @@ cy:
       status_note_html: Mae'r tabl hwn yn dangos ysgolion sydd â data cyhoeddedig. <a href="%{path}">Gweld rhestr lawn o ysgolion a'u statws</a>
       we_are_working_with:
         in_partnership_with_html:
-          one: Rydym yn gweithio gydag 1 ysgol yn y %{group_type} hwn mewn partneriaeth â %{partners}
-          two: Rydym yn gweithio gyda %{count} o ysgolion yn y %{group_type} hwn mewn partneriaeth â %{partners}
           many: Rydym yn gweithio gyda %{count} o ysgolion yn y %{group_type} hwn mewn partneriaeth â %{partners}
+          one: Rydym yn gweithio gydag 1 ysgol yn y %{group_type} hwn mewn partneriaeth â %{partners}
           other: Rydym yn gweithio gyda %{count} o ysgolion yn y %{group_type} hwn mewn partneriaeth â %{partners}
+          two: Rydym yn gweithio gyda %{count} o ysgolion yn y %{group_type} hwn mewn partneriaeth â %{partners}
         no_partnership:
-          one: Rydym yn gweithio gydag 1 ysgol yn y %{group_type} hwn
-          two: Rydym yn gweithio gyda %{count} o ysgolion yn y %{group_type} hwn
           many: Rydym yn gweithio gyda %{count} o ysgolion yn y %{group_type} hwn
+          one: Rydym yn gweithio gydag 1 ysgol yn y %{group_type} hwn
           other: Rydym yn gweithio gyda %{count} o ysgolion yn y %{group_type} hwn
+          two: Rydym yn gweithio gyda %{count} o ysgolion yn y %{group_type} hwn
     status:
       data_published: Cyhoeddwyd data
       individual_meter_data: Data mesuryddion unigol
@@ -431,8 +432,10 @@ cy:
     sub_nav:
       chart_settings: Gosodiadau siart
       clusters: Rheoli clystyrau
+      contracts: Cytundebau
       edit_group: Golygu'r grŵp
       group_admin: Gweinyddwr  y grŵp
+      licence_summaries: Crynodebau trwyddedau
       manage_group: Rheoli'r Grŵp
       manage_partners: Rheoli partneriaid
       manage_users: Rheoli defnyddwyr
@@ -446,9 +449,16 @@ cy:
       advice: Cyngor
       charts: Siartiau defnydd ynni
       comparisons: Cymariaethau
+      contracts: Cytundebau
       current_scores: Sgoriau Presennol
+      edit: Golygu'r grŵp
       impact_report: Adroddiad effaith
+      issues: Problemau
+      licence_summaries: Crynodebau trwyddedau
       map: Map
+      meter_attributes: Priodweddau mesurydd
+      meter_updates: Diweddariadau mesurydd
+      partners: Rheoli partneriaid
       previous_scores: Sgorau Blaenorol
       priority_actions: Gweithredoedd Blaenoriaeth
       recent_usage: Defnydd Diweddar
@@ -457,3 +467,4 @@ cy:
       secr: Adroddiad SECR
       settings: Gosodiadau
       show: Dangosfwrdd Grŵp
+      users: Rheoli defnyddwyr

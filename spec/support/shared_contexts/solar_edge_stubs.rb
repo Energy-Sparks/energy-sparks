@@ -73,7 +73,7 @@ end
 RSpec.shared_context 'with a stubbed SolarEdge inventory request' do
   before do
     stub_request(:get, "#{DataFeeds::SolarEdge::Api::API_BASE}/sites/#{site_id}/" \
-                       'devices?types=METER')
+                       'devices?types=METER,BATTERY')
       .to_return(
         status: 200,
         headers: {
