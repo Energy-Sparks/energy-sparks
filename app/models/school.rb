@@ -57,6 +57,7 @@
 #  heating_water_source_heat_pump_percent  :integer          default(0)
 #  indicated_has_solar_panels              :boolean          default(FALSE), not null
 #  indicated_has_storage_heaters           :boolean          default(FALSE)
+#  invoiced_as                             :string
 #  latitude                                :decimal(10, 6)
 #  level                                   :integer          default(0)
 #  longitude                               :decimal(10, 6)
@@ -989,6 +990,10 @@ class School < ApplicationRecord
     # 1 - "Nursery"
     # 6 - "16 plus"
     # 7 - "All-through"
+  end
+
+  def current_contract
+    licences.current.first&.contract&.name
   end
 
   def contract_holder

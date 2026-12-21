@@ -20,77 +20,100 @@ module DataFeeds
         @access_token = access_token
         @connection = build_connection(
           url: "#{API_BASE}/sites/#{@site_id}",
-          headers: auth_headers,
+
           retry_options: RETRY_OPTIONS,
           stubs: stubs
         )
       end
 
       def details
-        @connection.get('').body
+        get('')
       end
 
-      def inventory(types: 'METER')
-        @connection.get('devices', { types: }).body
+      def inventory(types: 'METER,BATTERY')
+        get('devices', { types: })
       end
 
       def energy(resolution: 'QUARTER_HOUR', unit: 'KWH', from: nil, to: nil)
         params = add_from_to(params: { resolution:, unit: }, from:, to:)
-        @connection.get('energy', params).body
+        get('energy', params)
       end
 
       # rubocop:disable-next Metrics/ParameterLists
       def meter_measurement(serial_number:, measurement: 'import-energy', resolution: 'QUARTER_HOUR', unit: 'KWH',
                             from: nil, to: nil)
         params = add_from_to(params: { resolution:, unit: }, from:, to:)
-        @connection.get("meters/#{serial_number}/#{measurement}", params).body
+        get("meters/#{serial_number}/#{measurement}", params)
       end
 
-      # Only way to request period of data available in v2 is to ask for total
-      # energy production since installation date (or a very early date)
-      def date_range
-        @date_range ||= begin
-          total_energy = energy(resolution: 'TOTAL', from: DateTime.new(2000))
-          {
-            from: DateTime.parse(total_energy['period']['from']),
-            to: DateTime.parse(total_energy['period']['to'])
-          }
-        end
-      end
-
-      def production(start_date: nil, end_date: nil)
+      def production(start_date: nil, end_date: nil, granularity: :half_hour)
         readings = []
         windowed_request(start_date, end_date) do |from, to|
           response = energy(from:, to:)
           readings.concat(response.fetch('values'))
         end
-        quarter_hourly_to_half_hourly(readings)
+        granularity == :half_hour ? quarter_hourly_to_half_hourly(readings) : quarter_hourly_to_quarter_hourly(readings)
       end
 
       def import_energy(serial_number:, start_date: nil, end_date: nil)
-        readings = []
-        windowed_request(start_date, end_date) do |from, to|
-          response = meter_measurement(serial_number:, from:, to:)
-          readings.concat(response.fetch('values'))
-        end
-        quarter_hourly_to_half_hourly(readings)
+        meter_readings(serial_number:, start_date:, end_date:)
       end
 
-      def export_energy(serial_number:, start_date: nil, end_date: nil)
-        readings = []
-        windowed_request(start_date, end_date) do |from, to|
-          response = meter_measurement(serial_number:, measurement: 'export-energy', from:, to:)
-          readings.concat(response.fetch('values'))
-        end
-        quarter_hourly_to_half_hourly(readings)
+      def export_energy(serial_number:, start_date: nil, end_date: nil, granularity: :half_hour)
+        meter_readings(serial_number:, start_date:, end_date:, measurement: 'export-energy', granularity:)
+      end
+
+      # rubocop:disable-next Metrics/ParameterLists
+      def storage_measurement(serial_number:, measurement: 'state-of-energy', resolution: 'QUARTER_HOUR', unit: 'KWH',
+                              from: nil, to: nil)
+        params = add_from_to(params: { resolution:, unit: }, from:, to:)
+        get("storage/#{serial_number}/#{measurement}", params)
+      end
+
+      def state_of_energy(serial_number:, start_date: nil, end_date: nil)
+        storage_readings(serial_number:, start_date:, end_date:, measurement: 'state-of-energy', unit: 'PERCENTAGE')
+      end
+
+      def remaining_energy(serial_number:, start_date: nil, end_date: nil)
+        storage_readings(serial_number:, start_date:, end_date:, measurement: 'remaining-energy')
+      end
+
+      def charge_energy(serial_number:, start_date: nil, end_date: nil)
+        storage_readings(serial_number:, start_date:, end_date:, measurement: 'charge-energy')
+      end
+
+      def discharge_energy(serial_number:, start_date: nil, end_date: nil)
+        storage_readings(serial_number:, start_date:, end_date:, measurement: 'discharge-energy')
       end
 
       private
 
+      def storage_readings(serial_number:, start_date:, end_date:, measurement:, unit: 'KWH')
+        collect_readings(start_date:, end_date:, granularity: :quarter_hour) do |from, to|
+          storage_measurement(serial_number:, measurement:, unit:, from:, to:)
+        end
+      end
+
+      def meter_readings(serial_number:, start_date:, end_date:, measurement: 'import-energy', granularity: :half_hour)
+        collect_readings(start_date:, end_date:, granularity:) do |from, to|
+          meter_measurement(serial_number:, measurement:, from:, to:)
+        end
+      end
+
+      def collect_readings(start_date:, end_date:, granularity:)
+        readings = []
+        windowed_request(start_date, end_date) do |from, to|
+          response = yield(from, to)
+          readings.concat(response.fetch('values'))
+        end
+
+        granularity == :half_hour ? quarter_hourly_to_half_hourly(readings) : quarter_hourly_to_quarter_hourly(readings)
+      end
+
       def windowed_request(requested_start_date, requested_end_date, window_size: MAX_QUARTER_HOUR_PERIOD)
-        start_date, end_date = request_period(requested_start_date, requested_end_date)
-        from = midnight_in_europe_london(start_date)
-        to   = midnight_in_europe_london(end_date + 1.day)
+        from = midnight_in_europe_london(requested_start_date || Time.zone.yesterday)
+        end_date = (requested_end_date || Time.zone.yesterday) + 1.day
+        to = midnight_in_europe_london(end_date)
 
         while from < to
           window_end = [from + window_size, to].min
@@ -105,14 +128,6 @@ module DataFeeds
         date.in_time_zone('Europe/London').beginning_of_day
       end
 
-      def request_period(start_date, end_date)
-        return start_date, end_date if start_date && end_date
-
-        dates = date_range
-
-        [start_date || dates[:from].to_date, end_date || dates[:to].to_date]
-      end
-
       def add_from_to(params:, from:, to:)
         params[:from] = from.in_time_zone('Europe/London').iso8601 if from
         params[:to] = to.in_time_zone('Europe/London').iso8601 if to
@@ -124,6 +139,19 @@ module DataFeeds
         readings.each_with_object(date_to_x48_hash) do |reading, result|
           timestamp = Time.iso8601(reading.fetch('timestamp'))
           index = timestamp_to_hh_index(timestamp)
+
+          result[timestamp.to_date][index] = add_nillable(result[timestamp.to_date][index], reading['value'])
+        end
+      end
+
+      # TEMPORARY
+      # Convert array of readings in 15 minute intervals to a hash of Date => Array(96) readings
+      #
+      # rubocop:disable-next Metrics/AbcSize
+      def quarter_hourly_to_quarter_hourly(readings)
+        readings.each_with_object(date_to_x96_hash) do |reading, result|
+          timestamp = Time.iso8601(reading.fetch('timestamp'))
+          index = (timestamp.hour * 4) + (timestamp.min / 15)
 
           result[timestamp.to_date][index] = add_nillable(result[timestamp.to_date][index], reading['value'])
         end
@@ -144,8 +172,13 @@ module DataFeeds
         Hash.new { |h, k| h[k] = Array.new(48, nil) }
       end
 
-      def auth_headers
-        { 'Authorization' => "Bearer #{@access_token}" }
+      def date_to_x96_hash
+        Hash.new { |h, k| h[k] = Array.new(96, nil) }
+      end
+
+      def get(path, params = nil)
+        token = @access_token.respond_to?(:call) ? @access_token.call : @access_token
+        @connection.get(path, params, { 'Authorization' => "Bearer #{token}" }).body
       end
     end
   end

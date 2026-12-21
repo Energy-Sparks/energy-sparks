@@ -5,8 +5,12 @@
   </p>
   <p>
     Cached data is updated daily when loading is enabled.
-    <%= link_to 'Edit and then save the site', edit_school_solar_edge_installation_path(school, installation) %>
-    to update the cached data now.
+    <%= if installation.consented?
+          link_to 'Refresh now',
+                  polymorphic_path([:refresh, school, installation]),
+                  method: :post, remote: true,
+                  class: 'btn btn-sm btn-default check-button'
+        end %>
   </p>
 
   <table class="table">
@@ -17,6 +21,23 @@
       </tr>
     </thead>
     <tbody>
+      <tr>
+        <td>Site name</td>
+        <td><%= installation.site_name %></td>
+      </tr>
+      <tr>
+        <td>Site postcode</td>
+        <td class="<%= class_names('text-danger': installation.postcode_mismatch?) %>">
+          <%= installation.site_postcode %>
+          <% if installation.postcode_mismatch? %>
+          (School postcode: <%= installation.school.postcode %>)
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <td>Site owner</td>
+        <td><%= installation.site_owner_name %> (<%= installation.site_owner_email %>)</td>
+      </tr>
       <tr>
         <td>User granted consent?</td>
         <td><%= installation.consented? %></td>
@@ -31,15 +52,21 @@
       </tr>
       <tr>
         <td>Production date begins</td>
-        <td><%= installation.information&.dig('dates', 'from') if installation.consented? %></td>
+        <td><%= installation.first_telemetry_time %></td>
       </tr>
       <tr>
         <td>SolarEdge grid import meter active?</td>
-        <td><%= installation.cached_meter_metadata(:electricity)&.dig('active') %></td>
+        <td>
+          <%= installation.cached_meter_metadata(:electricity)&.dig('active')
+                          .then { |active| active.nil? ? 'No meter found' : active } %>
+        </td>
       </tr>
       <tr>
         <td>SolarEdge export meter active?</td>
-        <td><%= installation.cached_meter_metadata(:exported_solar_pv)&.dig('active') %></td>
+        <td>
+          <%= installation.cached_meter_metadata(:exported_solar_pv)&.dig('active')
+                          .then { |active| active.nil? ? 'No meter found' : active } %>
+        </td>
       </tr>
     </tbody>
   </table>

@@ -1,0 +1,137 @@
+<%# Filter bar above the results: country, learning stages and search. The
+    country and stage controls are button dropdowns with their icon inside, and
+    the search takes the remaining space. Each group keeps its own form so the
+    controls do not nest. %>
+<% section_classes = 'col-12 col-lg-3 d-flex flex-column gap-1' %>
+<% control_classes = 'btn btn-secondary dropdown-toggle d-inline-flex align-items-center gap-2 w-100' %>
+<% label_classes = 'form-label h6 py-0 mb-1' %>
+<div id="activities-filter-bar" class="p-3 mb-3 activities-theme-<%= @task_type %>">
+  <div class="row g-5 align-items-end">
+    <% if @task_type == 'activity' %>
+      <div class="<%= section_classes %>">
+        <span id="activities-country-label" class="<%= label_classes %>">
+          <%= t('activities.index.country.title') %>...
+        </span>
+        <%= form_with url: activities_path, method: :get, local: true,
+                      class: 'activities-filter-form', id: 'activities-country-form' do |form| %>
+          <%= render 'activities/hidden_filter_fields', omit: 'country' %>
+          <div class="dropdown">
+            <button type="button" class="<%= control_classes %>"
+                    id="activities-country"
+                    data-toggle="dropdown" data-bs-toggle="dropdown" aria-expanded="false"
+                    aria-labelledby="activities-country-label">
+              <span aria-hidden="true"><%= country_flag(@country) %></span>
+              <%= t("activities.index.country.#{@country}") %>
+            </button>
+            <ul class="dropdown-menu p-3 activities-filter-menu overflow-y-auto"
+                aria-labelledby="activities-country-label">
+              <% ActivitiesController::COUNTRIES.each do |country| %>
+                <li class="form-check">
+                  <%= radio_button_tag :country, country, @country == country,
+                                       id: "activities-country-#{country}",
+                                       class: 'form-check-input' %>
+                  <label class="form-check-label" for="activities-country-<%= country %>">
+                    <span aria-hidden="true"><%= country_flag(country) %></span>
+                    <%= t("activities.index.country.#{country}") %>
+                  </label>
+                </li>
+              <% end %>
+            </ul>
+          </div>
+          <%= render 'activities/filter_submit' %>
+        <% end %>
+      </div>
+
+      <div class="<%= section_classes %> border-start">
+        <span id="activities-stages-label" class="<%= label_classes %>">
+          <%# i18n-tasks-use t('activities.index.learning_stages.looking_for') %>
+          <%= t('activities.index.learning_stages.looking_for') %>
+        </span>
+        <%= form_with url: activities_path, method: :get, local: true,
+                      class: 'activities-filter-form', id: 'activities-stages-form',
+                      data: { apply_when_dirty: true } do |form| %>
+          <%= render 'activities/hidden_filter_fields', omit: 'learning_stages' %>
+
+          <div class="dropdown">
+            <button type="button" class="<%= control_classes %>"
+                    id="activities-stages"
+                    data-toggle="dropdown" data-bs-toggle="dropdown"
+                    data-bs-auto-close="outside" aria-expanded="false"
+                    aria-labelledby="activities-stages-label">
+              <%= render Elements::IconComponent.new(name: 'book-open-reader', size: 'f8') %>
+              <% stage_count = @filter_state.selected_learning_stages.size %>
+              <% if stage_count.zero? %>
+                <%= t('activities.index.learning_stages.any_age') %>
+              <% else %>
+                <%= selected_learning_stages_age_range(@filter_state.selected_learning_stages).presence ||
+                      t('activities.index.explore.selected', count: stage_count) %>
+                <span class="f9 text-muted">
+                  <%= selected_learning_stages_abbreviation_range(@filter_state.selected_learning_stages) %>
+                </span>
+              <% end %>
+            </button>
+            <ul class="dropdown-menu p-3 activities-filter-menu"
+                aria-labelledby="activities-stages-label">
+              <% @filter_state.options.learning_stages.each do |stage| %>
+                <li>
+                  <div class="form-check">
+                    <%= check_box_tag 'learning_stages[]', stage.id,
+                                      @filter_state.selected_learning_stages.include?(stage),
+                                      id: "activities-stage-#{stage.id}",
+                                      class: 'form-check-input' %>
+                    <% age_range = learning_stage_age_range(stage) %>
+                    <%= label_tag "activities-stage-#{stage.id}", class: 'form-check-label' do %>
+                      <% if age_range.present? %>
+                        <span class="fw-semibold"><%= age_range %></span>
+                        <span class="text-muted small"> · <%= stage.name %></span>
+                      <% else %>
+                        <%= stage.name %>
+                      <% end %>
+                    <% end %>
+                  </div>
+                </li>
+              <% end %>
+              <li class="border-top mt-2 pt-2">
+                <%= submit_tag t('activities.index.explore.apply'),
+                               class: 'btn btn-sm btn-primary w-100 activities-apply-when-dirty d-none' %>
+              </li>
+            </ul>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <% search_section_classes = class_names(
+         'col-12 col-lg d-flex flex-column gap-1',
+         'activities-search-section',
+         ('border-start' if @task_type == 'activity')
+       ) %>
+    <div class="<%= search_section_classes %>">
+      <%# i18n-tasks-use t('activities.index.search.activities') %>
+      <%# i18n-tasks-use t('activities.index.search.actions') %>
+      <%= label_tag 'activities-search',
+                    t("activities.index.search.#{@task_type == 'activity' ? 'activities' : 'actions'}"),
+                    class: label_classes %>
+      <%# i18n-tasks-use t('activities.index.search.placeholders.activity') %>
+      <%# i18n-tasks-use t('activities.index.search.placeholders.action') %>
+      <% search_placeholder = t("activities.index.search.placeholders.#{@task_type}") %>
+      <%= form_with url: activities_path, method: :get, local: true,
+                    class: 'activities-filter-form', id: 'activities-search-form' do |form| %>
+        <%= render 'activities/hidden_filter_fields', omit: 'search' %>
+        <div class="activities-search position-relative">
+          <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-blue-dark pe-none"
+                aria-hidden="true">
+            <%= render Elements::IconComponent.new(name: 'magnifying-glass', size: 'f8') %>
+          </span>
+          <%= search_field_tag :search, @filter_state.search,
+                               id: 'activities-search',
+                               class: 'form-control rounded-pill',
+                               placeholder: search_placeholder,
+                               autocomplete: 'off' %>
+          <%= render 'activities/search_submit' %>
+        </div>
+        <%= render 'activities/filter_submit' %>
+      <% end %>
+    </div>
+  </div>
+</div>

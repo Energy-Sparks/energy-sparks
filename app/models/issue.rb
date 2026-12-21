@@ -4,11 +4,11 @@
 #
 #  id             :bigint(8)        not null, primary key
 #  fuel_type      :integer
-#  issue_type     :integer          default(0), not null
+#  issue_type     :integer          default("issue"), not null
 #  issueable_type :string
 #  pinned         :boolean          default(FALSE)
 #  review_date    :date
-#  status         :integer          default(0), not null
+#  status         :integer          default("open"), not null
 #  title          :string           not null
 #  created_at     :datetime         not null
 #  updated_at     :datetime         not null
@@ -157,7 +157,7 @@ class Issue < ApplicationRecord
   end
 
   def mpan_mprns
-    meters.map(&:mpan_mprn).compact.join('|').presence
+    ordered_meters.filter_map(&:mpan_mprn).join('|').presence
   end
 
   def issue_tag_labels
@@ -165,7 +165,7 @@ class Issue < ApplicationRecord
   end
 
   def admin_meter_statuses
-    labels = meters.map { |meter| meter.admin_meter_status&.label }
+    labels = ordered_meters.map { |meter| meter.admin_meter_status&.label }
     return nil if labels.compact.empty?
     return labels.first if labels.uniq.size == 1
 
@@ -173,7 +173,7 @@ class Issue < ApplicationRecord
   end
 
   def data_source_names
-    meters.map { |meter| meter.data_source.try(:name) }.compact.uniq.join('|').presence
+    ordered_meters.filter_map { |meter| meter.data_source.try(:name) }.uniq.join('|').presence
   end
 
   def school_group
@@ -181,6 +181,8 @@ class Issue < ApplicationRecord
   end
 
   private
+
+  def ordered_meters = meters.sort_by(&:mpan_mprn)
 
   def remove_review_date
     self.review_date = nil

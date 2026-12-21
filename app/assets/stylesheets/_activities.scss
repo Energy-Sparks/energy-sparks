@@ -8,16 +8,22 @@
   }
 }
 
-.select2-container--bootstrap .select2-results__group {
+// The BS5 selector must stay this specific for the group headings to be styled correctly.
+.select2-container--bootstrap .select2-results__group,
+.select2-container--bootstrap-5 .select2-dropdown
+  .select2-results__options
+  .select2-results__option[role=group]
+  .select2-results__group {
   color: $body-color;
   font-size: $f4;
+  font-weight: $font-weight-bold;
 }
 
 .select2-container {
   width: 100% !important;
 }
 
-.select2-selection--multiple:after{
+.select2-selection--multiple:after {
   content:"";
   position:absolute;
   right:10px;
@@ -29,9 +35,26 @@
   border-top: 5px solid $grey-dark;
 }
 
-.select2-results__options {
+// Limit to outer results list, otherwise group options render on top of each other (bs4 and bs5)
+.select2-results__options:not(.select2-results__options--nested) {
   max-height: 300px !important;
 }
+
+// Tom Select group headings
+.ts-wrapper .ts-dropdown .optgroup-header {
+  color: $body-color;
+  font-size: $f6;
+  font-weight: $font-weight-bold;
+}
+
+// Tom Select selected option - grey out
+.ts-dropdown .option.selected {
+  color: #999;
+  background-color: #f8f9fa;
+  opacity: 0.6;
+  cursor: default;
+}
+
 
 img.activity-card-img {
   min-height: 150px;
@@ -50,3 +73,243 @@ img.activity-card-img-thumbnail {
     text-decoration: none;
   }
 }
+
+// The stages dropdown is long, so cap its height and let it scroll. Bootstrap
+// has no max-height utility, so this is the one spacing rule that cannot be a class.
+.activities-filter-menu {
+  min-width: 16rem;
+  max-height: 60vh;
+}
+
+// The unselected filter buttons take the hover colour of the current task type,
+// matching the top task type cards. Selected buttons keep their navy state.
+.activities-theme-activity {
+  .btn-secondary {
+    --bs-btn-active-bg: #{$yellow-pale};
+    --bs-btn-active-color: #{$blue-very-dark};
+    --bs-btn-active-border-color: #{$blue-very-dark};
+  }
+
+  .btn-secondary:hover,
+  .btn-secondary:active {
+    color: $blue-very-dark;
+    background-color: $yellow-pale;
+    border-color: $blue-very-dark;
+  }
+
+  // The search field takes the same hover treatment as the dropdown buttons.
+  .activities-search .form-control:hover {
+    background-color: $yellow-pale;
+    border-color: $blue-very-dark;
+  }
+}
+
+.activities-theme-action {
+  .btn-secondary {
+    --bs-btn-active-bg: #{$blue-light};
+    --bs-btn-active-color: #{$blue-very-dark};
+    --bs-btn-active-border-color: #{$blue-very-dark};
+  }
+
+  .btn-secondary:hover,
+  .btn-secondary:active {
+    color: $blue-very-dark;
+    background-color: $blue-light;
+    border-color: $blue-very-dark;
+  }
+
+  // The search field takes the same hover treatment as the dropdown buttons.
+  .activities-search .form-control:hover {
+    background-color: $blue-light;
+    border-color: $blue-very-dark;
+  }
+}
+
+// The sort control takes the task type hover colour, like the dropdowns.
+.activities-sort-form.activities-theme-activity:hover {
+  background-color: $yellow-pale !important;
+  border-color: $blue-very-dark !important;
+}
+
+.activities-sort-form.activities-theme-action:hover {
+  background-color: $blue-light !important;
+  border-color: $blue-very-dark !important;
+}
+
+// The filter row keeps its controls on one line: the search section is allowed
+// to shrink instead of growing. The dropdown filters and search field all use
+// the site's dark blue outline.
+#activities-filter-bar {
+  .btn-secondary {
+    --bs-btn-border-color: #{$blue-very-dark};
+  }
+
+  .activities-search .form-control {
+    border-color: $blue-very-dark;
+  }
+
+  .activities-search-section {
+    min-width: 0;
+  }
+}
+
+// Leave room for the search icon on the left (1rem offset, 0.875rem glyph at
+// f8 and the dropdowns' 0.5rem gap), plus the native clear button and submit
+// button on the right.
+.activities-search .form-control {
+  padding-left: calc(1rem + 0.875rem + 0.5rem - var(--bs-border-width));
+  padding-right: 5.5rem;
+}
+
+// The activity/action image sits to the left of the title at the same width as
+// the image in the wide list card (10rem column minus 1rem padding either side).
+.activities-preview-image {
+  flex: 0 0 8rem;
+  width: 8rem;
+}
+
+.activities-preview-two-columns {
+  grid-template-columns: 1fr 1.15fr;
+}
+
+@include media-breakpoint-down(md) {
+  .activities-preview-two-columns {
+    grid-template-columns: 1fr;
+    gap: 0 !important;
+  }
+}
+
+// BadgeComponent adds Bootstrap's .text-dark utility and .badge sets a smaller
+// font size, so both need overriding.
+.activities-preview-chip {
+  color: $blue-dark !important;
+  font-size: $f8;
+}
+
+.activities-preview-activity .activities-preview-divider {
+  border-top-color: $yellow-light;
+}
+
+.activities-preview-action .activities-preview-divider {
+  border-top-color: $blue-medium;
+}
+
+// Keep programme list items slightly apart; Bootstrap's gap utilities do not work on list items.
+.activities-preview-list li + li {
+  margin-top: 0.35rem;
+}
+
+// The sort control and view switch sit side by side and share their height.
+// A grid keeps the toggle's height definite before its aspect-ratio resolves,
+// which a stretched flex item does not; Bootstrap has no grid-template utility.
+.activities-controls {
+  align-items: stretch;
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: auto auto;
+}
+
+// Grid/compact/list switch beside the sort control. The buttons are Bootstrap
+// buttons, stretched to the sort control's height; the three-column ratio makes
+// each button square and the borders draw the outline and segment dividers.
+.activities-view-switch {
+  aspect-ratio: 3;
+}
+
+.activities-view-switch-link {
+  border: 1px solid $grey-light;
+  border-radius: 0;
+  flex: 1 1 0;
+  min-width: 0;
+
+  &:first-child {
+    border-radius: var(--bs-border-radius) 0 0 var(--bs-border-radius);
+  }
+
+  &:last-child {
+    border-radius: 0 var(--bs-border-radius) var(--bs-border-radius) 0;
+  }
+
+  & + & {
+    border-left-color: transparent;
+  }
+}
+
+.activities-view-switch.activities-theme-activity
+  .activities-view-switch-link:not(.current):hover {
+  background-color: $yellow-pale;
+}
+
+.activities-view-switch.activities-theme-action
+  .activities-view-switch-link:not(.current):hover {
+  background-color: $blue-light;
+}
+
+// Filter nav options: very light grey hover/selected rows matching the help nav.
+// Pull the option row out to the full width of the section content, so the
+// hover/selected background lines up with the leading icon on the left and the
+// chevron on the right, while the checkbox and label stay where they are.
+// The radius and selected background are Bootstrap utilities on the row.
+.activities-filter-option {
+  margin-left: -1.5rem;
+  margin-right: -1.5rem;
+  // 1.5em matches Bootstrap's form-check padding before the checkbox.
+  padding-left: calc(1.5em + 1.5rem);
+}
+
+// Unselected rows hover in the task type's light colour, matching the other
+// filters on the page. Selected rows carry bg-grey-pale and keep it.
+#activities-filter-nav.activities-theme-activity
+  .activities-filter-option:not(.bg-grey-pale):hover {
+  background-color: $yellow-pale;
+}
+
+#activities-filter-nav.activities-theme-action
+  .activities-filter-option:not(.bg-grey-pale):hover {
+  background-color: $blue-light;
+}
+
+// Section icons use the task type accent from the form buttons: dark yellow
+// for activities, dark blue for actions.
+#activities-filter-nav.activities-theme-activity .nav-link.generic-section i.fuel {
+  color: $yellow-medium;
+}
+
+#activities-filter-nav.activities-theme-action .nav-link.generic-section i.fuel {
+  color: $blue-bright;
+}
+
+// Every checked filter control takes the task type accent: dark yellow for
+// activities, dark blue for actions.
+.activities-theme-activity .form-check .form-check-input:checked {
+  background-color: $yellow-medium;
+  border-color: $yellow-medium;
+}
+
+.activities-theme-action .form-check .form-check-input:checked {
+  background-color: $blue-bright;
+  border-color: $blue-bright;
+}
+
+// One chevron per section, rotated between the states so hovering looks like
+// the arrow is turning rather than swapping icons. Collapsed points down, open
+// points up; hovering previews the state the click will produce.
+#activities-filter-nav .nav-link.toggler .activities-filter-chevron {
+  display: inline-block;
+  transition: transform 0.2s ease;
+  transform: rotate(0deg);
+}
+
+#activities-filter-nav .nav-link.toggler:not(.collapsed) .activities-filter-chevron {
+  transform: rotate(180deg);
+}
+
+#activities-filter-nav .nav-link.toggler.collapsed:hover .activities-filter-chevron {
+  transform: rotate(180deg);
+}
+
+#activities-filter-nav .nav-link.toggler:not(.collapsed):hover .activities-filter-chevron {
+  transform: rotate(0deg);
+}
+
+

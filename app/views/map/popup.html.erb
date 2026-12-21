@@ -20,5 +20,5 @@
   <% end %>
 </p>
 <p class="small">
-  <%= I18n.t('maps.school_features.pupils') %>: <%= @school.number_of_pupils %>
+  <%= I18n.t('maps.school_features.pupils') %>: <%= number_with_delimiter(@school.number_of_pupils) %>
 </p>

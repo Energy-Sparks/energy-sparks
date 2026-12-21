@@ -1,3 +1,4 @@
+---
 cy:
   school_groups:
     advice_pages:
@@ -27,5 +28,6 @@ cy:
           gas_long_term: Gweld tueddiadau hirdymor yn eich defnydd o nwy
           gas_out_of_hours: Faint o nwy mae ysgolion yn ei ddefnyddio y tu allan i oriau ysgol?
           heating_control: Adolygu pa mor dda mae ysgolion yn rheoli eu gwres
+          solar_pv: Deall manteision cynhyrchu ynni solar yn yr ysgolion hyn
         pages: Esboniad o ddefnydd ynni eich grŵp
         pages_intro: Mae'r tudalennau hyn yn rhoi mwy o fewnwelediadau a dadansoddiadau i ddefnydd ynni ar draws yr ysgolion yn y grŵp hwn. Mae meysydd sydd angen eu gwella neu lle rydych chi'n gwneud yn dda wedi'u hamlygu.

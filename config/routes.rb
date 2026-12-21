@@ -22,7 +22,8 @@ Rails.application.routes.draw do
   get 'school_statistics_key_data', to: 'home#school_statistics_key_data'
 
   get 'contact', to: 'home#contact'
-  get 'enrol-our-school', to: 'home#enrol_our_school'
+  get 'enrol', to: 'home#enrol'
+  get 'enrol-our-school', to: redirect('/enrol')
   get 'enrol-our-multi-academy-trust', to: 'home#enrol_our_multi_academy_trust'
   get 'enrol-our-local-authority', to: 'home#enrol_our_local_authority'
 
@@ -486,6 +487,9 @@ Rails.application.routes.draw do
             post :submit_job
           end
           if installation == :solar_edge_installations
+            member do
+              post :refresh
+            end
             collection do
               get :connect
               post :request_connection
@@ -681,6 +685,7 @@ Rails.application.routes.draw do
           get :expired
           get :expiring
           get :future
+          get :lapsing
           get :over_licensed
           get :overlapping
           get :pending_invoicing
@@ -706,7 +711,9 @@ Rails.application.routes.draw do
       resources :xero_account_codes, except: [:show]
 
       get 'pricing', to: 'pricing#show'
+      get 'pro_rata_pricing', to: 'pricing#pro_rata'
     end
+
     resource :commercial, only: [:show], controller: :commercial
 
     namespace :comparisons do
@@ -754,6 +761,8 @@ Rails.application.routes.draw do
         resources :meter_updates, only: [:index], param: :fuel_type do
           post :bulk_update_meter_data_source
           post :bulk_update_meter_procurement_route
+          post :bulk_update_meter_supplier
+          post :bulk_update_meter_admin_meter_status
         end
         resources :school_onboardings, only: [:index] do
           collection do
@@ -946,6 +955,7 @@ Rails.application.routes.draw do
       resources :solar_installations, only: :index
       resources :limited_data, only: :index
       resources :stale_data, only: :index
+      resources :energy_tariff_reminders, only: :index
     end
 
     resource :settings, only: %i[show update]
@@ -1053,7 +1063,7 @@ Rails.application.routes.draw do
   %w[
     for-schools for-local-authorities for-multi-academy-trusts
     for-teachers for-pupils for-management
-    enrol find-out-more pricing
+    find-out-more pricing
   ].each do |path|
     get path, to: redirect(path: '/product')
   end

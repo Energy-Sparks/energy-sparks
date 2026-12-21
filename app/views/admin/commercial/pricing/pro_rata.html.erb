@@ -1,0 +1,68 @@
+<%= render Admin::HeaderNavComponent.new do |header_nav| %>
+  <% header_nav.with_header title: 'Pro Rata Price Calculator' %>
+  <% header_nav.with_button 'Contracts & Licensing', admin_commercial_path %>
+<% end %>
+
+<p>
+  This page allows you to use the built-in price calculator to calculate a pro rata price for a single school.
+</p>
+
+<p>
+  The default value for the agreed school price is the "MAT Price" specified in our default
+  product (<%= link_to @product.name, admin_commercial_product_path(@product) %>).
+  The value given is taken as the base annual price to be paid by this school. You may need to vary the price, e.g.
+  if generating an estimate for a small or larger school.
+</p>
+
+<p>
+  Vary the start and end dates to define the pro rata period. By default the dates are for a 1 year licence
+  period starting from tomorrow.
+</p>
+
+<div class="row">
+  <div class="col">
+    <%= simple_form_for :pricing, url: admin_commercial_pro_rata_pricing_path, method: :get do |f| %>
+
+      <%= f.input :agreed_school_price,
+                  hint: 'Annual fee for use of Energy Sparks',
+                  input_html: { value: @contract.agreed_school_price } %>
+
+      <%= f.input :start_date,
+                  as: :tempus_dominus_date,
+                  default_date: @contract.start_date,
+                  hint: 'Date school will be made data enabled' %>
+
+      <%= f.input :end_date,
+                  as: :tempus_dominus_date,
+                  default_date: @contract.end_date,
+                  hint: 'Date when school licence will end' %>
+
+      <p>
+        <strong>Optional</strong>: You may also indicate the number of meters at the school, and whether they will
+        have a private account in order to generate a complete total price. The metering and private account fees are
+        taken from our default product (<%= link_to @product.name, admin_commercial_product_path(@product) %>).
+      </p>
+
+      <%= f.input :number_of_meters,
+                  as: :integer,
+                  hint: 'Specify the total number of gas and electricity meters in the school',
+                  input_html: { min: 1, value: @number_of_meters } %>
+
+      <%= f.input :private_account,
+                  as: :boolean,
+                  hint: 'Tick this if the school will have a private account',
+                  input_html: { checked: @private_account } %>
+
+      <%= f.button :submit, 'Calculate' %>
+    <% end %>
+  </div>
+</div>
+
+<hr class="m-4">
+
+<div class="row">
+  <div class="col">
+      <h3>Price breakdown</h3>
+    <%= render ::Commercial::PriceBreakdownComponent.new(id: 'pricing', price: @price) %>
+  </div>
+</div>

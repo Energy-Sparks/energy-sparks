@@ -454,6 +454,32 @@ RSpec.describe AdultRemindersComponent, :include_application_helper, :include_ur
       }
     end
 
+    context 'with manual readings' do
+      context 'when some readings missing' do
+        let(:school) { create(:school, :with_fuel_configuration, :with_meter_dates) }
+
+        it 'shows the prompt' do
+          expect(html).to have_text(
+            'We have limited energy data for your school.'
+          )
+        end
+
+        it {
+          expect(html).to have_link(I18n.t('manage_school_menu.manage_manual_readings'),
+                                    href: school_manual_readings_path(school))
+        }
+      end
+
+      context 'when complete' do
+        let(:school) { create(:school, :with_fuel_configuration, :with_meter_dates, reading_start_date: 2.years.ago) }
+
+        it {
+          expect(html).to have_no_link(I18n.t('manage_school_menu.manage_manual_readings'),
+                                       href: school_manual_readings_path(school))
+        }
+      end
+    end
+
     it 'displays the default prompts' do
       html
       custom_id = page.find_by_id('custom-id')

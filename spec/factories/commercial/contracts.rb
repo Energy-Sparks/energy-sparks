@@ -39,6 +39,11 @@ FactoryBot.define do
       end_date { Time.zone.yesterday }
     end
 
+    trait :expiring do
+      start_date { Time.zone.today - 1.year }
+      end_date { Time.zone.tomorrow }
+    end
+
     trait :future do
       start_date { Time.zone.today + 7.days }
       end_date { start_date + 364 }

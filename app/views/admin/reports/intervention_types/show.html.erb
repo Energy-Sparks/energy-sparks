@@ -16,8 +16,9 @@
       <p class="bg-warning">This intervention is no longer active</p>
     <% end %>
     <p>
-    <strong>"<%= link_to @intervention_type.name, admin_intervention_type_path(@intervention_type) %>"</strong> has
-    been recorded a total of <strong><%= @recorded %></strong> times by <strong><%= @school_count %></strong> schools.
+      <strong>"<%= link_to @intervention_type.name, admin_intervention_type_path(@intervention_type) %>"</strong> has
+      been recorded a total of <strong><%= number_with_delimiter(@recorded) %></strong> times by <strong>
+      <%= number_with_delimiter(@school_count) %></strong> schools.
     </p>
   </div>
   <div class="col">
@@ -47,7 +48,7 @@
           <% @group_by_school.each do |row| %>
             <tr>
               <td><%= link_to row[0].name, school_path(row[0]) %></td>
-              <td><%= row[1] %></td>
+              <td><%= number_with_delimiter(row[1]) %></td>
             </tr>
           <% end %>
         </tbody>

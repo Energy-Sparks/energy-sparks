@@ -1,6 +1,4 @@
-require_relative '../../../../../lib/alerts/usage_during_current_holiday_base'
-
-class AlertStorageHeaterHeatingOnDuringHoliday < Alerts::UsageDuringCurrentHolidayBase
+class AlertStorageHeaterHeatingOnDuringHoliday < Alerts::OutOfHours::UsageDuringCurrentHolidayBase
   def initialize(school)
     super(school, :storage_heaters)
   end
@@ -28,6 +26,7 @@ class AlertStorageHeaterHeatingOnDuringHoliday < Alerts::UsageDuringCurrentHolid
 
   def summary
     if @rating == 0.0
+      # i18n-tasks-use I18n.t('analytics.alert_heating_hot_water_on_during_holiday_base.summary')
       I18n.t("#{i18n_prefix}.summary",
         heating_type: heating_type,
         holiday_name: holiday_name,
@@ -36,6 +35,7 @@ class AlertStorageHeaterHeatingOnDuringHoliday < Alerts::UsageDuringCurrentHolid
         project_cost: FormatUnit.format(:£, @holiday_projected_usage_gbp, :html)
       )
     else
+      # i18n-tasks-use I18n.t('analytics.alert_heating_hot_water_on_during_holiday_base.heating_not_on')
       I18n.t("#{i18n_prefix}.heating_not_on")
     end
   end

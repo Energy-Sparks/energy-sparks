@@ -1,0 +1,116 @@
+---
+en:
+  activities:
+    actions:
+      are_you_sure: Are you sure?
+      delete: Delete
+      edit: Edit
+    edit:
+      page_title: Update activity
+      update_your_activity: Update your activity
+    form:
+      bonus_points:
+        one: bonus point
+        other: bonus points
+      bonus_points_message: Adding a photo to document your activity can score you
+      build_a_record_message: You can record a recent activity and older activities to build up a record of all of the energy saving activities you've carried out as a school
+      completing_this_activity:
+        one: Completing this activity up to %{maximum} times this academic year will earn you 1 point
+        other: Completing this activity up to %{maximum} times this academic year  will earn you %{count} points
+      duplicate_warning: This activity has already been recorded for your school on this date
+      duplicate_warning_explain: If this is a different instance of the activity, please explain how it differs from the one already recorded (for example, it was completed by a different class or year group)
+      exceeded_maximum_in_year: You have already completed this activity %{maximum} times this academic year. You will not score additional points for recording it
+      how_many_pupils_were_involved_in_this_activity: How many pupils were involved in this activity?
+      how_would_you_describe_this_activity: How would you describe this activity
+      not_a_standard_activity_message: As you're not recording one of our standard activities, you need to supply a title. Choose a clear title which will make others want to read about your activity
+      other: Other
+      previous_years: Activities recorded in previous academic years do not score points
+      record_activity: Record activity
+      record_duplicate_activity: Record duplicate activity
+      save_activity: Save activity
+      tell_us_more_label: Tell us more about what you did
+      tell_us_more_message: Tell us a bit more about your activity. What did you do? What did you learn? What could you do next to build on this task?
+      update_activity: Update activity
+      update_duplicate_activity: Update duplicate activity
+      when_did_you_complete_this_activity: When did you complete this activity?
+    index:
+      activities_and_actions: Activities and actions
+      choose_type: What are you looking for?
+      clear_all: Clear all
+      country:
+        england: England
+        scotland: Scotland
+        title: Our school is in
+        wales: Wales
+      explore:
+        aim: Aim
+        apply: Apply
+        clear: Clear my choices
+        duration: Duration
+        focus: Focus
+        focus_on: I want to focus on…
+        selected:
+          one: 1 selected
+          other: "%{count} selected"
+          zero: Any
+        subject: Subject
+        topic: Topic
+        view_by: I want to explore by…
+      intro_html: Choose from <strong>%{activities}</strong> educational activities and <strong>%{actions}</strong> school actions to save energy, save money, tackle climate change and earn points for your school
+      intro_select: Select the type of resource you are looking for below.
+      learning_stages:
+        age_range: Ages %{range}
+        any_age: Any age
+        looking_for: Suitable for…
+        titles:
+          england: Key stages
+          scotland: Curriculum for Excellence (CfE) levels
+          wales: Progression steps
+      no_results:
+        action: No matching actions. Try changing your filters or search terms.
+        activity: No matching activities. Try changing your filters or search terms.
+      page_title: Activities and actions
+      search:
+        actions: Search actions
+        activities: Search activities
+        label: Search
+        placeholders:
+          action: Try ‘heating’, ‘lighting’ or ‘insulation’
+          activity: Try ‘solar panels’, ‘electricity’ or ‘climate change’
+      sort_by_short: Sort
+      sorts:
+        name_asc: Alphabetical
+        score_asc: Lowest points first
+        score_desc: Highest points first
+      task_types:
+        action:
+          description: Practical changes to buildings, systems and operations.
+          results_found:
+            one: 1 school action found
+            other: "%{count} school actions found"
+          title: School actions
+        activity:
+          description: For students to learn, and take action.
+          results_found:
+            one: 1 educational activity found
+            other: "%{count} educational activities found"
+          title: Educational activities
+      title: Find an activity or action
+      view_style:
+        compact: Compact view
+        grid: Grid view
+        label: Card view
+        list: List view
+    new:
+      page_title: Record activity
+      record_a_new_activity: Record a new energy saving activity for your school
+    notices:
+      removed: Activity was successfully removed
+      updated: Activity was successfully updated
+    show:
+      activity_description: Activity description
+      all_activities: All activities
+      category_of_activity: Category of activity
+      key_stages: Key Stages
+      page_title: Activity
+      score_awarded_for_this_activity: Score awarded for this activity

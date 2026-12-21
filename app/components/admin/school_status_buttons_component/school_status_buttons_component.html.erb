@@ -63,7 +63,6 @@
     <% end %>
   <% end %>
 
-  <% current_licence = @school.licences.current.by_start_date.first %>
   <%= link_to admin_school_licences_path(@school),
               id: 'licences',
               class: class_names(

@@ -2,15 +2,37 @@
 
 <div class="s-3"></div>
 <p>
-  Consent has been given for us to access data for the SolarEdge monitoring system with
-  site id <%= @installation.site_id %> for <%= @installation.school.name %>
+  Consent has been given for us to access data for SolarEdge Site Id <%= @installation.site_id %>
 </p>
+<div class="s-3"></div>
+
+<p>
+  This site is linked to <%= link_to @installation.school.name, school_url(@installation.school) %>
+</p>
+
+<% unless @installation.site_name.blank? %>
+  <div class="s-3"></div>
+  <p>
+    The SolarEdge site is called "<%= @installation.site_name %>"
+  </p>
+<% end %>
+<% if @installation.postcode_mismatch? %>
+  <div class="s-3"></div>
+  <p>
+    The SolarEdge site postcode is <%= @installation.site_postcode %>.
+    This does not match the school postcode of <%= @installation.school.postcode %>
+  </p>
+  <div class="s-3"></div>
+  <p>
+    Please check that the correct site has been consented.
+  </p>
+<% end %>
 
 <div class="s-3"></div>
 <% if @installation.created_at.today? %>
   <p>
     This is a newly created SolarEdge site. You will need to review the configuration and complete setup for the
-    school.
+    school once the initial data load has completed.
   </p>
 <% else %>
   <p>
@@ -20,5 +42,13 @@
 
 <div class="s-3"></div>
 <p>
-  <%= link_to 'View solar feeds', school_solar_feeds_configuration_index_url(@installation.school) %>
+  <%= link_to 'View site',
+              school_solar_edge_installation_url(@installation.school, @installation),
+              class: 'btn btn-primary' %>
+</p>
+
+<p>
+  <%= link_to 'View all school solar feeds',
+              school_solar_feeds_configuration_index_url(@installation.school),
+              class: 'btn btn-primary mt-3' %>
 </p>

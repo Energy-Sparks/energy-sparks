@@ -30,6 +30,7 @@
 @import "badge-toggle";
 
 @import "bootstrap-year-calendar";
+@import "tom-select-rails/scss/tom-select.bootstrap5";
 @import "tempusdominus-bootstrap-4";
 @import "datepickers";
 
@@ -57,6 +58,7 @@
 @import "themes";
 @import "palette";
 @import "tables";
+@import "enrol";
 
 // loaded here so bootstrap SASS variables are available
 @import "../../components";

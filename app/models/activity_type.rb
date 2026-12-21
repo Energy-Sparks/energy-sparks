@@ -79,6 +79,18 @@ class ActivityType < ApplicationRecord
   scope :by_id, -> { order(id: :asc) }
   scope :live_data, -> { joins(:activity_category).merge(ActivityCategory.live_data) }
   scope :for_key_stages, ->(key_stages) { joins(:key_stages).where(key_stages: { id: key_stages.map(&:id) }).distinct }
+  # Subqueries rather than joins, so several of these can be combined with AND
+  # without their join aliases colliding
+  scope :for_learning_stages, lambda { |learning_stages|
+    where(id: Activities::ActivityTypeLearningStage
+              .where(learning_stage_id: learning_stages.map(&:id))
+              .select(:activity_type_id))
+  }
+  scope :for_subject_areas, lambda { |subject_areas|
+    where(id: Activities::ActivityTypeSubjectArea
+              .where(subject_area_id: subject_areas.map(&:id))
+              .select(:activity_type_id))
+  }
   scope :for_subjects, ->(subjects) { joins(:subjects).where(subjects: { id: subjects.map(&:id) }).distinct }
   scope :not_including, ->(records = []) { where.not(id: records) }
   scope :tx_resources, -> { active.order(:id) }
@@ -159,6 +171,14 @@ class ActivityType < ApplicationRecord
 
   def public_type
     :activity
+  end
+
+  def self.grouped_by_category
+    includes(:string_translations, activity_category: :string_translations)
+      .custom_last
+      .i18n.order(:name)
+      .group_by(&:activity_category)
+      .sort_by { |category, _| category.name.downcase }
   end
 
   private

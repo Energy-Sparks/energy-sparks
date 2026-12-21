@@ -215,6 +215,43 @@ describe User do
     end
   end
 
+  describe '#school_admin_schools' do
+    context 'with cluster schools' do
+      let(:school)         { create(:school) }
+      let(:cluster_school) { create(:school) }
+      let(:user)           { create(:school_admin, school:, cluster_schools: [cluster_school]) }
+
+      it 'returns the school and its cluster schools' do
+        expect(user.school_admin_schools).to contain_exactly(school, cluster_school)
+      end
+
+      context 'when the cluster includes the school already' do
+        let(:user) { create(:school_admin, school:, cluster_schools: [school, cluster_school]) }
+
+        it 'returns each school once' do
+          expect(user.school_admin_schools.to_a).to contain_exactly(school, cluster_school)
+        end
+      end
+
+      context 'when a cluster school is not visible' do
+        let(:cluster_school) { create(:school, visible: false) }
+
+        it 'returns only the visible schools' do
+          expect(user.school_admin_schools).to contain_exactly(school)
+        end
+      end
+    end
+
+    context 'without cluster schools' do
+      let(:school) { create(:school) }
+      let(:user)   { create(:school_admin, school:) }
+
+      it 'returns the school' do
+        expect(user.school_admin_schools).to contain_exactly(school)
+      end
+    end
+  end
+
   describe '#schools' do
     context 'for user without school' do
       let(:user) { create(:user) }
@@ -230,6 +267,24 @@ describe User do
 
       it 'returns schools' do
         expect(user.schools).to contain_exactly(school)
+      end
+    end
+
+    context 'for school admin with cluster schools' do
+      let(:school)          { create(:school) }
+      let(:cluster_school)  { create(:school) }
+      let(:user)            { create(:school_admin, school:, cluster_schools: [cluster_school]) }
+
+      it 'returns the school and its cluster schools' do
+        expect(user.schools).to contain_exactly(school, cluster_school)
+      end
+
+      context 'when a cluster school is not visible' do
+        let(:cluster_school) { create(:school, visible: false) }
+
+        it 'returns only the visible schools' do
+          expect(user.schools).to contain_exactly(school)
+        end
       end
     end
 
@@ -692,6 +747,31 @@ describe User do
         user.contacts.first.delete
         expect(user.mailchimp_fields_changed_at_previously_changed?).to be(true)
       end
+    end
+  end
+
+  describe 'after_save update_contacts' do
+    let(:user) { create(:school_admin) }
+
+    it 'updates all linked contacts when the user changes' do
+      contacts = create_list(:contact, 2, :with_name, user:, email_address: user.email)
+      staff_role = create(:staff_role, :teacher)
+
+      user.update!(name: 'Updated name', email: 'updated@example.com', staff_role:)
+
+      expect(contacts.map(&:reload)).to all(have_attributes(name: 'Updated name', email_address: 'updated@example.com',
+                                                            staff_role:))
+    end
+
+    it 'rolls back the user and all contacts when a contact is invalid' do
+      first = create(:contact, :with_name, user:, email_address: user.email)
+      second = create(:contact, :with_name, user:, school: user.school, email_address: user.email)
+      create(:contact, :with_name, school: user.school, email_address: 'taken@example.com')
+      original_email = user.email
+
+      expect { user.update!(email: 'taken@example.com') }.to raise_error(ActiveRecord::RecordInvalid)
+      expect(user.reload.email).to eq(original_email)
+      expect([first, second].map { |contact| contact.reload.email_address }).to eq([original_email] * 2)
     end
   end
 

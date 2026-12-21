@@ -1,23 +1,25 @@
+---
 cy:
   interventions:
     edit:
       page_title: Diweddaru gweithred arbed ynni
       title: Diweddarwch eich gweithred arbed ynni
     form:
-      bonus_points_message: Gall ychwanegu llun i ddogfennu eich gweithred sgorio
       adding_some_background_detail_label: Gall ychwanegu rhai manylion cefndir eich helpu i olrhain a monitro gwelliannau
       bonus_points:
-        one: pwynt bonws
-        two: pwyntiau bonws
         many: pwyntiau bonws
+        one: pwynt bonws
         other: pwyntiau bonws
+        two: pwyntiau bonws
+      bonus_points_message: Gall ychwanegu llun i ddogfennu eich gweithred sgorio
       completing_this_activity:
-        one: Bydd cwblhau'r cam hwn hyd at %{maximum} waith y flwyddyn academaidd hon yn ennill 1 pwynt i chi
-        two: Bydd cwblhau'r cam hwn hyd at %{maximum} waith y flwyddyn academaidd hon yn ennill %{count} o bwyntiau i chi
         many: Bydd cwblhau'r cam hwn hyd at %{maximum} waith y flwyddyn academaidd hon yn ennill %{count} o bwyntiau i chi
+        one: Bydd cwblhau'r cam hwn hyd at %{maximum} waith y flwyddyn academaidd hon yn ennill 1 pwynt i chi
         other: Bydd cwblhau'r cam hwn hyd at %{maximum} waith y flwyddyn academaidd hon yn ennill %{count} o bwyntiau i chi
+        two: Bydd cwblhau'r cam hwn hyd at %{maximum} waith y flwyddyn academaidd hon yn ennill %{count} o bwyntiau i chi
       exceeded_maximum_in_year: Rydych chi eisoes wedi cwblhau'r weithred hon %{maximum} o weithiau yn y flwyddyn academaidd hon. Ni fyddwch yn sgorio pwyntiau ychwanegol am ei gofnodi
       previous_years: Nid yw camau gweithredu a gofnodwyd mewn blynyddoedd academaidd blaenorol yn sgorio pwyntiau
+      pupil_count_hint: Os nad ydych yn siŵr o'r union nifer, mae eich amcangyfrif gorau yn berffaith, neu gallwch adael hwn yn wag
       record_action: Cofnodi gweithred
       update_action: Diweddaru'r weithred
       when_did_you_complete_this_action: Pryd wnaethoch chi gwblhau'r weithred hon?
@@ -25,6 +27,9 @@ cy:
     new:
       page_title: Cofnodi gweithred arbed ynni
       title: Cofnodi gweithred arbed ynni ar gyfer eich ysgol
+    notices:
+      removed: Cafodd y weithred ei thynnu'n llwyddiannus
+      updated: Cafodd y weithred ei diweddaru'n llwyddiannus
     show:
       page_title: Cam Gweithredu Arbed Ynni
       pupils_involved_in_this_activity: Disgyblion sy'n cymryd rhan yn y gweithgaredd hwn

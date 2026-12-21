@@ -65,6 +65,16 @@ describe Schools::SchoolRegenerationService, type: :service do
           expect(school.regeneration_errors.pluck(:message)).to eq(['test'])
         end
       end
+
+      context 'with EnergySparksMeterSpecification' do
+        let(:exception) { EnergySparksMeterSpecification.new('test') }
+
+        it 'continues and records an error' do
+          expect(service.perform).to be true
+          expect_correct_mocks_called
+          expect(school.regeneration_errors.pluck(:message)).to eq(['test'])
+        end
+      end
     end
 
     context 'when aggregation fails' do
