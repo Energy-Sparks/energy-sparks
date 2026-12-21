@@ -30,7 +30,7 @@ module DataFeeds
         get('')
       end
 
-      def inventory(types: 'METER')
+      def inventory(types: 'METER,BATTERY')
         get('devices', { types: })
       end
 

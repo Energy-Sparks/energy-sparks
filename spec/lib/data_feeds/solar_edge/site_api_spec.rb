@@ -138,7 +138,7 @@ describe DataFeeds::SolarEdge::SiteApi do
     end
 
     it 'returns the parsed response' do
-      stub_request(path: '/devices', params: { 'types' => 'METER' }, response:)
+      stub_request(path: '/devices', params: { 'types' => 'METER,BATTERY' }, response:)
       expect(api.inventory).to eq(response)
     end
   end
