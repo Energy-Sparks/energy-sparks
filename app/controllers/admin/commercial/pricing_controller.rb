@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module Admin::Commercial
   class PricingController < AdminController
     def show
@@ -5,10 +7,19 @@ module Admin::Commercial
       @contract = find_contract(pricing_params[:contract_id])
 
       @start_date = start_date
+      if @contract&.end_date && @start_date > @contract.end_date
+        redirect_to admin_commercial_pro_rata_pricing_path,
+                    alert: 'Start date cannot be after contract end date' and return
+      end
+
       @price = calculate_price(@product, @contract, @start_date)
     end
 
     def pro_rata
+      if start_date > end_date
+        redirect_to admin_commercial_pro_rata_pricing_path, alert: 'Start date cannot be after end date' and return
+      end
+
       @product = Commercial::Product.default_product
       @contract = Commercial::Contract.build(
         product: @product,
@@ -69,10 +80,6 @@ module Admin::Commercial
 
     def cast_param_or_default(value, default:, type: :to_i)
       value.present? ? value.public_send(type) : default
-    end
-
-    def param_or_default(value, default:)
-      value.presence || default
     end
 
     def boolean_param(value)
