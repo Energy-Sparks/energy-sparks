@@ -2,6 +2,7 @@
 
 module DataFeeds
   module SolarEdge
+    # rubocop:disable-next Metrics/ClassLength
     class SiteApi < Base
       MAX_QUARTER_HOUR_PERIOD = 12.hours
 
@@ -45,34 +46,69 @@ module DataFeeds
         get("meters/#{serial_number}/#{measurement}", params)
       end
 
-      def production(start_date: nil, end_date: nil)
+      def production(start_date: nil, end_date: nil, granularity: :half_hour)
         readings = []
         windowed_request(start_date, end_date) do |from, to|
           response = energy(from:, to:)
           readings.concat(response.fetch('values'))
         end
-        quarter_hourly_to_half_hourly(readings)
+        granularity == :half_hour ? quarter_hourly_to_half_hourly(readings) : quarter_hourly_to_quarter_hourly(readings)
       end
 
       def import_energy(serial_number:, start_date: nil, end_date: nil)
-        readings = []
-        windowed_request(start_date, end_date) do |from, to|
-          response = meter_measurement(serial_number:, from:, to:)
-          readings.concat(response.fetch('values'))
-        end
-        quarter_hourly_to_half_hourly(readings)
+        meter_readings(serial_number:, start_date:, end_date:)
       end
 
-      def export_energy(serial_number:, start_date: nil, end_date: nil)
-        readings = []
-        windowed_request(start_date, end_date) do |from, to|
-          response = meter_measurement(serial_number:, measurement: 'export-energy', from:, to:)
-          readings.concat(response.fetch('values'))
-        end
-        quarter_hourly_to_half_hourly(readings)
+      def export_energy(serial_number:, start_date: nil, end_date: nil, granularity: :half_hour)
+        meter_readings(serial_number:, start_date:, end_date:, measurement: 'export-energy', granularity:)
+      end
+
+      # rubocop:disable-next Metrics/ParameterLists
+      def storage_measurement(serial_number:, measurement: 'state-of-energy', resolution: 'QUARTER_HOUR', unit: 'KWH',
+                              from: nil, to: nil)
+        params = add_from_to(params: { resolution:, unit: }, from:, to:)
+        get("storage/#{serial_number}/#{measurement}", params)
+      end
+
+      def state_of_energy(serial_number:, start_date: nil, end_date: nil)
+        storage_readings(serial_number:, start_date:, end_date:, measurement: 'state-of-energy', unit: 'PERCENTAGE')
+      end
+
+      def remaining_energy(serial_number:, start_date: nil, end_date: nil)
+        storage_readings(serial_number:, start_date:, end_date:, measurement: 'remaining-energy')
+      end
+
+      def charge_energy(serial_number:, start_date: nil, end_date: nil)
+        storage_readings(serial_number:, start_date:, end_date:, measurement: 'charge-energy')
+      end
+
+      def discharge_energy(serial_number:, start_date: nil, end_date: nil)
+        storage_readings(serial_number:, start_date:, end_date:, measurement: 'discharge-energy')
       end
 
       private
+
+      def storage_readings(serial_number:, start_date:, end_date:, measurement:, unit: 'KWH')
+        collect_readings(start_date:, end_date:, granularity: :quarter_hour) do |from, to|
+          storage_measurement(serial_number:, measurement:, unit:, from:, to:)
+        end
+      end
+
+      def meter_readings(serial_number:, start_date:, end_date:, measurement: 'import-energy', granularity: :half_hour)
+        collect_readings(start_date:, end_date:, granularity:) do |from, to|
+          meter_measurement(serial_number:, measurement:, from:, to:)
+        end
+      end
+
+      def collect_readings(start_date:, end_date:, granularity:)
+        readings = []
+        windowed_request(start_date, end_date) do |from, to|
+          response = yield(from, to)
+          readings.concat(response.fetch('values'))
+        end
+
+        granularity == :half_hour ? quarter_hourly_to_half_hourly(readings) : quarter_hourly_to_quarter_hourly(readings)
+      end
 
       def windowed_request(requested_start_date, requested_end_date, window_size: MAX_QUARTER_HOUR_PERIOD)
         from = midnight_in_europe_london(requested_start_date || Time.zone.yesterday)
@@ -108,6 +144,19 @@ module DataFeeds
         end
       end
 
+      # TEMPORARY
+      # Convert array of readings in 15 minute intervals to a hash of Date => Array(96) readings
+      #
+      # rubocop:disable-next Metrics/AbcSize
+      def quarter_hourly_to_quarter_hourly(readings)
+        readings.each_with_object(date_to_x96_hash) do |reading, result|
+          timestamp = Time.iso8601(reading.fetch('timestamp'))
+          index = (timestamp.hour * 4) + (timestamp.min / 15)
+
+          result[timestamp.to_date][index] = add_nillable(result[timestamp.to_date][index], reading['value'])
+        end
+      end
+
       def timestamp_to_hh_index(timestamp)
         (timestamp.hour * 2) + (timestamp.min / 30)
       end
@@ -121,6 +170,10 @@ module DataFeeds
 
       def date_to_x48_hash
         Hash.new { |h, k| h[k] = Array.new(48, nil) }
+      end
+
+      def date_to_x96_hash
+        Hash.new { |h, k| h[k] = Array.new(96, nil) }
       end
 
       def get(path, params = nil)
