@@ -26,7 +26,8 @@ FactoryBot.define do
           { 'type' => 'METER', 'active' => true, 'meterType' => 'Purchased', 'name' => 'Import Meter',
             'serialNumber' => '12345' },
           { 'type' => 'METER', 'active' => true, 'meterType' => 'SelfConsumption', 'name' => 'Self Consumption' },
-          { 'type' => 'METER', 'active' => true, 'meterType' => 'Consumption', 'name' => 'Consumption Meter' }
+          { 'type' => 'METER', 'active' => true, 'meterType' => 'Consumption', 'name' => 'Consumption Meter' },
+          { 'type' => 'BATTERY', 'active' => true, 'name' => 'Battery', 'serialNumber' => 'BAT-0-12345' }
         ]
       }
     end
