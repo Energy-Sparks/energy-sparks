@@ -8,11 +8,12 @@ module Commercial
     # and the characteristics of the school.
     #
     # Used for producing an estimated price for a school that has not yet joined Energy Sparks so
-    # there is not yet a school record.
+    # there is not yet a school record. A pro_rata price can be specified by providing a licence
+    # start date. But this will only be used if the contract currently uses pro_rata pricing.
     #
-    # Does not produce pro-rata pricing at present, estimates are assumed to be for the full
-    # contracted period
-    def calculate(number_of_pupils:, number_of_meters:, product: nil, contract: nil, private_account: false)
+    # rubocop:disable-next Metrics/ParameterLists
+    def calculate(number_of_pupils:, number_of_meters:,
+                  product: nil, contract: nil, private_account: false, licence_start_date: nil)
       raise unless product || contract
 
       contracted_product = contract&.product || product
@@ -20,7 +21,7 @@ module Commercial
 
       return Price::FREE if base_price == 0.0
 
-      length_multiplier = contract_length_multiplier(contract)
+      length_multiplier = contract_length_multiplier(contract, start_date: start_date(contract, licence_start_date))
 
       Price.new(
         base_price: base_price * length_multiplier,
@@ -53,12 +54,16 @@ module Commercial
       product.private_account_fee
     end
 
-    def contract_length_multiplier(contract)
+    def start_date(contract, licence_start_date)
+      contract&.invoiced? && contract.pro_rata? ? licence_start_date : contract&.start_date
+    end
+
+    def contract_length_multiplier(contract, start_date: contract&.start_date)
       return 1.0 unless contract
       return contract.licence_years if contract.custom?
 
       Commercial::Licence.licence_period_days(
-        contract.start_date, contract.end_date
+        start_date, contract.end_date
       ).to_f / 365.0
     end
   end

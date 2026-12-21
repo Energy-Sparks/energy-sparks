@@ -138,7 +138,7 @@ describe DataFeeds::SolarEdge::SiteApi do
     end
 
     it 'returns the parsed response' do
-      stub_request(path: '/devices', params: { 'types' => 'METER' }, response:)
+      stub_request(path: '/devices', params: { 'types' => 'METER,BATTERY' }, response:)
       expect(api.inventory).to eq(response)
     end
   end
@@ -189,6 +189,22 @@ describe DataFeeds::SolarEdge::SiteApi do
       expect(data[day][16]).to eq(40.0)
       expect(data[day][17]).to eq(50.0)
       expect(data[day][18..47]).to eq(Array.new(30, nil))
+    end
+  end
+
+  describe '#remaining_energy' do
+    let(:serial_number) { 5555 }
+
+    before do
+      stub_request_for_days_readings(path: "/storage/#{serial_number}/remaining-energy")
+    end
+
+    it 'aggregates the import data to correct quarter hourly indexes' do
+      day = Date.new(2026, 8, 1)
+      data = api.remaining_energy(serial_number:, start_date: day, end_date: day)
+      expect(data[day].length).to eq(96)
+      expect(data[day][0..1]).to eq([0.0, 0.0])
+      expect(data[day][32..33]).to eq([20.0, 20.0])
     end
   end
 end
