@@ -10,11 +10,6 @@
   <%= link_to 'existing agreement', admin_commercial_contracts_path %> with a Funder, School Group or School.
 </p>
 
-<p>
-  <strong>Note</strong>: the calculator does not currently apply pro-rata calculations, e.g. based on a school
-  joining under an existing contract for a part-year. What is given is the total price for the contracted period.
-</p>
-
 <div class="row">
   <div class="col">
     <%= simple_form_for :pricing, url: admin_commercial_pricing_path, method: :get do |f| %>
@@ -29,14 +24,33 @@
                   selected: @product&.id %>
 
       <%= f.input :contract_id,
-                  collection: Commercial::Contract.all.by_name,
+                  collection: Commercial::Contract.current.by_name,
                   label_method: :name,
                   value_method: :id,
                   hint: 'Select a contract to calculate a price based on an existing agreement.
                   The price calculator will use any agreed school pricing defined in the contract and
                   its related product as the basis for the calculation. So this overrides the Product field.',
                   include_blank: 'No contract',
-                  selected: @contract&.id %>
+                  selected: @contract&.id,
+                  input_html: { onchange: 'this.form.requestSubmit()' } %>
+
+      <% if @contract&.invoiced? && @contract&.pro_rata? %>
+        <p>
+          <strong>Pro-rata contract</strong>: this contract is specified as being pro-rata so new schools joining the
+          contract will only be charged based on the period for which they are data visible during the contract.
+        </p>
+
+        <p>
+          You can set their estimated start date below. The school is assumed to remain with us for the
+          rest of the contracted period (<%= @contract.end_date.to_fs(:es_short) %>).
+        </p>
+        <%= f.input :start_date,
+                    as: :tempus_dominus_date,
+                    default_date: @start_date,
+                    hint: 'Date school will be made data enabled' %>
+      <% else %>
+        <%= f.input :start_date, as: :hidden, input_html: { value: '' } %>
+      <% end %>
 
       <%= f.input :number_of_pupils,
                   as: :integer,
