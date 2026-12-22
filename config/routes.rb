@@ -578,7 +578,7 @@ Rails.application.routes.draw do
     end
   end
   concern :messageable do
-    resource :dashboard_message, only: %i[update edit destroy], controller: '/admin/dashboard_messages'
+    resources :dashboard_messages, except: %i[show], controller: '/admin/dashboard_messages'
   end
   concern :contract_holder do
     resources :contracts, only: %i[index], controller: '/admin/commercial/contract_holder_contracts'

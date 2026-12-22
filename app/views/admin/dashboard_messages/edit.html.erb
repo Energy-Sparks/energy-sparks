@@ -1,14 +1,3 @@
-<h1>Dashboard Message for <%= @messageable.name %></h1>
+<h1>Edit dashboard Message for <%= @messageable.name %></h1>
 
-<%= simple_form_for(@dashboard_message, url: [:admin, @messageable, :dashboard_message], method: :put) do |f| %>
-  <%= redirect_back_tag params %>
-  <%= f.input :message %>
-  <%= f.submit 'Save', class: 'btn btn-primary' %>
-  <%= link_to 'Back', redirect_back_url(params), class: 'btn btn-secondary' %>
-  <% unless @dashboard_message.new_record? %>
-   <%= link_to 'Delete', polymorphic_url([:admin, @messageable, :dashboard_message],
-                                         redirect_back_params(params)), method: :delete,
-                                                                        data: { confirm: 'Are you sure?' },
-                                                                        class: 'btn btn-danger float-right' %>
-  <% end %>
-<% end %>
+<%= render 'form', messageable: @messageable, dashboard_message: @dashboard_message %>

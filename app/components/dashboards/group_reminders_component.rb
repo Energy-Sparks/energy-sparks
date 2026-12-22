@@ -32,7 +32,7 @@ module Dashboards
     end
 
     def prompt_for_dashboard_message?
-      @school_group.dashboard_message&.message
+      @school_group.dashboard_messages.any?
     end
 
     def render?

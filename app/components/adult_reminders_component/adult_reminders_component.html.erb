@@ -6,12 +6,13 @@
   <% end %>
 
   <% messageable.each do |messageable| %>
-    <% add_prompt(id: "#{messageable.class.name.downcase}_dashboard_message",
-                  check: messageable.dashboard_message,
-                  list: list,
-                  status: :negative,
-                  icon: 'info-circle') do %>
-      <%= messageable.dashboard_message.message %>
+    <% messageable.dashboard_messages.each do |dashboard_message| %>
+      <% add_prompt(id: "#{messageable.class.name.downcase}_dashboard_message",
+                    list: list,
+                    status: :negative,
+                    icon: 'info-circle') do %>
+        <%= dashboard_message.message %>
+      <% end %>
     <% end %>
   <% end %>
 

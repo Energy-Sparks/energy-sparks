@@ -9,10 +9,6 @@
 #  updated_at       :datetime         not null
 #  messageable_id   :bigint(8)
 #
-# Indexes
-#
-#  index_dashboard_messages_on_messageable_type_and_messageable_id  (messageable_type,messageable_id) UNIQUE
-#
 class DashboardMessage < ApplicationRecord
   belongs_to :messageable, polymorphic: true
 

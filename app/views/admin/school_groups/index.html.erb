@@ -69,7 +69,7 @@
             <tr>
               <td><%= school_group.name %>
                 <%= link_to(dashboard_message_icon(school_group),
-                            edit_admin_school_group_dashboard_message_path(school_group)) %>
+                            settings_school_group_path(school_group)) %>
               </td>
               <% if @organisation_group || @group_type == 'project' %>
                 <% unless @group_type == 'project' %>

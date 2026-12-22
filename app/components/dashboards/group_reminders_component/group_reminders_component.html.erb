@@ -6,12 +6,13 @@
       <% end %>
     <% end %>
 
-    <% add_prompt(id: 'school-group_dashboard_message',
-                  check: prompt_for_dashboard_message?,
-                  list: list,
-                  status: :negative,
-                  icon: 'info-circle') do %>
-      <%= school_group.dashboard_message&.message %>
+    <% school_group.dashboard_messages.each do |dashboard_message| %>
+      <% add_prompt(id: 'school-group_dashboard_message',
+                    list: list,
+                    status: :negative,
+                    icon: 'info-circle') do %>
+        <%= dashboard_message.message %>
+      <% end %>
     <% end %>
 
     <%# i18n-tasks-use t("schools.show.find_training") %>

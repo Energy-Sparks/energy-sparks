@@ -15,7 +15,7 @@
       <tr>
         <td>
           <%= link_to school.name, school_path(school) %>
-          <%= link_to(dashboard_message_icon(school), edit_admin_school_dashboard_message_path(school)) %>
+          <%= link_to(dashboard_message_icon(school), settings_school_path(school)) %>
         </td>
         <% unless school_group.organisation? %>
           <td>

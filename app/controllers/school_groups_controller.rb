@@ -68,7 +68,7 @@ class SchoolGroupsController < ApplicationController
   end
 
   def show_school_group_message?
-    return false unless @school_group&.dashboard_message
+    return false unless @school_group.dashboard_messages.any?
 
     show_standard_prompts?(@school_group)
   end

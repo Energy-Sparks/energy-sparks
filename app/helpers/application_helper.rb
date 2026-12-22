@@ -478,11 +478,11 @@ module ApplicationHelper
   def dashboard_message_icon(messageable)
     who = messageable.is_a?(SchoolGroup) ? 'schools in this group' : 'school'
 
-    if messageable.dashboard_message
-      title = 'Dashboard message is shown for '
+    if messageable.dashboard_messages.any?
+      title = 'Dashboard messages are shown for '
       title += who
       tag.span class: 'badge text-bg-info', data: { toggle: 'tooltip', bs_toggle: 'tooltip' },
-               title: "#{title}: #{messageable.dashboard_message.message}" do
+               title: title do
         fa_icon(:info)
       end
     else
