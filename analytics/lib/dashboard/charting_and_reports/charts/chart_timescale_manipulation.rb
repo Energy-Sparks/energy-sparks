@@ -182,7 +182,9 @@ class ChartManagerTimescaleManipulation
   private
 
   def available_periods(chart_config_original = @original_chart_config)
-    available_periods_by_type(chart_config_original)
+    # the original config is never modified (adjustments work on deep dups), so the
+    # number of available periods is constant for the lifetime of the manipulator
+    @available_periods ||= available_periods_by_type(chart_config_original)
   end
 
   def determine_chart_range(chart_config)
