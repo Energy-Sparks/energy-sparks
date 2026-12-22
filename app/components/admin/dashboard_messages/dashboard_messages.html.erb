@@ -24,7 +24,7 @@
           <% end %>
         <% end %>
       <% end %>
-      <%= render PromptComponent.new classes: 'dashboard-message', icon: :message, status: :none do |prompt| %>
+      <%= render PromptComponent.new classes: 'add-dashboard-message', icon: :message, status: :none do |prompt| %>
         <% prompt.with_content_action do |c| %>
             <% c.with_body do %>
               Add an extra message on another topic
@@ -37,7 +37,7 @@
         <% end %>
       <% end %>
     <% else %>
-      <%= render PromptComponent.new classes: 'dashboard-message', icon: :message, status: :none do |prompt| %>
+      <%= render PromptComponent.new classes: 'add-dashboard-message', icon: :message, status: :none do |prompt| %>
         <% prompt.with_content_action do |c| %>
             <% c.with_body do %>
               No message is currently set to display on dashboards for this <%= @messageable.model_name.human.downcase %>

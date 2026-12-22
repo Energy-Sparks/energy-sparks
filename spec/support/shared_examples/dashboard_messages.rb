@@ -12,7 +12,7 @@ RSpec.shared_examples 'admin dashboard messages' do |permitted: true|
 
       context "when clicking on 'Add message'" do
         before do
-          within('.dashboard-message') do
+          within('.add-dashboard-message') do
             click_link 'Add message'
           end
         end
