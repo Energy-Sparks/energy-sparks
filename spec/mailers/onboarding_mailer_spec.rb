@@ -295,7 +295,11 @@ describe OnboardingMailer, :aggregate_failures do
   end
 
   describe '#welcome_existing' do
-    let(:school) { create_school(dashboard_message: create(:dashboard_message)) }
+    let(:school) do
+      school = create_school
+      create(:dashboard_message, messageable: school)
+      school
+    end
     let(:preferred_locale) { :en }
 
     before do
@@ -310,7 +314,11 @@ describe OnboardingMailer, :aggregate_failures do
   end
 
   describe '#data_enabled_email' do
-    let(:school) { create_school(dashboard_message: create(:dashboard_message)) }
+    let(:school) do
+      school = create_school
+      create(:dashboard_message, messageable: school)
+      school
+    end
 
     def setup_and_send(user_type, preferred_locale)
       create_management_priority

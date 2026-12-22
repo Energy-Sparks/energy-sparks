@@ -1,9 +1,9 @@
 <div class="mb-4"><%= t('onboarding_mailer.welcome_existing.we_are_pleased_html',
                         school: @school.name, url: school_url(@school)) %></div>
 
-<% if @school.dashboard_message&.message %>
+<% @school.dashboard_messages.each do |dashboard_message| %>
   <div class="mb-4"><%= t('onboarding_mailer.welcome_existing.dashboard_message',
-                          message: @school.dashboard_message&.message) %></div>
+                          message: dashboard_message&.message) %></div>
 <% end %>
 <% if @top_priority %>
   <div class="mb-4">

@@ -2,14 +2,16 @@
 <div class="space-y-4 mb-4">
   <div><%= t('onboarding_mailer.data_enabled_email.we_are_pleased_html', url: school_url(@school)) %>
   </div>
-  <% if message = @school.dashboard_message&.message %>
-    <div>
-      <% if message.downcase.start_with?('please note ') %>
-        <%= message %>
-      <% else %>
-        <%= t('onboarding_mailer.welcome_existing.dashboard_message', message:) %>
-      <% end %>
-    </div>
+  <% @school.dashboard_messages.each do |dashboard_message| %>
+    <% if message = dashboard_message&.message %>
+      <div>
+        <% if message.downcase.start_with?('please note ') %>
+          <%= message %>
+        <% else %>
+          <%= t('onboarding_mailer.welcome_existing.dashboard_message', message:) %>
+        <% end %>
+      </div>
+    <% end %>
   <% end %>
   <% if @top_priority %>
     <div>

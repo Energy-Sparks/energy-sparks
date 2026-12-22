@@ -441,7 +441,6 @@ cy:
       manage_users: Rheoli defnyddwyr
       school_engagement: Ymgysylltiad ysgol
       secr_report: Adroddiad SECR
-      set_message: Gosod neges
     timeline:
       activity_in_current_year: Rhestr o'r holl weithgareddau dan arweiniad oedolion a disgyblion yn y grŵp ysgol hwn a gofnodwyd yn y flwyddyn ysgol gyfredol
       activity_in_year: Rhestr o'r holl weithgareddau dan arweiniad oedolion a disgyblion yn y grŵp ysgol hwn a gofnodwyd yn y flwyddyn ysgol %{school_year}

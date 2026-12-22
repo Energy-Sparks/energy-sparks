@@ -1,3 +1,5 @@
-<%= render PromptComponent.new(icon: 'info-circle', style: :compact, status: :negative) do |p| %>
-  <%= messageable.dashboard_message.message %>
-<% end if messageable.dashboard_message %>
+<% messageable.dashboard_messages.each do |dashboard_message| %>
+  <%= render PromptComponent.new(icon: 'info-circle', style: :compact, status: :negative) do |p| %>
+    <%= dashboard_message.message %>
+  <% end %>
+<% end %>

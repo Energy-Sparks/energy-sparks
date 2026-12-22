@@ -5,9 +5,9 @@ RSpec.describe 'adult dashboard prompts', type: :system do
   let(:confirmed_at)                    { 1.day.ago }
   let(:school)                          { create(:school, :with_school_group, data_enabled: data_enabled) }
   let!(:school_group_dashboard_message) do
-    school.school_group.create_dashboard_message(message: 'School group message')
+    school.school_group.dashboard_messages.create(message: 'School group message')
   end
-  let!(:school_dashboard_message)       { school.create_dashboard_message(message: 'School message') }
+  let!(:school_dashboard_message)       { school.dashboard_messages.create(message: 'School message') }
   let!(:programme)                      {}
   let!(:audit)                          { create(:audit, :with_todos, school: school) }
 

@@ -68,8 +68,7 @@
           <% @school_groups.each do |school_group| %>
             <tr>
               <td><%= school_group.name %>
-                <%= link_to(dashboard_message_icon(school_group),
-                            edit_admin_school_group_dashboard_message_path(school_group)) %>
+                <%= render Admin::DashboardMessages.new(messageable: school_group, current_user:, style: :icon) %>
               </td>
               <% if @organisation_group || @group_type == 'project' %>
                 <% unless @group_type == 'project' %>

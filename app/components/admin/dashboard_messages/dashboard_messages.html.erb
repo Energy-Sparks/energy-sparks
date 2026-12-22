@@ -1,0 +1,54 @@
+<%= tag.div id: 'admin-dashboard-messages', class: class_names(classes, 'd-inline-block': @style == :icon) do %>
+  <% if @style == :icon %>
+    <%= link_to(dashboard_message_icon, url_for([:settings, @messageable])) %>
+  <% else %>
+    <% if @messageable.dashboard_messages.any? %>
+      <% @messageable.dashboard_messages.each do |dashboard_message| %>
+        <%= render PromptComponent.new classes: 'dashboard-message', icon: :info, status: :neutral do |prompt| %>
+          <% prompt.with_content_action do |c| %>
+              <% c.with_body do %>
+              <%= dashboard_message.try(:message) %>
+              <% end %>
+              <% c.with_action do %>
+              <span class='btn-group'>
+                <%= link_to 'Edit',
+                            url_for([:edit, :admin, @messageable, dashboard_message]),
+                            class: 'btn btn-primary btn-sm' %>
+                <%= link_to 'Delete',
+                            polymorphic_url([:admin, @messageable, dashboard_message]),
+                            method: :delete,
+                            data: { confirm: 'Are you sure?' },
+                            class: 'btn btn-sm btn-danger' %>
+              </span>
+              <% end %>
+          <% end %>
+        <% end %>
+      <% end %>
+      <%= render PromptComponent.new classes: 'add-dashboard-message', icon: :message, status: :none do |prompt| %>
+        <% prompt.with_content_action do |c| %>
+            <% c.with_body do %>
+              Add an extra message on another topic
+            <% end %>
+            <% c.with_action do %>
+              <%= link_to 'Add message',
+                          url_for([:new, :admin, @messageable, :dashboard_message]),
+                          class: 'btn btn-primary btn-sm' %>
+            <% end %>
+        <% end %>
+      <% end %>
+    <% else %>
+      <%= render PromptComponent.new classes: 'add-dashboard-message', icon: :message, status: :none do |prompt| %>
+        <% prompt.with_content_action do |c| %>
+            <% c.with_body do %>
+              No message is currently set to display on dashboards for this <%= @messageable.model_name.human.downcase %>
+            <% end %>
+            <% c.with_action do %>
+              <%= link_to 'Add message',
+                          url_for([:new, :admin, @messageable, :dashboard_message]),
+                          class: 'btn btn-primary btn-sm' %>
+            <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

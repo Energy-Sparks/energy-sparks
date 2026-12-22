@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_135828) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
   enable_extension "pg_catalog.plpgsql"
@@ -992,7 +992,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
     t.bigint "messageable_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["messageable_type", "messageable_id"], name: "index_dashboard_messages_on_messageable_type_and_messageable_id", unique: true
   end
 
   create_table "data_sources", force: :cascade do |t|

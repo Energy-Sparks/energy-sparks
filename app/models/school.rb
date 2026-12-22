@@ -237,7 +237,7 @@ class School < ApplicationRecord
   has_many :case_studies, as: :organisation, dependent: :nullify
   has_many :consent_documents, inverse_of: :school, dependent: :destroy
   has_many :consent_grants, inverse_of: :school, dependent: :destroy
-  has_one :dashboard_message, as: :messageable, dependent: :destroy
+  has_many :dashboard_messages, as: :messageable, dependent: :destroy
   has_many :issues, as: :issueable, dependent: :destroy
   has_many :intervention_types, through: :observations
   has_many :meter_reviews, inverse_of: :school, dependent: :destroy

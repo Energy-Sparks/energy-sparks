@@ -85,7 +85,7 @@ class SchoolGroup < ApplicationRecord
   has_many :partners, through: :school_group_partners
   accepts_nested_attributes_for :school_group_partners, reject_if: proc { |attributes| attributes['position'].blank? }
 
-  has_one :dashboard_message, as: :messageable, dependent: :destroy
+  has_many :dashboard_messages, as: :messageable, dependent: :destroy
 
   has_many :issues, as: :issueable, dependent: :destroy
   has_many :school_issues, through: :assigned_schools, source: :issues

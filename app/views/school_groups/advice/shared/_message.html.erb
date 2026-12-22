@@ -1,10 +1,10 @@
 <% if show_standard_prompts?(school_group) &&
-      school_group.dashboard_message&.message&.present? %>
+      school_group.dashboard_messages.any? %>
       <div class='row'>
         <div class="col-md-12">
-          <% if school_group.try(:dashboard_message) %>
+          <% school_group.dashboard_messages.each do |dashboard_message| %>
             <%= render PromptComponent.new(status: :negative, icon: 'info-circle') do %>
-                <%= school_group.dashboard_message.message %>
+                <%= dashboard_message.message %>
             <% end %>
           <% end %>
         </div>
