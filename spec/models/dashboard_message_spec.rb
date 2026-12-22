@@ -24,10 +24,9 @@ RSpec.describe DashboardMessage, type: :model do
         described_class.create!(messageable: messageable, message: 'Existing message')
       end
 
-      it 'updates the message' do
+      it 'does not change' do
         described_class.add_or_insert_message!(messageable, message)
-        dashboard_message.reload
-        expect(dashboard_message.message).to eq("#{message} Existing message")
+        expect(dashboard_message.reload.message).to eq('Existing message')
       end
     end
   end

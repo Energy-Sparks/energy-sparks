@@ -29,7 +29,7 @@ RSpec.describe Admin::DashboardMessages, :include_url_helpers, type: :component 
       it { expect(page).to have_css('.dashboard-message a', text: 'Edit') }
       it { expect(page).to have_css('.dashboard-message a', text: 'Delete') }
 
-      it { expect(page).to have_css('.dashboard-message a', text: 'Add message') }
+      it { expect(page).to have_css('.add-dashboard-message a', text: 'Add message') }
     end
 
     context 'with no message' do
@@ -41,7 +41,7 @@ RSpec.describe Admin::DashboardMessages, :include_url_helpers, type: :component 
         )
       }
 
-      it { expect(page).to have_css('.dashboard-message a', text: 'Add message') }
+      it { expect(page).to have_css('.add-dashboard-message a', text: 'Add message') }
       it { expect(page).to have_no_css('.dashboard-message a', text: 'Edit') }
       it { expect(page).to have_no_css('.dashboard-message a', text: 'Delete') }
     end
