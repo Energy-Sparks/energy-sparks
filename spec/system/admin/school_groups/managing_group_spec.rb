@@ -46,9 +46,7 @@ RSpec.describe 'Managing a school group', :include_application_helper, :school_g
       visit admin_school_group_path(school_group)
     end
 
-    it_behaves_like 'admin dashboard messages' do
-      let(:messageable) { school_group }
-    end
+    it { expect(page).to have_css('#admin-dashboard-messages') }
   end
 
   shared_examples 'buttons for creating issues or notes' do

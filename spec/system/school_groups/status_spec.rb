@@ -31,7 +31,7 @@ RSpec.describe 'school group status', :include_application_helper, :school_group
   describe 'Dashboard message panel' do
     let(:messageable) { school_group }
 
-    it_behaves_like 'admin dashboard messages'
+    it { expect(page).to have_css('#admin-dashboard-messages') }
 
     context 'when user is not a super admin (but still a group user)' do
       let(:user) { create(:group_admin, school_group:) }

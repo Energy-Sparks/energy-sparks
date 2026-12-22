@@ -475,25 +475,6 @@ module ApplicationHelper
     { redirect_back: redirect_back_url(params) }
   end
 
-  def dashboard_message_icon(messageable)
-    who = messageable.is_a?(SchoolGroup) ? 'schools in this group' : 'school'
-
-    if messageable.dashboard_messages.any?
-      title = 'Dashboard messages are shown for '
-      title += who
-      tag.span class: 'badge text-bg-info', data: { toggle: 'tooltip', bs_toggle: 'tooltip' },
-               title: title do
-        fa_icon(:info)
-      end
-    else
-      title = 'Dashboard message is not set for '
-      title += who
-      tag.span class: 'badge bg-grey-light', title: title.to_s do
-        fa_icon(:info)
-      end
-    end
-  end
-
   def toggler
     (fa_icon('chevron-up', class: 'fa-fw') + fa_icon('chevron-down', class: 'fa-fw')).html_safe
   end

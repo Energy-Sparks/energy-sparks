@@ -1,50 +1,5 @@
 <% if can? :manage, DashboardMessage %>
-  <% if messageable.dashboard_messages.any? %>
-    <% messageable.dashboard_messages.each do |dashboard_message| %>
-      <div id='dashboard-message' class="alert alert-info clearfix mb-2 d-flex">
-        <div class="ps-2 pe-3 justify-content-start"><%= fa_icon(:info) %></div>
-        <div class="flex-grow-1">
-          <%= dashboard_message.try(:message) %>
-        </div>
-        <div class="justify-content-end">
-          <span class='btn-group'>
-          <%= link_to 'Edit',
-                      url_for([:edit, :admin, messageable, dashboard_message]),
-                      class: 'btn btn-primary btn-sm' %>
-          <%= link_to 'Delete',
-                      polymorphic_url([:admin, messageable, dashboard_message]),
-                      method: :delete,
-                      data: { confirm: 'Are you sure?' },
-                      class: 'btn btn-sm btn-danger' %>
-          </span>
-        </div>
-      </div>
-    <% end %>
-    <div id='dashboard-message' class="alert alert-info clearfix mb-2 d-flex">
-      <div class="flex-grow-1">
-        Add an extra message on another topic
-      </div>
-      <div class="justify-content-end">
-        <%= link_to 'Add message',
-                    url_for([:new, :admin, messageable, :dashboard_message]),
-                    class: 'btn btn-primary btn-sm' %>
-      </div>
-    </div>
-  <% else %>
-    <div id='dashboard-message' class="alert alert-info clearfix mb-2 d-flex">
-      <div class="ps-2 pe-3 justify-content-start"><%= fa_icon(:info) %></div>
-      <div class="flex-grow-1">
-        No message is currently set to display on dashboards for this <%= messageable.model_name.human.downcase %>
-      </div>
-      <div class="justify-content-end">
-        <span class='btn-group'>
-        <%= link_to 'Add message',
-                    url_for([:new, :admin, messageable, :dashboard_message]),
-                    class: 'btn btn-primary btn-sm' %>
-        </span>
-      </div>
-    </div>
-  <% end %>
+  <%= render Admin::DashboardMessages.new(messageable: messageable, current_user: current_user) %>
 <% else %>
   <%= render 'shared/dashboard_message', messageable: messageable %>
 <% end %>
