@@ -10,14 +10,14 @@ RSpec.shared_examples 'admin dashboard messages' do |permitted: true|
     context 'when no message is set' do
       it { expect(page).to have_css('#admin-dashboard-messages') }
 
-      context "when clicking on 'Set message'" do
+      context "when clicking on 'Add message'" do
         before do
-          within('#dashboard-message') do
-            click_link 'Set message'
+          within('.dashboard-message') do
+            click_link 'Add message'
           end
         end
 
-        it { expect(page).to have_text("Dashboard Message for #{messageable.name}") }
+        it { expect(page).to have_text("Add dashboard message for #{messageable.name}") }
         it { expect(page).to have_field('Message', with: '') }
         it { expect(page).to have_button('Save') }
         it { expect(page).to have_link('Back') }
@@ -80,7 +80,7 @@ RSpec.shared_examples 'admin dashboard messages' do |permitted: true|
 
       context "when clicking on 'Edit'" do
         before do
-          within('#dashboard-message') do
+          within('.dashboard-message') do
             click_link 'Edit'
           end
         end
@@ -117,7 +117,7 @@ RSpec.shared_examples 'admin dashboard messages' do |permitted: true|
 
       context "when clicking on 'Delete'" do
         before do
-          within '#dashboard-message' do
+          within '.dashboard-message' do
             click_on 'Delete'
           end
         end
@@ -136,9 +136,7 @@ RSpec.shared_examples 'admin dashboard messages' do |permitted: true|
   end
 
   context 'when not permitted', unless: permitted do
-    it 'panel is not shown' do
-      it { expect(page).to have_no_css('#admin-dashboard-messages') }
-    end
+    it { expect(page).to have_no_css('#admin-dashboard-messages') }
   end
 end
 
