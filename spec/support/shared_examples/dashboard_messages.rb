@@ -64,7 +64,7 @@ RSpec.shared_examples 'admin dashboard messages' do |permitted: true|
     end
 
     context 'when a message is already set' do
-      let(:setup_data) { messageable.create_dashboard_message(message: message) }
+      let(:setup_data) { messageable.dashboard_messages.create(message: message) }
 
       it { expect(page).not_to have_content "No message is currently set to display on dashboards for this #{messageable.model_name.human.downcase}" }
       it { expect(page).to have_content message }
@@ -137,7 +137,7 @@ RSpec.shared_examples 'a dashboard message' do
   let(:message) { 'Dashboard message' }
 
   context 'when there is a message' do
-    let(:setup_data) { messageable.create_dashboard_message(message: message) }
+    let(:setup_data) { messageable.dashboard_messages.create(message: message) }
 
     it { expect(page).to have_content(message) }
   end
