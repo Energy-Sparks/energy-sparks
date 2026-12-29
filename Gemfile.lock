@@ -542,7 +542,7 @@ GEM
     netrc (0.11.0)
     newrelic_rpm (10.10.0)
       logger
-    nio4r (2.7.5)
+    nio4r (2.8.1)
     nkf (0.3.0)
     nokogiri (1.20.0)
       mini_portile2 (~> 2.8.2)
@@ -609,7 +609,7 @@ GEM
       method_source (~> 1.0)
     pstore (0.3.0)
     public_suffix (7.1.0)
-    puma (8.2.0)
+    puma (8.2.1)
       nio4r (~> 2.0)
     raabro (1.5.0)
     racc (1.8.1)
