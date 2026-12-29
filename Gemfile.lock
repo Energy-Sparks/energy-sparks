@@ -572,7 +572,7 @@ GEM
       json
       uri
       yaml
-    parallel (2.3.0)
+    parallel (2.3.1)
     parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
@@ -682,7 +682,7 @@ GEM
       rbs (>= 4.0.0)
       tsort
     redcarpet (3.6.1)
-    regexp_parser (2.13.4)
+    regexp_parser (2.14.0)
     reline (0.8.0)
       io-console (~> 0.9)
     request_store (1.7.0)
@@ -768,11 +768,10 @@ GEM
       rack (>= 1.1)
       rubocop (>= 1.89.0, < 2.0)
       rubocop-ast (>= 1.44.0, < 2.0)
-    rubocop-rspec (3.10.2)
+    rubocop-rspec (3.11.0)
       lint_roller (~> 1.1)
-      regexp_parser (>= 2.0)
-      rubocop (~> 1.86, >= 1.86.2)
-    rubocop-rspec_rails (2.33.0)
+      rubocop (~> 1.92)
+    rubocop-rspec_rails (2.34.0)
       lint_roller (~> 1.1)
       rubocop (~> 1.89)
       rubocop-rspec (~> 3.5)
@@ -1056,6 +1055,9 @@ CONTENT ADDRESSES
   rubydex (0.4.4-arm64-darwin) 65c9c50c abi=3.4
   rubydex (0.4.4-x86_64-darwin) 9b74e92d abi=3.4
   rubydex (0.4.4-x86_64-linux) aff68219 abi=3.4
+
+RUBY ABIS
+  3.4
 
 RUBY VERSION
   ruby 3.4.13
