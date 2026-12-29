@@ -16,7 +16,7 @@ module Onboarding
     end
 
     def edit
-      @user = @school_onboarding.school.users.find(params[:id])
+      @user = find_user
       authorize! :edit, @user
       respond_to do |format|
         format.html
@@ -25,47 +25,57 @@ module Onboarding
     end
 
     def create
-      @user = @school_onboarding.school.users
-                                .build(user_params.merge(school: @school_onboarding.school, created_by: current_user))
+      @user = build_user
+      authorize_user(:create)
       @user.skip_confirmation_notification!
       if @user.save
-        respond_to do |format|
-          format.html { redirect_to onboarding_users_path(@school_onboarding) }
-          format.js { render js: "window.location='#{onboarding_users_path(@school_onboarding)}'" }
-        end
+        redirect_to_users
       else
-        respond_to do |format|
-          format.html { render :new }
-          format.js { render :new }
-        end
+        render :new
       end
     end
 
     def update
-      @user = @school_onboarding.school.users.find(params[:id])
-      authorize! :edit, @user
-      if @user.update(user_params)
-        respond_to do |format|
-          format.html { redirect_to onboarding_users_path(@school_onboarding) }
-          format.js { render js: "window.location='#{onboarding_users_path(@school_onboarding)}'" }
-        end
+      @user = find_user
+      @user.assign_attributes(user_params)
+      authorize_user(:edit)
+      if @user.save
+        redirect_to_users
       else
-        respond_to do |format|
-          format.html { render :edit }
-          format.js { render :edit }
-        end
+        render :edit
       end
     end
 
     def destroy
-      @user = @school_onboarding.school.users.find(params[:id]).destroy
+      find_user.destroy
       redirect_to onboarding_users_path(@school_onboarding)
     end
 
     private
 
+    def authorize_user(action)
+      authorize! action, @user
+      raise ActionController::BadRequest unless %w[staff school_admin].include?(@user.role)
+    end
+
+    def find_user
+      @school_onboarding.school.users.find(params.expect(:id))
+    end
+
+    def build_user
+      @school_onboarding.school.users
+                        .build(user_params.merge(school: @school_onboarding.school, created_by: current_user))
+    end
+
+    def redirect_to_users
+      respond_to do |format|
+        format.html { redirect_to onboarding_users_path(@school_onboarding) }
+        format.js { render js: "window.location='#{onboarding_users_path(@school_onboarding)}'" }
+      end
+    end
+
     def user_params
-      params.require(:user).permit(:name, :email, :staff_role_id, :role, :preferred_locale)
+      params.expect(user: %i[name email staff_role_id role preferred_locale])
     end
   end
 end

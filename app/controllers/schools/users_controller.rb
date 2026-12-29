@@ -31,6 +31,7 @@ module Schools
     def create
       authorize! :manage_users, @school
       @user = User.new(user_params.merge(school: @school, created_by: current_user))
+      authorize! :create, @user
       if @user.role == 'school_admin'
         redirect, notice = add_school_admin
       else
@@ -46,7 +47,7 @@ module Schools
     def update
       @user = @school.find_user_or_cluster_user_by_id(params[:id])
       authorize! :update, @user
-      @user.assign_attributes(user_params)
+      @user.assign_attributes(user_params.except(:role))
       if @user.save(context: :form_update)
         update_alert_contact(@school, @user)
         redirect_to school_users_path(@school)
@@ -99,30 +100,37 @@ module Schools
 
     def add_school_admin
       @user.valid? # to run validations
-      redirect = false
-      if @user.errors.where(:email).filter { |error| error.type != :taken }.empty? && !params.key?(:new_user_form)
-        existing_user = User.find_by(email: @user.email)
-        if existing_user&.group_user?
-          redirect = true
-          notice = I18n.t('schools.users.create.as_a_group_admin', school_group: existing_user.school_group.name)
-        elsif existing_user.present?
-          User.transaction do
-            existing_user.add_cluster_school(@school)
-            existing_user.add_cluster_school(existing_user.school) unless existing_user.school.nil?
-            existing_user.role = :school_admin
-            @user = existing_user
-            redirect = @user.save
-            raise ActiveRecord::Rollback unless redirect
+      return [@user.save, nil] unless reuse_existing_user?
 
-            notice = 'Added user as a school admin'
-            send_welcome_email if @user.school != @school
-          end
-        else
-          @user.errors.clear
-          @new_school_admin = true
-        end
+      existing_user = User.find_by(email: @user.email)
+      if existing_user&.group_user?
+        [true, I18n.t('schools.users.create.as_a_group_admin', school_group: existing_user.school_group.name)]
+      elsif existing_user.present?
+        promote_existing_user(existing_user)
       else
+        @user.errors.clear
+        @new_school_admin = true
+        [false, nil]
+      end
+    end
+
+    def reuse_existing_user?
+      @user.errors.where(:email).none? { |error| error.type != :taken } && !params.key?(:new_user_form)
+    end
+
+    def promote_existing_user(existing_user)
+      redirect = false
+      notice = nil
+      User.transaction do
+        existing_user.add_cluster_school(@school)
+        existing_user.add_cluster_school(existing_user.school) unless existing_user.school.nil?
+        existing_user.role = :school_admin
+        @user = existing_user
         redirect = @user.save
+        raise ActiveRecord::Rollback unless redirect
+
+        notice = 'Added user as a school admin'
+        send_welcome_email if @user.school != @school
       end
       [redirect, notice]
     end
@@ -137,7 +145,7 @@ module Schools
     end
 
     def user_params
-      params.require(:user).permit(:name, :email, :staff_role_id, :role, :preferred_locale, :climate_action_lead)
+      params.expect(user: %i[name email staff_role_id role preferred_locale climate_action_lead])
     end
   end
 end
