@@ -26,7 +26,7 @@ class UsersController < ApplicationController
 
   def update
     authorize! :update, @user
-    if @user.update(user_params)
+    if @user.update(update_params)
       redirect_to user_path(@user), notice: I18n.t('users.edit.account_updated')
     else
       render :edit, layout: 'dashboards'
@@ -49,6 +49,14 @@ class UsersController < ApplicationController
   end
 
   private
+
+  def update_params
+    # School and group admins can manage other users here too; only the account
+    # owner or a site admin may change the email, to prevent account takeover
+    return user_params if @user == current_user || current_user.admin?
+
+    user_params.except(:email)
+  end
 
   def user_params
     params.require(:user)
