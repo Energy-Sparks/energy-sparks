@@ -4,9 +4,10 @@ require 'rails_helper'
 
 describe 'Pupil Number Updates', :aggregate_failures do
   let!(:schools) do
-    schools = [create(:school), create(:school, :with_school_group, full_school: false)]
-    school = create(:school, :with_school_group,
-                    default_issues_admin_user: create(:admin, name: self.class.description))
+    schools = [create(:school),
+               create(:school, school_group: create(:school_group, name: 'Group 1'), full_school: false)]
+    admin = create(:admin, name: self.class.description)
+    school = create(:school, school_group: create(:school_group, name: 'Group 2', default_issues_admin_user: admin))
     school.meter_attributes.create!(attribute_type: 'floor_area_pupil_numbers', created_by: create(:admin))
     schools << school
     school = create(:school, :with_school_group)
