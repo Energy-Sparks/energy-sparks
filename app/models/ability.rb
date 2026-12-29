@@ -257,20 +257,7 @@ class Ability
   def common_school_admin_permissions(user, school_scope, related_school_scope)
     return unless user.school_admin? || user.group_admin?
 
-    # Some group admins have been linked to schools, so that they can get alerts, so this
-    # applies to both types of user currently
-    if user.school.present?
-      # Extend default permission to see visible schools with public data to also add permission to
-      # view visible schools in the same group that have data sharing set to be 'within_group'
-      can %i[show show_pupils_dash], School,
-          { data_sharing: :within_group, school_group_id: user.school.school_group_id, visible: true }
-
-      # Can compare own school group, even if not public
-      can :show, SchoolGroup, { id: user.school.school_group_id, public: false }
-      # Can see messages on school group dashboard for their group
-      can :show_management_dash, SchoolGroup, { id: user.school.school_group_id }
-    end
-
+    school_group_visibility_permissions(user)
     common_school_content_admin_permissions(school_scope, related_school_scope)
 
     # Permissions for both school and group admins. These use the scopes defined above so work regardless of
@@ -287,21 +274,48 @@ class Ability
     can %i[index read], ConsentGrant, related_school_scope
     can %i[index create read update], [ConsentDocument, Meter], related_school_scope
 
+    common_school_admin_meter_permissions(related_school_scope)
+    common_school_admin_user_permissions(user, related_school_scope)
+
+    can :download_school_data, School, school_scope
+    can :manage, Schools::ManualReading, related_school_scope
+  end
+
+  def school_group_visibility_permissions(user)
+    # Some group admins have been linked to schools, so that they can get alerts, so this
+    # applies to both types of user currently
+    return if user.school.blank?
+
+    # Extend default permission to see visible schools with public data to also add permission to
+    # view visible schools in the same group that have data sharing set to be 'within_group'
+    can %i[show show_pupils_dash], School,
+        { data_sharing: :within_group, school_group_id: user.school.school_group_id, visible: true }
+
+    # Can compare own school group, even if not public
+    can :show, SchoolGroup, { id: user.school.school_group_id, public: false }
+    # Can see messages on school group dashboard for their group
+    can :show_management_dash, SchoolGroup, { id: user.school.school_group_id }
+  end
+
+  def common_school_admin_meter_permissions(related_school_scope)
     can :activate, Meter, { active: false }.merge(related_school_scope)
     can :deactivate, Meter, { active: true }.merge(related_school_scope)
     can %i[destroy delete], Meter, related_school_scope
     cannot [:destroy, :delete], Meter do |meter|
       meter.amr_data_feed_readings.any?
     end
+  end
 
+  def common_school_admin_user_permissions(user, related_school_scope)
     can :manage, User, related_school_scope
     can(:manage, User) { |other_user| other_user.cluster_schools.include?(user.school) }
     cannot :delete, User do |other_user|
       user.id == other_user.id
     end
-
-    can :download_school_data, School, school_scope
-    can :manage, Schools::ManualReading, related_school_scope
+    # can :manage above would otherwise allow creating privileged accounts, e.g. admin
+    cannot :create, User do |other_user|
+      %w[staff school_admin student pupil].exclude?(other_user.role)
+    end
   end
 
   def common_group_user_permissions(user)

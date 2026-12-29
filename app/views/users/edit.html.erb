@@ -9,7 +9,8 @@
     <div class="col">
       <%= simple_form_for(@user, html: { class: 'admin-user-form' }) do |f| %>
         <%= f.input :name, required: true, label: t('schools.users.form.name') %>
-        <%= f.input :email, required: true, label: t('schools.users.form.email') %>
+        <%= f.input :email, required: true, label: t('schools.users.form.email'),
+                            disabled: @user != current_user && !current_user.admin? %>
         <% unless @user.admin? || @user.group_user? %>
           <%= f.input :staff_role_id,
                       label: t('schools.users.form.role'),

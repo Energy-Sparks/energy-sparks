@@ -12,11 +12,12 @@ module NewsletterSubscriber
   end
 
   def interests_from_params
-    params.permit(interests: {}).to_h['interests'].transform_values { |v| v == 'true' }
+    (params.permit(interests: {}).to_h['interests'] || {}).transform_values { |v| v == 'true' }
   end
 
   def create_contact_from_user(user, sign_up_params)
-    Mailchimp::Contact.from_user(user, interests: sign_up_params[:interests].transform_values {|v| v == 'true' })
+    interests = (sign_up_params[:interests] || {}).transform_values { |v| v == 'true' }
+    Mailchimp::Contact.from_user(user, interests: interests)
   end
 
   def subscribe_newsletter(user, sign_up_params)
