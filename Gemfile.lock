@@ -800,7 +800,7 @@ GEM
     rubyntlm (0.6.8)
       base64
     rubyvis (0.7.0)
-    rubyzip (3.7.1)
+    rubyzip (3.10.1)
     sanitize (7.0.3)
       crass (~> 1.0.9)
       nokogiri (>= 1.19.7)
@@ -912,7 +912,7 @@ GEM
     websocket-extensions (0.3.0)
     wisper (3.0.0)
     wisper-rspec (1.1.0)
-    write_xlsx (1.15.5)
+    write_xlsx (1.15.8)
       nkf
       rubyzip (>= 2.4.0, < 4.0)
     xpath (3.2.0)
