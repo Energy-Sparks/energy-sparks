@@ -47,7 +47,7 @@ module Schools
     def update
       @user = @school.find_user_or_cluster_user_by_id(params[:id])
       authorize! :update, @user
-      @user.assign_attributes(user_params.except(:role))
+      @user.assign_attributes(update_params)
       if @user.save(context: :form_update)
         update_alert_contact(@school, @user)
         redirect_to school_users_path(@school)
@@ -142,6 +142,14 @@ module Schools
 
     def set_breadcrumbs
       @breadcrumbs = [{ name: I18n.t('manage_school_menu.manage_users') }]
+    end
+
+    def update_params
+      permitted = user_params.except(:role)
+      # Cluster users belong to another school: changing their email would let
+      # this school's admin take over the account via password reset
+      permitted = permitted.except(:email) unless @user.school == @school
+      permitted
     end
 
     def user_params
