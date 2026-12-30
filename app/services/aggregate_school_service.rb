@@ -3,6 +3,22 @@
 require 'dashboard'
 
 class AggregateSchoolService
+  # Number of deserialised meter collections kept in process memory per worker.
+  # Each collection can be tens of MB, so tune this to the available RAM (set to
+  # 0 to disable the in-process cache). Only used with the file cache store.
+  DEFAULT_PROCESS_CACHE_SIZE = 2
+
+  @process_cache_mutex = Mutex.new
+
+  def self.process_cache
+    @process_cache_mutex.synchronize do
+      return @process_cache if defined?(@process_cache)
+
+      max_entries = ENV.fetch('AGGREGATED_SCHOOL_PROCESS_CACHE_SIZE', DEFAULT_PROCESS_CACHE_SIZE).to_i
+      @process_cache = max_entries.positive? ? EnergySparks::ProcessCache.new(max_entries: max_entries) : nil
+    end
+  end
+
   def initialize(active_record_school, meter_collection = nil)
     @active_record_school = active_record_school
     @meter_collection = meter_collection
@@ -13,13 +29,18 @@ class AggregateSchoolService
   end
 
   def aggregate_school
-    Rails.cache.fetch(cache_key) do
-      meter_collection = Amr::AnalyticsMeterCollectionFactory.new(@active_record_school).validated
+    process_cache = self.class.process_cache
+    store = Rails.cache
+    return aggregate_school_from_cache if process_cache.nil? || !store.respond_to?(:disk_signature)
 
-      AggregateDataService.new(meter_collection).aggregate_heat_and_electricity_meters
+    key = cache_key
+    signature = store.disk_signature(key)
+    cached = process_cache.get(key, signature)
+    return cached unless cached.nil?
 
-      meter_collection
-    end
+    collection = aggregate_school_from_cache
+    process_cache.put(key, store.disk_signature(key), collection)
+    collection
   end
 
   # overwrite whatever we have cached
@@ -73,6 +94,16 @@ class AggregateSchoolService
   end
 
   private
+
+  def aggregate_school_from_cache
+    Rails.cache.fetch(cache_key) do
+      meter_collection = Amr::AnalyticsMeterCollectionFactory.new(@active_record_school).validated
+
+      AggregateDataService.new(meter_collection).aggregate_heat_and_electricity_meters
+
+      meter_collection
+    end
+  end
 
   def cache_key
     [@active_record_school.id, @active_record_school.name.parameterize, 'aggregated_meter_collection'].join('-')

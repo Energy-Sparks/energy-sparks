@@ -213,6 +213,11 @@ class ChartDataValues
     I18n.t("advice_pages.tables.labels.bill_components.#{series_key_as_string}")
   end
 
+  # memoised per instance as this is checked for every x-axis category and series name
+  def bill_component_series_keys
+    @bill_component_series_keys ||= I18n.t('advice_pages.tables.labels.bill_components').keys.map(&:to_s)
+  end
+
   def translated_series_item_for(series_key_as_string)
     series_key_as_string = series_key_as_string.to_s
     return I18n.t('analytics.series_data_manager.series_name.baseload') if series_key_as_string.casecmp('baseload').zero?
@@ -220,7 +225,7 @@ class ChartDataValues
     return I18n.t('advice_pages.benchmarks.exemplar_school') if series_key_as_string == 'exemplar'
     return I18n.t('analytics.common.school_day') if series_key_as_string == 'school day'
 
-    return translate_bill_component_series(series_key_as_string) if I18n.t('advice_pages.tables.labels.bill_components').keys.map(&:to_s).include?(series_key_as_string)
+    return translate_bill_component_series(series_key_as_string) if bill_component_series_keys.include?(series_key_as_string)
 
     i18n_key = series_translation_key_lookup[series_key_as_string]
     return series_key_as_string unless i18n_key
