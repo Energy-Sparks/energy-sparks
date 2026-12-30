@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-describe AlertAdditionalPrioritisationData do
+describe Alerts::AdditionalPrioritisationData do
   let(:fuel_type) { :electricity }
 
   let(:amr_start_date)  { Date.new(2021, 12, 31) }
@@ -15,7 +15,7 @@ describe AlertAdditionalPrioritisationData do
   let(:meter_collection) { build(:meter_collection) }
 
   let(:asof_date)        { Date.new(2022, 12, 31) }
-  let(:alert)            { AlertAdditionalPrioritisationData.new(meter_collection) }
+  let(:alert)            { Alerts::AdditionalPrioritisationData.new(meter_collection) }
 
   before do
     allow(meter_collection).to receive(:aggregated_electricity_meters).and_return(meter)

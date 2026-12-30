@@ -5,7 +5,7 @@
 # The report includes some information about each day, as well as a summary
 # of the overall performance for that period
 #
-# Code extracted from AlertHeatingComingOnTooEarly
+# Code extracted from Alerts::Usage::HeatingComingOnTooEarly
 class HeatingStartTimeCalculator
 
   def initialize(heating_model:)

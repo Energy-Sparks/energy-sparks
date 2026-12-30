@@ -7,7 +7,7 @@ describe 'annual_gas_out_of_hours_use' do
   let!(:alerts) do
     create(:alert, school: school, alert_generation_run: alert_run, alert_type: alert_type, variables: variables)
     create(:alert, school: school, alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertAdditionalPrioritisationData'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::AdditionalPrioritisationData'),
                    variables: { gas_economic_tariff_changed_this_year: true })
   end
   let(:key) { :annual_gas_out_of_hours_use }
@@ -26,7 +26,7 @@ describe 'annual_gas_out_of_hours_use' do
     }
   end
 
-  let(:alert_type) { create(:alert_type, class_name: 'AlertOutOfHoursGasUsage') }
+  let(:alert_type) { create(:alert_type, class_name: 'Alerts::OutOfHours::GasUsage') }
   let(:alert_run) { create(:alert_generation_run, school: school) }
   let!(:report) { create(:report, key: key) }
 

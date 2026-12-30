@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-describe AlertSolarPVBenefitEstimator do
+describe Alerts::Solar::PVBenefitEstimator do
   subject(:alert) { described_class.new(meter_collection) }
 
   let(:asof_date) { Date.new(2025, 12, 31) }

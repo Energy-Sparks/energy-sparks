@@ -12,21 +12,21 @@ describe SchoolGroups::ImpactReport::Generator::OutOfHours do
     before do
       alert_generation_run = create(:alert_generation_run, school:)
       create(:alert, school: school, alert_generation_run:,
-                     alert_type: create(:alert_type, class_name: AlertOutOfHoursGasUsage),
+                     alert_type: create(:alert_type, class_name: Alerts::OutOfHours::GasUsage),
                      variables: { out_of_hours_kwh: 1,
                                   out_of_hours_co2: 2,
                                   out_of_hours_gbpcurrent: 3 })
       create(:alert, school: school, alert_generation_run:,
-                     alert_type: create(:alert_type, class_name: AlertOutOfHoursGasUsagePreviousYear))
+                     alert_type: create(:alert_type, class_name: Alerts::OutOfHours::GasUsagePreviousYear))
       create(:alert, school: school, alert_generation_run:,
-                     alert_type: create(:alert_type, class_name: AlertAdditionalPrioritisationData))
+                     alert_type: create(:alert_type, class_name: Alerts::AdditionalPrioritisationData))
       create(:alert, school: school, alert_generation_run:,
-                     alert_type: create(:alert_type, class_name: AlertOutOfHoursElectricityUsage),
+                     alert_type: create(:alert_type, class_name: Alerts::OutOfHours::ElectricityUsage),
                      variables: { out_of_hours_kwh: 4,
                                   out_of_hours_co2: 5,
                                   out_of_hours_gbpcurrent: 6 })
       create(:alert, school: school, alert_generation_run:,
-                     alert_type: create(:alert_type, class_name: AlertOutOfHoursElectricityUsagePreviousYear))
+                     alert_type: create(:alert_type, class_name: Alerts::OutOfHours::ElectricityUsagePreviousYear))
       [Comparison::AnnualChangeInGasOutOfHoursUse, Comparison::AnnualChangeInElectricityOutOfHoursUse].each(&:refresh)
     end
 

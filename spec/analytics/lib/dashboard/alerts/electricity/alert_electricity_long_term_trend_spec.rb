@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-describe AlertElectricityLongTermTrend do
+describe Alerts::Usage::ElectricityLongTermTrend do
   subject(:alert) do
     described_class.new(meter_collection)
   end

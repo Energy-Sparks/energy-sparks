@@ -8,8 +8,8 @@ module Alerts
       @aggregate_school = aggregate_school || AggregateSchoolService.new(school).aggregate_school
       @framework_adapter = framework_adapter
       @configurable_alert_types, @relevant_alert_types = RelevantAlertTypes.new(@school).list.partition do |alert_type|
-        [AlertConfigurablePeriodElectricityComparison, AlertConfigurablePeriodGasComparison,
-         AlertConfigurablePeriodStorageHeaterComparison].map(&:name).include?(alert_type.class_name)
+        [Alerts::ConfigurablePeriodElectricityComparison, Alerts::ConfigurablePeriodGasComparison,
+         Alerts::ConfigurablePeriodStorageHeaterComparison].map(&:name).include?(alert_type.class_name)
       end
     end
 
@@ -24,8 +24,8 @@ module Alerts
     private
 
     def process_alert_and_benchmarks_for(alert_type)
-      if alert_type.class_name == 'AlertImpendingHoliday'
-        # AlertImpendingHoliday is a special case where different asof_date is handled
+      if alert_type.class_name == 'Alerts::OutOfHours::ImpendingHoliday'
+        # Alerts::OutOfHours::ImpendingHoliday is a special case where different asof_date is handled
         # slightly differently
         service = generate_alert_type_run_result_service(
           alert_type: alert_type,

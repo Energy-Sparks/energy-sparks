@@ -48,7 +48,7 @@ describe SchoolGroups::ImpactReport::Generator::AnnualSaving do
         alert_generation_run = create(:alert_generation_run, school:)
         create(:alert, :energy_annual_versus_benchmark, school:, fuel_type: :gas, alert_generation_run:)
         create(:alert, school: school, alert_generation_run:,
-                       alert_type: create(:alert_type, class_name: AlertGasAnnualVersusBenchmark),
+                       alert_type: create(:alert_type, class_name: Alerts::Usage::GasAnnualVersusBenchmark),
                        variables: { temperature_adjusted_previous_year_kwh: 7,
                                     temperature_adjusted_percent: 8 })
       end

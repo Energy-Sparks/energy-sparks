@@ -2,11 +2,11 @@
 
 module Alerts
   module OutOfHours
-    class ElectricityUsageDuringCurrentHolidayWithCommunityUse < AlertElectricityUsageDuringCurrentHoliday
+    class ElectricityUsageDuringCurrentHolidayWithCommunityUse < Alerts::OutOfHours::ElectricityUsageDuringCurrentHoliday
       include UsageDuringCurrentHolidayWithCommunityUse
 
       def i18n_prefix
-        "analytics.#{AlertElectricityUsageDuringCurrentHoliday.name.underscore}"
+        'analytics.alert_electricity_usage_during_current_holiday'
       end
     end
   end

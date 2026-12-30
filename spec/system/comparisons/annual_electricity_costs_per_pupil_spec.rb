@@ -19,7 +19,7 @@ describe 'annual_electricity_costs_per_pupil' do
     }
   end
 
-  let(:alert_type) { create(:alert_type, class_name: 'AlertElectricityAnnualVersusBenchmark') }
+  let(:alert_type) { create(:alert_type, class_name: 'Alerts::Usage::ElectricityAnnualVersusBenchmark') }
   let(:alert_run) { create(:alert_generation_run, school: school) }
   let!(:report) { create(:report, key: key) }
 
@@ -27,7 +27,7 @@ describe 'annual_electricity_costs_per_pupil' do
     create(:alert, school: school, alert_generation_run: alert_run, alert_type: alert_type, variables: variables)
 
     create(:alert, school: school, alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertAdditionalPrioritisationData'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::AdditionalPrioritisationData'),
                    variables: { electricity_economic_tariff_changed_this_year: true })
   end
 

@@ -7,7 +7,7 @@ module SchoolGroups
       end
 
       def analysis
-        alert_type = AlertType.find_by_class_name('AlertSeasonalHeatingSchoolDays')
+        alert_type = AlertType.find_by_class_name('Alerts::Heating::SeasonalHeatingSchoolDays')
         @alerts = alert_type ? SchoolGroups::Alerts.new(@schools).alerts(alert_type) : []
         @categorised_savings = SchoolGroups::CategoriseSchools.new(schools: @schools).categorise_savings(@advice_page, @alerts)
         @report_headers = Comparison::HeatingInWarmWeather.default_headers

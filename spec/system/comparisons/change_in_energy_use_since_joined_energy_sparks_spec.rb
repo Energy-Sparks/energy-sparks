@@ -45,10 +45,10 @@ describe 'change_in_energy_use_since_joined_energy_sparks' do
   let!(:alerts) do
     alert_run = create(:alert_generation_run, school: school)
 
-    alert_type = create(:alert_type, class_name: 'AlertEnergyAnnualVersusBenchmark')
+    alert_type = create(:alert_type, class_name: 'Alerts::Usage::EnergyAnnualVersusBenchmark')
     create(:alert, school: school, alert_generation_run: alert_run, alert_type: alert_type, variables: variables)
 
-    alert_type = create(:alert_type, class_name: 'AlertAdditionalPrioritisationData')
+    alert_type = create(:alert_type, class_name: 'Alerts::AdditionalPrioritisationData')
     create(
       :alert,
       school: school,

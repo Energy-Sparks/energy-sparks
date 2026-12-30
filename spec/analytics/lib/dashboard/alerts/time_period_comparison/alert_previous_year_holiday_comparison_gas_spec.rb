@@ -3,7 +3,7 @@
 require 'rails_helper'
 require_relative '../holiday_comparison_shared'
 
-describe AlertPreviousYearHolidayComparisonGas do
+describe Alerts::OutOfHours::PreviousYearHolidayComparisonGas do
   it_behaves_like 'an EST-aware holiday-to-holiday comparison',
                   fuel_type: :gas, reporting_period: :same_holidays
 end

@@ -123,13 +123,13 @@ class DashboardChartAdviceBase
 
   def benchmark_data_deprecated(fuel_type, benchmark_type, datatype)
     @alerts ||= {}
-    @alerts[fuel_type] ||= AlertAnalysisBase.benchmark_alert(@school, fuel_type, last_chart_end_date)
+    @alerts[fuel_type] ||= Alerts::AnalysisBase.benchmark_alert(@school, fuel_type, last_chart_end_date)
     @alerts[fuel_type].benchmark_chart_data[benchmark_type][datatype]
   end
 
   def benchmark_alert(fuel_type)
     @benchmark_alerts ||= {}
-    @benchmark_alerts[fuel_type] ||= AlertAnalysisBase.benchmark_alert(@school, fuel_type, last_chart_end_date)
+    @benchmark_alerts[fuel_type] ||= Alerts::AnalysisBase.benchmark_alert(@school, fuel_type, last_chart_end_date)
   end
 
   def benchmark_data(fuel_type, benchmark_type, datatype, saving = false)
@@ -142,7 +142,7 @@ class DashboardChartAdviceBase
 
   def out_of_hours_alert(fuel_type)
     @out_of_hours_alerts ||= {}
-    @out_of_hours_alerts[fuel_type] ||= AlertAnalysisBase.out_of_hours_alert(@school, fuel_type, last_chart_end_date)
+    @out_of_hours_alerts[fuel_type] ||= Alerts::AnalysisBase.out_of_hours_alert(@school, fuel_type, last_chart_end_date)
   end
 
   def meter_tariffs_have_changed?(fuel_type, start_date = nil, end_date = nil)

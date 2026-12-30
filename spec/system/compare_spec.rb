@@ -224,7 +224,7 @@ describe 'compare pages', :compare, type: :system do
 
       alert_run = create(:alert_generation_run, school: school)
       create(:alert, alert_generation_run: alert_run, school: school,
-                     alert_type: create(:alert_type, class_name: 'AlertElectricityBaseloadVersusBenchmark'),
+                     alert_type: create(:alert_type, class_name: 'Alerts::Baseload::ElectricityVersusBenchmark'),
                      variables: {
                        average_baseload_last_year_kw: 1.0,
                        average_baseload_last_year_gbp: 2.0,
@@ -233,7 +233,7 @@ describe 'compare pages', :compare, type: :system do
                        one_year_saving_versus_exemplar_gbp: 5.0
                      })
       create(:alert, alert_generation_run: alert_run, school: school,
-                     alert_type: create(:alert_type, class_name: 'AlertAdditionalPrioritisationData'),
+                     alert_type: create(:alert_type, class_name: 'Alerts::AdditionalPrioritisationData'),
                      variables: {
                        electricity_economic_tariff_changed_this_year: true
                      })

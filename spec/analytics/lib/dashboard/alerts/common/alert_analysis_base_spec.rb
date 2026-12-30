@@ -5,13 +5,13 @@ require 'dashboard'
 
 # Custom subclass for testing assigning of variables in base class methods.
 # For most complex tests use a proper double
-class CustomAnalysisAlert < AlertAnalysisBase
+class CustomAnalysisAlert < Alerts::AnalysisBase
   def aggregate_meter
     nil
   end
 end
 
-describe AlertAnalysisBase do
+describe Alerts::AnalysisBase do
   describe '#assign_commmon_saving_variables' do
     let(:meter_collection)  { double('meter-collection') }
     let(:alert)             { CustomAnalysisAlert.new(meter_collection, 'analysis-test') }

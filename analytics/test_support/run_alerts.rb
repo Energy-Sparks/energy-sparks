@@ -21,7 +21,7 @@ class RunAlerts < RunAnalyticsTest
 
   def self.alerts_default_config
     {
-      no_alerts:   [ AlertSchoolWeekComparisonGas ], #,  AlertCommunitySchoolWeekComparisonElectricity  AlertCommunityPreviousHolidayComparisonGas,
+      no_alerts:   [ Alerts::Usage::SchoolWeekComparisonGas ], #,  Alerts::Usage::CommunitySchoolWeekComparisonElectricity  Alerts::OutOfHours::CommunityPreviousHolidayComparisonGas,
       alerts: nil,
       control:  {
                   compare_results: {
@@ -45,7 +45,7 @@ class RunAlerts < RunAnalyticsTest
       {
           schools:  schools_list,
           alerts:   {
-            alerts: [ AlertTurnHeatingOff ],
+            alerts: [ Alerts::Heating::TurnHeatingOff ],
             control: {
               asof_date:  config[:asof_date],
               forecast:   config[:forecast]
@@ -70,7 +70,7 @@ class RunAlerts < RunAnalyticsTest
   def run(alerts, control, asof_date)
     ENV['ENERGYSPARKSTODAY'] = asof_date.to_s # allow constructor to know run date
 
-    alerts = AlertAnalysisBase.all_available_alerts if alerts.nil?
+    alerts = Alerts::AnalysisBase.all_available_alerts if alerts.nil?
 
     @excel_tab_names = class_names_to_excel_tab_names(alerts)
 

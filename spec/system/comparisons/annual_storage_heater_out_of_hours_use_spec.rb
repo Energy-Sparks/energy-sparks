@@ -18,7 +18,7 @@ describe 'annual_storage_heater_out_of_hours_use' do
     }
   end
 
-  let(:alert_type) { create(:alert_type, class_name: 'AlertStorageHeaterOutOfHours') }
+  let(:alert_type) { create(:alert_type, class_name: 'Alerts::OutOfHours::StorageHeater') }
   let(:alert_run) { create(:alert_generation_run, school: school) }
   let!(:report) { create(:report, key: key) }
 

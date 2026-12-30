@@ -1,7 +1,9 @@
 #======================== Heating coming on too early in morning ==============
-require_relative '../../gas/alert_gas_model_base'
+class AlertSummerHolidayRefrigerationAnalysis < Alerts::ElectricityOnlyBase
+  def i18n_prefix
+    "analytics.#{self.class.name.underscore}"
+  end
 
-class AlertSummerHolidayRefrigerationAnalysis < AlertElectricityOnlyBase
   MINIMUM_SUMMER_DROP_KW = 0.2
   RATING_BASED_ON_YEARS_DATA = 3
   SIGNIFICANT_£_DROP = 200

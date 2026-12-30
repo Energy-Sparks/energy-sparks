@@ -38,7 +38,7 @@ FactoryBot.define do
           "current_year_#{fuel_type}_gbpcurrent": 1200.0,
           solar_type: 'synthetic' }
       end
-      alert_type { association(:alert_type, class_name: 'AlertEnergyAnnualVersusBenchmark', fuel_type:) }
+      alert_type { association(:alert_type, class_name: 'Alerts::Usage::EnergyAnnualVersusBenchmark', fuel_type:) }
     end
   end
 end

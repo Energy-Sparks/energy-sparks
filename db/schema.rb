@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_30_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
   enable_extension "pg_catalog.plpgsql"
@@ -2859,7 +2859,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) "json"(out_of_hours_kwh double precision, out_of_hours_co2 double precision, out_of_hours_gbpcurrent double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertOutOfHoursElectricityUsage'::text))) usage,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::OutOfHours::ElectricityUsage'::text))) usage,
       ( SELECT alerts.alert_generation_run_id,
               alerts.school_id,
               "json".out_of_hours_kwh AS previous_out_of_hours_kwh,
@@ -2868,13 +2868,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) "json"(out_of_hours_kwh double precision, out_of_hours_co2 double precision, out_of_hours_gbpcurrent double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertOutOfHoursElectricityUsagePreviousYear'::text))) usage_previous_year,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::OutOfHours::ElectricityUsagePreviousYear'::text))) usage_previous_year,
       ( SELECT alerts.alert_generation_run_id,
               "json".electricity_economic_tariff_changed_this_year AS economic_tariff_changed_this_year
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) "json"(electricity_economic_tariff_changed_this_year boolean)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertAdditionalPrioritisationData'::text))) additional,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::AdditionalPrioritisationData'::text))) additional,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -2901,7 +2901,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) "json"(out_of_hours_kwh double precision, out_of_hours_co2 double precision, out_of_hours_gbpcurrent double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertOutOfHoursGasUsage'::text))) usage,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::OutOfHours::GasUsage'::text))) usage,
       ( SELECT alerts.alert_generation_run_id,
               alerts.school_id,
               "json".out_of_hours_kwh AS previous_out_of_hours_kwh,
@@ -2910,13 +2910,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) "json"(out_of_hours_kwh double precision, out_of_hours_co2 double precision, out_of_hours_gbpcurrent double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertOutOfHoursGasUsagePreviousYear'::text))) usage_previous_year,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::OutOfHours::GasUsagePreviousYear'::text))) usage_previous_year,
       ( SELECT alerts.alert_generation_run_id,
               "json".gas_economic_tariff_changed_this_year AS economic_tariff_changed_this_year
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) "json"(gas_economic_tariff_changed_this_year boolean)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertAdditionalPrioritisationData'::text))) additional,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::AdditionalPrioritisationData'::text))) additional,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -2943,7 +2943,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) "json"(out_of_hours_kwh double precision, out_of_hours_co2 double precision, out_of_hours_gbpcurrent double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertStorageHeaterOutOfHours'::text))) usage,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::OutOfHours::StorageHeater'::text))) usage,
       ( SELECT alerts.alert_generation_run_id,
               alerts.school_id,
               "json".out_of_hours_kwh AS previous_out_of_hours_kwh,
@@ -2952,13 +2952,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) "json"(out_of_hours_kwh double precision, out_of_hours_co2 double precision, out_of_hours_gbpcurrent double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertOutOfHoursStorageHeaterUsagePreviousYear'::text))) usage_previous_year,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::OutOfHours::StorageHeaterUsagePreviousYear'::text))) usage_previous_year,
       ( SELECT alerts.alert_generation_run_id,
               "json".electricity_economic_tariff_changed_this_year AS economic_tariff_changed_this_year
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) "json"(electricity_economic_tariff_changed_this_year boolean)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertAdditionalPrioritisationData'::text))) additional,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::AdditionalPrioritisationData'::text))) additional,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -2990,14 +2990,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data_1(one_year_electricity_per_pupil_gbp double precision, one_year_electricity_per_pupil_kwh double precision, one_year_electricity_per_pupil_co2 double precision, last_year_gbp double precision, last_year_kwh double precision, last_year_co2 double precision, one_year_saving_versus_exemplar_gbpcurrent double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertElectricityAnnualVersusBenchmark'::text))) data,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::ElectricityAnnualVersusBenchmark'::text))) data,
       ( SELECT alerts.alert_generation_run_id,
               alerts.school_id,
               data_1.electricity_economic_tariff_changed_this_year
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data_1(electricity_economic_tariff_changed_this_year boolean)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertAdditionalPrioritisationData'::text))) additional,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::AdditionalPrioritisationData'::text))) additional,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -3031,13 +3031,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data_1(schoolday_open_percent double precision, schoolday_closed_percent double precision, holidays_percent double precision, weekends_percent double precision, community_percent double precision, community_gbp double precision, out_of_hours_gbp double precision, potential_saving_gbp double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertOutOfHoursElectricityUsage'::text))) data,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::OutOfHours::ElectricityUsage'::text))) data,
       ( SELECT alerts.alert_generation_run_id,
               data_1.electricity_economic_tariff_changed_this_year
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data_1(electricity_economic_tariff_changed_this_year boolean)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertAdditionalPrioritisationData'::text))) additional,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::AdditionalPrioritisationData'::text))) additional,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -3052,21 +3052,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(last_year_gbp double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertElectricityAnnualVersusBenchmark'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::ElectricityAnnualVersusBenchmark'::text))
           ), gas AS (
            SELECT alerts.alert_generation_run_id,
               data.last_year_gbp
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(last_year_gbp double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertGasAnnualVersusBenchmark'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::GasAnnualVersusBenchmark'::text))
           ), storage_heaters AS (
            SELECT alerts.alert_generation_run_id,
               data.last_year_gbp
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(last_year_gbp double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertStorageHeaterAnnualVersusBenchmark'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::StorageHeaterAnnualVersusBenchmark'::text))
           ), energy AS (
            SELECT alerts.alert_generation_run_id,
               data.last_year_gbp,
@@ -3076,7 +3076,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(last_year_gbp double precision, one_year_energy_per_pupil_gbp double precision, last_year_co2_tonnes double precision, last_year_kwh double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertEnergyAnnualVersusBenchmark'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::EnergyAnnualVersusBenchmark'::text))
           ), additional AS (
            SELECT alerts.alert_generation_run_id,
               alerts.school_id,
@@ -3086,7 +3086,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(school_type_name text, pupils double precision, floor_area double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertAdditionalPrioritisationData'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::AdditionalPrioritisationData'::text))
           ), latest_runs AS (
            SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
@@ -3126,7 +3126,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(one_year_electricity_per_pupil_kwh double precision, one_year_electricity_per_pupil_gbp double precision, one_year_electricity_per_pupil_co2 double precision, one_year_electricity_per_floor_area_kwh double precision, one_year_electricity_per_floor_area_gbp double precision, one_year_electricity_per_floor_area_co2 double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertElectricityAnnualVersusBenchmark'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::ElectricityAnnualVersusBenchmark'::text))
           ), gas AS (
            SELECT alerts.alert_generation_run_id,
               data.one_year_gas_per_pupil_kwh,
@@ -3138,7 +3138,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(one_year_gas_per_pupil_kwh double precision, one_year_gas_per_pupil_gbp double precision, one_year_gas_per_pupil_co2 double precision, one_year_gas_per_floor_area_kwh double precision, one_year_gas_per_floor_area_gbp double precision, one_year_gas_per_floor_area_co2 double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertGasAnnualVersusBenchmark'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::GasAnnualVersusBenchmark'::text))
           ), storage_heaters AS (
            SELECT alerts.alert_generation_run_id,
               data.one_year_gas_per_pupil_kwh,
@@ -3150,7 +3150,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(one_year_gas_per_pupil_kwh double precision, one_year_gas_per_pupil_gbp double precision, one_year_gas_per_pupil_co2 double precision, one_year_gas_per_floor_area_kwh double precision, one_year_gas_per_floor_area_gbp double precision, one_year_gas_per_floor_area_co2 double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertStorageHeaterAnnualVersusBenchmark'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::StorageHeaterAnnualVersusBenchmark'::text))
           ), additional AS (
            SELECT alerts.alert_generation_run_id,
               alerts.school_id,
@@ -3161,7 +3161,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(electricity_economic_tariff_changed_this_year boolean, gas_economic_tariff_changed_this_year boolean, pupils double precision, floor_area double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertAdditionalPrioritisationData'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::AdditionalPrioritisationData'::text))
           ), latest_runs AS (
            SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
@@ -3208,7 +3208,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(last_year_kwh double precision, last_year_co2 double precision, last_year_gbp double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertElectricityAnnualVersusBenchmark'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::ElectricityAnnualVersusBenchmark'::text))
           ), gas AS (
            SELECT alerts.alert_generation_run_id,
               data.last_year_kwh,
@@ -3217,7 +3217,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(last_year_kwh double precision, last_year_co2 double precision, last_year_gbp double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertGasAnnualVersusBenchmark'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::GasAnnualVersusBenchmark'::text))
           ), storage_heaters AS (
            SELECT alerts.alert_generation_run_id,
               data.last_year_kwh,
@@ -3226,7 +3226,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(last_year_kwh double precision, last_year_co2 double precision, last_year_gbp double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertStorageHeaterAnnualVersusBenchmark'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::StorageHeaterAnnualVersusBenchmark'::text))
           ), additional AS (
            SELECT alerts.alert_generation_run_id,
               alerts.school_id,
@@ -3238,7 +3238,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(electricity_economic_tariff_changed_this_year boolean, gas_economic_tariff_changed_this_year boolean, school_type_name text, pupils double precision, floor_area double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertAdditionalPrioritisationData'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::AdditionalPrioritisationData'::text))
           ), latest_runs AS (
            SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
@@ -3295,13 +3295,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data_1(schoolday_open_percent double precision, schoolday_closed_percent double precision, holidays_percent double precision, weekends_percent double precision, community_percent double precision, community_gbp double precision, out_of_hours_gbp double precision, potential_saving_gbp double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertOutOfHoursGasUsage'::text))) data,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::OutOfHours::GasUsage'::text))) data,
       ( SELECT alerts.alert_generation_run_id,
               data_1.gas_economic_tariff_changed_this_year
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data_1(gas_economic_tariff_changed_this_year boolean)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertAdditionalPrioritisationData'::text))) additional,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::AdditionalPrioritisationData'::text))) additional,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -3322,7 +3322,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(one_year_gas_per_floor_area_gbp double precision, one_year_gas_per_floor_area_kwh double precision, one_year_gas_per_floor_area_co2 double precision, last_year_gbp double precision, last_year_kwh double precision, last_year_co2 double precision, one_year_saving_versus_exemplar_gbpcurrent double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertGasAnnualVersusBenchmark'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::GasAnnualVersusBenchmark'::text))
           ), storage_heaters AS (
            SELECT alerts.alert_generation_run_id,
               data.one_year_gas_per_floor_area_gbp,
@@ -3335,7 +3335,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(one_year_gas_per_floor_area_gbp double precision, one_year_gas_per_floor_area_kwh double precision, one_year_gas_per_floor_area_co2 double precision, last_year_gbp double precision, last_year_kwh double precision, last_year_co2 double precision, one_year_saving_versus_exemplar_gbpcurrent double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertStorageHeaterAnnualVersusBenchmark'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::StorageHeaterAnnualVersusBenchmark'::text))
           ), additional AS (
            SELECT alerts.alert_generation_run_id,
               alerts.school_id,
@@ -3344,7 +3344,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(gas_economic_tariff_changed_this_year boolean, electricity_economic_tariff_changed_this_year boolean)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertAdditionalPrioritisationData'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::AdditionalPrioritisationData'::text))
           ), latest_runs AS (
            SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
@@ -3396,7 +3396,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data_1(schoolday_open_percent double precision, schoolday_closed_percent double precision, holidays_percent double precision, weekends_percent double precision, holidays_gbp double precision, weekends_gbp double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertStorageHeaterOutOfHours'::text))) data,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::OutOfHours::StorageHeater'::text))) data,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -3423,14 +3423,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(average_baseload_last_year_kw double precision, average_baseload_last_year_gbp double precision, one_year_baseload_per_pupil_kw double precision, annual_baseload_percent double precision, one_year_saving_versus_exemplar_gbp double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertElectricityBaseloadVersusBenchmark'::text))) baseload,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Baseload::ElectricityVersusBenchmark'::text))) baseload,
       ( SELECT alerts.alert_generation_run_id,
               alerts.school_id,
               data.electricity_economic_tariff_changed_this_year
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(electricity_economic_tariff_changed_this_year boolean)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertAdditionalPrioritisationData'::text))) additional,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::AdditionalPrioritisationData'::text))) additional,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -3471,7 +3471,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data_1(difference_percent double precision, difference_gbpcurrent double precision, difference_kwh double precision, current_period_type text, current_period_start_date date, current_period_end_date date, truncated_current_period boolean, previous_period_type text, previous_period_start_date date, previous_period_end_date date, pupils_changed boolean, tariff_has_changed boolean)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertPreviousHolidayComparisonElectricity'::text))) data,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::OutOfHours::PreviousHolidayComparisonElectricity'::text))) data,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -3512,7 +3512,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data_1(current_period_type text, current_period_start_date date, current_period_end_date date, difference_gbpcurrent double precision, difference_kwh double precision, difference_percent double precision, previous_period_type text, previous_period_start_date date, previous_period_end_date date, pupils_changed boolean, tariff_has_changed boolean, truncated_current_period boolean)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertPreviousYearHolidayComparisonElectricity'::text))) data,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::OutOfHours::PreviousYearHolidayComparisonElectricity'::text))) data,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -3542,7 +3542,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(previous_year_electricity_kwh double precision, current_year_electricity_kwh double precision, previous_year_electricity_co2 double precision, current_year_electricity_co2 double precision, previous_year_electricity_gbpcurrent double precision, current_year_electricity_gbpcurrent double precision, solar_type text)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertEnergyAnnualVersusBenchmark'::text))) energy,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::EnergyAnnualVersusBenchmark'::text))) energy,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -3606,14 +3606,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(previous_year_electricity_kwh double precision, current_year_electricity_kwh double precision, previous_year_electricity_co2 double precision, current_year_electricity_co2 double precision, previous_year_electricity_gbp double precision, current_year_electricity_gbp double precision, previous_year_gas_kwh double precision, current_year_gas_kwh double precision, previous_year_gas_co2 double precision, current_year_gas_co2 double precision, previous_year_gas_gbp double precision, current_year_gas_gbp double precision, previous_year_storage_heaters_kwh double precision, current_year_storage_heaters_kwh double precision, previous_year_storage_heaters_co2 double precision, current_year_storage_heaters_co2 double precision, previous_year_storage_heaters_gbp double precision, current_year_storage_heaters_gbp double precision, previous_year_solar_pv_kwh double precision, current_year_solar_pv_kwh double precision, previous_year_solar_pv_co2 double precision, current_year_solar_pv_co2 double precision, solar_type text)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertEnergyAnnualVersusBenchmark'::text))) energy,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::EnergyAnnualVersusBenchmark'::text))) energy,
       ( SELECT alerts.alert_generation_run_id,
               data.electricity_economic_tariff_changed_this_year,
               data.gas_economic_tariff_changed_this_year
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(electricity_economic_tariff_changed_this_year boolean, gas_economic_tariff_changed_this_year boolean)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertAdditionalPrioritisationData'::text))) additional,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::AdditionalPrioritisationData'::text))) additional,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -3674,13 +3674,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(activationyear_electricity_kwh double precision, current_year_electricity_kwh double precision, activationyear_electricity_co2 double precision, current_year_electricity_co2 double precision, activationyear_electricity_gbp double precision, current_year_electricity_gbp double precision, activationyear_gas_kwh double precision, current_year_gas_kwh double precision, activationyear_gas_co2 double precision, current_year_gas_co2 double precision, activationyear_gas_gbp double precision, current_year_gas_gbp double precision, activationyear_storage_heaters_kwh double precision, current_year_storage_heaters_kwh double precision, activationyear_storage_heaters_co2 double precision, current_year_storage_heaters_co2 double precision, activationyear_storage_heaters_gbp double precision, current_year_storage_heaters_gbp double precision, activationyear_electricity_kwh_relative_percent text, activationyear_gas_kwh_relative_percent text, activationyear_storage_heaters_kwh_relative_percent text, solar_type text)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertEnergyAnnualVersusBenchmark'::text))) energy,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::EnergyAnnualVersusBenchmark'::text))) energy,
       ( SELECT alerts.alert_generation_run_id,
               data.activation_date
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(activation_date date)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertAdditionalPrioritisationData'::text))) additional,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::AdditionalPrioritisationData'::text))) additional,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -3721,7 +3721,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data_1(difference_percent double precision, difference_gbpcurrent double precision, difference_kwh double precision, current_period_type text, current_period_start_date date, current_period_end_date date, truncated_current_period boolean, previous_period_type text, previous_period_start_date date, previous_period_end_date date, pupils_changed boolean, tariff_has_changed boolean)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertPreviousHolidayComparisonGas'::text))) data,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::OutOfHours::PreviousHolidayComparisonGas'::text))) data,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -3762,7 +3762,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data_1(difference_percent double precision, difference_gbpcurrent double precision, difference_kwh double precision, current_period_type text, current_period_start_date date, current_period_end_date date, truncated_current_period boolean, previous_period_type text, previous_period_start_date date, previous_period_end_date date, pupils_changed boolean, tariff_has_changed boolean)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertPreviousYearHolidayComparisonGas'::text))) data,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::OutOfHours::PreviousYearHolidayComparisonGas'::text))) data,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -3793,7 +3793,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) "json"(previous_year_gas_kwh double precision, current_year_gas_kwh double precision, previous_year_gas_co2 double precision, current_year_gas_co2 double precision, previous_year_gas_gbpcurrent double precision, current_year_gas_gbpcurrent double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertEnergyAnnualVersusBenchmark'::text))) energy,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::EnergyAnnualVersusBenchmark'::text))) energy,
       ( SELECT alerts.alert_generation_run_id,
               alerts.school_id,
               "json".temperature_adjusted_previous_year_kwh,
@@ -3801,7 +3801,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) "json"(temperature_adjusted_previous_year_kwh double precision, temperature_adjusted_percent double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertGasAnnualVersusBenchmark'::text))) gas,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::GasAnnualVersusBenchmark'::text))) gas,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -3827,7 +3827,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(previous_year_solar_pv_kwh double precision, current_year_solar_pv_kwh double precision, previous_year_solar_pv_co2 double precision, current_year_solar_pv_co2 double precision, solar_type text)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertEnergyAnnualVersusBenchmark'::text))) versus_benchmark,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::EnergyAnnualVersusBenchmark'::text))) versus_benchmark,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -3858,7 +3858,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) "json"(previous_year_storage_heaters_kwh double precision, current_year_storage_heaters_kwh double precision, previous_year_storage_heaters_co2 double precision, current_year_storage_heaters_co2 double precision, previous_year_storage_heaters_gbpcurrent double precision, current_year_storage_heaters_gbpcurrent double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertEnergyAnnualVersusBenchmark'::text))) energy,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::EnergyAnnualVersusBenchmark'::text))) energy,
       ( SELECT alerts.alert_generation_run_id,
               alerts.school_id,
               "json".temperature_adjusted_previous_year_kwh,
@@ -3866,7 +3866,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) "json"(temperature_adjusted_previous_year_kwh double precision, temperature_adjusted_percent double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertStorageHeaterAnnualVersusBenchmark'::text))) storage,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::StorageHeaterAnnualVersusBenchmark'::text))) storage,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -3890,7 +3890,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM (alerts
                JOIN alert_types ON ((alerts.alert_type_id = alert_types.id))),
               LATERAL jsonb_to_record(alerts.variables) "json"(current_period_kwh double precision, previous_period_kwh double precision, current_period_co2 double precision, previous_period_co2 double precision, current_period_gbp double precision, previous_period_gbp double precision, tariff_has_changed boolean, pupils_changed boolean, floor_area_changed boolean)
-            WHERE (alert_types.class_name = 'AlertConfigurablePeriodElectricityComparison'::text)
+            WHERE (alert_types.class_name = 'Alerts::ConfigurablePeriodElectricityComparison'::text)
           ), gas AS (
            SELECT alerts.alert_generation_run_id,
               alerts.comparison_report_id,
@@ -3907,7 +3907,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM (alerts
                JOIN alert_types ON ((alerts.alert_type_id = alert_types.id))),
               LATERAL jsonb_to_record(alerts.variables) "json"(current_period_kwh double precision, previous_period_kwh double precision, current_period_co2 double precision, previous_period_co2 double precision, current_period_gbp double precision, previous_period_gbp double precision, previous_period_kwh_unadjusted double precision, tariff_has_changed boolean, pupils_changed boolean, floor_area_changed boolean)
-            WHERE (alert_types.class_name = 'AlertConfigurablePeriodGasComparison'::text)
+            WHERE (alert_types.class_name = 'Alerts::ConfigurablePeriodGasComparison'::text)
           ), storage_heater AS (
            SELECT alerts.alert_generation_run_id,
               alerts.comparison_report_id,
@@ -3924,14 +3924,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM (alerts
                JOIN alert_types ON ((alerts.alert_type_id = alert_types.id))),
               LATERAL jsonb_to_record(alerts.variables) "json"(current_period_kwh double precision, previous_period_kwh double precision, current_period_co2 double precision, previous_period_co2 double precision, current_period_gbp double precision, previous_period_gbp double precision, previous_period_kwh_unadjusted double precision, tariff_has_changed boolean, pupils_changed boolean, floor_area_changed boolean)
-            WHERE (alert_types.class_name = 'AlertConfigurablePeriodStorageHeaterComparison'::text)
+            WHERE (alert_types.class_name = 'Alerts::ConfigurablePeriodStorageHeaterComparison'::text)
           ), benchmark AS (
            SELECT alerts.alert_generation_run_id,
               data.solar_type
              FROM (alerts
                JOIN alert_types ON ((alerts.alert_type_id = alert_types.id))),
               LATERAL jsonb_to_record(alerts.variables) data(solar_type text)
-            WHERE (alert_types.class_name = 'AlertEnergyAnnualVersusBenchmark'::text)
+            WHERE (alert_types.class_name = 'Alerts::Usage::EnergyAnnualVersusBenchmark'::text)
           ), additional AS (
            SELECT alerts.alert_generation_run_id,
               alerts.school_id,
@@ -3939,7 +3939,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM (alerts
                JOIN alert_types ON ((alerts.alert_type_id = alert_types.id))),
               LATERAL jsonb_to_record(alerts.variables) data(activation_date date)
-            WHERE (alert_types.class_name = 'AlertAdditionalPrioritisationData'::text)
+            WHERE (alert_types.class_name = 'Alerts::AdditionalPrioritisationData'::text)
           ), latest_runs AS (
            SELECT ranked.id
              FROM ( SELECT alert_generation_runs.id,
@@ -3998,7 +3998,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
        JOIN alerts ON ((alerts.alert_generation_run_id = alert_generation_runs.id)))
        JOIN alert_types ON ((alert_types.id = alerts.alert_type_id)))
        CROSS JOIN LATERAL jsonb_to_record(alerts.variables) data(holiday_projected_usage_gbp double precision, holiday_usage_to_date_gbp double precision, holiday_type text, holiday_start_date date, holiday_end_date date))
-    WHERE (((alert_types.class_name = 'Alerts::OutOfHours::ElectricityUsageDuringCurrentHolidayWithCommunityUse'::text) AND (alerts.enough_data = 1)) OR (alert_types.class_name = 'AlertElectricityUsageDuringCurrentHoliday'::text))
+    WHERE (((alert_types.class_name = 'Alerts::OutOfHours::ElectricityUsageDuringCurrentHolidayWithCommunityUse'::text) AND (alerts.enough_data = 1)) OR (alert_types.class_name = 'Alerts::OutOfHours::ElectricityUsageDuringCurrentHoliday'::text))
     ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC,
           CASE
               WHEN (alert_types.class_name = 'Alerts::OutOfHours::ElectricityUsageDuringCurrentHolidayWithCommunityUse'::text) THEN 0
@@ -4025,13 +4025,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data_1(average_school_day_last_year_kw_per_floor_area double precision, average_school_day_last_year_kw double precision, exemplar_kw double precision, one_year_saving_versus_exemplar_gbp double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertElectricityPeakKWVersusBenchmark'::text))) data,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::ElectricityPeakKWVersusBenchmark'::text))) data,
       ( SELECT alerts.alert_generation_run_id,
               data_1.electricity_economic_tariff_changed_this_year
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data_1(electricity_economic_tariff_changed_this_year boolean)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertAdditionalPrioritisationData'::text))) additional,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::AdditionalPrioritisationData'::text))) additional,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -4086,7 +4086,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
        JOIN alerts ON ((alerts.alert_generation_run_id = alert_generation_runs.id)))
        JOIN alert_types ON ((alert_types.id = alerts.alert_type_id)))
        CROSS JOIN LATERAL jsonb_to_record(alerts.variables) data(holiday_projected_usage_gbp double precision, holiday_usage_to_date_gbp double precision, holiday_type text, holiday_start_date date, holiday_end_date date))
-    WHERE (((alert_types.class_name = 'Alerts::OutOfHours::GasHeatingHotWaterOnDuringHolidayWithCommunityUse'::text) AND (alerts.enough_data = 1)) OR (alert_types.class_name = 'AlertGasHeatingHotWaterOnDuringHoliday'::text))
+    WHERE (((alert_types.class_name = 'Alerts::OutOfHours::GasHeatingHotWaterOnDuringHolidayWithCommunityUse'::text) AND (alerts.enough_data = 1)) OR (alert_types.class_name = 'Alerts::Heating::GasHeatingHotWaterOnDuringHoliday'::text))
     ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC,
           CASE
               WHEN (alert_types.class_name = 'Alerts::OutOfHours::GasHeatingHotWaterOnDuringHolidayWithCommunityUse'::text) THEN 0
@@ -4138,7 +4138,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) "json"(avg_week_start_time time without time zone, one_year_optimum_start_saving_gbpcurrent double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertHeatingComingOnTooEarly'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::HeatingComingOnTooEarly'::text))
           ), optimum AS (
            SELECT alerts.alert_generation_run_id,
               "json".average_start_time_hh_mm,
@@ -4150,7 +4150,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) "json"(average_start_time_hh_mm time without time zone, start_time_standard_devation double precision, rating double precision, regression_start_time double precision, optimum_start_sensitivity double precision, regression_r2 double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertOptimumStartAnalysis'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Heating::OptimumStartAnalysis'::text))
           ), additional AS (
            SELECT alerts.alert_generation_run_id,
               alerts.school_id,
@@ -4158,7 +4158,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) "json"(gas_economic_tariff_changed_this_year boolean)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertAdditionalPrioritisationData'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::AdditionalPrioritisationData'::text))
           ), latest_runs AS (
            SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
@@ -4194,13 +4194,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(percent_of_annual_heating double precision, warm_weather_heating_days_all_days_kwh double precision, warm_weather_heating_days_all_days_co2 double precision, warm_weather_heating_days_all_days_gbpcurrent double precision, warm_weather_heating_days_all_days_days double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertSeasonalHeatingSchoolDays'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Heating::SeasonalHeatingSchoolDays'::text))
           ), additional AS (
            SELECT alerts.alert_generation_run_id,
               alerts.school_id
              FROM alerts,
               alert_types
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertAdditionalPrioritisationData'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::AdditionalPrioritisationData'::text))
           ), latest_runs AS (
            SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
@@ -4227,14 +4227,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(last_year_kwh double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertGasAnnualVersusBenchmark'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::GasAnnualVersusBenchmark'::text))
           ), hot_water AS (
            SELECT alerts.alert_generation_run_id,
               data.existing_gas_annual_kwh
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(existing_gas_annual_kwh double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertHotWaterEfficiency'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::HotWater::Efficiency'::text))
           ), latest_runs AS (
            SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
@@ -4270,7 +4270,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) "json"(current_period_kwh double precision, previous_period_kwh double precision, current_period_co2 double precision, previous_period_co2 double precision, current_period_gbp double precision, previous_period_gbp double precision, tariff_has_changed boolean, pupils_changed boolean, floor_area_changed boolean, current_period_type text, current_period_start_date date, current_period_end_date date, truncated_current_period boolean)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertHolidayAndTermElectricityComparison'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::OutOfHours::HolidayAndTermElectricityComparison'::text))
           ), gas AS (
            SELECT alerts.alert_generation_run_id,
               "json".current_period_kwh,
@@ -4290,7 +4290,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) "json"(current_period_kwh double precision, previous_period_kwh double precision, current_period_co2 double precision, previous_period_co2 double precision, current_period_gbp double precision, previous_period_gbp double precision, previous_period_kwh_unadjusted double precision, tariff_has_changed boolean, pupils_changed boolean, floor_area_changed boolean, current_period_type text, current_period_start_date date, current_period_end_date date, truncated_current_period boolean)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertHolidayAndTermGasComparison'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::OutOfHours::HolidayAndTermGasComparison'::text))
           ), storage_heater AS (
            SELECT alerts.alert_generation_run_id,
               "json".current_period_kwh,
@@ -4310,14 +4310,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) "json"(current_period_kwh double precision, previous_period_kwh double precision, current_period_co2 double precision, previous_period_co2 double precision, current_period_gbp double precision, previous_period_gbp double precision, previous_period_kwh_unadjusted double precision, tariff_has_changed boolean, pupils_changed boolean, floor_area_changed boolean, current_period_type text, current_period_start_date date, current_period_end_date date, truncated_current_period boolean)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertHolidayAndTermStorageHeaterComparison'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::OutOfHours::HolidayAndTermStorageHeaterComparison'::text))
           ), enba AS (
            SELECT alerts.alert_generation_run_id,
               data.solar_type
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(solar_type text)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertEnergyAnnualVersusBenchmark'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Usage::EnergyAnnualVersusBenchmark'::text))
           ), additional AS (
            SELECT alerts.alert_generation_run_id,
               alerts.school_id,
@@ -4325,7 +4325,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(activation_date date)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertAdditionalPrioritisationData'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::AdditionalPrioritisationData'::text))
           ), latest_runs AS (
            SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
@@ -4410,7 +4410,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data_1(last_year_holiday_gas_gbp double precision, last_year_holiday_electricity_gbp double precision, last_year_holiday_gas_gbpcurrent double precision, last_year_holiday_electricity_gbpcurrent double precision, last_year_holiday_gas_kwh_per_floor_area double precision, last_year_holiday_electricity_kwh_per_floor_area double precision, last_year_holiday_type text, last_year_holiday_start_date date, last_year_holiday_end_date date, holiday_start_date date)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertImpendingHoliday'::text))) data,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::OutOfHours::ImpendingHoliday'::text))) data,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -4435,7 +4435,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data_1(avg_gas_per_pupil_gbp double precision, benchmark_existing_gas_efficiency double precision, benchmark_gas_better_control_saving_gbp double precision, benchmark_point_of_use_electric_saving_gbp double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertHotWaterEfficiency'::text))) data,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::HotWater::Efficiency'::text))) data,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -4463,13 +4463,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data_1(predicted_percent_increase_in_usage double precision, average_baseload_last_year_kw double precision, average_baseload_last_week_kw double precision, change_in_baseload_kw double precision, next_year_change_in_baseload_gbpcurrent double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertChangeInElectricityBaseloadShortTerm'::text))) data,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Baseload::ChangeInElectricityShortTerm'::text))) data,
       ( SELECT alerts.alert_generation_run_id,
               data_1.electricity_economic_tariff_changed_this_year
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data_1(electricity_economic_tariff_changed_this_year boolean)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertAdditionalPrioritisationData'::text))) additional,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::AdditionalPrioritisationData'::text))) additional,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -4494,14 +4494,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data_1(percent_seasonal_variation double precision, summer_kw double precision, winter_kw double precision, annual_cost_gbpcurrent double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertSeasonalBaseloadVariation'::text))) data,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Baseload::SeasonalVariation'::text))) data,
       ( SELECT alerts.alert_generation_run_id,
               alerts.school_id,
               data_1.electricity_economic_tariff_changed_this_year
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data_1(electricity_economic_tariff_changed_this_year boolean)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertAdditionalPrioritisationData'::text))) additional,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::AdditionalPrioritisationData'::text))) additional,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -4528,7 +4528,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(annual_electricity_kwh double precision, annual_mains_consumed_kwh double precision, annual_solar_pv_kwh double precision, annual_exported_solar_pv_kwh double precision, annual_solar_pv_consumed_onsite_kwh double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertSolarGeneration'::text))) solar_generation,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Solar::Generation'::text))) solar_generation,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -4553,14 +4553,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(optimum_kwp double precision, optimum_payback_years double precision, optimum_mains_reduction_percent double precision, one_year_saving_gbpcurrent double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertSolarPVBenefitEstimator'::text))) benefit_estimate,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Solar::PVBenefitEstimator'::text))) benefit_estimate,
       ( SELECT alerts.alert_generation_run_id,
               alerts.school_id,
               data.electricity_economic_tariff_changed_this_year
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(electricity_economic_tariff_changed_this_year boolean)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertAdditionalPrioritisationData'::text))) additional,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::AdditionalPrioritisationData'::text))) additional,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -4580,7 +4580,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
        JOIN alerts ON ((alerts.alert_generation_run_id = alert_generation_runs.id)))
        JOIN alert_types ON ((alert_types.id = alerts.alert_type_id)))
        CROSS JOIN LATERAL jsonb_to_record(alerts.variables) data(holiday_projected_usage_gbp double precision, holiday_usage_to_date_gbp double precision, holiday_type text, holiday_start_date date, holiday_end_date date))
-    WHERE (((alert_types.class_name = 'Alerts::OutOfHours::StorageHeaterHeatingOnDuringHolidayWithCommunityUse'::text) AND (alerts.enough_data = 1)) OR (alert_types.class_name = 'AlertStorageHeaterHeatingOnDuringHoliday'::text))
+    WHERE (((alert_types.class_name = 'Alerts::OutOfHours::StorageHeaterHeatingOnDuringHolidayWithCommunityUse'::text) AND (alerts.enough_data = 1)) OR (alert_types.class_name = 'Alerts::Heating::StorageHeaterHeatingOnDuringHoliday'::text))
     ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC,
           CASE
               WHEN (alert_types.class_name = 'Alerts::OutOfHours::StorageHeaterHeatingOnDuringHolidayWithCommunityUse'::text) THEN 0
@@ -4600,7 +4600,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data_1("annual_saving_1_C_change_gbp" double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertHeatingSensitivityAdvice'::text))) data,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Heating::HeatingSensitivityAdvice'::text))) data,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs
@@ -4616,7 +4616,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(r2 double precision, potential_saving_gbp double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertThermostaticControl'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Heating::ThermostaticControl'::text))
           ), storage_heaters AS (
            SELECT alerts.alert_generation_run_id,
               data.r2,
@@ -4624,13 +4624,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data(r2 double precision, potential_saving_gbp double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertStorageHeaterThermostatic'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Heating::StorageHeaterThermostatic'::text))
           ), additional AS (
            SELECT alerts.alert_generation_run_id,
               alerts.school_id
              FROM alerts,
               alert_types
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertAdditionalPrioritisationData'::text))
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::AdditionalPrioritisationData'::text))
           ), latest_runs AS (
            SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
@@ -4668,14 +4668,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data_1(percent_intraday_variation double precision, min_day_kw double precision, max_day_kw double precision, min_day integer, max_day integer, annual_cost_gbpcurrent double precision)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertIntraweekBaseloadVariation'::text))) data,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::Baseload::IntraweekVariation'::text))) data,
       ( SELECT alerts.alert_generation_run_id,
               alerts.school_id,
               data_1.electricity_economic_tariff_changed_this_year
              FROM alerts,
               alert_types,
               LATERAL jsonb_to_record(alerts.variables) data_1(electricity_economic_tariff_changed_this_year boolean)
-            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'AlertAdditionalPrioritisationData'::text))) additional,
+            WHERE ((alerts.alert_type_id = alert_types.id) AND (alert_types.class_name = 'Alerts::AdditionalPrioritisationData'::text))) additional,
       ( SELECT DISTINCT ON (alert_generation_runs.school_id) alert_generation_runs.id
              FROM alert_generation_runs
             ORDER BY alert_generation_runs.school_id, alert_generation_runs.created_at DESC) latest_runs

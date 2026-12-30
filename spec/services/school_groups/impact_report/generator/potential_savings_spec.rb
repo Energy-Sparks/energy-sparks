@@ -10,7 +10,7 @@ RSpec.describe SchoolGroups::ImpactReport::Generator::PotentialSavings do
   let(:schools) { create_list(:school, 3, school_group:) }
 
   before do
-    rating = create(:alert_type_rating, alert_type: create(:alert_type, class_name: AlertOutOfHoursElectricityUsage))
+    rating = create(:alert_type_rating, alert_type: create(:alert_type, class_name: Alerts::OutOfHours::ElectricityUsage))
     total_savings = { rating => double(schools:,
                                        average_one_year_saving_gbp: 1200) }
     priority_actions = instance_double(SchoolGroups::PriorityActions, total_savings:)

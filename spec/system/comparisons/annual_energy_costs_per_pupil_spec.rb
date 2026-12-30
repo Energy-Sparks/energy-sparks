@@ -5,16 +5,16 @@ require 'rails_helper'
 describe 'annual_energy_costs_per_pupil' do
   let!(:school) { create(:school) }
   let!(:alerts) do
-    electricity_alert = create(:alert_type, class_name: 'AlertElectricityAnnualVersusBenchmark')
+    electricity_alert = create(:alert_type, class_name: 'Alerts::Usage::ElectricityAnnualVersusBenchmark')
     create(:alert, school: school, alert_generation_run: alert_run, alert_type: electricity_alert,
                    variables: electricity_variables)
-    gas_alert = create(:alert_type, class_name: 'AlertGasAnnualVersusBenchmark')
+    gas_alert = create(:alert_type, class_name: 'Alerts::Usage::GasAnnualVersusBenchmark')
     create(:alert, school: school, alert_generation_run: alert_run, alert_type: gas_alert,
                    variables: gas_variables)
-    storage_heater_alert = create(:alert_type, class_name: 'AlertStorageHeaterAnnualVersusBenchmark')
+    storage_heater_alert = create(:alert_type, class_name: 'Alerts::Usage::StorageHeaterAnnualVersusBenchmark')
     create(:alert, school: school, alert_generation_run: alert_run, alert_type: storage_heater_alert,
                    variables: storage_heater_variables)
-    additional_data_alert = create(:alert_type, class_name: 'AlertAdditionalPrioritisationData')
+    additional_data_alert = create(:alert_type, class_name: 'Alerts::AdditionalPrioritisationData')
     create(:alert, school: school, alert_generation_run: alert_run, alert_type: additional_data_alert,
                    variables: additional_data_variables)
   end

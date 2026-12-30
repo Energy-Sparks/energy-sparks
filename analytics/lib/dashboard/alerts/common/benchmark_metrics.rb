@@ -81,7 +81,7 @@ module BenchmarkMetrics
     end
   end
 
-  # Only called from AlertEnergyAnnualVersusBenchmark
+  # Only called from Alerts::Usage::EnergyAnnualVersusBenchmark
   def benchmark_energy_usage_£_per_pupil(benchmark_type, school, asof_date, list_of_fuels)
     total = 0.0
     total += benchmark_electricity_usage_gbp_per_pupil(benchmark_type, school) if list_of_fuels.include?(:electricity)
@@ -148,7 +148,7 @@ module BenchmarkMetrics
     end
   end
 
-  # used by ManagementSummaryTable
+  # used by Alerts::Usage::ManagementSummaryTable
   def exemplar_gbp(school, fuel_type, start_date, end_date)
     case fuel_type
     when :electricity, :storage_heater, :storage_heaters

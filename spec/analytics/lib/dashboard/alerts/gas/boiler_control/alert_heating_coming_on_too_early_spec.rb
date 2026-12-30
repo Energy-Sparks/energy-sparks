@@ -4,7 +4,7 @@ require 'rails_helper'
 require_relative '../../non_estimated_readings_shared'
 require_relative '../../alert_template_variables_shared'
 
-describe AlertHeatingComingOnTooEarly do
+describe Alerts::Usage::HeatingComingOnTooEarly do
   subject(:alert) { described_class.new(aggregate_meter.meter_collection) }
 
   context 'when during term time' do

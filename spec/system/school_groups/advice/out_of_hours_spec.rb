@@ -37,7 +37,7 @@ RSpec.shared_examples_for 'a group out of hours advice page' do
     create(:alert, school: school, alert_generation_run: alert_run, alert_type: alert_type,
                    variables: variables)
 
-    additional_alert_type = create(:alert_type, class_name: 'AlertAdditionalPrioritisationData')
+    additional_alert_type = create(:alert_type, class_name: 'Alerts::AdditionalPrioritisationData')
     create(:alert, school: school, alert_generation_run: alert_run, alert_type: additional_alert_type,
                    variables: additional_variables)
 
@@ -152,7 +152,7 @@ describe 'School group out of hours pages' do
       let(:fuel_type) { :electricity }
       let(:report_key) { :annual_electricity_out_of_hours_use }
       let(:advice_page_key) { :electricity_out_of_hours }
-      let(:class_name) { 'AlertOutOfHoursElectricityUsage' }
+      let(:class_name) { 'Alerts::OutOfHours::ElectricityUsage' }
       let(:report_class) { Comparison::AnnualElectricityOutOfHoursUse }
       let(:additional_variables) do
         {
@@ -169,7 +169,7 @@ describe 'School group out of hours pages' do
       let(:fuel_type) { :gas }
       let(:report_key) { :annual_gas_out_of_hours_use }
       let(:advice_page_key) { :gas_out_of_hours }
-      let(:class_name) { 'AlertOutOfHoursGasUsage' }
+      let(:class_name) { 'Alerts::OutOfHours::GasUsage' }
       let(:report_class) { Comparison::AnnualGasOutOfHoursUse }
       let(:additional_variables) do
         {

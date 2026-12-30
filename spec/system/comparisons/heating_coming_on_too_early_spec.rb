@@ -8,13 +8,13 @@ describe 'heating_coming_on_too_early' do
   let!(:alerts) do
     alert_run = create(:alert_generation_run, school: schools[0])
     create(:alert, school: schools[0], alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertHeatingComingOnTooEarly'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::Usage::HeatingComingOnTooEarly'),
                    variables: {
                      avg_week_start_time: '13:00',
                      one_year_optimum_start_saving_gbpcurrent: 0.1
                    })
     create(:alert, school: schools[0], alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertOptimumStartAnalysis'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::Heating::OptimumStartAnalysis'),
                    variables: {
                      average_start_time_hh_mm: '13:01',
                      start_time_standard_devation: 0.2,
@@ -24,23 +24,23 @@ describe 'heating_coming_on_too_early' do
                      regression_r2: 0.6
                    })
     create(:alert, school: schools[0], alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertAdditionalPrioritisationData'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::AdditionalPrioritisationData'),
                    variables: { gas_economic_tariff_changed_this_year: true })
 
     alert_run = create(:alert_generation_run, school: schools[1])
     create(:alert, school: schools[1], alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertHeatingComingOnTooEarly'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::Usage::HeatingComingOnTooEarly'),
                    variables: {
                      avg_week_start_time: '13:02',
                      one_year_optimum_start_saving_gbpcurrent: 1.1
                    })
     create(:alert, school: schools[1], alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertAdditionalPrioritisationData'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::AdditionalPrioritisationData'),
                    variables: { gas_economic_tariff_changed_this_year: false })
 
     alert_run = create(:alert_generation_run, school: schools[2])
     create(:alert, school: schools[2], alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertOptimumStartAnalysis'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::Heating::OptimumStartAnalysis'),
                    variables: {
                      average_start_time_hh_mm: '13:03',
                      start_time_standard_devation: 2.1,
@@ -50,7 +50,7 @@ describe 'heating_coming_on_too_early' do
                      regression_r2: 2.5
                    })
     create(:alert, school: schools[2], alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertAdditionalPrioritisationData'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::AdditionalPrioritisationData'),
                    variables: { gas_economic_tariff_changed_this_year: false })
   end
   let(:key) { :heating_coming_on_too_early }

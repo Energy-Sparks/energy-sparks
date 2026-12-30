@@ -89,7 +89,7 @@ class GenericTariffManager
 
   # Find all the dates when the tariff changes within the period
   #
-  # AlertEconomicTariffCalculations
+  # Alerts::Costs::EconomicTariffCalculations
   # Costs::EconomicTariffsChangeCaveatsService
   def tariff_change_dates_in_period(start_date = @meter.amr_data.start_date, end_date = @meter.amr_data.end_date)
     list_of_tariffs = find_tariffs_between_dates(start_date, end_date)
@@ -98,7 +98,7 @@ class GenericTariffManager
   end
 
   # Costs::EconomicTariffsChangeCaveatsService
-  # AlertBaseloadBase, change text
+  # Alerts::Baseload::Base, change text
   # ContentBase, generic text
   # Old co2 advice, old dashboard analysis advice
   def meter_tariffs_differ_within_date_range?(start_date, end_date)

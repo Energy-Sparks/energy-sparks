@@ -25,13 +25,13 @@ describe 'thermostatic_control' do
 
   let!(:alerts) do
     create(:alert, school: school, alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertThermostaticControl'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::Heating::ThermostaticControl'),
                    variables: gas_variables)
     create(:alert, school: school, alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertStorageHeaterThermostatic'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::Heating::StorageHeaterThermostatic'),
                    variables: storage_heater_variables)
     create(:alert, school: school, alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertAdditionalPrioritisationData'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::AdditionalPrioritisationData'),
                    variables: { gas_economic_tariff_changed_this_year: true })
   end
 

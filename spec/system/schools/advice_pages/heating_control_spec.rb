@@ -59,7 +59,7 @@ RSpec.describe 'heating control advice page', type: :system do
     context "with clicking the 'Insights' tab" do
       before do
         create(:content_generation_run, :with_dashboard_alerts, school:, class_names: [
-                 AlertHeatingSensitivityAdvice, AlertGasHeatingHotWaterOnDuringHoliday, AlertImpendingHoliday
+                 Alerts::Heating::HeatingSensitivityAdvice, Alerts::Heating::GasHeatingHotWaterOnDuringHoliday, Alerts::OutOfHours::ImpendingHoliday
                ])
         click_on 'Insights'
       end
@@ -72,9 +72,9 @@ RSpec.describe 'heating control advice page', type: :system do
         expect(page).to have_text <<~CONTENT
           #{I18n.t('advice_pages.heating_control.insights.controls.title')}
           Back to top
-          AlertHeatingSensitivityAdvice
-          AlertGasHeatingHotWaterOnDuringHoliday
-          AlertImpendingHoliday
+          Alerts::Heating::HeatingSensitivityAdvice
+          Alerts::Heating::GasHeatingHotWaterOnDuringHoliday
+          Alerts::OutOfHours::ImpendingHoliday
           #{I18n.t('advice_pages.heating_control.holiday_notice')}
         CONTENT
         expect(page).to have_text(I18n.t('advice_pages.heating_control.insights.warm_weather.title'))
@@ -99,7 +99,7 @@ RSpec.describe 'heating control advice page', type: :system do
     context "when clicking the 'Analysis' tab" do
       before do
         create(:content_generation_run, :with_dashboard_alerts, school:, class_names: [
-                 AlertGasHeatingHotWaterOnDuringHoliday, AlertImpendingHoliday
+                 Alerts::Heating::GasHeatingHotWaterOnDuringHoliday, Alerts::OutOfHours::ImpendingHoliday
                ])
         click_on 'Analysis'
       end
@@ -110,8 +110,8 @@ RSpec.describe 'heating control advice page', type: :system do
         expect(page).to have_text <<~CONTENT
           #{I18n.t('advice_pages.heating_control.analysis.heating_timings.title')}
           Back to top
-          AlertGasHeatingHotWaterOnDuringHoliday
-          AlertImpendingHoliday
+          Alerts::Heating::GasHeatingHotWaterOnDuringHoliday
+          Alerts::OutOfHours::ImpendingHoliday
           #{I18n.t('advice_pages.heating_control.holiday_notice')}
         CONTENT
         expect(page).to have_text(I18n.t('advice_pages.heating_control.analysis.school_day_heating.title'))

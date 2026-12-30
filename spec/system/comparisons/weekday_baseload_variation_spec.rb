@@ -7,7 +7,7 @@ describe 'weekday_baseload_variation' do
   let!(:alerts) do
     alert_run = create(:alert_generation_run, school: school)
     create(:alert, school: school, alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertIntraweekBaseloadVariation'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::Baseload::IntraweekVariation'),
                    variables: {
                      percent_intraday_variation: 1,
                      min_day_kw: 2,
@@ -17,7 +17,7 @@ describe 'weekday_baseload_variation' do
                      annual_cost_gbpcurrent: 6
                    })
     create(:alert, school: school, alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertAdditionalPrioritisationData'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::AdditionalPrioritisationData'),
                    variables: { electricity_economic_tariff_changed_this_year: true })
   end
   let(:key) { :weekday_baseload_variation }

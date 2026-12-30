@@ -293,8 +293,8 @@ class FormatUnit
 
   private_class_method def self.no_recent_or_not_enough_data?(value)
     [
-      ManagementSummaryTable::NO_RECENT_DATA_MESSAGE,
-      ManagementSummaryTable::NOT_ENOUGH_DATA_MESSAGE
+      Alerts::Usage::ManagementSummaryTable::NO_RECENT_DATA_MESSAGE,
+      Alerts::Usage::ManagementSummaryTable::NOT_ENOUGH_DATA_MESSAGE
     ].include?(value)
   end
 

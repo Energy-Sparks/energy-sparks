@@ -3,7 +3,7 @@
 require 'rails_helper'
 require 'dashboard'
 
-describe ManagementSummaryTable do
+describe Alerts::Usage::ManagementSummaryTable do
   subject(:alert) do
     described_class.new(meter_collection)
   end

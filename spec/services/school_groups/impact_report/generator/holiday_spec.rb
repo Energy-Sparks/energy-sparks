@@ -12,24 +12,24 @@ describe SchoolGroups::ImpactReport::Generator::Holiday do
     before do
       alert_generation_run = create(:alert_generation_run, school:)
       create(:alert, school:, alert_generation_run:,
-                     alert_type: create(:alert_type, class_name: AlertPreviousHolidayComparisonElectricity),
+                     alert_type: create(:alert_type, class_name: Alerts::OutOfHours::PreviousHolidayComparisonElectricity),
                      variables: { difference_gbpcurrent: -1,
                                   difference_kwh: -2 })
       create(:alert, school:, alert_generation_run:,
-                     alert_type: create(:alert_type, class_name: AlertPreviousYearHolidayComparisonElectricity),
+                     alert_type: create(:alert_type, class_name: Alerts::OutOfHours::PreviousYearHolidayComparisonElectricity),
                      variables: { difference_gbpcurrent: -3,
                                   difference_kwh: -4 })
       create(:alert, school:, alert_generation_run:,
-                     alert_type: create(:alert_type, class_name: AlertPreviousHolidayComparisonGas),
+                     alert_type: create(:alert_type, class_name: Alerts::OutOfHours::PreviousHolidayComparisonGas),
                      variables: { difference_gbpcurrent: -5,
                                   difference_kwh: -6 })
       create(:alert, school:, alert_generation_run:,
-                     alert_type: create(:alert_type, class_name: AlertPreviousYearHolidayComparisonGas),
+                     alert_type: create(:alert_type, class_name: Alerts::OutOfHours::PreviousYearHolidayComparisonGas),
                      variables: { difference_gbpcurrent: -7,
                                   difference_kwh: -8 })
       # school with increase that should be ignored
       create(:alert, school: create(:school, school_group: school.school_group), alert_generation_run:,
-                     alert_type: create(:alert_type, class_name: AlertPreviousHolidayComparisonElectricity),
+                     alert_type: create(:alert_type, class_name: Alerts::OutOfHours::PreviousHolidayComparisonElectricity),
                      variables: { difference_gbpcurrent: 1,
                                   difference_kwh: 2 })
       [Comparison::ChangeInElectricityHolidayConsumptionPreviousHoliday,

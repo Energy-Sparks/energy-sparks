@@ -36,7 +36,7 @@ module Alerts::OutOfHours # rubocop:todo Style/ClassAndModuleChildren -- avoid i
     module ClassMethods
       def template_variables
         specific = { 'Usage during current holiday' => TEMPLATE_VARIABLES }
-        specific.merge(AlertAnalysisBase.template_variables)
+        specific.merge(Alerts::AnalysisBase.template_variables)
       end
     end
 

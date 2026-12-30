@@ -124,7 +124,7 @@ describe 'School group long term advice pages' do
       let(:fuel_type) { :electricity }
       let(:report_key) { :change_in_electricity_since_last_year }
       let!(:advice_page) { create(:advice_page, key: :electricity_long_term, fuel_type: fuel_type) }
-      let(:class_name) { 'AlertElectricityAnnualVersusBenchmark' }
+      let(:class_name) { 'Alerts::Usage::ElectricityAnnualVersusBenchmark' }
       let(:report_class) { Comparison::ChangeInElectricitySinceLastYear }
       let(:insights_path) { insights_school_group_advice_electricity_long_term_path(school_group) }
       let(:analysis_path) { analysis_school_group_advice_electricity_long_term_path(school_group) }
@@ -156,7 +156,7 @@ describe 'School group long term advice pages' do
       let(:fuel_type) { :gas }
       let(:report_key) { :change_in_gas_since_last_year }
       let!(:advice_page) { create(:advice_page, key: :gas_long_term, fuel_type: fuel_type) }
-      let(:class_name) { 'AlertGasAnnualVersusBenchmark' }
+      let(:class_name) { 'Alerts::Usage::GasAnnualVersusBenchmark' }
       let(:variables) do
         {
           average_one_year_saving_gbp: 200.0,

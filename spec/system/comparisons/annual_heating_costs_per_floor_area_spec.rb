@@ -6,13 +6,13 @@ describe 'annual_heating_costs_per_floor_area' do
   let!(:school) { create(:school) }
   let!(:alerts) do
     create(:alert, school: school, alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertGasAnnualVersusBenchmark'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::Usage::GasAnnualVersusBenchmark'),
                    variables: gas_variables)
     create(:alert, school: school, alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertStorageHeaterAnnualVersusBenchmark'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::Usage::StorageHeaterAnnualVersusBenchmark'),
                    variables: storage_heater_variables)
     create(:alert, school: school, alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertAdditionalPrioritisationData'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::AdditionalPrioritisationData'),
                    variables: {
                      gas_economic_tariff_changed_this_year: true,
                      electricity_economic_tariff_changed_this_year: true

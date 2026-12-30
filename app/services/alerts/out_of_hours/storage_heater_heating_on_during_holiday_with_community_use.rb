@@ -2,7 +2,7 @@
 
 module Alerts
   module OutOfHours
-    class StorageHeaterHeatingOnDuringHolidayWithCommunityUse < AlertStorageHeaterHeatingOnDuringHoliday
+    class StorageHeaterHeatingOnDuringHolidayWithCommunityUse < Alerts::Heating::StorageHeaterHeatingOnDuringHoliday
       include UsageDuringCurrentHolidayWithCommunityUse
     end
   end

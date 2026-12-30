@@ -3,7 +3,7 @@ require 'rails_helper'
 describe Tables::SummaryTableData do
   subject { described_class.new(template_data) }
 
-  # Format of the template_data from the analtyics ManagementSummaryTable should be:
+  # Format of the template_data from the analtyics Alerts::Usage::ManagementSummaryTable should be:
   #
   #   {
   #     :electricity => {

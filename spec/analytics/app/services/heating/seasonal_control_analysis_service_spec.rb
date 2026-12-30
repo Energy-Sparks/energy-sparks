@@ -46,7 +46,7 @@ describe Heating::SeasonalControlAnalysisService, :aggregate_failures do
         expect(seasonal_analysis.heating_on_in_warm_weather_days).to be_within(0.01).of(7.0)
 
         # extracted expected value here by running the old advice
-        # page and dumping variable from AlertSeasonalHeatingSchoolDays
+        # page and dumping variable from Alerts::Heating::SeasonalHeatingSchoolDays
         # this uses a different set of date ranges, than if you run
         # the alert separately.
         expect(seasonal_analysis.percent_of_annual_heating).to be_within(0.01).of(0.03)

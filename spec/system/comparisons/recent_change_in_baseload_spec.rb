@@ -7,7 +7,7 @@ describe 'recent_change_in_baseload' do
   let!(:alerts) do
     create(:alert, school: school, alert_generation_run: alert_run, alert_type: alert_type, variables: variables)
     create(:alert, school: school, alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertAdditionalPrioritisationData'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::AdditionalPrioritisationData'),
                    variables: { electricity_economic_tariff_changed_this_year: true })
   end
   let(:key) { :recent_change_in_baseload }
@@ -23,7 +23,7 @@ describe 'recent_change_in_baseload' do
     }
   end
 
-  let(:alert_type) { create(:alert_type, class_name: 'AlertChangeInElectricityBaseloadShortTerm') }
+  let(:alert_type) { create(:alert_type, class_name: 'Alerts::Baseload::ChangeInElectricityShortTerm') }
   let(:alert_run) { create(:alert_generation_run, school: school) }
   let!(:report) { create(:report, key: key) }
 

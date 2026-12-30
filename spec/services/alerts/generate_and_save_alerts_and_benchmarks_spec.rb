@@ -59,9 +59,9 @@ module Alerts
 
     before do
       allow_any_instance_of(AggregateSchoolService).to receive(:aggregate_school).and_return(school)
-      create(:alert_type, class_name: AlertConfigurablePeriodElectricityComparison.name, fuel_type: :electricity)
-      create(:alert_type, class_name: AlertConfigurablePeriodGasComparison.name)
-      create(:alert_type, class_name: AlertConfigurablePeriodStorageHeaterComparison.name, fuel_type: :storage_heater)
+      create(:alert_type, class_name: Alerts::ConfigurablePeriodElectricityComparison.name, fuel_type: :electricity)
+      create(:alert_type, class_name: Alerts::ConfigurablePeriodGasComparison.name)
+      create(:alert_type, class_name: Alerts::ConfigurablePeriodStorageHeaterComparison.name, fuel_type: :storage_heater)
     end
 
     describe '#perform' do
@@ -75,10 +75,10 @@ module Alerts
                                           change(AlertError, :count)
       end
 
-      [[AlertSchoolWeekComparisonElectricity, :last_2_weeks],
-       [ManagementSummaryTable, :last_12_months], # ContentBase type alert
-       [AlertElectricityUsageDuringCurrentHoliday, :current_holidays],
-       [AlertPreviousHolidayComparisonElectricity, :last_2_holidays]].each do |alert_class, period|
+      [[Alerts::Usage::SchoolWeekComparisonElectricity, :last_2_weeks],
+       [Alerts::Usage::ManagementSummaryTable, :last_12_months], # ContentBase type alert
+       [Alerts::OutOfHours::ElectricityUsageDuringCurrentHoliday, :current_holidays],
+       [Alerts::OutOfHours::PreviousHolidayComparisonElectricity, :last_2_holidays]].each do |alert_class, period|
         it "sets reporting_period with #{alert_class}" do
           travel_to aggregate_school.holidays.last.start_date if period == :current_holidays
           create(:alert_type, class_name: alert_class.name, fuel_type: :electricity)
@@ -143,7 +143,7 @@ module Alerts
         expect { service.perform }.to change(Alert, :count)
         alert = Alert.last
         expect(alert.enough_data).to eq('enough')
-        expect(alert.alert_type.class_name).to eq('AlertConfigurablePeriodElectricityComparison')
+        expect(alert.alert_type.class_name).to eq('Alerts::ConfigurablePeriodElectricityComparison')
         expect(alert.reporting_period).to eq('custom')
         expect(alert.comparison_report_id).to eq(report.id)
       end
