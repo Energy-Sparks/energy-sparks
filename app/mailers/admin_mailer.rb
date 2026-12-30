@@ -112,7 +112,7 @@ class AdminMailer < ApplicationMailer
 
   def regeneration_errors(errors)
     @errors = errors
-    mail(to: 'operations@energysparks.uk', subject: admin_subject('Regeneration Errors'))
-    prevent_delivery_from_test
+    mail(to: env == 'production' ? 'operations@energysparks.uk' : 'developers@energysparks.uk',
+         subject: admin_subject('Regeneration Errors'))
   end
 end
