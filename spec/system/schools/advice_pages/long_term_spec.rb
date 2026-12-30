@@ -146,9 +146,8 @@ shared_examples 'a long term advice page' do
           expect(page).to have_text("Exemplar\n<#{{ gas: '105,000', electricity: '195' }[fuel_type]} kWh")
           expect(page).to have_text("Well managed\n<#{{ gas: '123,000', electricity: '229' }[fuel_type]} kWh")
           expect(page).to have_css("##{fuel_type}-comparison")
-          benchmark = fuel_type == :gas ? :annual_heating_costs_per_floor_area : :annual_electricity_costs_per_pupil
-          expect(page).to have_link('compare with other schools in your group',
-                                    href: compare_path(benchmark:, school_group_ids: [school.school_group.id]))
+          expect(page).to have_link('Review our detailed analysis',
+                                    href: polymorphic_path([:analysis, school, :advice, key], anchor: 'comparison'))
         end
 
         it_behaves_like 'it contains the expected data table', sortable: false, aligned: 2 do

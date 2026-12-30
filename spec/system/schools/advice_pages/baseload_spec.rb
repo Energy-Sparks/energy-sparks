@@ -223,7 +223,8 @@ RSpec.describe 'Baseload advice page' do
         within '.school-comparison-component .callout-box' do
           expect(page).to have_text('2.1')
         end
-        expect(page).to have_text('compare with other schools in your group')
+        expect(page).to have_link('Review our detailed analysis',
+                                  href: analysis_school_advice_baseload_path(school, anchor: 'comparison'))
       end
 
       it 'shows the how have we analysed your data modal' do

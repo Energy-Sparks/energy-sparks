@@ -6,6 +6,22 @@
   <%= t('advice_pages.electricity_intraday.insights.summary_html') %>
 <% end %>
 
+<!-- How do you compare section -->
+<%= render 'schools/advice/section_title',
+           section_id: 'how_do_you_compare',
+           section_title: t('advice_pages.electricity_intraday.insights.how_do_you_compare.title') %>
+
+<%= t('advice_pages.electricity_intraday.insights.how_do_you_compare.summary',
+      school_type: t("common.school_types.#{@school.school_type}").downcase) %>
+
+<div class="col">
+  <%= render SchoolComparisonComponent.new(id: 'comparison-electricity-intraday', comparison: @benchmarked_usage) do |c| %>
+    <% c.with_footer { advice_t('electricity_intraday.insights.how_do_you_compare.callout_footer') } %>
+  <% end %>
+</div>
+
+<%= render 'schools/advice/review_our_analysis', school: @school, advice_page: @advice_page %>
+
 <!-- Your current peak electricity use section -->
 <%= render 'schools/advice/section_title',
            section_id: 'your_current_peak_electricity_use',
@@ -21,20 +37,3 @@
 <%= render 'insights_your_current_peak_electricity_use_table',
            average_peak_kw: @average_peak_kw,
            peak_kw_usage_percentage_change: @peak_kw_usage_percentage_change %>
-
-<!-- How do you compare section -->
-<%= render 'schools/advice/section_title',
-           section_id: 'how_do_you_compare',
-           section_title: t('advice_pages.electricity_intraday.insights.how_do_you_compare.title') %>
-
-<%= t('advice_pages.electricity_intraday.insights.how_do_you_compare.summary',
-      school_type: t("common.school_types.#{@school.school_type}").downcase) %>
-
-  <div class="col">
-    <%= render SchoolComparisonComponent.new(id: 'comparison-electricity-out-of-hours', comparison: @benchmarked_usage) do |c| %>
-      <% c.with_footer { advice_t('electricity_intraday.insights.how_do_you_compare.callout_footer') } %>
-    <% end %>
-  </div>
-
-<%= t('advice_pages.electricity_intraday.insights.how_do_you_compare.more_detail_html',
-      link: compare_for_school_group_path(:electricity_peak_kw_per_pupil, @school)) %>
