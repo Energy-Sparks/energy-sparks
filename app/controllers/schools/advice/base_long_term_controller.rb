@@ -9,6 +9,7 @@ module Schools
       end
 
       def analysis
+        @benchmarked_usage = usage_service.benchmark_usage
         @vs_benchmark = usage_service.annual_usage_vs_benchmark(compare: :benchmark_school)
         @vs_exemplar = usage_service.annual_usage_vs_benchmark(compare: :exemplar_school)
 

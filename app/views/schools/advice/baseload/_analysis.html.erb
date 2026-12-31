@@ -4,6 +4,9 @@
   <p><%= t('advice_pages.baseload.analysis.sections') %></p>
 
   <ul>
+    <% if @analysis_dates.one_years_data? %>
+      <li><%= link_to(t('advice_pages.analysis.comparison.title'), '#comparison') %></li>
+    <% end %>
     <li><%= link_to(t('advice_pages.baseload.analysis.recent_trend.title'), '#recent-trend') %></li>
     <li><%= link_to(t('advice_pages.baseload.analysis.long_term_trends.title'), '#long-term-trends') %></li>
     <% if @service.multiple_electricity_meters? %>
@@ -18,13 +21,15 @@
     <% end %>
   </ul>
 
+  <% if @analysis_dates.one_years_data? %>
+    <!--  COMPARISON WITH OTHER SCHOOLS -->
+    <%= render 'analysis_comparison', school: @school, service: @service %>
+  <% end %>
+
   <!--  RECENT TREND -->
 
   <%= render 'schools/advice/section_title', section_id: 'recent-trend',
                                              section_title: t('advice_pages.baseload.analysis.recent_trend.title') %>
-
-  <%= render 'assessment', estimated_savings_vs_benchmark: @service.estimated_savings(versus: :benchmark_school),
-                           estimated_savings_vs_exemplar: @service.estimated_savings(versus: :exemplar_school) %>
 
   <p>
     <%= t('advice_pages.baseload.analysis.usage_last_month',

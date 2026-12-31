@@ -269,6 +269,16 @@ shared_examples 'an out of hours advice page' do |gas_specific: false|
           expect(page).to have_css("#chart_wrapper_#{fuel_type}_by_day_of_week_tolerant")
         end
 
+        it 'has a comparison with other schools section' do
+          expect(page).to have_text(I18n.t('advice_pages.analysis.comparison.title'))
+          expect(page).to have_css("#comparison-#{fuel_type}-out-of-hours")
+          within "##{fuel_type}-out-of-hours-benchmark-comparison-table" do
+            expect(page).to have_text('Your school')
+            expect(page).to have_text('Well managed')
+            expect(page).to have_text('% out of hours')
+          end
+        end
+
         context 'with holidays defined' do
           let(:school) do
             create(:school, :with_basic_configuration_single_meter_and_tariffs, fuel_type:, reading_start_date:)

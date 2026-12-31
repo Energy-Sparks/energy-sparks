@@ -74,6 +74,7 @@ RSpec.describe 'Baseload advice page' do
             average_baseload_kw: average_baseload_kw,
             average_baseload_kw_benchmark: average_baseload_kw_benchmark,
             annual_baseload_usage: usage,
+            benchmark_baseload_usage: usage,
             estimated_savings: savings,
             annual_average_baseloads: [annual_average_baseload],
             baseload_meter_breakdown: baseload_meter_breakdown,
@@ -90,6 +91,7 @@ RSpec.describe 'Baseload advice page' do
       it_behaves_like 'an advice page tab', tab: 'Analysis'
 
       it 'has the expected sections' do
+        expect(page).to have_text('Comparison with other schools')
         expect(page).to have_text('Recent trend')
         expect(page).to have_text('Long term trend')
         expect(page).to have_text('Seasonal variation')

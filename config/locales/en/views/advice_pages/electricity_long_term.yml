@@ -6,14 +6,6 @@ en:
         academic_year_comparisons:
           title: Academic year comparisons
         comparison:
-          assessment:
-            high:
-              percent_html: Your annual electricity usage is %{percent} higher than the best performing schools.
-              savings_html: If you matched the usage of those schools you could save %{estimated_savings_kwh} or %{estimated_savings_gbp} per year.
-              title: Your electricity usage is high.
-            low:
-              percent_html: Your annual electricity usage is %{percent} lower than the best performing schools.
-              title: Your electricity usage is low.
           table_explanation: The following table outlines the potential benefits of reducing your electricity use to match %{school_type} schools with a similar number of pupils.
           title: Comparison with other schools
         consumption_by_month:
@@ -38,7 +30,6 @@ en:
         title: Long term usage analysis
       charts:
         benchmark:
-          subtitle: This chart shows how your school’s electricity use compared against well managed and exemplar schools between %{start_date} and %{end_date}
           title: Annual electricity use comparison with other schools
         electricity_by_month_year:
           explanation: This chart can be a quick way to spot whether energy saving behaviour and lighting and equipment updates are having an impact on your electricity consumption. You need to be careful when comparing months with holidays, particularly Easter, which some years is in March and other times in April.
@@ -91,11 +82,7 @@ en:
       tables:
         columns:
           annual_change: Change since previous year
-          annual_usage_co2: Annual co2 (kg/CO2)
-          annual_usage_gbp: Annual cost (£)
-          annual_usage_kwh: Annual usage (kWh)
           change: Change since previous period
-          estimated_savings_gbp: Estimated saving (£)
           meter: Meter
           name: Name
           percent: Percent of total use

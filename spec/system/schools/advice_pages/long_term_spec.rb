@@ -190,21 +190,7 @@ shared_examples 'a long term advice page' do
         end
       end
 
-      shared_examples 'it contains the benchmark comparison table' do
-        it_behaves_like 'it contains the expected data table', sortable: false do
-          let(:table_id) { '#long-term-benchmark-comparison-table' }
-          let(:expected_header) do
-            [['', 'Annual usage (kWh)', 'Annual co2 (kg/CO2)', 'Annual cost (£)', 'Estimated saving (£)']]
-          end
-          let(:expected_rows) do
-            [['Your school', '175,000', fuel_type == :electricity ? '28,500' : '31,900', '£17,500', '-'],
-             ['Well managed', *well_managed_figures],
-             ['Exemplar', *exemplar_figures]]
-          end
-        end
-      end
-
-      shared_examples 'the analysis tab' do |recent:, comparison:, high:, longterm_chart:, limited_data_charts:|
+      shared_examples 'the analysis tab' do |recent:, comparison:, longterm_chart:, limited_data_charts:|
         def expect_content(should_have, content)
           should_have ? (expect(page).to have_text(content)) : (expect(page).to have_no_text(content))
         end
@@ -218,7 +204,6 @@ shared_examples 'a long term advice page' do
           expect_content(comparison, I18n.t("advice_pages.#{fuel_type}_long_term.analysis.comparison.title"))
           expect(page).to have_no_text(I18n.t("advice_pages.#{fuel_type}_long_term.analysis.meter_breakdown.title"))
           expect_content(!longterm_chart, manual_readings_prompt_text)
-          expect_content(high, I18n.t("advice_pages.#{fuel_type}_long_term.analysis.comparison.assessment.high.title"))
           expect_content(limited_data_charts, I18n.t("advice_pages.#{fuel_type}_out_of_hours.analysis.holiday_usage." \
                                                      "management_dashboard_group_by_week_#{fuel_type}.title"))
           expect_css(limited_data_charts, "#chart_wrapper_management_dashboard_group_by_week_#{fuel_type}")
@@ -288,7 +273,7 @@ shared_examples 'a long term advice page' do
         let(:reading_start_date) { 90.days.ago }
 
         it_behaves_like 'a long term advice page tab', tab: 'Analysis'
-        it_behaves_like 'the analysis tab', recent: true, comparison: false, high: false, longterm_chart: false,
+        it_behaves_like 'the analysis tab', recent: true, comparison: false, longterm_chart: false,
                                             limited_data_charts: true
         it_behaves_like 'it contains the monthly consumption table' do
           let(:expected_consumption_rows) do
@@ -316,7 +301,7 @@ shared_examples 'a long term advice page' do
 
       context 'with more than a years meter data' do
         it_behaves_like 'a long term advice page tab', tab: 'Analysis'
-        it_behaves_like 'the analysis tab', recent: true, comparison: true, high: true, longterm_chart: false,
+        it_behaves_like 'the analysis tab', recent: true, comparison: true, longterm_chart: false,
                                             limited_data_charts: false
         it_behaves_like 'it contains the monthly consumption table' do
           let(:expected_consumption_rows) do
@@ -396,7 +381,7 @@ shared_examples 'a long term advice page' do
         let(:reading_start_date) { 730.days.ago }
 
         it_behaves_like 'a long term advice page tab', tab: 'Analysis'
-        it_behaves_like 'the analysis tab', recent: true, comparison: true, high: true, longterm_chart: true,
+        it_behaves_like 'the analysis tab', recent: true, comparison: true, longterm_chart: true,
                                             limited_data_charts: false
         it_behaves_like 'it contains the monthly consumption table' do
           let(:expected_consumption_rows) do

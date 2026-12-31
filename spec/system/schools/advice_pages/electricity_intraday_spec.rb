@@ -15,6 +15,8 @@ RSpec.describe 'electricity intraday advice page', :aggregate_failures do
       sign_in(user)
       allow_any_instance_of(Usage::PeakUsageBenchmarkingService).to receive(:average_peak_usage_kw).and_return(9_999_999.0)
       allow_any_instance_of(Usage::PeakUsageCalculationService).to receive(:average_peak_kw).and_return(9_999_999.0)
+      allow_any_instance_of(Usage::PeakUsageBenchmarkingService).to receive(:estimated_savings)
+        .and_return(CombinedUsageMetric.new(kwh: 100.0, £: 20.0, co2: 30.0))
 
       visit school_advice_electricity_intraday_path(school)
     end
@@ -65,6 +67,17 @@ RSpec.describe 'electricity intraday advice page', :aggregate_failures do
 
       it 'shows titles' do
         expect(page).to have_text(I18n.t('advice_pages.electricity_intraday.analysis.comparison.title'))
+      end
+
+      it 'shows the comparison with other schools' do
+        expect(page).to have_css('#comparison-electricity-intraday')
+        within '#intraday-benchmark-comparison-table' do
+          expect(page).to have_text('Average peak kW')
+          expect(page).to have_text('Your school')
+          expect(page).to have_text('Well managed')
+          expect(page).to have_text('Exemplar')
+          expect(page).to have_text('10,000,000')
+        end
       end
 
       it 'shows all of the expected charts' do

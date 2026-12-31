@@ -3,11 +3,6 @@ cy:
   advice_pages:
     baseload:
       analysis:
-        baseload_high: Mae eich llwyth sylfaenol yn uchel.
-        baseload_high_details_html: Pe baech yn cyfateb llwyth sylfaenol ysgolion eraill o'r un maint byddech yn arbed %{estimated_savings} y flwyddyn.
-        baseload_low: Mae eich llwyth sylfaenol yn isel.
-        baseload_low_details_html: Mae hyn yn dda, ac o ganlyniad rydych yn arbed %{estimated_savings} y flwyddyn yn erbyn ysgolion eraill o faint tebyg.
-        baseload_low_extra_savings_html: Pe baech yn cyfateb llwyth sylfaenol ysgolion sy'n perfformio orau gallech arbed %{estimated_savings} y flwyddyn.
         charts:
           baseload_chart_considerations:
           - Os yw eich llwyth sylfaenol wedi newid, er enghraifft cynyddu neu leihau'n sydyn, dylech allu olrhain ac egluro achos y newid hwn. Ystyriwch a yw'r ysgol wedi prynu offer newydd yn ddiweddar neu a yw offer wedi'i wasanaethu. Gwiriwch ddyddiad y newid yn erbyn unrhyw gofnod o waith a wnaed yn yr ysgol.

@@ -43,6 +43,10 @@ module Schools
         )
       end
 
+      def estimated_savings(versus: :benchmark_school)
+        peak_usage_benchmarking_service.estimated_savings(versus: versus)
+      end
+
       def asof_date
         @asof_date ||= AggregateSchoolService.analysis_date(meter_collection, :electricity)
       end

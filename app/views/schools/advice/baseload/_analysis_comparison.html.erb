@@ -1,0 +1,44 @@
+<%= render 'schools/advice/section_title',
+           section_id: 'comparison',
+           section_title: t('advice_pages.analysis.comparison.title') %>
+
+<p>
+  <% if school.heat_pump? %>
+    <%= t('advice_pages.baseload.comparison.how_do_you_compare_heat_pump',
+          school_type: t("common.school_types.#{school.school_type}")) %>
+  <% else %>
+    <%= t('advice_pages.baseload.comparison.how_do_you_compare',
+          school_type: t("common.school_types.#{school.school_type}")) %>
+  <% end %>
+</p>
+
+<div class="col">
+  <%= render SchoolComparisonComponent.new(id: 'comparison-baseload', comparison: service.benchmark_baseload) do |c| %>
+    <% c.with_footer { advice_t('baseload.comparison.callout_footer') } %>
+  <% end %>
+</div>
+
+<%= render 'schools/advice/comparison_with_benchmark_table',
+           table_id: 'baseload-benchmark-comparison-table',
+           columns: [
+             { key: :kwh, label: t('advice_pages.tables.columns.annual_usage_kwh') },
+             { key: :co2, label: t('advice_pages.tables.columns.annual_usage_co2') },
+             { key: :£, label: t('advice_pages.tables.columns.annual_usage_gbp') }
+           ],
+           rows: [
+             { label: t('advice_pages.benchmarks.your_school'), usage: service.annual_baseload_usage, savings: nil },
+             { label: t('advice_pages.benchmarks.benchmark_school'),
+               usage: service.benchmark_baseload_usage(compare: :benchmark_school),
+               savings: service.estimated_savings(versus: :benchmark_school) },
+             { label: t('advice_pages.benchmarks.exemplar_school'),
+               usage: service.benchmark_baseload_usage(compare: :exemplar_school),
+               savings: service.estimated_savings(versus: :exemplar_school) }
+           ],
+           savings_label: t('advice_pages.tables.columns.estimated_savings_gbp') %>
+
+<% if school.school_group.present? %>
+  <p>
+    <%= t('advice_pages.benchmarks.more_detail_html',
+          link: comparison_report_for_school_group_path(compare_benchmark_key_for(:baseload), school)) %>
+  </p>
+<% end %>

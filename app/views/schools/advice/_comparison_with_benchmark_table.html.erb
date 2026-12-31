@@ -1,0 +1,30 @@
+<%# Shared table comparing the school's usage against well managed and exemplar %>
+<%# schools, with estimated cost savings. Locals: %>
+<%#   table_id      - HTML id for the table %>
+<%#   columns       - array of { key:, label: } where key is a CombinedUsageMetric attribute (:kwh, :co2, :£, :percent) %>
+<%#   rows          - array of { label:, usage:, savings: } %>
+<%#   savings_label - header for the estimated savings column %>
+<table id="<%= table_id %>" class="table table-sm">
+  <thead class="thead-dark">
+    <tr>
+      <th></th>
+      <% columns.each do |column| %>
+        <th class="text-end"><%= column[:label] %></th>
+      <% end %>
+      <th class="text-end"><%= savings_label %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% rows.each do |row| %>
+      <tr>
+        <td><%= row[:label] %></td>
+        <% columns.each do |column| %>
+          <td class="text-end"><%= format_unit(row[:usage].public_send(column[:key]), column[:key]) %></td>
+        <% end %>
+        <td class="text-end"><%= row[:savings]&.£&.positive? ? format_unit(row[:savings].£, :£) : '-' %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+<%= render 'schools/advice/how_have_we_analysed_your_data_table_caption',
+           data_target: 'how-have-we-analysed-your-data-footnotes' %>

@@ -12,6 +12,10 @@ module Schools
       end
 
       def analysis
+        peak_usage_service = create_analysable
+        @benchmarked_usage = peak_usage_service.benchmark_peak_usage
+        @estimated_savings_vs_benchmark = peak_usage_service.estimated_savings(versus: :benchmark_school)
+        @estimated_savings_vs_exemplar = peak_usage_service.estimated_savings(versus: :exemplar_school)
         @meter_selection = Charts::MeterSelection.new(@school, aggregate_school_service, advice_page_fuel_type)
       end
 

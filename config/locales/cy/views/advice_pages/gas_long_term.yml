@@ -4,14 +4,6 @@ cy:
     gas_long_term:
       analysis:
         comparison:
-          assessment:
-            high:
-              percent_html: Mae eich defnydd nwy blynyddol yn %{percent} yn uwch na'r ysgolion sy'n perfformio orau.
-              savings_html: Os oeddech yn cyfateb i ddefnydd yr ysgolion hynny gallech arbed %{estimated_savings_kwh} neu %{estimated_savings_gbp} y flwyddyn.
-              title: Mae eich defnydd o nwy yn uchel.
-            low:
-              percent_html: Mae eich defnydd nwy blynyddol yn %{percent} yn is na'r ysgolion sy'n perfformio orau.
-              title: Mae eich defnydd o nwy yn isel.
           table_explanation: Mae'r tabl canlynol yn amlinellu'r manteision posibl o leihau eich defnydd o nwy i gyfateb ag ysgolion %{school_type} sydd â nifer tebyg o ddisgyblion.
           title: Cymhariaeth ag ysgolion eraill
         degree_days: Mae gan nifer o siartiau linell las ychwanegol yn dangos 'dyddraddau' sy'n fesur o ba mor oer oedd hi yn ystod y cyfnod. Dyddraddau yw'r gwrthdro tymheredd. Po uchaf yw'r dyddraddau, yr isaf yw'r tymheredd.
@@ -30,7 +22,6 @@ cy:
         title: Dadansoddiad defnydd hirdymor
       charts:
         benchmark:
-          subtitle: Mae'r siart hwn yn dangos sut roedd defnydd nwy eich ysgol yn cymharu ag ysgolion a reolir yn dda ac ysgolion enghreifftiol rhwng %{start_date} a %{end_date}
           title: Cymhariaeth defnydd nwy blynyddol ag ysgolion eraill
         gas_by_month_year:
           explanation: Gall y siart hwn fod yn ffordd gyflym o weld a yw newidiadau i reolaeth gwresogi a dŵr poeth yn cael effaith ar eich defnydd o nwy. Mae angen bod yn ofalus wrth gymharu misoedd â gwyliau, yn enwedig y Pasg, sef rhai blynyddoedd ym mis Mawrth ac adegau eraill ym mis Ebrill.
@@ -74,10 +65,6 @@ cy:
       tables:
         columns:
           annual_change: Newidiadau ers y flwyddyn flaenorol
-          annual_usage_co2: Co2 flynyddol (kg/CO2)
-          annual_usage_gbp: Cost blynyddol (£)
-          annual_usage_kwh: Defnydd blynyddol (kWh)
-          estimated_savings_gbp: Arbediad amcangyfrifedig (£)
           meter: Mesurydd
           name: Enw
           percent: Canran o gyfanswm y defnydd

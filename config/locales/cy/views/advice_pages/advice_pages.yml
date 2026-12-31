@@ -125,6 +125,10 @@ cy:
       title: Dim digon o ddata i redeg dadansoddiad
     tables:
       columns:
+        annual_usage_co2: Co2 flynyddol (kg/CO2)
+        annual_usage_gbp: Cost blynyddol (£)
+        annual_usage_kwh: Defnydd blynyddol (kWh)
+        estimated_savings_gbp: Arbediad amcangyfrifedig (£)
         name: Enw
         period: Cyfnod
         source: Ffynhonnell
