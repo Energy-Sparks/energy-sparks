@@ -18,7 +18,8 @@
   <% end %>
 </ul>
 <% if @analysis_dates.one_years_data? %>
-  <%= render "schools/advice/#{@fuel_type}_long_term/analysis_comparison",
+  <%= render 'analysis_comparison',
+             fuel_type: @fuel_type,
              school: @school,
              analysis_dates: @analysis_dates,
              benchmarked_usage: @benchmarked_usage,

@@ -80,11 +80,7 @@ cy:
       tables:
         columns:
           annual_change: Newidiadau ers y flwyddyn flaenorol
-          annual_usage_co2: Co2 flynyddol (kg/CO2)
-          annual_usage_gbp: Cost blynyddol (£)
-          annual_usage_kwh: Defnydd blynyddol (kWh)
           change: Newid ers y cyfnod blaenorol
-          estimated_savings_gbp: Arbediad amcangyfrifedig (£)
           meter: Mesurydd
           name: Enw
           percent: Canran o gyfanswm y defnydd
