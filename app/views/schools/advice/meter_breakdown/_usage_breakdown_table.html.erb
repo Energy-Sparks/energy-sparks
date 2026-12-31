@@ -7,9 +7,9 @@
     <th class="text-left"><%= t("advice_pages.#{fuel_type}_long_term.tables.columns.meter") %></th>
     <th class='no-sort'><%= t("advice_pages.#{fuel_type}_long_term.tables.columns.name") %></th>
     <% unless local_assigns[:summary] %>
-      <th class="text-right"><%= t("advice_pages.#{fuel_type}_long_term.tables.columns.annual_usage_kwh") %></th>
-      <th class="text-right"><%= t("advice_pages.#{fuel_type}_long_term.tables.columns.annual_usage_gbp") %></th>
-      <th class="text-right"><%= t("advice_pages.#{fuel_type}_long_term.tables.columns.annual_usage_co2") %></th>
+      <th class="text-right"><%= t('advice_pages.tables.columns.annual_usage_kwh') %></th>
+      <th class="text-right"><%= t('advice_pages.tables.columns.annual_usage_gbp') %></th>
+      <th class="text-right"><%= t('advice_pages.tables.columns.annual_usage_co2') %></th>
     <% end %>
     <th class="text-right"><%= t("advice_pages.#{fuel_type}_long_term.tables.columns.percent") %></th>
     <th class="text-right"><%= t("advice_pages.#{fuel_type}_long_term.tables.columns.annual_change") %></th>
