@@ -34,7 +34,8 @@ RSpec.describe 'electricity intraday advice page', :aggregate_failures do
         expect(page).to have_text('How did we calculate these figures?')
         expect(page).to have_text('How do you compare?')
         expect(page).to have_text('How does your peak electricity use compare to other primary schools on Energy Sparks with a similar number of pupils')
-        expect(page).to have_text('For more detail, compare with other schools in your group')
+        expect(page).to have_link('Review our detailed analysis',
+                                  href: analysis_school_advice_electricity_intraday_path(school, anchor: 'comparison'))
         expect(find('.advice-table')).to have_text('Average peak kW 10,000,000')
       end
 

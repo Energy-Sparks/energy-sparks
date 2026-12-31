@@ -56,5 +56,4 @@
   </tbody>
 </table>
 <%= render 'schools/advice/how_have_we_analysed_your_data_table_caption', additional_notice_text: %>
-<p><a href="<%= polymorphic_path([:analysis_school_advice, fuel_type, :long_term]) %>">
-<%= t('advice_pages.electricity_long_term.insights.current_usage.review_our_analysis') %></a></p>
+<%= render 'schools/advice/review_our_analysis', school:, advice_page: %>

@@ -40,7 +40,6 @@ cy:
           how_do_you_compare: Sut mae eich defnydd o drydan y tu allan i oriau ysgol yn cymharu ag ysgolion %{school_type} eraill ar Sbarcynni, sydd â nifer tebyg o ddisgyblion?
           less_than_a_year_html: "<p>Gan fod gennym llai na blwyddyn o ddata ar gyfer eich ysgol nid ydym eto’n gallu meincnodi eich defnydd o drydan y tu allan i oriau yn erbyn ysgolion eraill.</p><p>Bydd y gymhariaeth hon ar gael ar %{date}.</p>"
           less_than_a_year_indicator_html: Mewn blwyddyn bydd ysgol a reolir yn dda yn defnyddio llai na %{well_managed_percent} o'i thrydan y tu allan i oriau.
-          more_detail_html: Am ragor o fanylion, <a href="%{link}">cymharwch gydag ysgolion eraill yn eich grŵp</a>
           title: Sut ydych chi'n cymharu?
         next_steps: Sicrhewch eich bod yn diffodd y goleuadau ac offer trydan yn ddyddiol a gwnewch wiriad mwy trylwyr cyn penwythnosau a gwyliau.
         title: Beth yw defnydd y tu allan i oriau?

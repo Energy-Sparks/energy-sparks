@@ -20,6 +20,7 @@ en:
       benchmark_school: Well managed
       exemplar_school: Exemplar
       other_school: Action needed
+      review_our_analysis_html: <a href="%{link}">Review our detailed analysis</a>
       your_school: Your school
     breadcrumbs:
       root: Advice
