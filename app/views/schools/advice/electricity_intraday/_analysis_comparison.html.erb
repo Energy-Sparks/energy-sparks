@@ -1,0 +1,44 @@
+<div class="col">
+  <%= render SchoolComparisonComponent.new(id: 'comparison-electricity-intraday', comparison: benchmarked_usage) do |c| %>
+    <% c.with_footer { advice_t('electricity_intraday.insights.how_do_you_compare.callout_footer') } %>
+  <% end %>
+</div>
+
+<table id="intraday-benchmark-comparison-table" class="table table-sm">
+  <thead class="thead-dark">
+    <tr>
+      <th></th>
+      <th class="text-end"><%= t('advice_pages.tables.columns.average_peak_kw') %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% [[t('advice_pages.benchmarks.your_school'), benchmarked_usage.school_value],
+        [t('advice_pages.benchmarks.benchmark_school'), benchmarked_usage.benchmark_value],
+        [t('advice_pages.benchmarks.exemplar_school'), benchmarked_usage.exemplar_value]].each do |label, peak_kw| %>
+      <tr>
+        <td><%= label %></td>
+        <td class="text-end"><%= format_unit(peak_kw, :kw) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<% if estimated_savings_vs_benchmark.£.positive? %>
+  <p><%= t('advice_pages.electricity_intraday.analysis.comparison.estimated_savings_benchmark_html',
+           kwh: format_unit(estimated_savings_vs_benchmark.kwh, :kwh, false),
+           gbp: format_unit(estimated_savings_vs_benchmark.£, :£, false),
+           co2: format_unit(estimated_savings_vs_benchmark.co2, :co2, false)) %></p>
+<% end %>
+<% if estimated_savings_vs_exemplar.£.positive? %>
+  <p><%= t('advice_pages.electricity_intraday.analysis.comparison.estimated_savings_exemplar_html',
+           kwh: format_unit(estimated_savings_vs_exemplar.kwh, :kwh, false),
+           gbp: format_unit(estimated_savings_vs_exemplar.£, :£, false),
+           co2: format_unit(estimated_savings_vs_exemplar.co2, :co2, false)) %></p>
+<% end %>
+
+<% if school.school_group.present? %>
+  <p>
+    <%= t('advice_pages.benchmarks.more_detail_html',
+          link: comparison_report_for_school_group_path(compare_benchmark_key_for(:electricity_intraday), school)) %>
+  </p>
+<% end %>

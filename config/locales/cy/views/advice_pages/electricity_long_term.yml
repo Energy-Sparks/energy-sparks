@@ -6,14 +6,6 @@ cy:
         academic_year_comparisons:
           title: Cymariaethau blwyddyn academaidd
         comparison:
-          assessment:
-            high:
-              percent_html: Mae eich defnydd trydan blynyddol yn %{percent} yn uwch na'r ysgolion sy'n perfformio orau.
-              savings_html: Os oeddech yn cyfateb i ddefnydd yr ysgolion hynny gallech arbed %{estimated_savings_kwh} neu %{estimated_savings_gbp} y flwyddyn.
-              title: Mae eich defnydd o drydan yn uchel.
-            low:
-              percent_html: Mae eich defnydd trydan blynyddol yn %{percent} yn is na'r ysgolion sy'n perfformio orau.
-              title: Mae eich defnydd trydan yn isel.
           table_explanation: Mae'r tabl canlynol yn amlinellu'r manteision posibl o leihau eich defnydd o drydan i gyfateb ag ysgolion %{school_type}sydd â nifer tebyg o ddisgyblion.
           title: Cymhariaeth ag ysgolion eraill
         consumption_by_month:
@@ -38,7 +30,6 @@ cy:
         title: Dadansoddiad defnydd hirdymor
       charts:
         benchmark:
-          subtitle: Mae'r siart hwn yn dangos sut roedd defnydd trydan eich ysgol yn cymharu ag ysgolion a reolir yn dda ac ysgolion enghreifftiol rhwng %{start_date} a %{end_date}
           title: Cymhariaeth defnydd trydan blynyddol ag ysgolion eraill
         electricity_by_month_year:
           explanation: Gall y siart hwn fod yn ffordd gyflym o weld a yw ymddygiad arbed ynni a diweddariadau goleuo ac offer yn cael effaith ar eich defnydd o drydan. Mae angen bod yn ofalus wrth gymharu misoedd â gwyliau, yn enwedig y Pasg, sef rhai blynyddoedd ym mis Mawrth ac adegau eraill ym mis Ebrill.

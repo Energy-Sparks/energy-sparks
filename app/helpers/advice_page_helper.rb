@@ -47,10 +47,6 @@ module AdvicePageHelper
     end
   end
 
-  def advice_baseload_high?(estimated_savings_vs_benchmark)
-    estimated_savings_vs_benchmark > 0.0
-  end
-
   def format_rating(rating)
     rating > 4 ? 'Limited variation' : 'Large variation'
   end
@@ -63,6 +59,12 @@ module AdvicePageHelper
     else
       compare_path(benchmark: benchmark_type)
     end
+  end
+
+  # link to the school group version of a comparison report, as used on the
+  # group dashboards. Only called when the school belongs to a group.
+  def comparison_report_for_school_group_path(report_key, school)
+    comparisons_configurable_period_path(key: report_key, group: true, school_group_ids: [school.school_group.id])
   end
 
   # calculate relative % change of a current value from a base value

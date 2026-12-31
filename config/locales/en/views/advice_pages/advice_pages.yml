@@ -11,6 +11,8 @@ en:
       additional_analysis:
         summary: This section provides some links to other parts of our analysis that include comparisons of use between meters
         title: Additional analysis
+      comparison:
+        title: Comparison with other schools
       long_term_trends:
         title: Long term trends
       recent_trend:
@@ -19,6 +21,7 @@ en:
     benchmarks:
       benchmark_school: Well managed
       exemplar_school: Exemplar
+      more_detail_html: For more detail, <a href="%{link}">compare with other schools in your group</a>.
       other_school: Action needed
       review_our_analysis_html: <a href="%{link}">Review our detailed analysis</a>
       your_school: Your school
@@ -126,7 +129,13 @@ en:
       title: Not enough data to run analysis
     tables:
       columns:
+        annual_usage_co2: Annual co2 (kg/CO2)
+        annual_usage_gbp: Annual cost (£)
+        annual_usage_kwh: Annual usage (kWh)
+        average_peak_kw: Average peak kW
+        estimated_savings_gbp: Estimated saving (£)
         name: Name
+        percent_out_of_hours: "% out of hours"
         period: Period
         source: Source
       labels:

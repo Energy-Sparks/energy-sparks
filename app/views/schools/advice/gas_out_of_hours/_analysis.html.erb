@@ -1,6 +1,9 @@
 <% cache [@school.latest_content, I18n.locale], expires_in: 4.hours do %>
   <p><%= t('advice_pages.gas_out_of_hours.analysis.summary') %></p>
   <ul>
+    <% if @analysis_dates.one_years_data? %>
+      <li><%= link_to(t('advice_pages.analysis.comparison.title'), '#comparison') %></li>
+    <% end %>
     <li>
       <a href='#last_twelve_months'>
         <% if @analysis_dates.one_years_data? %>
@@ -23,6 +26,13 @@
       </li>
     <% end %>
   </ul>
+
+  <% if @analysis_dates.one_years_data? %>
+    <%= render 'schools/advice/out_of_hours/analysis_comparison',
+               school: @school,
+               out_of_hours_usage_service: @out_of_hours_usage_service,
+               fuel_type: :gas %>
+  <% end %>
 
   <%= render 'schools/advice/out_of_hours/last_year',
              analysis_dates: @analysis_dates,

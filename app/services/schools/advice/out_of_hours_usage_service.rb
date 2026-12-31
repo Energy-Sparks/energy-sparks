@@ -22,16 +22,19 @@ module Schools
       end
 
       def benchmarked_usage
-        @benchmarked_usage ||= Schools::Comparison.new(
-          school_value: annual_usage_breakdown.out_of_hours.kwh,
-          benchmark_value: (annual_usage_breakdown.total.kwh * benchmark_value(:benchmark_school)),
-          exemplar_value: (annual_usage_breakdown.total.kwh * benchmark_value(:exemplar_school)),
-          unit: :kwh
-        )
+        @benchmarked_usage ||= benchmarking_service.comparison
       end
 
       def benchmark_value(comparison)
-        Schools::AdvicePageBenchmarks::OutOfHoursUsageBenchmarkGenerator.benchmark(compare: comparison, fuel_type: @fuel_type)
+        benchmarking_service.out_of_hours_use_percent(compare: comparison)
+      end
+
+      def benchmark_annual_usage(compare: :benchmark_school)
+        benchmarking_service.annual_usage(compare: compare)
+      end
+
+      def estimated_savings(versus: :benchmark_school)
+        benchmarking_service.estimated_savings(versus: versus)
       end
 
       def holiday_usage
@@ -53,6 +56,10 @@ module Schools
           meter_collection: aggregate_school,
           fuel_type: @fuel_type
         )
+      end
+
+      def benchmarking_service
+        @benchmarking_service ||= Usage::OutOfHoursUsageBenchmarkingService.new(aggregate_school, @fuel_type)
       end
 
       def holiday_usage_calculation_service

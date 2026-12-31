@@ -4,14 +4,6 @@ en:
     gas_long_term:
       analysis:
         comparison:
-          assessment:
-            high:
-              percent_html: Your annual gas usage is %{percent} higher than the best performing schools.
-              savings_html: If you matched the usage of those schools you could save %{estimated_savings_kwh} or %{estimated_savings_gbp} per year.
-              title: Your gas usage is high.
-            low:
-              percent_html: Your annual gas usage is %{percent} lower than the best performing schools.
-              title: Your gas usage is low.
           table_explanation: The following table outlines the potential benefits of reducing your gas use to match %{school_type} schools with a similar number of pupils.
           title: Comparison with other schools
         degree_days: A number of charts have an additional blue line showing 'degrees days' which is a measure of how cold it was during the period. Degree days are the inverse of temperature. The higher the degree days the lower the temperature.
@@ -30,7 +22,6 @@ en:
         title: Long term usage analysis
       charts:
         benchmark:
-          subtitle: This chart shows how your school’s gas use compared against well managed and exemplar schools between %{start_date} and %{end_date}
           title: Annual gas use comparison with other schools
         gas_by_month_year:
           explanation: This chart can be a quick way to spot whether changes to heating and hot water control are having an impact on your gas consumption. You need to be careful when comparing months with holidays, particularly Easter, which some years is in March and other times in April.

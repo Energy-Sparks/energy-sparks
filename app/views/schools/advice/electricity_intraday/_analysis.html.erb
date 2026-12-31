@@ -36,6 +36,12 @@
   <% end %>
 <% end %>
 
+<%= render 'analysis_comparison',
+           school: @school,
+           benchmarked_usage: @benchmarked_usage,
+           estimated_savings_vs_benchmark: @estimated_savings_vs_benchmark,
+           estimated_savings_vs_exemplar: @estimated_savings_vs_exemplar %>
+
 <% key_suffix = @analysis_dates.one_years_data? ? 'two_years_html' : 'since_html' %>
 
 <!--  SCHOOL DAYS -->

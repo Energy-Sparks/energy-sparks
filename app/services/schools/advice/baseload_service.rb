@@ -61,6 +61,10 @@ module Schools
         @annual_baseload_usage ||= baseload_service.annual_baseload_usage(include_percentage: true)
       end
 
+      def benchmark_baseload_usage(compare: :benchmark_school)
+        benchmark_service.baseload_usage(compare: compare)
+      end
+
       def average_baseload_kw_benchmark(compare: :benchmark_school)
         @average_baseload_kw_benchmark ||= {}
         @average_baseload_kw_benchmark[compare] ||= benchmark_service.average_baseload_kw(compare: compare)

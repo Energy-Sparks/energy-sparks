@@ -1,0 +1,42 @@
+<%= render 'schools/advice/section_title',
+           section_id: 'comparison',
+           section_title: t('advice_pages.analysis.comparison.title') %>
+
+<p>
+  <%= t("advice_pages.#{fuel_type}_out_of_hours.insights.comparison.how_do_you_compare",
+        school_type: t("common.school_types.#{school.school_type}").downcase) %>
+</p>
+
+<div class="col">
+  <%= render SchoolComparisonComponent.new(id: "comparison-#{fuel_type}-out-of-hours",
+                                           comparison: out_of_hours_usage_service.benchmarked_usage) do |c| %>
+    <% c.with_footer { advice_t("#{fuel_type}_out_of_hours.insights.comparison.callout_footer") } %>
+  <% end %>
+</div>
+
+<%= render 'schools/advice/comparison_with_benchmark_table',
+           table_id: "#{fuel_type}-out-of-hours-benchmark-comparison-table",
+           columns: [
+             { key: :kwh, label: t('advice_pages.tables.columns.annual_usage_kwh') },
+             { key: :£, label: t('advice_pages.tables.columns.annual_usage_gbp') },
+             { key: :co2, label: t('advice_pages.tables.columns.annual_usage_co2') },
+             { key: :percent, label: t('advice_pages.tables.columns.percent_out_of_hours') }
+           ],
+           rows: [
+             { label: t('advice_pages.benchmarks.your_school'),
+               usage: out_of_hours_usage_service.annual_usage_breakdown.out_of_hours, savings: nil },
+             { label: t('advice_pages.benchmarks.benchmark_school'),
+               usage: out_of_hours_usage_service.benchmark_annual_usage(compare: :benchmark_school),
+               savings: out_of_hours_usage_service.estimated_savings(versus: :benchmark_school) },
+             { label: t('advice_pages.benchmarks.exemplar_school'),
+               usage: out_of_hours_usage_service.benchmark_annual_usage(compare: :exemplar_school),
+               savings: out_of_hours_usage_service.estimated_savings(versus: :exemplar_school) }
+           ],
+           savings_label: t('advice_pages.tables.columns.estimated_savings_gbp') %>
+
+<% if school.school_group.present? %>
+  <p>
+    <%= t('advice_pages.benchmarks.more_detail_html',
+          link: comparison_report_for_school_group_path(compare_benchmark_key_for(:"#{fuel_type}_out_of_hours"), school)) %>
+  </p>
+<% end %>

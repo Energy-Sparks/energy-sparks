@@ -2,23 +2,6 @@
            section_id: 'recent-trend',
            section_title: t('advice_pages.electricity_long_term.analysis.recent_trend.title') %>
 <% if analysis_dates.one_years_data? %>
-  <% if annual_usage.kwh < vs_exemplar.kwh %>
-    <%= render PromptComponent.new(icon: :fire, fuel_type: :gas, status: :positive) do %>
-      <p><%= t("advice_pages.#{fuel_type}_long_term.analysis.comparison.assessment.low.title") %></p>
-      <p><%= t("advice_pages.#{fuel_type}_long_term.analysis.comparison.assessment.low.percent_html",
-               percent: format_unit(estimated_savings_vs_exemplar.percent.abs, :percent)) %></p>
-    <% end %>
-  <% else %>
-    <%= render PromptComponent.new(icon: :fire, fuel_type: :gas, status: :negative) do %>
-      <p><%= t("advice_pages.#{fuel_type}_long_term.analysis.comparison.assessment.high.title") %></p>
-      <p><%= t("advice_pages.#{fuel_type}_long_term.analysis.comparison.assessment.high.percent_html",
-               percent: format_unit(estimated_savings_vs_exemplar.percent, :percent)) %></p>
-      <p><%= t("advice_pages.#{fuel_type}_long_term.analysis.comparison.assessment.high.savings_html",
-               estimated_savings_kwh: format_unit(estimated_savings_vs_exemplar.kwh, :kwh, false),
-               estimated_savings_gbp: format_unit(estimated_savings_vs_exemplar.£, :£, false)) %></p>
-    <% end %>
-  <% end %>
-
   <%# i18n-tasks-use t('advice_pages.electricity_long_term.charts.group_by_week_electricity.subtitle_html') %>
   <%# i18n-tasks-use t('advice_pages.gas_long_term.charts.group_by_week_gas.subtitle_html') %>
   <%= render MeterSelectionChartComponent.new(

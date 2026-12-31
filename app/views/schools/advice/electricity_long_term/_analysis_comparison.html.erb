@@ -1,27 +1,31 @@
 <%= render 'schools/advice/section_title',
            section_id: 'comparison',
-           section_title: t('advice_pages.electricity_long_term.analysis.comparison.title') %>
+           section_title: t('advice_pages.analysis.comparison.title') %>
 
-<%= render ChartComponent.new(chart_type: :benchmark_electric_only_one_year_kwh, school: school) do |c| %>
-  <% c.with_title { t('advice_pages.electricity_long_term.charts.benchmark.title') } %>
-  <% c.with_subtitle do
-       t('advice_pages.electricity_long_term.charts.benchmark.subtitle',
-         start_date: analysis_dates.one_year_before_end.to_fs(:es_short),
-         end_date: analysis_dates.end_date.to_fs(:es_short))
-     end %>
-<% end %>
+<div class="col">
+  <%= render SchoolComparisonComponent.new(id: 'electricity-comparison', comparison: benchmarked_usage) do |c| %>
+    <% c.with_footer { advice_t('electricity_long_term.insights.comparison.callout_footer') } %>
+  <% end %>
+</div>
 
 <p>
   <%= t('advice_pages.electricity_long_term.analysis.comparison.table_explanation',
         school_type: t("common.school_types.#{school.school_type}")) %>
 </p>
 
-<%= render 'comparison_with_benchmark_table', fuel_type: :electricity,
-                                              annual_usage:,
-                                              vs_exemplar:,
-                                              vs_benchmark:,
-                                              estimated_savings_vs_exemplar:,
-                                              estimated_savings_vs_benchmark: %>
+<%= render 'schools/advice/comparison_with_benchmark_table',
+           table_id: 'long-term-benchmark-comparison-table',
+           columns: [
+             { key: :kwh, label: t('advice_pages.electricity_long_term.tables.columns.annual_usage_kwh') },
+             { key: :co2, label: t('advice_pages.electricity_long_term.tables.columns.annual_usage_co2') },
+             { key: :£, label: t('advice_pages.electricity_long_term.tables.columns.annual_usage_gbp') }
+           ],
+           rows: [
+             { label: t('advice_pages.benchmarks.your_school'), usage: annual_usage, savings: nil },
+             { label: t('advice_pages.benchmarks.benchmark_school'), usage: vs_benchmark, savings: estimated_savings_vs_benchmark },
+             { label: t('advice_pages.benchmarks.exemplar_school'), usage: vs_exemplar, savings: estimated_savings_vs_exemplar }
+           ],
+           savings_label: t('advice_pages.electricity_long_term.tables.columns.estimated_savings_gbp') %>
 
 <%= render ChartComponent.new(chart_type: :group_by_week_electricity_versus_benchmark, school: school) do |c| %>
   <% c.with_title { t('advice_pages.electricity_long_term.charts.group_by_week_electricity_versus_benchmark.title') } %>
@@ -30,4 +34,11 @@
          start_date: analysis_dates.last_full_week_start_date_up_to_one_year_ago.to_fs(:es_short),
          end_date: analysis_dates.last_full_week_end_date.to_fs(:es_short))
      end %>
+<% end %>
+
+<% if school.school_group.present? %>
+  <p>
+    <%= t('advice_pages.benchmarks.more_detail_html',
+          link: comparison_report_for_school_group_path(compare_benchmark_key_for(advice_page.key.to_sym), school)) %>
+  </p>
 <% end %>
