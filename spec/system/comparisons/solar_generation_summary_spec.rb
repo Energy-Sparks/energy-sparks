@@ -17,7 +17,7 @@ describe 'solar_generation_summary' do
     }
   end
 
-  let(:alert_type) { create(:alert_type, class_name: 'AlertSolarGeneration') }
+  let(:alert_type) { create(:alert_type, class_name: 'Alerts::Solar::Generation') }
   let(:alert_run) { create(:alert_generation_run, school: school) }
   let!(:report) { create(:report, key: key) }
 

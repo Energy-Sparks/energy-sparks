@@ -15,12 +15,12 @@ describe Baseload::BaseloadCalculationService, type: :service do
 
   describe '#average_baseload_kw' do
     it 'calculates baseload for a year' do
-      # numbers taken from running the AlertElectricityBaseloadVersusBenchmark alert
+      # numbers taken from running the Alerts::Baseload::ElectricityVersusBenchmark alert
       expect(service.average_baseload_kw).to be_within(0.01).of(24.32)
     end
 
     it 'calculates baseload for a week' do
-      # numbers taken from running the AlertChangeInElectricityBaseloadShortTerm alert
+      # numbers taken from running the Alerts::Baseload::ChangeInElectricityShortTerm alert
       expect(service.average_baseload_kw(period: :week)).to be_within(0.005).of(25.62)
     end
   end
@@ -38,7 +38,7 @@ describe Baseload::BaseloadCalculationService, type: :service do
     it 'calculates the values' do
       usage = service.annual_baseload_usage
 
-      # numbers taken from running the AlertElectricityBaseloadVersusBenchmark alert
+      # numbers taken from running the Alerts::Baseload::ElectricityVersusBenchmark alert
       expect(usage.kwh).to be_within(0.01).of(213_001.8)
       expect(usage.co2).to be_within(0.01).of(35_587.57)
       expect(usage.£).to be_within(0.01).of(24_928.51)

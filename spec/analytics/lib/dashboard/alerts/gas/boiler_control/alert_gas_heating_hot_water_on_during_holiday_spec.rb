@@ -3,7 +3,7 @@
 require 'rails_helper'
 require 'analytics/lib/dashboard/alerts/shared_example_for_holiday_usage_alert'
 
-describe AlertGasHeatingHotWaterOnDuringHoliday do
+describe Alerts::Heating::GasHeatingHotWaterOnDuringHoliday do
   subject(:alert) do
     described_class.new(meter_collection)
   end

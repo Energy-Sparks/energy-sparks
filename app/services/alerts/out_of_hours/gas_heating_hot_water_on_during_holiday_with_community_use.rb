@@ -2,7 +2,7 @@
 
 module Alerts
   module OutOfHours
-    class GasHeatingHotWaterOnDuringHolidayWithCommunityUse < AlertGasHeatingHotWaterOnDuringHoliday
+    class GasHeatingHotWaterOnDuringHolidayWithCommunityUse < Alerts::Heating::GasHeatingHotWaterOnDuringHoliday
       include UsageDuringCurrentHolidayWithCommunityUse
     end
   end

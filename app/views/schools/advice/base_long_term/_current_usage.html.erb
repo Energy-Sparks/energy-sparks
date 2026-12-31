@@ -2,8 +2,8 @@
            section_id: 'current',
            section_title: t("advice_pages.#{fuel_type}_long_term.insights.current_usage.title") %>
 <%= render AlertsComponent.new(school:, dashboard_alerts:,
-                               alert_types: alert_types_for_class({ electricity: AlertElectricityAnnualVersusBenchmark,
-                                                                    gas: AlertGasAnnualVersusBenchmark }[fuel_type]),
+                               alert_types: alert_types_for_class({ electricity: Alerts::Usage::ElectricityAnnualVersusBenchmark,
+                                                                    gas: Alerts::Usage::GasAnnualVersusBenchmark }[fuel_type]),
                                show_links: false) %>
 <%= render 'manual_readings_prompt', school:, consumption_by_month: %>
 <table class="table table-sm advice-table">

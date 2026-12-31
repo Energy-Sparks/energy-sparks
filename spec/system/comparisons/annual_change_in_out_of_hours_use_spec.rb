@@ -34,13 +34,13 @@ describe 'annual_change_in_*_out_of_hours_use' do
                      out_of_hours_co2: 4,
                      out_of_hours_gbpcurrent: 6
                    })
-    variables = if alert_class_name == 'AlertOutOfHoursGasUsage'
+    variables = if alert_class_name == 'Alerts::OutOfHours::GasUsage'
                   { gas_economic_tariff_changed_this_year: true }
                 else
                   { electricity_economic_tariff_changed_this_year: true }
                 end
     create(:alert, school: expected_school, alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertAdditionalPrioritisationData'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::AdditionalPrioritisationData'),
                    variables: variables)
   end
   let!(:expected_report) { create(:report, key: key) }
@@ -69,8 +69,8 @@ describe 'annual_change_in_*_out_of_hours_use' do
   describe 'annual_change_in_electricity_out_of_hours_use' do
     let(:key) { :annual_change_in_electricity_out_of_hours_use }
     let(:advice_page_key) { :electricity_out_of_hours }
-    let(:alert_class_name) { 'AlertOutOfHoursElectricityUsage' }
-    let(:alert_class_name_previous_year) { 'AlertOutOfHoursElectricityUsagePreviousYear' }
+    let(:alert_class_name) { 'Alerts::OutOfHours::ElectricityUsage' }
+    let(:alert_class_name_previous_year) { 'Alerts::OutOfHours::ElectricityUsagePreviousYear' }
 
     it_behaves_like 'a school comparison report'
     it_behaves_like 'a school comparison report with a table'
@@ -79,8 +79,8 @@ describe 'annual_change_in_*_out_of_hours_use' do
   describe 'annual_change_in_gas_out_of_hours_use' do
     let(:key) { :annual_change_in_gas_out_of_hours_use }
     let(:advice_page_key) { :gas_out_of_hours }
-    let(:alert_class_name) { 'AlertOutOfHoursGasUsage' }
-    let(:alert_class_name_previous_year) { 'AlertOutOfHoursGasUsagePreviousYear' }
+    let(:alert_class_name) { 'Alerts::OutOfHours::GasUsage' }
+    let(:alert_class_name_previous_year) { 'Alerts::OutOfHours::GasUsagePreviousYear' }
 
     it_behaves_like 'a school comparison report'
     it_behaves_like 'a school comparison report with a table'
@@ -89,8 +89,8 @@ describe 'annual_change_in_*_out_of_hours_use' do
   describe 'annual_change_in_storage_heater_out_of_hours_use' do
     let(:key) { :annual_change_in_storage_heater_out_of_hours_use }
     let(:advice_page_key) { :storage_heaters }
-    let(:alert_class_name) { 'AlertStorageHeaterOutOfHours' }
-    let(:alert_class_name_previous_year) { 'AlertOutOfHoursStorageHeaterUsagePreviousYear' }
+    let(:alert_class_name) { 'Alerts::OutOfHours::StorageHeater' }
+    let(:alert_class_name_previous_year) { 'Alerts::OutOfHours::StorageHeaterUsagePreviousYear' }
 
     it_behaves_like 'a school comparison report'
     it_behaves_like 'a school comparison report with a table'

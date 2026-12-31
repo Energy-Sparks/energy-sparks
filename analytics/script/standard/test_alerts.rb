@@ -24,36 +24,36 @@ overrides = {
   cache_school: false,
   alerts:   { alerts: nil, control: { asof_date: asof_date} },
   alerts:   { alerts: [
-    AlertElectricityBaseloadVersusBenchmark
-#    AlertThermostaticControl
-#    AlertEnergyAnnualVersusBenchmark,
-#    AlertSchoolWeekComparisonGas,
-#    AlertOutOfHoursElectricityUsage,
-#    AlertElectricityBaseloadVersusBenchmark,
-#    AlertHeatingComingOnTooEarly,
-#    AlertPreviousYearHolidayComparisonElectricity,
-#    AlertSolarPVBenefitEstimator,
-#    AlertElectricityAnnualVersusBenchmark,
-#    AlertElectricityLongTermTrend,
-#    AlertGasAnnualVersusBenchmark,
-#    AlertEnergyAnnualVersusBenchmark,
-#    AlertElectricityPeakKWVersusBenchmark,
-#    AlertElectricityBaseloadVersusBenchmark,
-#    AlertSeasonalBaseloadVariation,
-#    AlertIntraweekBaseloadVariation,
-#    AlertGasAnnualVersusBenchmark,
-#    AlertGasLongTermTrend,
-#    AlertChangeInElectricityBaseloadShortTerm,
-#    AlertPreviousYearHolidayComparisonElectricity,
-#    AlertPreviousHolidayComparisonElectricity,
-#    AlertOutOfHoursElectricityUsagePreviousYear
-#     AlertSolarGeneration
-    #AlertEnergyAnnualVersusBenchmark,
-    #AlertAdditionalPrioritisationData,
-    #AlertHotWaterEfficiency
-#    AlertGasHeatingHotWaterOnDuringHoliday,
-#    AlertStorageHeaterHeatingOnDuringHoliday,
-#    AlertElectricityUsageDuringCurrentHoliday
+    Alerts::Baseload::ElectricityVersusBenchmark
+#    Alerts::Heating::ThermostaticControl
+#    Alerts::Usage::EnergyAnnualVersusBenchmark,
+#    Alerts::Usage::SchoolWeekComparisonGas,
+#    Alerts::OutOfHours::ElectricityUsage,
+#    Alerts::Baseload::ElectricityVersusBenchmark,
+#    Alerts::Usage::HeatingComingOnTooEarly,
+#    Alerts::OutOfHours::PreviousYearHolidayComparisonElectricity,
+#    Alerts::Solar::PVBenefitEstimator,
+#    Alerts::Usage::ElectricityAnnualVersusBenchmark,
+#    Alerts::Usage::ElectricityLongTermTrend,
+#    Alerts::Usage::GasAnnualVersusBenchmark,
+#    Alerts::Usage::EnergyAnnualVersusBenchmark,
+#    Alerts::Usage::ElectricityPeakKWVersusBenchmark,
+#    Alerts::Baseload::ElectricityVersusBenchmark,
+#    Alerts::Baseload::SeasonalVariation,
+#    Alerts::Baseload::IntraweekVariation,
+#    Alerts::Usage::GasAnnualVersusBenchmark,
+#    Alerts::Usage::GasLongTermTrend,
+#    Alerts::Baseload::ChangeInElectricityShortTerm,
+#    Alerts::OutOfHours::PreviousYearHolidayComparisonElectricity,
+#    Alerts::OutOfHours::PreviousHolidayComparisonElectricity,
+#    Alerts::OutOfHours::ElectricityUsagePreviousYear
+#     Alerts::Solar::Generation
+    #Alerts::Usage::EnergyAnnualVersusBenchmark,
+    #Alerts::AdditionalPrioritisationData,
+    #Alerts::HotWater::Efficiency
+#    Alerts::Heating::GasHeatingHotWaterOnDuringHoliday,
+#    Alerts::Heating::StorageHeaterHeatingOnDuringHoliday,
+#    Alerts::OutOfHours::ElectricityUsageDuringCurrentHoliday
     ],
   control: { asof_date: asof_date, outputs: %i[raw_variables_for_saving html_template_variables], log: [:invalid_alerts] } },
   no_alerts:   { alerts: [], control: { asof_date: asof_date } }

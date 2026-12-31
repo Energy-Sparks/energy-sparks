@@ -4,7 +4,7 @@ require 'rails_helper'
 require_relative '../non_estimated_readings_shared'
 require_relative '../alert_template_variables_shared'
 
-RSpec.describe AlertWeekendGasConsumptionShortTerm do
+RSpec.describe Alerts::Usage::WeekendGasConsumptionShortTerm do
   subject(:alert) { described_class.new(meter_collection) }
 
   context 'when a school has gas' do

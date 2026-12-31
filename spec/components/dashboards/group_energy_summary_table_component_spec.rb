@@ -16,7 +16,7 @@ RSpec.describe Dashboards::GroupEnergySummaryTableComponent, :include_applicatio
   before do
     travel_to Date.new(2025, 9, 26)
     stub_env(AWESOMEPRINT: 'off')
-    alert_type = create(:alert_type, fuel_type: nil, class_name: 'ManagementSummaryTable')
+    alert_type = create(:alert_type, fuel_type: nil, class_name: 'Alerts::Usage::ManagementSummaryTable')
     rating = create(:alert_type_rating, alert_type: alert_type, management_dashboard_table_active: true,
                                         rating_from: 0, rating_to: 10)
     create(:alert_type_rating_content_version, alert_type_rating: rating)

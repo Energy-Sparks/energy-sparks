@@ -27,7 +27,7 @@ describe 'change_in_heating_since_last_year' do
   let!(:alerts) do
     alert_run = create(:alert_generation_run, school: expected_school)
     create(:alert, school: expected_school, alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertEnergyAnnualVersusBenchmark'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::Usage::EnergyAnnualVersusBenchmark'),
                    variables: variables)
     create(:alert, school: expected_school, alert_generation_run: alert_run,
                    alert_type: create(:alert_type, class_name: alert_class_name),
@@ -36,7 +36,7 @@ describe 'change_in_heating_since_last_year' do
   end
 
   describe 'change_in_gas_since_last_year' do
-    let(:alert_class_name) { 'AlertGasAnnualVersusBenchmark' }
+    let(:alert_class_name) { 'Alerts::Usage::GasAnnualVersusBenchmark' }
     let(:key) { :change_in_gas_since_last_year }
     let(:variables) do
       { previous_year_gas_kwh: 1,
@@ -52,7 +52,7 @@ describe 'change_in_heating_since_last_year' do
   end
 
   describe 'change_in_storage_heaters_since_last_year' do
-    let(:alert_class_name) { 'AlertStorageHeaterAnnualVersusBenchmark' }
+    let(:alert_class_name) { 'Alerts::Usage::StorageHeaterAnnualVersusBenchmark' }
     let(:key) { :change_in_storage_heaters_since_last_year }
     let(:variables) do
       { previous_year_storage_heaters_kwh: 1,

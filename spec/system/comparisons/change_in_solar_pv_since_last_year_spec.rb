@@ -17,7 +17,7 @@ describe 'change_in_solar_pv_since_last_year' do
     }
   end
 
-  let(:alert_type) { create(:alert_type, class_name: 'AlertEnergyAnnualVersusBenchmark') }
+  let(:alert_type) { create(:alert_type, class_name: 'Alerts::Usage::EnergyAnnualVersusBenchmark') }
   let(:alert_run) { create(:alert_generation_run, school: school) }
   let!(:report) { create(:report, key: key) }
 

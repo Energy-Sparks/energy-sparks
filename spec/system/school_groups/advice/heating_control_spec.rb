@@ -24,10 +24,10 @@ describe 'School group heating control page' do
 
     alert_run = create(:alert_generation_run, school: school)
 
-    alert_type = create(:alert_type, class_name: 'AlertSeasonalHeatingSchoolDays')
+    alert_type = create(:alert_type, class_name: 'Alerts::Heating::SeasonalHeatingSchoolDays')
     create(:alert, school: school, alert_generation_run: alert_run, alert_type: alert_type, variables: variables)
 
-    additional_data_alert = create(:alert_type, class_name: 'AlertAdditionalPrioritisationData')
+    additional_data_alert = create(:alert_type, class_name: 'Alerts::AdditionalPrioritisationData')
     create(:alert, school: school, alert_generation_run: alert_run, alert_type: additional_data_alert, variables: {})
 
     create(:advice_page_school_benchmark, school: school, advice_page: advice_page, benchmarked_as: :benchmark_school)

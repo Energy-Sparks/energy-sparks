@@ -9,7 +9,7 @@
 ', section_title: t('advice_pages.storage_heaters.insights.your_storage_heater_energy_use.title') %>
 
 <%= render AlertsComponent.new(school: @school, dashboard_alerts: @dashboard_alerts,
-                               alert_types: alert_types_for_class(AlertStorageHeatersLongTermTrend), show_links: false) %>
+                               alert_types: alert_types_for_class(Alerts::Usage::StorageHeatersLongTermTrend), show_links: false) %>
 
 <%= render 'analysis_table' %>
 
@@ -17,9 +17,9 @@
 ', section_title: t('advice_pages.storage_heaters.insights.leaving_the_heating_on_during_warm_weather.title') %>
 
 <%= render AlertsComponent.new(school: @school, dashboard_alerts: @dashboard_alerts,
-                               alert_types: alert_types_for_class(AlertSeasonalHeatingSchoolDaysStorageHeaters), show_links: false) %>
+                               alert_types: alert_types_for_class(Alerts::Heating::SeasonalHeatingSchoolDaysStorageHeaters), show_links: false) %>
 <%= render AlertsComponent.new(school: @school, dashboard_alerts: @dashboard_alerts,
-                               alert_types: alert_types_for_class(AlertTurnHeatingOffStorageHeaters), show_links: false) %>
+                               alert_types: alert_types_for_class(Alerts::Heating::TurnHeatingOffStorageHeaters), show_links: false) %>
 
 <%= render('seasonal_control_notice') %>
 

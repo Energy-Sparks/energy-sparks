@@ -67,8 +67,8 @@
 
 <%= render AlertsComponent.new(school: @school,
                                dashboard_alerts: @dashboard_alerts,
-                               alert_types: alert_types_for_class([AlertSchoolWeekComparisonGas,
-                                                                   AlertWeekendGasConsumptionShortTerm]),
+                               alert_types: alert_types_for_class([Alerts::Usage::SchoolWeekComparisonGas,
+                                                                   Alerts::Usage::WeekendGasConsumptionShortTerm]),
                                show_links: false) %>
 
 <%= render ChartComponent.new(

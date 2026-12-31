@@ -11,7 +11,7 @@ describe 'thermostat_sensitivity' do
     { annual_saving_1_C_change_gbp: 389.6826792646185 }
   end
 
-  let(:alert_type) { create(:alert_type, class_name: 'AlertHeatingSensitivityAdvice') }
+  let(:alert_type) { create(:alert_type, class_name: 'Alerts::Heating::HeatingSensitivityAdvice') }
   let(:alert_run) { create(:alert_generation_run, school: school) }
   let!(:report) { create(:report, key: key) }
 

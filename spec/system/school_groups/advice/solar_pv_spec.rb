@@ -45,15 +45,15 @@ describe 'School group solar pv page' do
 
     alert_run = create(:alert_generation_run, school: school)
 
-    solar_generation_alert = create(:alert_type, class_name: 'AlertSolarGeneration')
+    solar_generation_alert = create(:alert_type, class_name: 'Alerts::Solar::Generation')
     create(:alert, school: school, alert_generation_run: alert_run,
                    alert_type: solar_generation_alert, variables: solar_generation_variables)
 
-    solar_benefit_alert = create(:alert_type, class_name: 'AlertSolarPVBenefitEstimator')
+    solar_benefit_alert = create(:alert_type, class_name: 'Alerts::Solar::PVBenefitEstimator')
     create(:alert, school: no_solar_school, alert_generation_run: alert_run,
                    alert_type: solar_benefit_alert, variables: solar_benefit_variables)
 
-    additional_data_alert = create(:alert_type, class_name: 'AlertAdditionalPrioritisationData')
+    additional_data_alert = create(:alert_type, class_name: 'Alerts::AdditionalPrioritisationData')
     create(:alert, school: no_solar_school, alert_generation_run: alert_run, alert_type: additional_data_alert,
                    variables: additional_data_variables)
 

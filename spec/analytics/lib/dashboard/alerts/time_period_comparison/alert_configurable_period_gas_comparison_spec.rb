@@ -3,7 +3,7 @@
 require 'rails_helper'
 require_relative 'configurable_period_comparison_shared'
 
-describe AlertConfigurablePeriodGasComparison, :aggregate_failures do
+describe Alerts::ConfigurablePeriodGasComparison, :aggregate_failures do
   let(:meter_collection) do
     school = build(:analytics_school)
     build(:meter_collection, :with_aggregated_aggregate_meter,

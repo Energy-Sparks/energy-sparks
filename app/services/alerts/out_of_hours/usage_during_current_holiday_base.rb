@@ -2,7 +2,7 @@
 
 # During holidays alert schools if they are consuming energy
 module Alerts::OutOfHours # rubocop:todo Style/ClassAndModuleChildren -- avoid indentation change so shows as move
-  class UsageDuringCurrentHolidayBase < AlertAnalysisBase
+  class UsageDuringCurrentHolidayBase < Alerts::AnalysisBase
     include Alerts::NonEstimatedMixin
 
     USAGE_THRESHOLD_GBP = 10.0

@@ -68,7 +68,7 @@ describe 'change_in_*_consumption_*' do
   end
 
   describe 'change_in_electricity_holiday_consumption_previous_years_holiday' do
-    let(:alert_class_name) { 'AlertPreviousYearHolidayComparisonElectricity' }
+    let(:alert_class_name) { 'Alerts::OutOfHours::PreviousYearHolidayComparisonElectricity' }
     let(:key) { :change_in_electricity_holiday_consumption_previous_years_holiday }
 
     it_behaves_like 'a school comparison report'
@@ -77,7 +77,7 @@ describe 'change_in_*_consumption_*' do
   end
 
   describe 'change_in_electricity_holiday_consumption_previous_holiday' do
-    let(:alert_class_name) { 'AlertPreviousHolidayComparisonElectricity' }
+    let(:alert_class_name) { 'Alerts::OutOfHours::PreviousHolidayComparisonElectricity' }
     let(:key) { :change_in_electricity_holiday_consumption_previous_holiday }
 
     it_behaves_like 'a school comparison report'
@@ -86,7 +86,7 @@ describe 'change_in_*_consumption_*' do
   end
 
   describe 'change_in_gas_holiday_consumption_previous_holiday' do
-    let(:alert_class_name) { 'AlertPreviousHolidayComparisonGas' }
+    let(:alert_class_name) { 'Alerts::OutOfHours::PreviousHolidayComparisonGas' }
     let(:key) { :change_in_gas_holiday_consumption_previous_holiday }
 
     it_behaves_like 'a school comparison report'
@@ -95,7 +95,7 @@ describe 'change_in_*_consumption_*' do
   end
 
   describe 'change_in_gas_holiday_consumption_previous_years_holiday' do
-    let(:alert_class_name) { 'AlertPreviousYearHolidayComparisonGas' }
+    let(:alert_class_name) { 'Alerts::OutOfHours::PreviousYearHolidayComparisonGas' }
     let(:key) { :change_in_gas_holiday_consumption_previous_years_holiday }
 
     it_behaves_like 'a school comparison report'

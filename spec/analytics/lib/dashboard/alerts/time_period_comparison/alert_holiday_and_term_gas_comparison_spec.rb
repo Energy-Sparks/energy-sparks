@@ -3,7 +3,7 @@
 require 'rails_helper'
 require_relative 'holiday_and_term_comparison_shared'
 
-describe AlertHolidayAndTermGasComparison do
+describe Alerts::OutOfHours::HolidayAndTermGasComparison do
   subject(:alert) { described_class.new(meter_collection) }
 
   let(:meter_collection) do

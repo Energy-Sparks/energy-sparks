@@ -8,19 +8,19 @@ module SchoolGroups
       class PotentialSavings < Base
         METRIC_CATEGORY = :potential_savings
         ALERTS = {
-          %i[electricity baseload] => AlertElectricityBaseloadVersusBenchmark,
-          %i[electricity out_of_hours] => AlertOutOfHoursElectricityUsage,
-          %i[electricity peak] => AlertElectricityPeakKWVersusBenchmark,
-          %i[electricity use] => AlertElectricityAnnualVersusBenchmark,
-          %i[gas heating_down] => AlertHeatingSensitivityAdvice,
-          %i[gas heating_early] => AlertHeatingComingOnTooEarly,
-          %i[gas heating_off] => AlertSeasonalHeatingSchoolDays,
-          %i[gas insulate_pipes] => AlertHotWaterInsulationAdvice,
-          %i[gas out_of_hours] => AlertOutOfHoursGasUsage,
-          %i[gas thermostatic_control] => AlertThermostaticControl,
-          %i[gas use] => AlertGasAnnualVersusBenchmark,
-          %i[solar_pv solar_panels] => AlertSolarPVBenefitEstimator,
-          %i[storage_heater heating_off] => AlertSeasonalHeatingSchoolDaysStorageHeaters
+          %i[electricity baseload] => ::Alerts::Baseload::ElectricityVersusBenchmark,
+          %i[electricity out_of_hours] => ::Alerts::OutOfHours::ElectricityUsage,
+          %i[electricity peak] => ::Alerts::Usage::ElectricityPeakKWVersusBenchmark,
+          %i[electricity use] => ::Alerts::Usage::ElectricityAnnualVersusBenchmark,
+          %i[gas heating_down] => ::Alerts::Heating::HeatingSensitivityAdvice,
+          %i[gas heating_early] => ::Alerts::Usage::HeatingComingOnTooEarly,
+          %i[gas heating_off] => ::Alerts::Heating::SeasonalHeatingSchoolDays,
+          %i[gas insulate_pipes] => ::Alerts::HotWater::InsulationAdvice,
+          %i[gas out_of_hours] => ::Alerts::OutOfHours::GasUsage,
+          %i[gas thermostatic_control] => ::Alerts::Heating::ThermostaticControl,
+          %i[gas use] => ::Alerts::Usage::GasAnnualVersusBenchmark,
+          %i[solar_pv solar_panels] => ::Alerts::Solar::PVBenefitEstimator,
+          %i[storage_heater heating_off] => ::Alerts::Heating::SeasonalHeatingSchoolDaysStorageHeaters
         }.freeze
         private_constant :ALERTS
         METRICS = ALERTS.keys.map(&:second).uniq.freeze

@@ -30,11 +30,11 @@ describe '*_consumption_during_holiday' do
   before { travel_to Date.new(2023, 4, 1) }
 
   {
-    electricity_consumption_during_holiday: [AlertElectricityUsageDuringCurrentHoliday,
+    electricity_consumption_during_holiday: [Alerts::OutOfHours::ElectricityUsageDuringCurrentHoliday,
                                              Alerts::OutOfHours::ElectricityUsageDuringCurrentHolidayWithCommunityUse],
-    gas_consumption_during_holiday: [AlertGasHeatingHotWaterOnDuringHoliday,
+    gas_consumption_during_holiday: [Alerts::Heating::GasHeatingHotWaterOnDuringHoliday,
                                      Alerts::OutOfHours::GasHeatingHotWaterOnDuringHolidayWithCommunityUse],
-    storage_heater_consumption_during_holiday: [AlertStorageHeaterHeatingOnDuringHoliday,
+    storage_heater_consumption_during_holiday: [Alerts::Heating::StorageHeaterHeatingOnDuringHoliday,
                                                 Alerts::OutOfHours::StorageHeaterHeatingOnDuringHolidayWithCommunityUse]
   }.flat_map { |key, classes| classes.permutation.map { |classes| [classes] + [key] } }.each do |alert_classes, key|
     describe "#{key} - #{alert_classes.first}" do

@@ -8,11 +8,11 @@ describe 'configurable_period' do
 
   let!(:schools) { create_list(:school, 6) }
   let!(:alerts) do
-    create(:alert_type, class_name: AlertAdditionalPrioritisationData.name)
-    create(:alert_type, class_name: AlertEnergyAnnualVersusBenchmark.name)
-    create(:alert_type, class_name: AlertConfigurablePeriodElectricityComparison.name)
-    create(:alert_type, class_name: AlertConfigurablePeriodGasComparison.name)
-    create(:alert_type, class_name: AlertConfigurablePeriodStorageHeaterComparison.name)
+    create(:alert_type, class_name: Alerts::AdditionalPrioritisationData.name)
+    create(:alert_type, class_name: Alerts::Usage::EnergyAnnualVersusBenchmark.name)
+    create(:alert_type, class_name: Alerts::ConfigurablePeriodElectricityComparison.name)
+    create(:alert_type, class_name: Alerts::ConfigurablePeriodGasComparison.name)
+    create(:alert_type, class_name: Alerts::ConfigurablePeriodStorageHeaterComparison.name)
 
     create_alerts(schools[0], Date.new(2023, 1, 1), electricity: true, gas: true, storage_heater: true)
     create_alerts(schools[1], Date.new(2023, 2, 1))
@@ -30,10 +30,10 @@ describe 'configurable_period' do
   def create_alerts(school, activation_date, electricity: false, gas: false, storage_heater: false)
     alert_run = create(:alert_generation_run, school:)
     create(:alert, school:, alert_generation_run: alert_run,
-                   alert_type: AlertType.find_by(class_name: AlertAdditionalPrioritisationData.name),
+                   alert_type: AlertType.find_by(class_name: Alerts::AdditionalPrioritisationData.name),
                    variables: { activation_date: })
     create(:alert, school:, alert_generation_run: alert_run,
-                   alert_type: AlertType.find_by(class_name: AlertEnergyAnnualVersusBenchmark.name),
+                   alert_type: AlertType.find_by(class_name: Alerts::Usage::EnergyAnnualVersusBenchmark.name),
                    variables: { solar_type: 'metered' })
     variables = {
       current_period_kwh: 1000.0,
@@ -49,20 +49,20 @@ describe 'configurable_period' do
     reports.each do |comparison_report|
       if electricity
         create(:alert, school:, alert_generation_run: alert_run,
-                       alert_type: AlertType.find_by(class_name: AlertConfigurablePeriodElectricityComparison.name),
+                       alert_type: AlertType.find_by(class_name: Alerts::ConfigurablePeriodElectricityComparison.name),
                        variables:,
                        comparison_report:)
       end
       heating_usage_variables = variables.merge(previous_period_kwh_unadjusted: 1800.0)
       if gas
         create(:alert, school:, alert_generation_run: alert_run,
-                       alert_type: AlertType.find_by(class_name: AlertConfigurablePeriodGasComparison.name),
+                       alert_type: AlertType.find_by(class_name: Alerts::ConfigurablePeriodGasComparison.name),
                        variables: heating_usage_variables,
                        comparison_report:)
       end
       if storage_heater # rubocop:disable Style/Next
         create(:alert, school:, alert_generation_run: alert_run,
-                       alert_type: AlertType.find_by(class_name: AlertConfigurablePeriodStorageHeaterComparison.name),
+                       alert_type: AlertType.find_by(class_name: Alerts::ConfigurablePeriodStorageHeaterComparison.name),
                        variables: heating_usage_variables,
                        comparison_report:)
       end

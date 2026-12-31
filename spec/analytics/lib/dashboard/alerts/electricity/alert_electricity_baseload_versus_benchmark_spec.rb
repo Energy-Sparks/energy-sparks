@@ -3,7 +3,7 @@
 require 'rails_helper'
 require_relative '../non_estimated_readings_shared'
 
-RSpec.describe AlertElectricityBaseloadVersusBenchmark do
+RSpec.describe Alerts::Baseload::ElectricityVersusBenchmark do
   subject(:alert) { described_class.new(meter_collection, :baseloadbenchmark, meter) }
 
   include_context 'with short-term alert readings'

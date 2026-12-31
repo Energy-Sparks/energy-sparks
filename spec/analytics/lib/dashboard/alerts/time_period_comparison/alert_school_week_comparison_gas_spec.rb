@@ -3,7 +3,7 @@
 require 'rails_helper'
 require_relative 'school_week_comparison_shared'
 
-describe AlertSchoolWeekComparisonGas do
+describe Alerts::Usage::SchoolWeekComparisonGas do
   subject(:alert) { described_class.new(meter_collection) }
 
   let(:meter_collection) do

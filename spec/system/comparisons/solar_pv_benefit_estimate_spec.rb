@@ -6,7 +6,7 @@ describe 'solar_pv_benefit_estimate' do
   let!(:school) { create(:school) }
   let!(:alerts) do
     create(:alert, school: school, alert_generation_run: alert_run, alert_type: alert_type, variables: variables)
-    additional_data_alert = create(:alert_type, class_name: 'AlertAdditionalPrioritisationData')
+    additional_data_alert = create(:alert_type, class_name: 'Alerts::AdditionalPrioritisationData')
     create(:alert, school: school, alert_generation_run: alert_run, alert_type: additional_data_alert,
                    variables: additional_data_variables)
   end
@@ -28,7 +28,7 @@ describe 'solar_pv_benefit_estimate' do
     }
   end
 
-  let(:alert_type) { create(:alert_type, class_name: 'AlertSolarPVBenefitEstimator') }
+  let(:alert_type) { create(:alert_type, class_name: 'Alerts::Solar::PVBenefitEstimator') }
   let(:alert_run) { create(:alert_generation_run, school: school) }
   let!(:report) { create(:report, key: key) }
 

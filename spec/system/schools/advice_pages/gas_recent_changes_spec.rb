@@ -8,7 +8,7 @@ RSpec.describe 'gas recent changes advice page', type: :system do
   include_context 'gas advice page'
 
   include_context 'displayable alert content' do
-    let(:alert_type) { create(:alert_type, class_name: AlertWeekendGasConsumptionShortTerm) }
+    let(:alert_type) { create(:alert_type, class_name: Alerts::Usage::WeekendGasConsumptionShortTerm) }
     let(:alert_text) { alert_notice }
   end
 

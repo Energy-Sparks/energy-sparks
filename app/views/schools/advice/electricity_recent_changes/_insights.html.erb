@@ -10,6 +10,6 @@
            section_title: t('advice_pages.electricity_recent_changes.insights.your_recent_electricity_use.title') %>
 <%= render AlertsComponent.new(school: @school,
                                dashboard_alerts: @dashboard_alerts,
-                               alert_types: alert_types_for_class(AlertSchoolWeekComparisonElectricity),
+                               alert_types: alert_types_for_class(Alerts::Usage::SchoolWeekComparisonElectricity),
                                show_links: false) %>
 <%= render 'your_recent_electricity_use_table' %>

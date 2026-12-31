@@ -33,11 +33,11 @@ describe 'School group baseload page' do
 
     alert_run = create(:alert_generation_run, school: school)
 
-    baseload_alert = create(:alert_type, class_name: 'AlertElectricityBaseloadVersusBenchmark')
+    baseload_alert = create(:alert_type, class_name: 'Alerts::Baseload::ElectricityVersusBenchmark')
     create(:alert, school: school, alert_generation_run: alert_run, alert_type: baseload_alert,
                    variables: baseload_variables)
 
-    additional_data_alert = create(:alert_type, class_name: 'AlertAdditionalPrioritisationData')
+    additional_data_alert = create(:alert_type, class_name: 'Alerts::AdditionalPrioritisationData')
     create(:alert, school: school, alert_generation_run: alert_run, alert_type: additional_data_alert,
                    variables: additional_data_variables)
 

@@ -43,16 +43,16 @@ describe 'annual_energy_use' do
 
   let!(:alerts) do
     create(:alert, school: school, alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertElectricityAnnualVersusBenchmark'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::Usage::ElectricityAnnualVersusBenchmark'),
                    variables: electricity_variables)
     create(:alert, school: school, alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertGasAnnualVersusBenchmark'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::Usage::GasAnnualVersusBenchmark'),
                    variables: gas_variables)
     create(:alert, school: school, alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertStorageHeaterAnnualVersusBenchmark'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::Usage::StorageHeaterAnnualVersusBenchmark'),
                    variables: storage_heater_variables)
     create(:alert, school: school, alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertAdditionalPrioritisationData'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::AdditionalPrioritisationData'),
                    variables: additional_variables)
   end
 

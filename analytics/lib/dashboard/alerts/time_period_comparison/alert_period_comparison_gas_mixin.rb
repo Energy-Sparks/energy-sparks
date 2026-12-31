@@ -1,10 +1,9 @@
-require_relative 'alert_period_comparison_base'
 require_relative 'alert_period_comparison_temperature_adjustment_mixin'
 
 module AlertPeriodComparisonGasMixin
   def self.template_variables
     specific = { 'Adjusted gas school week specific (debugging)' => holiday_adjusted_gas_variables }
-    specific['Change in between last 2 holidays'] = AlertPeriodComparisonBase.dynamic_template_variables(:gas)
+    specific['Change in between last 2 holidays'] = Alerts::PeriodComparisonBase.dynamic_template_variables(:gas)
     specific['Unadjusted previous period consumption'] = AlertPeriodComparisonTemperatureAdjustmentMixin.unadjusted_template_variables
     specific
   end

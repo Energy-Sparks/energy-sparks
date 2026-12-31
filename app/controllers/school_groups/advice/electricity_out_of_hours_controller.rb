@@ -16,7 +16,7 @@ module SchoolGroups
       end
 
       def alert_class_name
-        'AlertOutOfHoursElectricityUsage'
+        'Alerts::OutOfHours::ElectricityUsage'
       end
     end
   end

@@ -15,16 +15,16 @@ describe 'heating_vs_hot_water' do
     schools[0..1].each do |school|
       alert_run = create(:alert_generation_run, school: school)
       create(:alert, school: school, alert_generation_run: alert_run,
-                     alert_type: create(:alert_type, class_name: AlertGasAnnualVersusBenchmark.name),
+                     alert_type: create(:alert_type, class_name: Alerts::Usage::GasAnnualVersusBenchmark.name),
                      variables: { last_year_kwh: 10 })
       create(:alert, school: school, alert_generation_run: alert_run,
-                     alert_type: create(:alert_type, class_name: AlertHotWaterEfficiency.name),
+                     alert_type: create(:alert_type, class_name: Alerts::HotWater::Efficiency.name),
                      variables: { existing_gas_annual_kwh: 5 })
     end
     # school where hot water efficiency doesn't run
     alert_run = create(:alert_generation_run, school: schools[2])
     create(:alert, school: schools[2], alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: AlertGasAnnualVersusBenchmark.name),
+                   alert_type: create(:alert_type, class_name: Alerts::Usage::GasAnnualVersusBenchmark.name),
                    variables: { last_year_kwh: 10 })
   end
 

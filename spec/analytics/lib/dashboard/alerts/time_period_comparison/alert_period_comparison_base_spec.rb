@@ -3,7 +3,7 @@
 require 'rails_helper'
 require_relative '../alert_template_variables_shared'
 
-RSpec.describe AlertPeriodComparisonBase do
+RSpec.describe Alerts::PeriodComparisonBase do
   subject(:alert) { described_class.allocate }
 
   it_behaves_like 'an alert with template variable readers',

@@ -16,7 +16,7 @@ module SchoolGroups
       end
 
       def alert_class_name
-        'AlertElectricityAnnualVersusBenchmark'
+        'Alerts::Usage::ElectricityAnnualVersusBenchmark'
       end
 
       def load_data

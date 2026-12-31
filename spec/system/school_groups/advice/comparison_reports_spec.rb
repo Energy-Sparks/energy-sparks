@@ -18,7 +18,7 @@ describe 'School group comparison' do
       let!(:alerts) do
         alert_run = create(:alert_generation_run, school: school)
         create(:alert, school: school, alert_generation_run: alert_run,
-                       alert_type: create(:alert_type, class_name: 'AlertSeasonalBaseloadVariation'),
+                       alert_type: create(:alert_type, class_name: 'Alerts::Baseload::SeasonalVariation'),
                        variables: {
                          percent_seasonal_variation: 1,
                          summer_kw: 2,
@@ -26,7 +26,7 @@ describe 'School group comparison' do
                          annual_cost_gbpcurrent: 4
                        })
         create(:alert, school: school, alert_generation_run: alert_run,
-                       alert_type: create(:alert_type, class_name: 'AlertAdditionalPrioritisationData'),
+                       alert_type: create(:alert_type, class_name: 'Alerts::AdditionalPrioritisationData'),
                        variables: { electricity_economic_tariff_changed_this_year: true })
 
         click_on('Seasonal')

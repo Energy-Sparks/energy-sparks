@@ -10,23 +10,23 @@ describe 'holiday_and_term' do
   let!(:alerts) do
     alert_run = create(:alert_generation_run, school: school)
     create(:alert, school: school, alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertAdditionalPrioritisationData'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::AdditionalPrioritisationData'),
                    variables: { activation_date: Date.new(2023, 1, 1) })
 
     create(:alert, school: school, alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertEnergyAnnualVersusBenchmark'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::Usage::EnergyAnnualVersusBenchmark'),
                    variables: { solar_type: 'metered' })
 
     create(:alert, school: school, alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertHolidayAndTermElectricityComparison'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::OutOfHours::HolidayAndTermElectricityComparison'),
                    variables: usage_variables)
 
     create(:alert, school: school, alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertHolidayAndTermGasComparison'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::OutOfHours::HolidayAndTermGasComparison'),
                    variables: heating_usage_variables)
 
     create(:alert, school: school, alert_generation_run: alert_run,
-                   alert_type: create(:alert_type, class_name: 'AlertHolidayAndTermStorageHeaterComparison'),
+                   alert_type: create(:alert_type, class_name: 'Alerts::OutOfHours::HolidayAndTermStorageHeaterComparison'),
                    variables: heating_usage_variables)
   end
   let(:key) { :holiday_and_term }

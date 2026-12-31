@@ -5,7 +5,7 @@
              analysis_dates: @analysis_dates,
              dashboard_alerts: @dashboard_alerts,
              annual_usage_breakdown: @out_of_hours_usage_service.annual_usage_breakdown,
-             alert_classes: [AlertOutOfHoursElectricityUsage],
+             alert_classes: [Alerts::OutOfHours::ElectricityUsage],
              fuel_type: :electricity %>
   <%= render 'schools/advice/out_of_hours/comparison',
              school: @school,

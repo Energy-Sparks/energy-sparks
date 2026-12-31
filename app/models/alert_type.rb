@@ -94,6 +94,6 @@ class AlertType < ApplicationRecord
   end
 
   def find_out_more?
-    advice_page.present? || class_name == 'AlertEnergyAnnualVersusBenchmark'
+    advice_page.present? || class_name == 'Alerts::Usage::EnergyAnnualVersusBenchmark'
   end
 end

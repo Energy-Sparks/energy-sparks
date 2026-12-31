@@ -21,7 +21,7 @@ describe 'holiday_usage_last_year' do
     }
   end
 
-  let(:alert_type) { create(:alert_type, class_name: 'AlertImpendingHoliday') }
+  let(:alert_type) { create(:alert_type, class_name: 'Alerts::OutOfHours::ImpendingHoliday') }
   let(:alert_run) { create(:alert_generation_run, school: school) }
   let!(:report) { create(:report, key: key) }
 

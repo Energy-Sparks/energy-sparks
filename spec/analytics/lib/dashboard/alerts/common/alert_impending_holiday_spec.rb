@@ -4,7 +4,7 @@ require 'rails_helper'
 require_relative '../non_estimated_readings_shared'
 require_relative '../alert_template_variables_shared'
 
-describe AlertImpendingHoliday do
+describe Alerts::OutOfHours::ImpendingHoliday do
   subject(:alert) { described_class.new(meter_collection) }
 
   include_context 'with short-term alert readings'

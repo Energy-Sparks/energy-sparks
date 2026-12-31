@@ -7,7 +7,7 @@ module SchoolGroups
       end
 
       def analysis
-        alert_type = AlertType.find_by_class_name('AlertElectricityBaseloadVersusBenchmark')
+        alert_type = AlertType.find_by_class_name('Alerts::Baseload::ElectricityVersusBenchmark')
         @baseload_alerts = alert_type ? SchoolGroups::Alerts.new(@schools).alerts(alert_type) : []
         @categorised_savings = SchoolGroups::CategoriseSchools.new(schools: @schools).categorise_savings(@advice_page, @baseload_alerts)
         @baseload_per_pupil_headers = Comparison::BaseloadPerPupil.report_headers

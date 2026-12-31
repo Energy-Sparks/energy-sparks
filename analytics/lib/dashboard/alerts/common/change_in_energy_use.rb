@@ -1,7 +1,10 @@
-require_relative 'alert_analysis_base'
 require_relative 'change_in_energy_use_symbols'
 
-class ChangeInEnergyUse < AlertAnalysisBase
+class ChangeInEnergyUse < Alerts::AnalysisBase
+  def i18n_prefix
+    "analytics.#{self.class.name.underscore}"
+  end
+
   def initialize(school, asof_date)
     @school = school
     @asof_date = asof_date
@@ -105,11 +108,11 @@ class ChangeInEnergyUse < AlertAnalysisBase
       # represent current period as previous period, current period as 'no recent data'
       pp = cp
       cp = nil
-      percent = ManagementSummaryTable::NO_RECENT_DATA_MESSAGE
+      percent = Alerts::Usage::ManagementSummaryTable::NO_RECENT_DATA_MESSAGE
     end
     if available_data[:not_enough].include?(fuel_type)
       # show both periods but label percent to indicate the problem (periods overlap)
-      percent = ManagementSummaryTable::NOT_ENOUGH_DATA_MESSAGE
+      percent = Alerts::Usage::ManagementSummaryTable::NOT_ENOUGH_DATA_MESSAGE
     end
     [cp, pp, percent]
   end
@@ -228,7 +231,7 @@ class ChangeInEnergyUse < AlertAnalysisBase
 
     def no_recent_data(fuel_type)
       meter = @school.aggregate_meter(fuel_type)
-      meter.amr_data.end_date < @asof_date - ManagementSummaryTable::MAX_DAYS_OUT_OF_DATE_FOR_1_YEAR_COMPARISON
+      meter.amr_data.end_date < @asof_date - Alerts::Usage::ManagementSummaryTable::MAX_DAYS_OUT_OF_DATE_FOR_1_YEAR_COMPARISON
     end
 
     def reject_fuel_type_with_no_recent_data(fuel_type)

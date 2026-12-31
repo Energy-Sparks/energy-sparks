@@ -5,7 +5,7 @@ require 'rails_helper'
 RSpec.describe 'school_groups:generate_impact_reports' do # rubocop:disable RSpec/DescribeClass
   include_context 'with a task'
   include_context 'with alert type ratings' do
-    let(:alert_type) { create(:alert_type, class_name: AlertGasAnnualVersusBenchmark) }
+    let(:alert_type) { create(:alert_type, class_name: Alerts::Usage::GasAnnualVersusBenchmark) }
     let(:alerts) do
       create(:alert, :with_run, alert_type:, school:, template_data: { average_one_year_saving_£: '£1,000',
                                                                        one_year_saving_co2: '1,100 kg CO2',

@@ -47,7 +47,7 @@ module Heating
     # on during warm weather
     #
     # The result is equivalent to the warm_weather_heating_days_all_days_* variables
-    # calculated by the AlertSeasonalHeatingSchoolDays
+    # calculated by the Alerts::Heating::SeasonalHeatingSchoolDays
     def heating_on_warm_weather_total_consumption
       sum_over_values(heating_on_warm_weather_values)
     end
