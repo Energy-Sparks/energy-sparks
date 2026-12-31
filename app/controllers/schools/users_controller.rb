@@ -69,6 +69,7 @@ module Schools
     end
 
     def make_school_admin
+      authorize! :manage_users, @school
       @user = @school.find_user_or_cluster_user_by_id(params[:id])
       authorize! :update, @user
       @user.update(role: :school_admin)

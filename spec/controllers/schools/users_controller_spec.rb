@@ -13,17 +13,17 @@ RSpec.describe Schools::UsersController do
     context 'when a school admin tries to change their own role' do
       let(:user) { create(:school_admin, school:) }
 
-      before { sign_in user }
-
-      it 'does not change the role' do
+      before do
+        sign_in user
         patch :update, params: { school_id: school.to_param, id: user.to_param,
                                  user: { name: 'New name', role: 'admin' } }
+      end
+
+      it 'does not change the role' do
         expect(user.reload.role).to eq('school_admin')
       end
 
       it 'still updates other attributes' do
-        patch :update, params: { school_id: school.to_param, id: user.to_param,
-                                 user: { name: 'New name', role: 'admin' } }
         expect(user.reload.name).to eq('New name')
       end
     end
@@ -44,19 +44,19 @@ RSpec.describe Schools::UsersController do
       let(:admin) { create(:school_admin, school:) }
       let(:other_school) { create(:school) }
       let(:other_admin) { create(:school_admin, school: other_school, cluster_schools: [school]) }
+      let(:params) do
+        { school_id: school.to_param, id: other_admin.to_param,
+          user: { name: 'New name', email: 'attacker@test.com' } }
+      end
 
       before { sign_in admin }
 
       it 'does not change the email' do
-        expect do
-          patch :update, params: { school_id: school.to_param, id: other_admin.to_param,
-                                   user: { name: 'New name', email: 'attacker@test.com' } }
-        end.not_to(change { other_admin.reload.email })
+        expect { patch(:update, params:) }.not_to(change { other_admin.reload.email })
       end
 
       it 'still updates other attributes' do
-        patch :update, params: { school_id: school.to_param, id: other_admin.to_param,
-                                 user: { name: 'New name', email: 'attacker@test.com' } }
+        patch(:update, params:)
         expect(other_admin.reload.name).to eq('New name')
       end
     end
@@ -82,17 +82,17 @@ RSpec.describe Schools::UsersController do
     before { sign_in user }
 
     context 'with a privileged role' do
+      let(:params) do
+        { school_id: school.to_param, user: { name: 'Escalated', email: 'escalated@test.com', role: 'admin' } }
+      end
+
       it 'rejects the request' do
-        post :create, params: { school_id: school.to_param,
-                                user: { name: 'Escalated', email: 'escalated@test.com', role: 'admin' } }
+        post(:create, params:)
         expect(response).to redirect_to(root_path)
       end
 
       it 'does not create a user' do
-        expect do
-          post :create, params: { school_id: school.to_param,
-                                  user: { name: 'Escalated', email: 'escalated@test.com', role: 'admin' } }
-        end.not_to change(User, :count)
+        expect { post(:create, params:) }.not_to change(User, :count)
       end
     end
 
@@ -105,6 +105,66 @@ RSpec.describe Schools::UsersController do
         expect(created).to be_present
         expect(created.role).to eq('staff')
         expect(created.school).to eq(school)
+      end
+    end
+  end
+
+  describe 'POST #make_school_admin' do
+    context 'when a staff user tries to promote themselves' do
+      let(:staff_user) { create(:staff, school:) }
+
+      before do
+        sign_in staff_user
+        post :make_school_admin, params: { school_id: school.to_param, id: staff_user.to_param }
+      end
+
+      it 'rejects the request' do
+        expect(response).to redirect_to(root_path)
+      end
+
+      it 'does not change the role' do
+        expect(staff_user.reload.role).to eq('staff')
+      end
+    end
+
+    context 'when a staff user tries to promote another staff user' do
+      let(:staff_user) { create(:staff, school:) }
+      let(:other_staff) { create(:staff, school:) }
+
+      before { sign_in staff_user }
+
+      it 'does not change the role' do
+        post :make_school_admin, params: { school_id: school.to_param, id: other_staff.to_param }
+        expect(other_staff.reload.role).to eq('staff')
+      end
+    end
+
+    context 'when a student tries to promote themselves' do
+      let(:student) { create(:student, school:) }
+
+      before { sign_in student }
+
+      it 'does not change the role' do
+        post :make_school_admin, params: { school_id: school.to_param, id: student.to_param }
+        expect(student.reload.role).to eq('student')
+      end
+    end
+
+    context 'when a school admin promotes a staff user' do
+      let(:admin) { create(:school_admin, school:) }
+      let(:staff_user) { create(:staff, school:) }
+
+      before do
+        sign_in admin
+        post :make_school_admin, params: { school_id: school.to_param, id: staff_user.to_param }
+      end
+
+      it 'promotes the staff user to school_admin' do
+        expect(staff_user.reload.role).to eq('school_admin')
+      end
+
+      it 'redirects to the school users page' do
+        expect(response).to redirect_to(school_users_path(school))
       end
     end
   end
