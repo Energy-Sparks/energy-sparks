@@ -44,8 +44,8 @@
                analysis_dates: @analysis_dates,
                fuel_type: :gas,
                dashboard_alerts: @dashboard_alerts,
-               alert_classes: [AlertGasHeatingHotWaterOnDuringHoliday, AlertPreviousHolidayComparisonGas,
-                               AlertPreviousYearHolidayComparisonGas],
+               alert_classes: [Alerts::Heating::GasHeatingHotWaterOnDuringHoliday, Alerts::OutOfHours::PreviousHolidayComparisonGas,
+                               Alerts::OutOfHours::PreviousYearHolidayComparisonGas],
                full_chart: :alert_group_by_week_gas_14_months,
                limited_chart: :management_dashboard_group_by_week_gas,
                holiday_usage: @out_of_hours_usage_service.holiday_usage %>

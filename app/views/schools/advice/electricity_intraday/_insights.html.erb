@@ -15,7 +15,7 @@
 
 <%= render AlertsComponent.new(school: @school,
                                dashboard_alerts: @dashboard_alerts,
-                               alert_types: alert_types_for_class(AlertElectricityPeakKWVersusBenchmark),
+                               alert_types: alert_types_for_class(Alerts::Usage::ElectricityPeakKWVersusBenchmark),
                                show_links: false) %>
 
 <%= render 'insights_your_current_peak_electricity_use_table',

@@ -4,11 +4,11 @@
 
 <%= render AlertsComponent.new(
       school: school, dashboard_alerts: dashboard_alerts,
-      alert_types: alert_types_for_class(AlertSeasonalHeatingSchoolDays), show_links: false
+      alert_types: alert_types_for_class(Alerts::Heating::SeasonalHeatingSchoolDays), show_links: false
     ) %>
 <%= render AlertsComponent.new(
       school: school, dashboard_alerts: dashboard_alerts,
-      alert_types: alert_types_for_class(AlertTurnHeatingOff), show_links: false
+      alert_types: alert_types_for_class(Alerts::Heating::TurnHeatingOff), show_links: false
     ) %>
 
 <%= render 'warm_weather_notice',

@@ -34,7 +34,7 @@
 
 <%= render AlertsComponent.new(school: @school,
                                dashboard_alerts: @dashboard_alerts,
-                               alert_types: alert_types_for_class(AlertStorageHeaterOutOfHours), show_links: false) %>
+                               alert_types: alert_types_for_class(Alerts::OutOfHours::StorageHeater), show_links: false) %>
 
 <%= render 'schools/advice/section_title',
            section_id: 'electricity_use_for_the_last_12_months',
@@ -156,7 +156,7 @@
                                            section_title: t('advice_pages.storage_heaters.analysis.holiday_usage.title') %>
 
 <%= render AlertsComponent.new(school: @school, dashboard_alerts: @dashboard_alerts,
-                               alert_types: alert_types_for_class(AlertStorageHeaterHeatingOnDuringHoliday), show_links: false) %>
+                               alert_types: alert_types_for_class(Alerts::Heating::StorageHeaterHeatingOnDuringHoliday), show_links: false) %>
 
 <p><%= advice_t('storage_heaters.analysis.holiday_usage.table_intro') %></p>
 

@@ -3,7 +3,7 @@
 
 <%= render AlertsComponent.new(school: school,
                                dashboard_alerts: dashboard_alerts,
-                               alert_types: alert_types_for_class(AlertChangeInElectricityBaseloadShortTerm),
+                               alert_types: alert_types_for_class(Alerts::Baseload::ChangeInElectricityShortTerm),
                                show_links: false) %>
 
 <table class="mt-2 table table-sm advice-table" id="current-baseload">
