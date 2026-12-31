@@ -64,8 +64,8 @@ module Rack
     # on wood!)
     throttle('logins/email', limit: 5, period: 20.seconds) do |req|
       if req.path == '/users/sign_in' && req.post?
-        # return the email if present, nil otherwise
-        req.params['user_email'].presence
+        # return the email if present, nil otherwise. The Devise form nests it as user[email].
+        req.params.dig('user', 'email').presence
       end
     end
 
